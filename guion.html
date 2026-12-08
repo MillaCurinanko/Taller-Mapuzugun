@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion de grabación · Kimeltun mapuzugun</title>
+<meta name="description" content="Guion de grabación de los audios de la práctica: qué frase decir, con qué nombre guardar cada archivo y cuáles faltan.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main>
+  <p class="miga"><a href="practica.html">‹ Práctica</a></p>
+  <div class="intro-pag">
+    <h1>Guion de grabación<small>Para quien facilita: los audios de la práctica, uno por frase.</small></h1>
+  </div>
+
+  <section class="bloque">
+    <h2>Cómo grabar</h2>
+    <ol class="pasos">
+      <li>Graba con la grabadora del celular, en un lugar sin eco, a un palmo de la boca.</li>
+      <li>Una frase por archivo. Dila una vez, a velocidad natural, y deja medio segundo de silencio antes y después.</li>
+      <li>Donde dice <b>(pausa)</b> va un nombre, una edad o un lugar: deja un silencio corto en ese punto.</li>
+      <li>Guarda cada audio como <code>.mp3</code> o <code>.m4a</code> con el nombre exacto de la columna «Archivo» y súbelo a la carpeta <code>audios/</code>.</li>
+      <li>Agrega el nombre del archivo a <code>audios/lista.json</code> y sube el número de <code>VERSION</code> en <code>sw.js</code>.</li>
+    </ol>
+    <p class="nota">Solo voces reales: la tuya o la de hablantes que lo autoricen por escrito. Mientras un audio falte, la práctica muestra «audio pendiente» y pide leer la frase.</p>
+    <p class="es" id="guion-resumen" role="status">Revisando el banco de datos…</p>
+  </section>
+
+  <div id="guion"></div>
+</main>
+<script src="practica-datos.js"></script>
+<script src="practica.js"></script>
+</body>
+</html>
