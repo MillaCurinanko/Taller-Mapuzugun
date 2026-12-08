@@ -1,7 +1,10 @@
 /* Kimeltun mapuzugun · lógica compartida */
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-const PERS = ['inche', 'eymi', 'fey'];
+const PERS = ['iñche', 'eymi', 'fey'];
+/* Nombres de clase y de color (sin ñ): .p-inche, --inche */
+const PID = ['inche', 'eymi', 'fey'];
+const pid = p => p.replace('ñ', 'n');
 const PERS_ES = ['yo', 'tú', 'él / ella / elle'];
 
 /* ---------- Verbos del taller (Kimeltun 3) ---------- */
@@ -21,7 +24,7 @@ const VERBOS = [
 /* Azümchefe: tras vocal -ymi / -y; tras consonante -imi / -i */
 const sufijo = (v, p) => (v[3] === 'ün' ? ['ün', 'imi', 'i'] : ['n', 'ymi', 'y'])[p];
 const forma = (v, p) => v[2] + sufijo(v, p);
-const formaHTML = (v, p) => `<span class="raiz">${v[2]}</span><span class="suf p-${PERS[p]}">${sufijo(v, p)}</span>`;
+const formaHTML = (v, p) => `<span class="raiz">${v[2]}</span><span class="suf p-${PID[p]}">${sufijo(v, p)}</span>`;
 
 /* ---------- Rakin ---------- */
 const UNI = ['', 'kiñe', 'epu', 'küla', 'meli', 'kechu', 'kayu', 'reqle', 'pura', 'aylla'];
@@ -36,7 +39,9 @@ function rakin(n) {
 }
 
 /* ---------- Normalización de respuestas ---------- */
-const norm = s => (s || '').toLowerCase().normalize('NFC').replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim();
+/* Se aceptan las dos escrituras: inche / iñche, inchiñ / iñchiñ, inchiw / iñchiw */
+const norm = s => (s || '').toLowerCase().normalize('NFC').replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch');
 const sinU = s => norm(s).replace(/ü/g, 'u').replace(/ñ/g, 'n').replace(/y/g, 'i');
 function evaluar(valor, respuestas) {
   const lista = respuestas.split('|').map(norm);
@@ -132,8 +137,6 @@ function initVarios() {
   }));
   $$('.imprimir').forEach(b => b.addEventListener('click', () => window.print()));
   window.addEventListener('beforeprint', () => $$('details').forEach(d => d.open = true));
-  const aqui = location.pathname.split('/').pop() || 'index.html';
-  $$('.cab nav a').forEach(a => { if (a.getAttribute('href') === aqui) a.setAttribute('aria-current', 'page'); });
 }
 
 /* Selector genérico de botones (aria-pressed) */
@@ -166,7 +169,7 @@ function initEstados() {
     const [raiz, est, es, esNo] = actual.dataset.m.split('|');
     const n = neg.checked;
     tira.innerHTML = `<span data-t="raíz">${raiz}</span><span data-t="estado">${est}</span>` +
-      (n ? '<span class="neg" data-t="negación">la</span>' : '') + '<span class="pers" data-t="inche">n</span>';
+      (n ? '<span class="neg" data-t="negación">la</span>' : '') + '<span class="pers" data-t="iñche">n</span>';
     tr.innerHTML = `<span class="mz">${raiz}${est}${n ? 'la' : ''}n</span> <span class="es">${n ? esNo : es}</span>`;
   }
   selector(c, b => { actual = b; if (!b.dataset.m.split('|')[3]) neg.checked = false; neg.disabled = !b.dataset.m.split('|')[3]; pinta(); });
@@ -182,8 +185,8 @@ function initPresentacion() {
     const edad = f.elements.edad.value, r = rakin(edad) || '______';
     const partes = [
       ['Mari mari kom pu che.', 'Hola a todas las personas.'],
-      [`Inche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
-      [`Inche ${r} txipantü nien.`, `Tengo ${edad || '___'} años.`],
+      [`Iñche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
+      [`Iñche ${r} txipantü nien.`, `Tengo ${edad || '___'} años.`],
       [`Tañi tuwün ${v('tuwun')} ${f.elements.tipo.value} mew.`, `Vengo de ${v('tuwun')}.`],
       [`Tañi küpan ${v('kupan')}.`, `Mi linaje es ${v('kupan')}.`],
       [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
@@ -212,18 +215,18 @@ function initChecklist() {
   });
 }
 
-/* ---------- Guía 2: escena inche / eymi / fey ---------- */
+/* ---------- Guía 2: escena iñche / eymi / fey ---------- */
 function initEscena() {
   const e = $('#escena'); if (!e) return;
   let habla = 0, oye = 1;
   const pinta = () => {
     $$('.persona', e).forEach((p, i) => {
       const rol = i === habla ? 0 : i === oye ? 1 : 2;
-      p.style.setProperty('--c', `var(--${PERS[rol]})`);
+      p.style.setProperty('--c', `var(--${PID[rol]})`);
       p.classList.toggle('habla', i === habla);
       $('.rol', p).innerHTML = `${PERS[rol].toUpperCase()}<small>${['la persona que habla', 'a quien le hablo', 'de quien hablo'][rol]}</small>`;
       $('.burbuja', p)?.remove();
-      if (i === habla) p.insertAdjacentHTML('afterbegin', `<span class="burbuja">Inche küpan</span>`);
+      if (i === habla) p.insertAdjacentHTML('afterbegin', `<span class="burbuja">Iñche küpan</span>`);
     });
     $('#escena-texto').innerHTML = `Habla <b>${'ABC'[habla]}</b> y le habla a <b>${'ABC'[oye]}</b>. ${'ABC'[3 - habla - oye]} no participa: es <span class="chip p-fey">fey</span>.`;
     $$('#escena-habla button').forEach((b, i) => b.setAttribute('aria-pressed', i === habla));
@@ -303,9 +306,9 @@ const esPersona = (v, p) => v[4] ? v[4][p] : conjugaEs(v[0], v[1])[p];
 
 function pintaVerbo(v) {
   $('#conj-raiz').innerHTML = `<span class="mz" style="font-size:1.3rem">${v[0]}</span> <span class="es">${v[1]}</span>. Raíz <b class="mz">${v[2]}-</b>` +
-    (v[3] === 'ün' ? ': termina en consonante, por eso inche lleva <b>-ün</b>.' : ': termina en vocal.');
+    (v[3] === 'ün' ? ': termina en consonante, por eso iñche lleva <b>-ün</b>.' : ': termina en vocal.');
   $('#conj-filas').innerHTML = PERS.map((p, k) =>
-    `<div class="conj-fila p-${p}"><span class="chip">${p}</span><span class="forma">${formaHTML(v, k)}</span><span class="es">${esPersona(v, k)}</span></div>`).join('');
+    `<div class="conj-fila p-${pid(p)}"><span class="chip">${p}</span><span class="forma">${formaHTML(v, k)}</span><span class="es">${esPersona(v, k)}</span></div>`).join('');
 }
 function initConjugador() {
   const banco = $('#banco');
@@ -344,7 +347,7 @@ function initSemaforo() {
     if (bien) { puntos++; racha++; } else racha = 0;
     $('#sem-palabra').innerHTML = formaHTML(v, p);
     $('#sem-fb').innerHTML = (bien ? '¡Kümey! ' : 'Welulay. ') +
-      `<span class="chip p-${PERS[p]}">${PERS[p]}</span> ${forma(v, p)} = ${esPersona(v, p)}. Termina en <b>-${sufijo(v, p)}</b>.`;
+      `<span class="chip p-${PID[p]}">${PERS[p]}</span> ${forma(v, p)} = ${esPersona(v, p)}. Termina en <b>-${sufijo(v, p)}</b>.`;
     $('#sem-fb').className = 'fb ' + (bien ? 'bien' : 'no');
     $('#sem-marcador').textContent = `${puntos} de ${total} · racha: ${racha}`;
     setTimeout(nueva, bien ? 1600 : 3200);
@@ -364,7 +367,7 @@ const SITUACIONES = [
   ['Respondes que ella está bien.', 'kümelkaley'], ['Te preguntan por tu chaw y está bien.', 'kümelkaley']];
 const GENERADORES = {
   chum: () => azar(SITUACIONES, 4).map(([t, r]) => `<li>${t} <select data-r="${r}"><option value="">—</option><option>chumleymi</option><option>chumley</option><option>kümelkalen</option><option>kümelkaley</option></select></li>`),
-  terminacion: () => azar(BANCO, 8).map((v, i) => { const p = i % 3; return `<li><span class="mz">${['Inche', 'Eymi', 'Fey'][p]} ${v[2]}</span><input class="corto" data-r="${sufijo(v, p)}" aria-label="terminación"> <span class="es">${esPersona(v, p)}.</span></li>`; }),
+  terminacion: () => azar(BANCO, 8).map((v, i) => { const p = i % 3; return `<li><span class="mz">${['Iñche', 'Eymi', 'Fey'][p]} ${v[2]}</span><input class="corto" data-r="${sufijo(v, p)}" aria-label="terminación"> <span class="es">${esPersona(v, p)}.</span></li>`; }),
   quien: () => azar(BANCO, 8).map(v => { const p = Math.floor(Math.random() * 3); return `<li><span class="mz">${forma(v, p)}</span> <input class="medio" data-r="${PERS[p]}" aria-label="persona"> <span class="es solo-web" hidden>${esPersona(v, p)}</span></li>`; }),
   rakin: () => {
     const a = azar([...Array(98).keys()].map(x => x + 11), 5).map(n => `<li>${n} <input class="largo" data-r="${rakin(n)}"></li>`);
@@ -393,7 +396,7 @@ function initConjuga() {
     const usados = [...BANCO].sort(() => Math.random() - .5).slice(0, 6);
     ol.innerHTML = usados.map((v, i) => {
       const p = i % 3;
-      return `<li><span class="chip p-${PERS[p]}">${PERS[p]}</span> + <span class="mz">${v[0]}</span> <span class="es">(${v[1]})</span><br><input class="medio" data-r="${forma(v, p)}" aria-label="${PERS[p]} ${v[0]}"></li>`;
+      return `<li><span class="chip p-${PID[p]}">${PERS[p]}</span> + <span class="mz">${v[0]}</span> <span class="es">(${v[1]})</span><br><input class="medio" data-r="${forma(v, p)}" aria-label="${PERS[p]} ${v[0]}"></li>`;
     }).join('');
     $('#conjuga .fb').textContent = '';
   };
@@ -410,9 +413,9 @@ function initPigei() {
     $('#pg-pregunta').innerHTML = `¿Iney pige<span class="suf p-fey">y</span> tami ${mz}? <span class="es" style="font-size:1rem;font-weight:400">¿Cómo se llama tu ${es}?</span>`;
     if (forma === null) { $('#pg-salida').innerHTML = '<p class="es">Elige la forma del verbo.</p>'; return; }
     const bien = forma === 2, suf = ['n', 'ymi', 'y'][forma];
-    $('#pg-salida').innerHTML = `<p class="frase-grande">Tañi ${mz} ${n} pige<span class="suf p-${PERS[forma]}">${suf}</span>.</p>` +
+    $('#pg-salida').innerHTML = `<p class="frase-grande">Tañi ${mz} ${n} pige<span class="suf p-${PID[forma]}">${suf}</span>.</p>` +
       (bien ? `<p class="fb bien">¡Kümey! Tu ${es} no está en la conversación: es fey, por eso termina en -y. <span class="es">Mi ${es} se llama ${n}.</span></p>`
-            : `<p class="fb no">Revisa: ${forma === 0 ? '-n es para inche (yo).' : '-ymi es para eymi, la persona a quien le hablas.'} Tu ${es} es fey.</p>`);
+            : `<p class="fb no">Revisa: ${forma === 0 ? '-n es para iñche (yo).' : '-ymi es para eymi, la persona a quien le hablas.'} Tu ${es} es fey.</p>`);
   };
   q.addEventListener('change', pinta); $('#pg-nombre').addEventListener('input', pinta);
   selector($('#pg-forma'), b => { forma = $$('#pg-forma button').indexOf(b); pinta(); });
@@ -437,9 +440,7 @@ function initRakin() {
   pinta(37);
 }
 
-/* ---------- Símbolos: lukutuwe (3) y waglen ---------- */
-const SIMBOLOS = "<svg xmlns='http://www.w3.org/2000/svg' style='display:none'><symbol id='luku1' viewBox='0 0 225 360'><path fill-rule='evenodd' d='M111 273 98 322 125 322ZM4 315 4 340 13 340 16 331 21 331 21 345 17 346 17 359 56 359 56 346 51 345 51 331 55 330 57 332 59 340 68 340 68 315 43 315 41 313 41 269 103 268 110 238 112 237 120 268 182 269 182 313 180 315 155 315 155 340 164 340 167 331 172 331 172 345 167 347 167 359 206 359 206 346 202 345 203 330 207 331 210 340 219 340 219 315 194 315 192 313 192 256 127 257 124 253 112 207 98 255 96 257 31 256 31 313 29 315ZM79 0 79 17 92 18 92 42 83 42 83 27 53 27 53 38 73 39 73 69 66 69 66 48 36 48 36 59 56 60 56 96 48 96 48 67 19 67 19 78 40 79 40 120 9 120 10 95 29 96 29 105 15 106 15 112 34 112 34 87 0 87 0 126 103 126 105 128 78 233 76 235 41 234 41 190 43 188 68 188 68 163 59 163 57 171 55 173 51 172 51 158 56 157 56 144 17 144 17 157 21 158 21 172 16 172 13 163 4 163 4 188 29 188 31 190 31 246 84 246 110 143 112 142 139 246 192 247 192 190 194 188 219 188 219 163 210 163 207 172 203 173 202 158 206 157 206 144 167 144 167 157 172 158 172 172 167 172 164 163 155 163 155 188 180 188 182 190 182 234 147 235 145 233 119 127 223 127 224 87 189 87 189 112 208 112 208 106 194 105 194 96 213 95 214 120 184 121 183 79 204 78 204 67 175 67 175 96 167 96 167 60 187 59 187 48 157 48 157 69 151 70 150 39 170 38 170 27 140 27 141 42 132 43 131 18 144 17 144 0Z'/></symbol><symbol id='luku2' viewBox='0 0 224 360'><path fill-rule='evenodd' d='M90 0 89 50 86 47 78 19 49 19 49 38 68 38 70 40 79 80 75 81 61 56 34 56 34 76 54 76 75 107 75 110 71 114 53 97 25 97 25 118 50 118 51 140 5 141 5 167 83 167 84 169 59 239 34 238 35 227 55 227 55 189 47 189 44 209 34 210 33 176 22 176 22 209 12 210 11 184 0 184 0 227 16 228 16 255 55 256 45 269 16 269 16 300 0 301 0 343 11 343 11 319 13 317 20 317 22 319 22 359 33 359 33 318 42 317 43 346 55 346 55 301 35 301 34 289 89 288 96 270 99 267 124 267 134 288 189 289 188 301 168 301 168 346 180 346 179 319 181 317 189 317 190 359 201 359 201 319 203 317 210 317 212 319 212 343 223 343 223 301 207 300 207 269 178 269 168 256 207 255 207 228 223 227 223 184 212 184 211 210 201 209 201 176 190 176 189 210 180 210 176 189 168 189 168 227 188 227 189 238 164 239 139 168 218 167 218 141 173 141 171 139 173 118 198 118 198 97 170 97 154 113 151 114 148 110 148 107 169 76 189 76 189 56 162 56 148 81 144 80 153 40 155 38 174 38 174 19 145 19 137 47 134 50 133 0Z'/></symbol><symbol id='luku3' viewBox='0 0 225 360'><path fill-rule='evenodd' d='M112 239 89 298 136 298ZM6 309 6 336 21 336 23 330 31 345 30 347 21 347 21 359 53 359 53 347 42 346 48 332 53 331 54 336 75 336 86 309 40 309 39 279 79 278 111 212 113 211 146 278 186 279 185 309 139 309 150 336 171 336 172 331 175 330 177 332 183 346 172 347 172 359 204 359 204 347 194 346 200 332 202 330 204 336 219 336 219 309 202 308 202 266 152 266 112 187 75 264 73 266 23 266 23 308ZM99 84 99 99 126 99 126 84ZM20 20 21 31 35 55 31 56 18 39 1 39 1 140 108 141 108 150 67 233 39 232 39 205 69 204 81 179 80 172 63 172 50 187 48 186 57 167 60 166 60 151 21 151 21 166 24 168 29 185 27 187 24 187 21 184 16 172 0 173 0 204 23 205 23 246 72 246 112 165 153 246 202 246 202 205 224 204 224 172 209 172 204 184 201 187 198 187 196 185 201 168 204 166 204 151 165 151 165 166 168 167 177 186 173 186 162 172 145 172 144 179 156 204 186 205 186 232 158 233 117 150 117 141 224 140 224 39 207 39 194 56 191 56 190 54 204 31 204 20 153 20 139 40 135 40 135 37 152 9 152 0 73 0 73 9 90 37 90 40 86 40 72 20ZM59 77 94 76 95 54 130 54 131 76 166 77 166 106 131 107 130 129 95 129 94 107 59 106Z'/></symbol><symbol id='waglen' viewBox='0 0 549 554'><path fill-rule='evenodd' d='M158 0 158 162 6 164 114 276 0 391 158 392 158 553 273 441 386 553 386 391 388 389 548 389 440 281 548 167 388 167 387 6 277 114ZM177 45 277 140 367 51 369 53 369 185 504 186 414 280 503 370 368 371 367 507 274 414 177 508 176 372 45 371 139 277 50 183 176 182Z'/></symbol></svg>";
-function initAdornos() { document.body.insertAdjacentHTML('afterbegin', SIMBOLOS); }
+/* Los símbolos de witxal (lukutuwe, wagülen, rombo, cruz) están en marco.js */
 
 /* ---------- Grafemarios ---------- */
 const aUnificado = s => s.replace(/tx/g, 'tr').replace(/z/g, 'd').replace(/g/g, 'ng').replace(/q/g, 'g');
@@ -460,7 +461,7 @@ function initGrafemario() {
 const GLOSA = {
   'mari mari': 'saludo: diez y diez, las dos manos', mari: 'diez', lamgen: 'hermana o hermano (mujer–mujer, mujer–hombre)',
   peñi: 'hermano (entre hombres)', ñaña: 'mujer cercana', chacha: 'hombre cercano', papay: 'mujer mayor', chachay: 'hombre mayor',
-  inche: 'yo', eymi: 'tú', fey: 'él / ella / elle', ka: 'también, y', kay: '¿y…? (suele ir con eymi)',
+  iñche: 'yo', eymi: 'tú', fey: 'él / ella / elle', ka: 'también, y', kay: '¿y…? (suele ir con eymi)',
   chumleymi: 'chum (cómo) + le (estado) + ymi (tú): ¿cómo estás?', chum: 'cómo',
   kümelkalen: 'küme (bueno) + le (estado) + n (yo): estoy bien', kümelkalelan: 'küme + le + la (no) + n: no estoy bien',
   txemolen: 'estoy bien de salud', ürkülen: 'ür + küle (estado) + n: tengo cansancio', kütxankülen: 'estoy con enfermedad',
@@ -475,9 +476,9 @@ function glosar(texto) {
   if (t.includes('mari mari')) out.push(['mari mari', GLOSA['mari mari'], 'kallfu']);
   t.split(' ').forEach(w => {
     if (!w || (w === 'mari' && t.includes('mari mari'))) return;
-    if (GLOSA[w]) out.push([w, GLOSA[w], w === 'inche' ? 'inche' : w === 'eymi' ? 'eymi' : w === 'fey' ? 'fey' : 'kallfu']);
+    if (GLOSA[w]) out.push([w, GLOSA[w], w === 'iñche' ? 'inche' : w === 'eymi' ? 'eymi' : w === 'fey' ? 'fey' : 'kallfu']);
     else if (w.length > 4 && /[yi]mi$/.test(w)) out.push([w, 'termina en -ymi (o -imi tras consonante): la acción la hace eymi (tú)', 'eymi']);
-    else if (w.length > 3 && w.endsWith('n')) out.push([w, '¿termina en -n? podría ser inche (yo)', 'inche']);
+    else if (w.length > 3 && w.endsWith('n')) out.push([w, '¿termina en -n? podría ser iñche (yo)', 'iñche']);
   });
   return out.filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);
 }
@@ -495,18 +496,18 @@ function initChat() {
       exp: () => '<p><b class="mz">Mari mari</b> es el saludo. <b class="mz">Mari</b> es «diez»: nos damos las dos manos.</p><p><b class="mz">Lamgen</b> se usa entre mujeres, o entre mujer y hombre. Entre hombres se dice <b class="mz">peñi</b>.</p>' },
     { ella: () => ['¿Chumleymi?'], tarea: 'Te pregunta cómo estás. Responde con una forma de estar.', sug: ['Kümelkalen', 'Ürkülen', 'Txemolen'],
       ok: t => ESTADOS.some(e => t.includes(e)),
-      exp: t => { const e = ESTADOS.find(x => t.includes(x)); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (inche).</p>`; } },
+      exp: t => { const e = ESTADOS.find(x => t.includes(x)); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
     { ella: () => [], tarea: 'Ahora pregúntale de vuelta: ¿y tú?', sug: ['¿Eymi kay?', '¿Chumleymi?'],
       ok: t => /\be[yi]mi ka|chumle[yi]mi/.test(t),
       exp: () => '<p><b class="mz">¿Eymi kay?</b> = ¿y tú? <b class="mz">Kay</b> es una variación de <b class="mz">ka</b> que suele ir con eymi.</p>' },
-    { ella: () => ['Inche ka kümelkalen.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Inche ___ pigen.', sug: ['Inche ___ pigen'],
+    { ella: () => ['Iñche ka kümelkalen.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'],
       ok: t => /pigen/.test(t),
-      antes: () => '<p><b class="mz">Inche ka kümelkalen</b>: yo también estoy bien. <b class="mz">Ka</b> = también.</p>',
-      exp: t => { const m = t.match(/(?:inche )?(\S+) pigen/); nombre = m && m[1] !== 'inche' ? m[1][0].toUpperCase() + m[1].slice(1) : ''; return '<p><b class="mz">Pigen</b> = pi (decir) + ge (a mí) + <span class="suf p-inche">n</span> (inche). Literalmente «me dicen».</p>'; } },
-    { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Inche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Inche mülen ___ mew.', sug: ['Inche mülen Santiago mew', 'Mülen ruka mew'],
+      antes: () => '<p><b class="mz">Iñche ka kümelkalen</b>: yo también estoy bien. <b class="mz">Ka</b> = también.</p>',
+      exp: t => { const m = t.match(/(?:iñche )?(\S+) pigen/); nombre = m && m[1] !== 'iñche' ? m[1][0].toUpperCase() + m[1].slice(1) : ''; return '<p><b class="mz">Pigen</b> = pi (decir) + ge (a mí) + <span class="suf p-inche">n</span> (iñche). Literalmente «me dicen».</p>'; } },
+    { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Iñche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Iñche mülen ___ mew.', sug: ['Iñche mülen Santiago mew', 'Mülen ruka mew'],
       ok: t => /\bmülen\b/.test(t),
       exp: () => '<p><b class="mz">Mew</b> marca el lugar (en) y se suele decir al final: mülen Santiago mew. <b class="mz">Müle-<span class="suf p-inche">n</span></b>: estoy. Ella preguntó <b class="mz">müle-<span class="suf p-eymi">ymi</span></b>: estás.</p>' },
-    { ella: () => ['Inche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'],
+    { ella: () => ['Iñche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'],
       ok: t => /pewkayal|feley|mañum/.test(t),
       exp: () => '<p><b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Feley</b>: de acuerdo, así es. <b class="mz">Mañum</b>: gracias.</p>' }
   ];
@@ -573,12 +574,12 @@ function initTraductor() {
     if (!e) { out.innerHTML = '<p class="fb no">Aún no tengo esa palabra. Prueba con: bien, bien de salud, cansado, enfermo, agradecido, con energía, contento, triste.</p>'; return; }
     const p = /(^| )(tú|tu|vos|estás|estas)( |$)/.test(t) ? 1 : /(^| )(él|el|ella|elle|está)( |$)/.test(t) ? 2 : 0;
     const neg = /\bno\b/.test(t), hoy = /\bhoy\b/.test(t);
-    const suf = ['n', 'ymi', 'y'][p], pron = ['Inche', 'Eymi', 'Fey'][p];
+    const suf = ['n', 'ymi', 'y'][p], pron = ['Iñche', 'Eymi', 'Fey'][p];
     const palabra = e[1] + e[2] + (neg ? 'la' : '') + suf;
     const verificar = e[5] || p > 0;
     out.innerHTML =
       `<div class="morf">${hoy ? '<span class="tiempo" data-t="hoy">fachantü</span>' : ''}<span data-t="raíz">${e[1]}</span><span data-t="estado">${e[2]}</span>` +
-      (neg ? '<span class="neg" data-t="negación">la</span>' : '') + `<span class="pers p-${PERS[p]}" data-t="${PERS[p]}">${suf}</span></div>` +
+      (neg ? '<span class="neg" data-t="negación">la</span>' : '') + `<span class="pers p-${PID[p]}" data-t="${PERS[p]}">${suf}</span></div>` +
       `<p class="tr-frase">${hoy ? 'Fachantü ' + pron.toLowerCase() : pron} ${palabra}.</p>` +
       `<p class="es">${['Yo', 'Tú', 'Él / ella / elle'][p]} ${neg ? 'no ' : ''}${['estoy', 'estás', 'está'][p]} ${e[3]}${hoy ? ', hoy' : ''}.</p>` +
       `<span class="fuente${verificar ? ' verif' : ''}">${verificar ? (e[5] ? 'Palabra por verificar con hablante' : 'Forma derivada: verificar con hablante') : 'Fuente: ' + e[4]}</span>`;
@@ -598,7 +599,7 @@ function initPosesivos() {
   $('#pos-cosa').innerHTML = COSAS.map((x, i) => `<button type="button" aria-pressed="${i === 0}">${x[0]}</button>`).join('');
   const pinta = () => {
     const x = COSAS[c];
-    $('#pos-salida').innerHTML = `<p class="frase-pos"><span class="pos p-${PERS[p]}">${POS[p][0]}</span> ${x[0]}</p>` +
+    $('#pos-salida').innerHTML = `<p class="frase-pos"><span class="pos p-${PID[p]}">${POS[p][0]}</span> ${x[0]}</p>` +
       `<p class="es" style="font-size:1.3rem">${POS[p][1]} ${x[1]}</p>` +
       (p === 2 ? `<p class="nota" style="margin-top:.6rem">También se dice <b class="mz">fey tañi ${x[0]}</b>. El <b>ta</b> es optativo: tañi o ñi, tami o mi.</p>` : '');
   };
@@ -611,7 +612,7 @@ function initPuKe() {
   let p = 0;
   const pinta = () => {
     const x = COSAS[+$('#pk-cosa').value], pl = $('#pk-pu').checked, adj = $('#pk-kume').checked;
-    const partes = [`<span class="pers p-${PERS[p]}" data-t="${PERS[p]}">${POS[p][0]}</span>`];
+    const partes = [`<span class="pers p-${PID[p]}" data-t="${PERS[p]}">${POS[p][0]}</span>`];
     if (pl && !adj) partes.push('<span class="neg" data-t="plural">pu</span>');
     if (adj) partes.push('<span data-t="bueno">küme</span>');
     if (pl && adj) partes.push('<span class="neg" data-t="plural">ke</span>');
@@ -629,9 +630,9 @@ function initPuKe() {
 }
 /* Ordenar palabras */
 const ORDENAR = [
-  ['Inche mülen waria mew', 'Estoy en la ciudad.'], ['Tañi ñuke müley Santiago mew', 'Mi madre está en Santiago.'],
-  ['Inche mülen tami ruka mew', 'Estoy en tu casa.'], ['Fey tañi peñi amuy waria mew', 'Su hermano fue a la ciudad.'],
-  ['Inche kimeltun mapuzugun mew', 'Enseñé en mapuzugun.'], ['Tami txewa txipay', 'Tu perro salió.'], ['Tañi pu ñarki müley ruka mew', 'Mis gatos están en la casa.']];
+  ['Iñche mülen waria mew', 'Estoy en la ciudad.'], ['Tañi ñuke müley Santiago mew', 'Mi madre está en Santiago.'],
+  ['Iñche mülen tami ruka mew', 'Estoy en tu casa.'], ['Fey tañi peñi amuy waria mew', 'Su hermano fue a la ciudad.'],
+  ['Iñche kimeltun mapuzugun mew', 'Enseñé en mapuzugun.'], ['Tami txewa txipay', 'Tu perro salió.'], ['Tañi pu ñarki müley ruka mew', 'Mis gatos están en la casa.']];
 function initOrdenar() {
   const z = $('#ordenar'); if (!z) return;
   let i = 0;
@@ -658,21 +659,21 @@ function initOrdenar() {
 }
 
 /* ---------- Awkantun en dupla: 10 preguntas ---------- */
-const FIGURA = { inche: '●', eymi: '■', fey: '▲' };
-const P = (p, t) => `<span class="chip p-${p}"><span class="fig">${FIGURA[p]}</span> ${p}</span> ${t}`;
+const FIGURA = { iñche: '●', eymi: '■', fey: '▲' };
+const P = (p, t) => `<span class="chip p-${pid(p)}"><span class="fig">${FIGURA[p]}</span> ${p}</span> ${t}`;
 const QUIZ = [
-  ['q01', P('inche', '· ___ ruka'), 'mi casa', ['tañi ruka', 'tami ruka', 'ñi ruka'], 'Tañi = mi: lo que es de quien habla (inche).'],
+  ['q01', P('iñche', '· ___ ruka'), 'mi casa', ['tañi ruka', 'tami ruka', 'ñi ruka'], 'Tañi = mi: lo que es de quien habla (iñche).'],
   ['q02', P('eymi', '· ___ ñuke'), 'tu madre', ['tami ñuke', 'tañi ñuke', 'ñi ñuke'], 'Tami = tu: lo que es de quien escucha (eymi).'],
   ['q03', P('fey', '· ___ txewa'), 'su perro', ['ñi txewa', 'tami txewa', 'tami pu txewa'], 'Ñi = su: lo que es de quien no participa (fey). También se dice fey tañi txewa.'],
   ['q04', P('eymi', '· ___ üy'), 'tu nombre', ['tami üy', 'tañi üy', 'ñi üy'], 'Tami = tu. Üy = nombre.'],
-  ['q05', P('inche', '· ___ reñma'), 'mi familia', ['tañi reñma', 'tami reñma', 'ñi reñma'], 'Tañi = mi. Reñma = familia.'],
+  ['q05', P('iñche', '· ___ reñma'), 'mi familia', ['tañi reñma', 'tami reñma', 'ñi reñma'], 'Tañi = mi. Reñma = familia.'],
   ['q06', 'Tami chaw ülkantuy', '¿Qué significa?', ['Tu padre cantó', 'Mi padre cantó', 'Tu padre cantaste'], 'Tami = tu (el padre es de eymi). -y: quien canta es fey, el padre.'],
-  ['q07', 'Tañi ñuke küzawi', '¿Quién trabajó?', ['mi madre (fey)', 'yo (inche)', 'tú (eymi)'], 'La terminación -i (tras consonante, como küzaw-) indica fey: trabajó la madre. Tañi solo dice de quién es la madre.'],
-  ['q08', 'Inche mülen tami ruka mew', '¿De quién es la ruka?', ['de eymi (tú)', 'de inche (yo)', 'de fey'], 'Tami = tu: la casa es de eymi. Mülen (-n) dice que quien está es inche.'],
+  ['q07', 'Tañi ñuke küzawi', '¿Quién trabajó?', ['mi madre (fey)', 'yo (iñche)', 'tú (eymi)'], 'La terminación -i (tras consonante, como küzaw-) indica fey: trabajó la madre. Tañi solo dice de quién es la madre.'],
+  ['q08', 'Iñche mülen tami ruka mew', '¿De quién es la ruka?', ['de eymi (tú)', 'de iñche (yo)', 'de fey'], 'Tami = tu: la casa es de eymi. Mülen (-n) dice que quien está es iñche.'],
   ['q09', '¿Cómo se dice «mis perros»?', '', ['tañi pu txewa', 'pu tañi txewa', 'tañi txewa pu'], 'Pu pluraliza y va justo antes del sustantivo.'],
   ['q10', '¿Cómo se dice «mis gatos buenos»?', '', ['tañi küme ke ñarki', 'tañi ke küme ñarki', 'tañi küme ñarki ke'], 'Con adjetivo, ke pluraliza entre el adjetivo y el sustantivo: küme ke ñarki.'],
   ['q11', '¿Qué significa «pichi ke che»?', '', ['niñes (varios niños)', 'un niño', 'gente grande'], 'Pichi (chico) + ke (plural) + che (persona). Pichiche es un niño.'],
-  ['q12', '¿Cuál es la forma más usada?', 'Estoy en la ciudad.', ['Inche mülen waria mew', 'Inche waria mew mülen', 'Mew waria inche mülen'], 'Se suele decir primero el verbo y dejar mew al final: mülen waria mew.'],
+  ['q12', '¿Cuál es la forma más usada?', 'Estoy en la ciudad.', ['Iñche mülen waria mew', 'Iñche waria mew mülen', 'Mew waria iñche mülen'], 'Se suele decir primero el verbo y dejar mew al final: mülen waria mew.'],
   ['q13', '¿Iney pigey tami ñuke?', 'Elige la mejor respuesta', ['Tañi ñuke Javiera pigey', 'Tami ñuke Javiera pigen', 'Tañi ñuke Javiera pigeymi'], 'Respondes con tañi (es tu madre) y pigey, porque tu madre es fey.'],
   ['q14', 'Tami txewa txipay', '¿Qué significa?', ['Tu perro salió', 'Mi perro salió', 'Tu perro saliste'], 'Tami = tu. Txipay (-y): quien sale es fey, el perro.'],
   ['q15', 'Fey tañi ñarki putuy ko', '¿Qué significa?', ['Su gato tomó agua', 'Tu gato tomó agua', 'Mi gato tomé agua'], 'Fey tañi = su. Putuy (-y): quien toma es fey, el gato.'],
@@ -715,10 +716,11 @@ function initQuiz() {
   const final = () => {
     barra();
     const pts = resp.filter(r => r.ok).length;
-    let img, anim, frase, es, cred = '';
-    if (pts >= 9) { img = 'img/afafan.png'; anim = 'a-afafan'; frase = 'Müna kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; cred = '<p class="credito-img">Imagen: Fiestoforo</p>'; }
-    else if (pts >= 5) { img = 'img/feley.png'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tufachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
-    else { img = 'img/fotx.png'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
+    let img, anim, frase, es;
+    const cred = '<p class="credito-img">Ilustración: Fiestóforo</p>';
+    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Müna kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
+    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tufachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
+    else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
@@ -823,9 +825,19 @@ function initPanel() {
   carga();
 }
 
+/* ---------- Accesibilidad: todo campo de respuesta tiene nombre para lectores de pantalla ---------- */
+function initEtiquetas() {
+  $$('input:not([type=hidden]),select,textarea').forEach((c, i) => {
+    if (c.getAttribute('aria-label') || c.getAttribute('aria-labelledby') || c.closest('label') || (c.id && $(`label[for="${c.id}"]`))) return;
+    const cerca = c.closest('li,p,td,div');
+    const txt = (c.placeholder || (cerca ? cerca.textContent : '') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    c.setAttribute('aria-label', txt ? 'Respuesta: ' + txt : 'Respuesta ' + (i + 1));
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initAdornos(); initGeneradores(); initGrafemario(); initChat(); initTraductor();
+  initGeneradores(); initGrafemario(); initChat(); initTraductor();
   initEjercicios(); initTeclado(); initVarios(); initChalin(); initEstados();
   initPresentacion(); initChecklist(); initEscena(); initConjugador(); initSemaforo(); initConjuga(); initPigei(); initRakin();
-  initPosesivos(); initPuKe(); initOrdenar(); initQuiz(); initPanel();
+  initPosesivos(); initPuKe(); initOrdenar(); initQuiz(); initPanel(); initEtiquetas();
 });
