@@ -1,0 +1,39 @@
+/* Kimeltun mapuzugun · portada: «Sigue donde quedaste», telar en miniatura y video al tocar */
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const lee = (k, d) => (window.KM ? KM.lee(k, d) : d);
+
+  /* Sigue donde quedaste (lo anota marco.js mientras lees una guía) */
+  const s = lee('km-sigue', null);
+  if (s && s.href) {
+    $('#sigue').href = s.href;
+    $('#sigue-titulo').textContent = s.guia;
+    $('#sigue-seccion').textContent = s.seccion;
+    $('#sigue-barra').style.width = (s.pct || 0) + '%';
+    $('#sigue-ir').textContent = 'Continuar ›';
+  }
+  const av = lee('km-avance', {});
+  document.querySelectorAll('[data-avance]').forEach(e => {
+    const p = av[e.dataset.avance];
+    if (p) e.textContent = p >= 97 ? 'Leída' : p + ' %';
+  });
+
+  /* Tu telar en miniatura: las últimas corridas */
+  if (window.Telar) {
+    const n = Telar.pinta($('#telar-mini'), { ultimas: 4, minimo: 4 });
+    if (n) $('#telar-texto').textContent = n === 1 ? 'Llevas 1 corrida tejida.' : `Llevas ${n} corridas tejidas.`;
+  }
+
+  /* Video de YouTube: solo se carga cuando la persona lo toca */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.video-lite'); if (!b) return;
+    if (!navigator.onLine) { b.querySelector('small').textContent = 'Ahora no hay conexión. Vuelve a intentarlo cuando tengas internet.'; return; }
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+    f.title = b.dataset.titulo || 'Video';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
+})();

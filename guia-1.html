@@ -4,23 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía 1: chalin ka üy · Kimeltun mapuzugun</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 549 554%27%3E%3Cpath fill-rule=%27evenodd%27 fill=%27%230A2D8F%27 d=%27M158%200%20158%20162%206%20164%20114%20276%200%20391%20158%20392%20158%20553%20273%20441%20386%20553%20386%20391%20388%20389%20548%20389%20440%20281%20548%20167%20388%20167%20387%206%20277%20114ZM177%2045%20277%20140%20367%2051%20369%2053%20369%20185%20504%20186%20414%20280%20503%20370%20368%20371%20367%20507%20274%20414%20177%20508%20176%20372%2045%20371%20139%20277%2050%20183%20176%20182Z%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Guía 1 del taller de mapuzugun: grafemario Azümchefe, saludos, formas de estar, presentación personal y números.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header class="cab"><div class="cab-in">
-  <a class="marca" href="index.html">
-    <svg viewBox="0 0 549 554" aria-hidden="true"><path fill-rule="evenodd" d="M158 0 158 162 6 164 114 276 0 391 158 392 158 553 273 441 386 553 386 391 388 389 548 389 440 281 548 167 388 167 387 6 277 114ZM177 45 277 140 367 51 369 53 369 185 504 186 414 280 503 370 368 371 367 507 274 414 177 508 176 372 45 371 139 277 50 183 176 182Z"/></svg>
-    <span><b>Kimeltun mapuzugun</b><small>Iney am ta inche mapuzugun mew</small></span>
-  </a>
-  <nav><a href="index.html">Inicio</a><a href="guia-1.html">Guía 1: chalin</a><a href="guia-2.html">Guía 2: inche, eymi, fey</a><a href="guia-3.html">Guía 3: tañi, tami, ñi</a><a href="guia-4.html">Guía 4: resumen</a><a href="clases.html">Clases</a></nav>
-</div></header>
-<div class="nimin"></div>
+<script src="marco.js"></script>
 
-<main>
+<main data-guia="1">
 <section class="bloque"><div class="intro-guia"><div>
   <div class="faja corta" aria-hidden="true"></div>
   <h2>Guía 1: chalin ka üy<small>Saludar y presentarse. Kimeltun 1 y 2.</small></h2>
@@ -29,7 +25,7 @@
 </div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku1"/></svg></div></section>
 
 <!-- I. GRAFEMARIO -->
-<section class="bloque">
+<section class="bloque" id="grafemario">
   <h2>I. Chumgechi wirintukugekey<small>Tres grafemarios, una misma lengua</small></h2>
   <p class="solo-web">Toca una letra para ver cómo se escribe una palabra en los tres grafemarios.</p>
   <div class="grafemas solo-web" id="grafemas">
@@ -56,23 +52,23 @@
   </table></div></div>
   <h3 style="margin-top:1.5rem">Kiñeke aukiñ: cuatro sonidos para practicar</h3>
   <div class="grid">
-    <div class="sonido"><img src="img/ulkantun.jpg" alt="Manos tocando un kultxug" style="height:150px;width:100%;object-fit:cover"><div><span class="letra">ü</span><br><span class="mz">ülkantun</span> <span class="es">canto</span></div></div>
-    <div class="sonido"><img src="img/chalin.jpg" alt="Dos personas dándose la mano" style="height:150px;width:100%;object-fit:cover"><div><span class="letra">g</span><br><span class="mz">lamgen</span> <span class="es">hermana o hermano</span></div></div>
-    <div class="sonido"><img src="img/txayenko.jpg" alt="Cascada en el bosque" style="height:150px;width:100%;object-fit:cover"><div><span class="letra">tx</span><br><span class="mz">txayenko</span> <span class="es">cascada</span></div></div>
-    <div class="sonido"><img src="img/rali.jpg" alt="Plato de madera" style="height:150px;width:100%;object-fit:cover"><div><span class="letra">r</span><br><span class="mz">rali</span> <span class="es">plato</span></div></div>
+    <div class="sonido"><div class="marco-witxal" role="img" aria-label="Imagen pendiente: Manos tocando un kultxug"></div><div><span class="letra">ü</span><br><span class="mz">ülkantun</span> <span class="es">canto</span></div></div>
+    <div class="sonido"><div class="marco-witxal" role="img" aria-label="Imagen pendiente: Dos personas dándose la mano"></div><div><span class="letra">g</span><br><span class="mz">lamgen</span> <span class="es">hermana o hermano</span></div></div>
+    <div class="sonido"><div class="marco-witxal" role="img" aria-label="Imagen pendiente: Cascada en el bosque"></div><div><span class="letra">tx</span><br><span class="mz">txayenko</span> <span class="es">cascada</span></div></div>
+    <div class="sonido"><div class="marco-witxal" role="img" aria-label="Imagen pendiente: Plato de madera"></div><div><span class="letra">r</span><br><span class="mz">rali</span> <span class="es">plato</span></div></div>
   </div>
   <p class="nota">La pronunciación cambia según el territorio, y todas las formas son válidas: en algunos lugares <b class="mz">z</b> suena d (mapuzugun, mapudugun) y <b class="mz">f</b> suena b (feley, beley).</p>
 </section>
 
 <!-- II. CHALIN -->
-<section class="bloque">
+<section class="bloque" id="chalin">
   <h2>II. Chalin<small>El saludo cambia según la persona (che)</small></h2>
   <div class="grid" style="align-items:center">
     <div>
       <div class="manos" aria-hidden="true"><span>mari</span><span>+</span><span>mari</span></div>
       <p><b class="mz">Mari mari</b> es el saludo mapuche. <b class="mz">Mari</b> es «diez»: al decir mari mari nos damos las dos manos, diez y diez. Se usa en la mañana, la tarde o la noche <span class="es">(José Paillal)</span>.</p>
     </div>
-    <div class="foto"><img src="img/mari-mari.jpg" alt="Persona tocando el kultxug en un encuentro" style="height:260px"></div>
+    <div class="foto"><div class="marco-witxal" role="img" aria-label="Imagen pendiente: Persona tocando el kultxug en un encuentro"></div></div>
   </div>
 
   <h3>¿A quién saludas?</h3>
@@ -101,7 +97,7 @@
   <p class="nota">Estas palabras marcan la relación entre quienes hablan. Conversa en tu familia o comunidad cómo las usan.</p>
 
   <div class="ej solo-web">
-    <h3>Actividad: elige el saludo</h3>
+    <h3>Elige el saludo</h3>
     <p>Llegas al taller y saludas a todas las personas.</p>
     <div class="opc" data-fb="Mari mari kom pu che: a todo el grupo."><button>Mari mari peñi</button><button data-ok>Mari mari kom pu che</button><button>Mari mari chachay</button></div><p class="fb"></p>
     <p>Saludas a una mujer mayor de tu comunidad.</p>
@@ -114,7 +110,7 @@
 </section>
 
 <!-- III. CHALIN BÁSICO -->
-<section class="bloque">
+<section class="bloque" id="mensajes">
   <h2>III. Un chalin por mensajes<small>Conversa con Rayen, una lamgen. Escribe tus respuestas: mientras escribes, abajo aparece qué significa cada palabra.</small></h2>
   <div class="wsp-zona solo-web">
     <div class="wsp">
@@ -125,7 +121,7 @@
     </div>
     <div>
       <p class="tarea" id="wsp-tarea"></p>
-      <div class="glosa"><h4>Mientras escribes</h4><div class="glosa-chips" id="wsp-glosa"></div></div>
+      <div class="glosa"><h3>Mientras escribes</h3><div class="glosa-chips" id="wsp-glosa"></div></div>
       <div class="explica" id="wsp-explica"><p>Aquí aparece la explicación de cada respuesta.</p></div>
       <div class="acciones"><button class="btn sec" type="button" id="wsp-reinicia">Reiniciar conversación</button></div>
     </div>
@@ -135,12 +131,12 @@
     <div class="globo"><b>A</b><span class="mz">Mari mari lamgen.</span><span class="es">Hola lamgen.</span></div>
     <div class="globo b"><b>B</b><span class="mz">Mari mari lamgen. ¿Chumleymi?</span><span class="es">Hola lamgen. ¿Cómo estás?</span></div>
     <div class="globo"><b>A</b><span class="mz">Kümelkalen. ¿Eymi kay?</span><span class="es">Estoy bien. ¿Y tú?</span></div>
-    <div class="globo b"><b>B</b><span class="mz">Inche ka kümelkalen.</span><span class="es">Yo también estoy bien.</span></div>
+    <div class="globo b"><b>B</b><span class="mz">Iñche ka kümelkalen.</span><span class="es">Yo también estoy bien.</span></div>
     <div class="globo"><b>A</b><span class="mz">Feley. Pewkayal lamgen.</span><span class="es">De acuerdo. Hasta luego lamgen.</span></div>
   </div>
   </div>
   <div class="grid" style="margin-top:1.2rem">
-    <p><b class="mz">ka</b>: suma, como «y, otro, también». <span class="mz">Inche ka</span> = yo también.</p>
+    <p><b class="mz">ka</b>: suma, como «y, otro, también». <span class="mz">Iñche ka</span> = yo también.</p>
     <p><b class="mz">kay</b>: variación de ka que suele ir con eymi. <span class="mz">¿Eymi kay?</span> = ¿y tú?</p>
     <p><b class="mz">kümelkalen</b>: viene de <span class="mz">küme</span>, bueno. Dice que la persona ha estado bien.</p>
   </div>
@@ -187,7 +183,7 @@
   <p>Úsalas siempre que lo necesites: preguntar también es hablar mapuzugun.</p>
   <div class="tabla-wrap"><table>
     <tr><th>Mapuzugun</th><th>Español</th></tr>
-    <tr><td class="mz">Inche nien kiñe ramtun</td><td>Tengo una pregunta</td></tr>
+    <tr><td class="mz">Iñche nien kiñe ramtun</td><td>Tengo una pregunta</td></tr>
     <tr><td class="mz">¿Chem am ta ___ wigkazugun mew?</td><td>¿Qué significa ___ en español?</td></tr>
     <tr><td class="mz">¿Chumgechi pigey ___ mapuzugun mew?</td><td>¿Cómo se dice ___ en mapuzugun?</td></tr>
     <tr><td class="mz">¿Chumgechi am?</td><td>¿Cómo?</td></tr>
@@ -216,7 +212,7 @@
 
 <div class="faja solo-web" aria-hidden="true"></div>
 
-<section class="bloque">
+<section class="bloque" id="presentacion">
   <h2>VI. Presentación personal<small>Ocho partes</small></h2>
   <div class="grid">
     <p><b class="mz">Tuwün</b>: lugar de procedencia territorial, de dónde viene mi gente. <span class="mz">¿Chew tuwimi?</span> Ojo: tuwün también es el verbo «sujetar».</p>
@@ -251,8 +247,8 @@
   <div class="tabla-wrap solo-print"><table>
     <tr><th>Parte</th><th>Mapuzugun</th><th>Español</th></tr>
     <tr><td>1. Chalin</td><td class="mz">Mari mari kom pu che.</td><td>Hola a todas las personas.</td></tr>
-    <tr><td>2. Nombre</td><td class="mz">Inche ______ pigen.</td><td>Me llamo ______.</td></tr>
-    <tr><td>3. Edad</td><td class="mz">Inche ______ txipantü nien.</td><td>Tengo ______ años.</td></tr>
+    <tr><td>2. Nombre</td><td class="mz">Iñche ______ pigen.</td><td>Me llamo ______.</td></tr>
+    <tr><td>3. Edad</td><td class="mz">Iñche ______ txipantü nien.</td><td>Tengo ______ años.</td></tr>
     <tr><td>4. Tuwün</td><td class="mz">Tañi tuwün ______ mapu/waria mew.</td><td>Vengo de ______.</td></tr>
     <tr><td>5. Küpan</td><td class="mz">Tañi küpan ______.</td><td>Mi linaje es ______.</td></tr>
     <tr><td>6. Mülen</td><td class="mz">Fachantü mülen ______ mew.</td><td>Hoy vivo en ______.</td></tr>
@@ -264,7 +260,7 @@
 
 <div class="faja solo-web" aria-hidden="true"></div>
 <!-- VII. RAKIN -->
-<section class="bloque">
+<section class="bloque" id="rakin">
   <h2>VII. Rakin<small>Contar en mapuzugun</small></h2>
   <p>El mapuzugun cuenta con base diez. Aprende del 1 al 10 y con eso puedes formar cualquier número.</p>
   <div class="numeros" id="numeros"></div>
@@ -306,11 +302,11 @@
   <div class="ej">
     <h3>1. Une cada pregunta con su respuesta</h3>
     <ol type="a">
-      <li><span class="mz">¿Iney pigeymi?</span> <select data-r="2"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Inche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chumleymi?</span> <select data-r="4"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Inche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chew tuwimi?</span> <select data-r="5"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Inche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chew müleymi?</span> <select data-r="1"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Inche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chumten txipantü nieymi?</span> <select data-r="3"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Inche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Iney pigeymi?</span> <select data-r="2"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumleymi?</span> <select data-r="4"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew tuwimi?</span> <select data-r="5"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew müleymi?</span> <select data-r="1"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumten txipantü nieymi?</span> <select data-r="3"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
     </ol>
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
   </div>
@@ -320,7 +316,7 @@
     <p><b>A:</b> <span class="mz">Mari mari</span> <input class="medio" data-r="lamgen|peñi" aria-label="saludo">.
       <b>B:</b> <span class="mz">Mari mari lamgen.</span> ¿<input class="medio" data-r="chumleymi" aria-label="pregunta">?</p>
     <p><b>A:</b> <span class="mz">Kümelkalen. ¿Eymi</span> <input class="corto" data-r="kay" aria-label="y tú">?
-      <b>B:</b> <span class="mz">Inche</span> <input class="corto" data-r="ka" aria-label="también"> <span class="mz">kümelkalen.</span></p>
+      <b>B:</b> <span class="mz">Iñche</span> <input class="corto" data-r="ka" aria-label="también"> <span class="mz">kümelkalen.</span></p>
     <p><b>A:</b> <span class="mz">Feley.</span> <input class="medio" data-r="pewkayal" aria-label="despedida"> <span class="mz">lamgen.</span></p>
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
   </div>
@@ -328,11 +324,11 @@
   <div class="ej">
     <h3>3. Traduce al mapuzugun</h3>
     <ol>
-      <li>Me llamo Ayelen.<br><input class="largo" data-r="inche ayelen pigen|ayelen pigen"></li>
-      <li>Estoy cansado.<br><input class="largo" data-r="ürkülen|inche ürkülen"></li>
+      <li>Me llamo Ayelen.<br><input class="largo" data-r="iñche ayelen pigen|ayelen pigen"></li>
+      <li>Estoy cansado.<br><input class="largo" data-r="ürkülen|iñche ürkülen"></li>
       <li>¿Y tú?<br><input class="largo" data-r="eymi kay"></li>
-      <li>Mi lugar de origen es Temuco, pero vivo en Santiago. <span class="es">(pero = welu)</span><br><input class="largo" data-r="tañi tuwün temuko mapu mew welu mülen santiago mew|tañi tuwün temuko waria mew welu mülen santiago mew|tañi tuwün temuco mapu mew welu mülen santiago mew|tañi tuwün temuco waria mew welu mülen santiago mew|tañi tuwün temuko mapu mew welu inche mülen santiago mew"></li>
-      <li>Hoy estoy bien de salud.<br><input class="largo" data-r="fachantü txemolen|fachantü inche txemolen"></li>
+      <li>Mi lugar de origen es Temuco, pero vivo en Santiago. <span class="es">(pero = welu)</span><br><input class="largo" data-r="tañi tuwün temuko mapu mew welu mülen santiago mew|tañi tuwün temuko waria mew welu mülen santiago mew|tañi tuwün temuco mapu mew welu mülen santiago mew|tañi tuwün temuco waria mew welu mülen santiago mew|tañi tuwün temuko mapu mew welu iñche mülen santiago mew"></li>
+      <li>Hoy estoy bien de salud.<br><input class="largo" data-r="fachantü txemolen|fachantü iñche txemolen"></li>
     </ol>
     <p class="es">Puede haber otras formas correctas. Si la tuya es distinta, compárala con la respuesta y pregunta en clase.</p>
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
@@ -359,15 +355,11 @@
   <h2>Práctica con un hablante</h2>
   <p>Saluda con <b class="mz">mari mari</b> a alguien de tu familia o comunidad que hable mapuzugun y pregúntale <b class="mz">¿chumleymi?</b> Anota cómo responde y si usa otras formas de estar. Pregúntale también cómo se dice tu tuwün.</p>
   <details class="solo-print"><summary>Solucionario</summary>
-    <p>1) a-2, b-4, c-5, d-1, e-3. 2) lamgen o peñi; chumleymi; kay; ka; pewkayal. 3) Inche Ayelen pigen. Ürkülen. ¿Eymi kay? Tañi tuwün Temuko mapu (o waria) mew, welu mülen Santiago mew. Fachantü txemolen.</p>
+    <p>1) a-2, b-4, c-5, d-1, e-3. 2) lamgen o peñi; chumleymi; kay; ka; pewkayal. 3) Iñche Ayelen pigen. Ürkülen. ¿Eymi kay? Tañi tuwün Temuko mapu (o waria) mew, welu mülen Santiago mew. Fachantü txemolen.</p>
   </details>
 </section>
 </main>
 
-<footer class="pie">
-  <p><b>Taller de mapuzugun nivel básico</b>. Grafemario Azümchefe.</p>
-  <p>Kimelfe: Cristián Milla Curiñanco · cristian.milla@ug.uchile.cl</p>
-</footer>
 <script src="app.js"></script>
 </body>
 </html>

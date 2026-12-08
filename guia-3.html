@@ -4,27 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía 3: tañi, tami, ñi · Kimeltun mapuzugun</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 549 554%27%3E%3Cpath fill-rule=%27evenodd%27 fill=%27%230A2D8F%27 d=%27M158%200%20158%20162%206%20164%20114%20276%200%20391%20158%20392%20158%20553%20273%20441%20386%20553%20386%20391%20388%20389%20548%20389%20440%20281%20548%20167%20388%20167%20387%206%20277%20114ZM177%2045%20277%20140%20367%2051%20369%2053%20369%20185%20504%20186%20414%20280%20503%20370%20368%20371%20367%20507%20274%20414%20177%20508%20176%20372%2045%20371%20139%20277%2050%20183%20176%20182Z%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Guía 3 del taller de mapuzugun: posesivos tañi, tami, ñi, pu y ke, y el orden de la frase.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header class="cab"><div class="cab-in">
-  <a class="marca" href="index.html">
-    <svg viewBox="0 0 549 554" aria-hidden="true"><path fill-rule="evenodd" d="M158 0 158 162 6 164 114 276 0 391 158 392 158 553 273 441 386 553 386 391 388 389 548 389 440 281 548 167 388 167 387 6 277 114ZM177 45 277 140 367 51 369 53 369 185 504 186 414 280 503 370 368 371 367 507 274 414 177 508 176 372 45 371 139 277 50 183 176 182Z"/></svg>
-    <span><b>Kimeltun mapuzugun</b><small>Iney am ta inche mapuzugun mew</small></span>
-  </a>
-  <nav><a href="index.html">Inicio</a><a href="guia-1.html">Guía 1: chalin</a><a href="guia-2.html">Guía 2: inche, eymi, fey</a><a href="guia-3.html">Guía 3: tañi, tami, ñi</a><a href="guia-4.html">Guía 4: resumen</a><a href="clases.html">Clases</a></nav>
-</div></header>
-<div class="nimin"></div>
+<script src="marco.js"></script>
 
-<main>
+<main data-guia="3">
 <section class="bloque"><div class="intro-guia"><div>
   <div class="faja corta" aria-hidden="true"></div>
   <h2>Guía 3: tañi, tami, ñi<small>Posesivos: decir de quién es algo. Kimeltun 4.</small></h2>
-  <p>El posesivo va <b>antes</b> de lo que se posee. Usamos los mismos colores de siempre: rojo inche, azul eymi, verde fey.</p>
+  <p>El posesivo va <b>antes</b> de lo que se posee. Usamos los mismos colores de siempre: rojo iñche, azul eymi, verde fey.</p>
   <p style="font-size:1.35rem"><span class="chip p-inche">tañi</span> mi &nbsp; <span class="chip p-eymi">tami</span> tu &nbsp; <span class="chip p-fey">ñi</span> su</p>
   <div class="acciones"><a class="btn" href="#awkantun">Ir al awkantun en dupla</a><button class="btn sec imprimir">Guardar como PDF</button></div>
 </div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku3"/></svg></div></section>
@@ -33,7 +29,7 @@
 <section class="bloque">
   <h2>I. ¿De quién es la ruka?<small>Tañi, tami, ñi</small></h2>
   <div class="pregunta-par">
-    <div class="par p-inche"><span class="es">Lo que es de quien habla (inche)</span><div class="q"><span class="pos p-inche">tañi</span> ruka</div><span class="es">mi casa</span></div>
+    <div class="par p-inche"><span class="es">Lo que es de quien habla (iñche)</span><div class="q"><span class="pos p-inche">tañi</span> ruka</div><span class="es">mi casa</span></div>
     <div class="par p-eymi"><span class="es">Lo que es de quien escucha (eymi)</span><div class="q"><span class="pos p-eymi">tami</span> ruka</div><span class="es">tu casa</span></div>
     <div class="par p-fey"><span class="es">Lo que es de quien no participa (fey)</span><div class="q"><span class="pos p-fey">ñi</span> ruka</div><span class="es">su casa · también: fey tañi ruka</span></div>
   </div>
@@ -41,7 +37,7 @@
   <div class="traductor solo-web">
     <h3>Arma la frase</h3>
     <p>¿De quién es?</p>
-    <div class="selector" id="pos-persona"><button type="button" class="p-inche" aria-pressed="true">inche · mío</button><button type="button" class="p-eymi">eymi · tuyo</button><button type="button" class="p-fey">fey · suyo</button></div>
+    <div class="selector" id="pos-persona"><button type="button" class="p-inche" aria-pressed="true">iñche · mío</button><button type="button" class="p-eymi">eymi · tuyo</button><button type="button" class="p-fey">fey · suyo</button></div>
     <p>¿Qué cosa o persona?</p>
     <div class="selector" id="pos-cosa"></div>
     <div id="pos-salida" aria-live="polite"></div>
@@ -53,9 +49,9 @@
   <h2>II. De quién es ≠ quién lo hace<small>Dos preguntas distintas</small></h2>
   <p>El posesivo dice <b>de quién es</b>. La terminación del verbo dice <b>quién hace la acción</b>.</p>
   <div class="dos-preg">
-    <div class="par" style="--c:var(--inche)"><div class="q"><span class="pos p-inche">Tañi</span> ñuke küzaw<span class="suf p-fey">i</span></div><span class="es">Mi madre trabajó.</span><p>tañi: la madre es de inche. -i (tras consonante): quien trabaja es fey, la madre.</p></div>
+    <div class="par" style="--c:var(--inche)"><div class="q"><span class="pos p-inche">Tañi</span> ñuke küzaw<span class="suf p-fey">i</span></div><span class="es">Mi madre trabajó.</span><p>tañi: la madre es de iñche. -i (tras consonante): quien trabaja es fey, la madre.</p></div>
     <div class="par" style="--c:var(--eymi)"><div class="q"><span class="pos p-eymi">Tami</span> chaw ülkantu<span class="suf p-fey">y</span></div><span class="es">Tu padre cantó.</span><p>tami: el padre es de eymi. -y: quien canta es fey, el padre.</p></div>
-    <div class="par" style="--c:var(--inche)"><div class="q">Inche müle<span class="suf p-inche">n</span> <span class="pos p-eymi">tami</span> ruka mew</div><span class="es">Estoy en tu casa.</span><p>tami: la casa es de eymi. -n: quien está es inche.</p></div>
+    <div class="par" style="--c:var(--inche)"><div class="q">Iñche müle<span class="suf p-inche">n</span> <span class="pos p-eymi">tami</span> ruka mew</div><span class="es">Estoy en tu casa.</span><p>tami: la casa es de eymi. -n: quien está es iñche.</p></div>
   </div>
 </section>
 
@@ -69,7 +65,7 @@
   </div>
   <div class="traductor solo-web">
     <h3>Prueba pu y ke</h3>
-    <div class="selector" id="pk-persona"><button type="button" class="p-inche" aria-pressed="true">inche · tañi</button><button type="button" class="p-eymi">eymi · tami</button><button type="button" class="p-fey">fey · ñi</button></div>
+    <div class="selector" id="pk-persona"><button type="button" class="p-inche" aria-pressed="true">iñche · tañi</button><button type="button" class="p-eymi">eymi · tami</button><button type="button" class="p-fey">fey · ñi</button></div>
     <div class="acciones" style="margin-top:.4rem">
       <select id="pk-cosa" aria-label="Sustantivo"></select>
       <label class="interruptor"><input type="checkbox" id="pk-pu"> Varios</label>
@@ -84,9 +80,9 @@
   <h2>IV. El orden de la frase<small>El verbo antes, mew al final</small></h2>
   <p>En mapuzugun se suele decir primero el verbo y dejar al final la palabra con <b class="mz">mew</b>.</p>
   <div class="grid">
-    <p>Se dice: <b class="mz">Inche mülen waria mew</b><br><span class="es">Estoy en la ciudad.</span></p>
-    <p>Se dice: <b class="mz">Inche kimeltun mapuzugun mew</b><br><span class="es">Enseñé en mapuzugun.</span></p>
-    <p>Poco usado: <span style="text-decoration:line-through">Inche waria mew mülen</span></p>
+    <p>Se dice: <b class="mz">Iñche mülen waria mew</b><br><span class="es">Estoy en la ciudad.</span></p>
+    <p>Se dice: <b class="mz">Iñche kimeltun mapuzugun mew</b><br><span class="es">Enseñé en mapuzugun.</span></p>
+    <p>Poco usado: <span style="text-decoration:line-through">Iñche waria mew mülen</span></p>
   </div>
   <div class="traductor solo-web" id="ordenar">
     <h3>Ordena la frase</h3>
@@ -126,10 +122,6 @@
 </div>
 </main>
 
-<footer class="pie">
-  <p><b>Taller de mapuzugun nivel básico</b>. Grafemario Azümchefe.</p>
-  <p>Kimelfe: Cristián Milla Curiñanco · cristian.milla@ug.uchile.cl</p>
-</footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · Kimeltun mapuzugun</title>
+<meta name="description" content="Práctica diaria de mapuzugun: sesiones cortas con lo visto en las guías del taller y un telar que crece con cada sesión.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main>
+  <div class="intro-pag">
+    <div class="faja corta" aria-hidden="true"></div>
+    <h1>Práctica<small>Sesiones de 5 a 7 minutos, una tarea por pantalla, con lo que ya está explicado en las guías.</small></h1>
+  </div>
+
+  <section class="bloque" aria-labelledby="t-hoy">
+    <h2 id="t-hoy">La sesión de hoy</h2>
+    <p><span class="pendiente">En preparación</span></p>
+    <p>Las sesiones diarias con audio llegan en la próxima actualización. Mientras tanto puedes practicar con los juegos de las guías:</p>
+    <ul class="pasos-practica">
+      <li style="--c:var(--inche)"><span class="fig" aria-hidden="true">●</span><span><b><a href="guia-1.html#mensajes">Un chalin por mensajes</a></b><br>Conversa con Rayen: saluda, di cómo estás y preséntate.</span></li>
+      <li style="--c:var(--eymi)"><span class="fig" aria-hidden="true">■</span><span><b><a href="guia-2.html#juegos">Semáforo: ¿iñche, eymi o fey?</a></b><br>Mira la terminación y elige quién hace la acción.</span></li>
+      <li style="--c:var(--fey)"><span class="fig" aria-hidden="true">▲</span><span><b><a href="guia-3.html#awkantun">Awkantun en dupla: tañi, tami, ñi</a></b><br>Diez preguntas para responder de a dos desde un celular.</span></li>
+      <li><span class="fig" aria-hidden="true">◆</span><span><b><a href="guia-4.html#memorice">Memorice</a></b><br>Elige diez palabras y juega con ellas.</span></li>
+    </ul>
+  </section>
+
+  <section class="bloque" id="telar" aria-labelledby="t-telar">
+    <h2 id="t-telar">Tu telar<small>Cada sesión que termines teje una corrida. Lo tejido no se pierde.</small></h2>
+    <div class="telar-mini" id="telar-completo"></div>
+    <p class="es" id="telar-texto">La urdimbre está lista. Tu primera corrida aparece al terminar tu primera sesión.</p>
+  </section>
+</main>
+<script src="telar.js"></script>
+<script>
+(function () {
+  if (!window.Telar) return;
+  var n = Telar.pinta(document.getElementById('telar-completo'), { ultimas: 0, minimo: 5 });
+  if (n) document.getElementById('telar-texto').textContent = n === 1 ? 'Llevas 1 corrida tejida.' : 'Llevas ' + n + ' corridas tejidas.';
+})();
+</script>
+</body>
+</html>

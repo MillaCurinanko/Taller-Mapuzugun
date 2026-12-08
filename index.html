@@ -4,66 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimeltun mapuzugun · Taller nivel básico</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 549 554%27%3E%3Cpath fill-rule=%27evenodd%27 fill=%27%230A2D8F%27 d=%27M158%200%20158%20162%206%20164%20114%20276%200%20391%20158%20392%20158%20553%20273%20441%20386%20553%20386%20391%20388%20389%20548%20389%20440%20281%20548%20167%20388%20167%20387%206%20277%20114ZM177%2045%20277%20140%20367%2051%20369%2053%20369%20185%20504%20186%20414%20280%20503%20370%20368%20371%20367%20507%20274%20414%20177%20508%20176%20372%2045%20371%20139%20277%2050%20183%20176%20182Z%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Taller de mapuzugun nivel básico: guías de estudio, práctica diaria de 5 minutos y presentaciones de cada kimeltun. Grafemario Azümchefe.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header class="cab"><div class="cab-in">
-  <a class="marca" href="index.html">
-    <svg viewBox="0 0 549 554" aria-hidden="true"><path fill-rule="evenodd" d="M158 0 158 162 6 164 114 276 0 391 158 392 158 553 273 441 386 553 386 391 388 389 548 389 440 281 548 167 388 167 387 6 277 114ZM177 45 277 140 367 51 369 53 369 185 504 186 414 280 503 370 368 371 367 507 274 414 177 508 176 372 45 371 139 277 50 183 176 182Z"/></svg>
-    <span><b>Kimeltun mapuzugun</b><small>Iney am ta inche mapuzugun mew</small></span>
-  </a>
-  <nav><a href="index.html">Inicio</a><a href="guia-1.html">Guía 1: chalin</a><a href="guia-2.html">Guía 2: inche, eymi, fey</a><a href="guia-3.html">Guía 3: tañi, tami, ñi</a><a href="guia-4.html">Guía 4: resumen</a><a href="clases.html">Clases</a></nav>
-</div></header>
-<div class="nimin"></div>
+<script src="marco.js"></script>
 
-<section class="bienvenida">
-  <div class="marco">
-    <svg class="borde" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M8 0H92V3H96V6H100V94H96V97H92V100H8V97H4V94H0V6H4V3H8Z"/>
-      <path d="M10 2H90V5H94V8H98V92H94V95H90V98H10V95H6V92H2V8H6V5H10Z"/>
-    </svg>
-    <svg class="estrella-mini" viewBox="0 0 549 554" aria-hidden="true"><path fill-rule="evenodd" d="M158 0 158 162 6 164 114 276 0 391 158 392 158 553 273 441 386 553 386 391 388 389 548 389 440 281 548 167 388 167 387 6 277 114ZM177 45 277 140 367 51 369 53 369 185 504 186 414 280 503 370 368 371 367 507 274 414 177 508 176 372 45 371 139 277 50 183 176 182Z"/></svg>
-    <h1>Mari mari kom pu che</h1>
-    <p class="sub">Taller de mapuzugun nivel básico · Universidad de Chile</p>
-    <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/jloQAdf24OU" title="Ülkantun de Joel Maripil" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<section class="hero" aria-labelledby="saludo">
+  <div class="hero-in">
+    <div>
+      <h1 id="saludo"><span>Mari mari</span><span>kom pu che</span></h1>
+      <p class="sub">Taller de mapuzugun nivel básico · Universidad de Chile</p>
+      <div class="acciones">
+        <a class="btn rojo grande" href="practica.html"><svg viewBox="0 0 311 336" aria-hidden="true"><use href="#rombo"/></svg>Practicar hoy (5 min)</a>
+        <button class="btn claro" type="button" data-instalar hidden>Instalar app</button>
+      </div>
+      <p class="instalar-ios" data-instalar-ios hidden>Para instalarla en iPhone o iPad: abre esta página en Safari, toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</p>
     </div>
-    <p class="credito">Para darles la bienvenida, un <b>ülkantun</b> (canto mapuche) de <b>Joel Maripil</b>. Todos los derechos son del artista. <a href="https://www.youtube.com/watch?v=jloQAdf24OU" target="_blank" rel="noopener">Escúchalo en YouTube</a> y conoce más de su trabajo.</p>
+    <svg class="hero-estrella" viewBox="0 0 549 554" aria-hidden="true"><use href="#waglen"/></svg>
   </div>
 </section>
 
 <main>
-  <div class="rutas sin-solape">
-    <a class="ruta" href="guia-1.html" style="--c:var(--choz)">
-      <b>Guía 1: chalin ka üy</b>
-      <span>Grafemario, saludos según la persona, formas de estar y tu presentación en ocho partes.</span>
+  <div class="inicio-dos">
+    <a class="tarjeta-inicio" id="sigue" href="guia-1.html">
+      <span class="etq">Sigue donde quedaste</span>
+      <b id="sigue-titulo">Guía 1: chalin ka üy</b>
+      <span id="sigue-seccion">Empieza por el saludo y tu presentación.</span>
+      <span class="sigue-barra" aria-hidden="true"><i id="sigue-barra" style="width:0%"></i></span>
+      <span class="ir" id="sigue-ir">Comenzar ›</span>
     </a>
-    <a class="ruta" href="guia-2.html" style="--c:var(--eymi)">
-      <b>Guía 2: inche, eymi, fey</b>
-      <span>Quién habla, a quién y de quién. Conjugación en indicativo singular con juegos para practicar.</span>
-    </a>
-    <a class="ruta" href="guia-3.html" style="--c:var(--copihue)">
-      <b>Guía 3: tañi, tami, ñi</b>
-      <span>Posesivos, pu y ke, y el orden de la frase. Con awkantun en dupla desde el celular.</span>
-    </a>
-    <a class="ruta" href="guia-4.html" style="--c:var(--kallfu)">
-      <b>Guía 4: resumen</b>
-      <span>Presentarse, preguntar, conjugar y negar. Tarjeta «Mi presentación» y cuatro actividades en dupla, en nivel básico y avanzado.</span>
-    </a>
-    <a class="ruta" href="clases.html" style="--c:var(--fey)">
-      <b>Clases</b>
-      <span>Las presentaciones de cada kimeltun para revisar o descargar.</span>
+    <a class="tarjeta-inicio telar" href="practica.html#telar">
+      <span class="etq">Tu telar</span>
+      <span class="telar-mini" id="telar-mini"></span>
+      <span id="telar-texto">Cada sesión de práctica que termines teje una corrida.</span>
+      <span class="ir">Ver mi telar ›</span>
     </a>
   </div>
+
+  <div class="faja" aria-hidden="true"></div>
+
+  <section aria-labelledby="t-guias">
+    <h2 id="t-guias">Guías de estudio</h2>
+    <ul class="lista-guias dos-col">
+      <li><a class="guia-fila" href="guia-1.html" style="--c:var(--rojo)"><span class="num" aria-hidden="true">1</span><span><b>Guía 1: chalin ka üy</b><small>Grafemario, saludos, formas de estar y tu presentación.</small></span><span class="avance" data-avance="1"></span></a></li>
+      <li><a class="guia-fila" href="guia-2.html" style="--c:var(--eymi)"><span class="num" aria-hidden="true">2</span><span><b>Guía 2: iñche, eymi, fey</b><small>Quién habla, a quién y de quién. Conjugación con juegos.</small></span><span class="avance" data-avance="2"></span></a></li>
+      <li><a class="guia-fila" href="guia-3.html" style="--c:var(--fey)"><span class="num" aria-hidden="true">3</span><span><b>Guía 3: tañi, tami, ñi</b><small>Posesivos, pu y ke, y el orden de la frase.</small></span><span class="avance" data-avance="3"></span></a></li>
+      <li><a class="guia-fila" href="guia-4.html"><span class="num" aria-hidden="true">4</span><span><b>Guía 4: resumen</b><small>Presentarse, preguntar, conjugar y negar.</small></span><span class="avance" data-avance="4"></span></a></li>
+      <li><a class="guia-fila" href="clases.html" style="--c:var(--tinta)"><span class="num" aria-hidden="true">+</span><span><b>Clases</b><small>Las presentaciones de cada kimeltun.</small></span><span class="avance"></span></a></li>
+    </ul>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-video">
+    <h2 id="t-video">Un ülkantun de bienvenida</h2>
+    <div class="video" id="video">
+      <button type="button" class="video-lite" data-yt="jloQAdf24OU" data-titulo="Ülkantun de Joel Maripil">
+        <span class="play" aria-hidden="true"></span>
+        <span>Ver el ülkantun de Joel Maripil</span>
+        <small>El video se carga desde YouTube solo cuando lo tocas. Necesita conexión.</small>
+      </button>
+    </div>
+    <p class="credito">Para darles la bienvenida, un <b>ülkantun</b> (canto mapuche) de <b>Joel Maripil</b>. Todos los derechos son del artista. <a href="https://www.youtube.com/watch?v=jloQAdf24OU" target="_blank" rel="noopener">Escúchalo en YouTube</a> y conoce más de su trabajo.</p>
+  </section>
 
   <section class="bloque">
     <h2>Chumgechi kimürkey che kagelu kewün<small>Cómo se aprende otra lengua</small></h2>
     <div class="grid dos">
-      <div class="foto"><img src="img/kimeltun.jpg" alt="Ilustración de un kimelfe enseñando a un grupo" style="height:auto"></div>
+      <figure class="foto"><img src="img/kimeltun.webp" width="712" height="610" loading="lazy" decoding="async" alt="Ilustración de un kimelfe enseñando a un grupo"><figcaption>Ilustración: Fiestóforo</figcaption></figure>
       <div class="principios">
         <div><span class="mz">Zugun</span>La lógica gramatical siempre se queda corta. Lo primero es hablar.</div>
         <div><span class="mz">Allkütun</span>Escuchar y decir las palabras en distintas tonalidades ayuda a aprender los sonidos.</div>
@@ -78,11 +91,7 @@
     <p>Lee todo en voz alta. Y cada semana, practica con alguien que hable: es la parte más importante.</p>
   </section>
 </main>
-
-<footer class="pie">
-  <p><b>Taller de mapuzugun nivel básico</b>. Grafemario Azümchefe.</p>
-  <p>Kimelfe: Cristián Milla Curiñanco · cristian.milla@ug.uchile.cl</p>
-</footer>
-<script src="app.js"></script>
+<script src="telar.js"></script>
+<script src="inicio.js"></script>
 </body>
 </html>
