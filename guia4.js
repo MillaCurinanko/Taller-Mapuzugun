@@ -431,7 +431,7 @@ function initTablaConj() {
 /* ---------- Formas de estar ---------- */
 /* [raíz, -le / -küle, complemento en español, nota] */
 const ESTADOS4 = [
-  ['kümelka', 'le', 'bien'], ['txemo', 'le', 'bien de salud'], ['ür', 'küle', 'con cansancio'], ['kutxan', 'küle', 'con enfermedad'],
+  ['kümelka', 'le', 'bien'], ['txemo', 'le', 'bien de salud'], ['ürkü', 'le', 'con cansancio'], ['kutxan', 'küle', 'con enfermedad'],
   ['mañum', 'küle', 'con gratitud'], ['newen', 'küle', 'con energía (newen)'], ['kümezuam', 'küle', 'de buen ánimo'],
   ['tun', 'küle', 'tranquila/o, en paz'], ['küzaw', 'küle', 'trabajando'], ['zugu', 'le', 'hablando']
 ];

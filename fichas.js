@@ -13,7 +13,7 @@
   /* Cada palabra: fichas separadas por «|». Sin marca = raíz; :e estado; :n negación; :0 :1 :2 persona */
   const SERIES = [
     { nombre: 'Formas de estar', guia: 'Guía 1, sección IV', palabras: [
-      ['kümelka|le:e|n:0', 'estoy bien'], ['txemo|le:e|n:0', 'estoy bien de salud'], ['ür|küle:e|n:0', 'tengo cansancio'],
+      ['kümelka|le:e|n:0', 'estoy bien'], ['txemo|le:e|n:0', 'estoy bien de salud'], ['ürkü|le:e|n:0', 'tengo cansancio'],
       ['mañum|küle:e|n:0', 'estoy con gratitud'], ['chum|le:e|ymi:1', '¿cómo estás?'], ['chum|le:e|y:2', '¿cómo está?'],
       ['kümelka|le:e|y:2', 'está bien'], ['kümelka|le:e|ymi:1', 'estás bien'] ] },
     { nombre: 'Iñche, eymi, fey', guia: 'Guía 2, sección IV', palabras: [
@@ -22,7 +22,7 @@
       ['pige|y:2', 'se llama'], ['nie|ymi:1', 'tienes'] ] },
     { nombre: 'Negación -la-', guia: 'Guía 1, sección IV, y Guía 4, sección V', palabras: [
       ['kümelka|le:e|la:n|n:0', 'no estoy bien'], ['nie|la:n|n:0', 'no tengo'], ['nie|la:n|y:2', 'no tiene'], ['pige|la:n|n:0', 'no me llamo'],
-      ['küzaw|la:n|n:0', 'no trabajé'], ['txemo|le:e|la:n|n:0', 'no estoy bien de salud'], ['ür|küle:e|la:n|n:0', 'no tengo cansancio'],
+      ['küzaw|la:n|n:0', 'no trabajé'], ['txemo|le:e|la:n|n:0', 'no estoy bien de salud'], ['ürkü|le:e|la:n|n:0', 'no tengo cansancio'],
       ['kümelka|le:e|la:n|y:2', 'no está bien'] ] }
   ];
   const ETQ = { raiz: 'raíz', est: 'estado', neg: 'negación' };
