@@ -279,6 +279,33 @@ def exportar_reglas(wb):
     } for n, r in enumerate(leer(wb["Reglas validadas"]), 1)]
 
 
+def indice_practica(datos):
+    """Índice liviano para PRÁCTICA (datos/practica.json).
+
+    «palabras»: toda palabra en mapuzugun que aparece en una entrada sin dudas abiertas
+    (la forma, su ejemplo y las formas atestiguadas de los verbos).
+    «verbos»: [raíz, v | c, estado] de los verbos sin dudas, para reconocer sus formas
+    regulares (-n, -ymi, -y; -ün, -imi, -i; con -le- / -küle- y con -la-).
+    practica.js solo deja entrar a una sesión lo que este índice respalda."""
+    def plano(t):
+        t = re.sub(r"\([^)]*\)|«[^»]*»", " ", limpio(t).lower())
+        return re.sub(r"[^a-zñü ]+", " ", t).split()
+    palabras, verbos = set(), []
+    for e in datos["vocabulario"] + datos["expresiones"]:
+        if e.get("verificar"):
+            continue
+        for campo in ("mz", "ejemplo"):
+            palabras.update(plano(e.get(campo)))
+    for e in datos["verbos"]:
+        if e.get("verificar"):
+            continue
+        for campo in ("mz", "ejemplo", "atestiguadas"):
+            palabras.update(plano(e.get(campo)))
+        if e.get("raiz") and e.get("final") in ("vocal", "consonante", "ü"):
+            verbos.append([e["raiz"], "c" if e["final"] == "consonante" else "v", (e.get("estado") or "").replace("-", "")])
+    return {"palabras": sorted(palabras), "verbos": verbos}
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description="Exporta el Excel maestro (v6) a datos/*.json")
@@ -309,6 +336,8 @@ def main():
     for nombre, lista in datos.items():
         (salida / f"{nombre}.json").write_text(
             json.dumps(lista, ensure_ascii=False, indent=1), encoding="utf-8")
+    (salida / "practica.json").write_text(
+        json.dumps(indice_practica(datos), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     leeme = limpio(next(wb["Leeme"].iter_rows(values_only=True))[0])
     meta = {
         "exportado": datetime.date.today().isoformat(),

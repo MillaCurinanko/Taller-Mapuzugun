@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Práctica · Kimeltun mapuzugun</title>
-<meta name="description" content="Práctica diaria de mapuzugun: sesiones cortas con lo visto en las guías del taller y un telar que crece con cada sesión.">
+<meta name="description" content="Práctica diaria de mapuzugun: sesiones de 5 a 7 minutos con lo visto en las guías del taller, repaso espaciado y un telar que crece con cada sesión.">
 <meta name="theme-color" content="#0A2D8F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="iconos/icono-192.png" type="image/png">
@@ -16,37 +16,65 @@
 <body>
 <script src="marco.js"></script>
 
-<main>
+<main class="practica">
   <div class="intro-pag">
     <div class="faja corta" aria-hidden="true"></div>
     <h1>Práctica<small>Sesiones de 5 a 7 minutos, una tarea por pantalla, con lo que ya está explicado en las guías.</small></h1>
   </div>
 
-  <section class="bloque" aria-labelledby="t-hoy">
+  <section class="bloque pr-inicio" id="pr-inicio" aria-labelledby="t-hoy">
+    <div class="pr-mision" id="pr-mision" hidden></div>
     <h2 id="t-hoy">La sesión de hoy</h2>
-    <p><span class="pendiente">En preparación</span></p>
-    <p>Las sesiones diarias con audio llegan en la próxima actualización. Mientras tanto puedes practicar con los juegos de las guías:</p>
+    <p id="pr-resumen" role="status">Preparando tu sesión…</p>
+    <p class="pr-donde" id="pr-unidad"></p>
+    <p><button type="button" class="btn rojo grande" id="pr-empezar" disabled>Empezar la sesión</button></p>
+    <div class="pr-ajustes">
+      <label class="interruptor"><input type="checkbox" id="pr-mudo"> Modo sin sonido</label>
+      <label class="interruptor"><input type="checkbox" id="pr-vibra" checked> Vibración al acertar</label>
+    </div>
+    <p class="pr-nota" id="pr-fuera"></p>
+    <details class="pr-como">
+      <summary>Cómo funciona</summary>
+      <ul>
+        <li><b>Primero oyes, después lees.</b> Mientras un audio no esté grabado dice «audio pendiente» y lees la frase en voz alta. No hay voces sintéticas.</li>
+        <li><b>Recuerdas antes de ver la respuesta.</b> Tú dices si la recordaste; lo que cuesta vuelve antes y lo que sabes vuelve más espaciado.</li>
+        <li><b>Te grabas y comparas.</b> Nadie califica tu pronunciación y la grabación no sale de tu celular.</li>
+        <li><b>Con personas reales.</b> Cada sesión trae una tarea en dupla y una misión para hablar con alguien.</li>
+        <li><b>Sin castigos.</b> No hay rachas que se pierdan: cada sesión teje una corrida de tu telar y ahí se queda.</li>
+      </ul>
+      <p>Tu avance se guarda solo en este navegador, sin cuentas ni servidor.</p>
+    </details>
+  </section>
+
+  <section class="pr-sesion" id="pr-sesion" aria-label="Sesión de práctica" hidden>
+    <div class="pr-cab">
+      <div class="pr-barra" aria-hidden="true"><i id="pr-barra-llena"></i></div>
+      <span id="pr-cuenta" class="pr-cuenta"></span>
+      <button type="button" class="btn enlace" id="pr-salir">Salir</button>
+    </div>
+    <div class="pr-tarea" id="pr-tarea"></div>
+  </section>
+
+  <section class="bloque" id="telar" aria-labelledby="t-telar">
+    <h2 id="t-telar">Tu telar<small>Cada sesión que termines teje una corrida. Lo tejido no se pierde.</small></h2>
+    <div class="telar-mini telar-completo" id="telar-completo"></div>
+    <p class="es" id="telar-texto">La urdimbre está lista. Tu primera corrida aparece al terminar tu primera sesión.</p>
+    <p><button type="button" class="btn sec" id="telar-descarga" hidden>Descargar mi telar como imagen</button></p>
+  </section>
+
+  <section class="bloque" id="pr-mas" aria-labelledby="t-mas">
+    <h2 id="t-mas">Más juegos de las guías</h2>
     <ul class="pasos-practica">
       <li style="--c:var(--inche)"><span class="fig" aria-hidden="true">●</span><span><b><a href="guia-1.html#mensajes">Un chalin por mensajes</a></b><br>Conversa con Rayen: saluda, di cómo estás y preséntate.</span></li>
       <li style="--c:var(--eymi)"><span class="fig" aria-hidden="true">■</span><span><b><a href="guia-2.html#juegos">Semáforo: ¿iñche, eymi o fey?</a></b><br>Mira la terminación y elige quién hace la acción.</span></li>
       <li style="--c:var(--fey)"><span class="fig" aria-hidden="true">▲</span><span><b><a href="guia-3.html#awkantun">Awkantun en dupla: tañi, tami, ñi</a></b><br>Diez preguntas para responder de a dos desde un celular.</span></li>
       <li><span class="fig" aria-hidden="true">◆</span><span><b><a href="guia-4.html#memorice">Memorice</a></b><br>Elige diez palabras y juega con ellas.</span></li>
     </ul>
-  </section>
-
-  <section class="bloque" id="telar" aria-labelledby="t-telar">
-    <h2 id="t-telar">Tu telar<small>Cada sesión que termines teje una corrida. Lo tejido no se pierde.</small></h2>
-    <div class="telar-mini" id="telar-completo"></div>
-    <p class="es" id="telar-texto">La urdimbre está lista. Tu primera corrida aparece al terminar tu primera sesión.</p>
+    <p class="pr-nota">Para quien facilita: <a href="guion.html">guion de grabación de los audios</a>.</p>
   </section>
 </main>
 <script src="telar.js"></script>
-<script>
-(function () {
-  if (!window.Telar) return;
-  var n = Telar.pinta(document.getElementById('telar-completo'), { ultimas: 0, minimo: 5 });
-  if (n) document.getElementById('telar-texto').textContent = n === 1 ? 'Llevas 1 corrida tejida.' : 'Llevas ' + n + ' corridas tejidas.';
-})();
-</script>
+<script src="practica-datos.js"></script>
+<script src="practica.js"></script>
 </body>
 </html>

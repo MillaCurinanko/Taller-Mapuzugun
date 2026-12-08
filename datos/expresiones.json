@@ -4255,8 +4255,20 @@
   "registro": "Estándar / familiar",
   "ejemplo": "¡Pewayu lamgen! ¡Pewkayael!",
   "ejemplo_es": null,
-  "validacion": "Respaldada",
-  "origen": "2 fuentes",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0457",
+  "mz": "Pewkayal",
+  "es": "Hasta luego, nos veremos. Variación de pewkayael y pewkallael; entre dos personas también se dice pewayu",
+  "situacion": "Despedida",
+  "registro": "Estándar / familiar",
+  "ejemplo": "Feley, pewkayal. Mañum.",
+  "ejemplo_es": "De acuerdo, hasta luego. Gracias.",
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null
  },
  {
@@ -4747,6 +4759,30 @@
   "registro": null,
   "ejemplo": "Yammeken",
   "ejemplo_es": "Estoy guardando respeto",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0458",
+  "mz": "Küme akukonpaymi",
+  "es": "Bienvenida a una persona. Palabra por palabra: «llegaste y entraste bien acá» (aku- llegar + kon- entrar + -pa- acá + -ymi, eymi)",
+  "situacion": "Bienvenida",
+  "registro": "Estándar / familiar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0459",
+  "mz": "Küme akukonpaymün",
+  "es": "Bienvenida a varias personas: la misma forma con -ymün (eymün)",
+  "situacion": "Bienvenida",
+  "registro": "Estándar / familiar",
+  "ejemplo": null,
+  "ejemplo_es": null,
   "validacion": "Validada",
   "origen": "hablantes",
   "verificar": null

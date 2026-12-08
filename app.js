@@ -42,7 +42,7 @@ function rakin(n) {
 /* Se aceptan las dos escrituras: inche / iñche, inchiñ / iñchiñ, inchiw / iñchiw */
 const norm = s => (s || '').toLowerCase().normalize('NFC').replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim()
   .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch')
-  .replace(/kütxan/g, 'kutxan');   // se acepta la grafía anterior
+  .replace(/kütxan/g, 'kutxan').replace(/wenüy/g, 'wenhüy');   // se acepta la grafía anterior
 const sinU = s => norm(s).replace(/ü/g, 'u').replace(/ñ/g, 'n').replace(/y/g, 'i');
 function evaluar(valor, respuestas) {
   const lista = respuestas.split('|').map(norm);
@@ -461,7 +461,7 @@ function initGrafemario() {
 /* ---------- Glosario breve para el chat ---------- */
 const GLOSA = {
   'mari mari': 'saludo: diez y diez, las dos manos', mari: 'diez', lamgen: 'hermana o hermano (mujer–mujer, mujer–hombre)',
-  peñi: 'hermano (entre hombres)', ñaña: 'mujer cercana', chacha: 'hombre cercano', papay: 'mujer mayor', chachay: 'hombre mayor',
+  peñi: 'hermano (entre hombres)', ñaña: 'mujer cercana', chacha: 'hombre cercano', papay: 'mujer mayor', chachay: 'hombre mayor; trato amistoso hacia un amigo',
   iñche: 'yo', eymi: 'tú', fey: 'él / ella / elle', ka: 'también, y', kay: '¿y…? (suele ir con eymi)',
   chumleymi: 'chum (cómo) + le (estado) + ymi (tú): ¿cómo estás?', chum: 'cómo',
   kümelkalen: 'küme (bueno) + le (estado) + n (yo): estoy bien', kümelkalelan: 'küme + le + la (no) + n: no estoy bien',
@@ -592,7 +592,7 @@ function initTraductor() {
 /* =================== GUÍA 3: TAÑI, TAMI, ÑI =================== */
 const POS = [['tañi', 'mi', 'mis'], ['tami', 'tu', 'tus'], ['ñi', 'su', 'sus']];
 const COSAS = [['ruka', 'casa', 'casas', 'f'], ['txewa', 'perro', 'perros', 'm'], ['ñarki', 'gato', 'gatos', 'm'], ['ñuke', 'madre', 'madres', 'f'],
-  ['chaw', 'padre', 'padres', 'm'], ['lamgen', 'hermana o hermano', 'hermanas o hermanos', 'm'], ['wenüy', 'amiga o amigo', 'amigas o amigos', 'm'],
+  ['chaw', 'padre', 'padres', 'm'], ['lamgen', 'hermana o hermano', 'hermanas o hermanos', 'm'], ['wenhüy', 'amiga o amigo', 'amigas o amigos', 'm'],
   ['üy', 'nombre', 'nombres', 'm'], ['reñma', 'familia', 'familias', 'f'], ['logko', 'cabeza', 'cabezas', 'f'], ['namun', 'pie', 'pies', 'm']];
 function initPosesivos() {
   const per = $('#pos-persona'); if (!per) return;
