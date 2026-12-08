@@ -22,6 +22,28 @@
     <h1>Estudio<small>Guías, clases y herramientas. Todo lo que se practica está explicado aquí primero.</small></h1>
   </div>
 
+  <section class="bloque buscador" aria-labelledby="t-bq">
+    <h2 id="t-bq">Buscador<small>Vocabulario, verbos, sufijos y expresiones del banco de datos del taller</small></h2>
+    <form id="bq-form" role="search" class="bq-caja">
+      <label for="bq" class="solo-lector">Busca en mapuzugun o en español</label>
+      <input id="bq" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Busca en mapuzugun o en español" enterkeyhint="search">
+      <button type="button" id="bq-borrar" class="btn enlace" aria-label="Borrar la búsqueda">Borrar</button>
+    </form>
+    <div class="bq-filtros" id="bq-filtros" role="group" aria-label="Filtrar por tipo">
+      <button type="button" data-tipo="todo" aria-pressed="true">Todo <i></i></button>
+      <button type="button" data-tipo="voc" aria-pressed="false">Vocabulario <i></i></button>
+      <button type="button" data-tipo="verbo" aria-pressed="false">Verbos <i></i></button>
+      <button type="button" data-tipo="suf" aria-pressed="false">Sufijos <i></i></button>
+      <button type="button" data-tipo="exp" aria-pressed="false">Expresiones <i></i></button>
+    </div>
+    <label class="interruptor"><input type="checkbox" id="bq-validadas"> Solo validadas, sin dudas abiertas</label>
+    <p class="bq-ejemplos" id="bq-ejemplos">Prueba con: <button type="button" class="btn enlace">ko</button><button type="button" class="btn enlace">saludo</button><button type="button" class="btn enlace">küme</button><button type="button" class="btn enlace">-le</button></p>
+    <p class="es" id="bq-estado" role="status" aria-live="polite"></p>
+    <ul class="bq-res" id="bq-res"></ul>
+    <p class="nota aviso bq-leyenda"><span class="sello val">Validada</span> confirmada por hablantes o presente en tres o más fuentes. <span class="sello resp">Respaldada</span> aparece en dos fuentes escritas y falta confirmarla con hablantes.</p>
+  </section>
+
+  <div class="hub">
   <section aria-labelledby="t-guias">
     <h2 id="t-guias">Guías</h2>
     <ul class="lista-guias dos-col">
@@ -37,7 +59,8 @@
   <section aria-labelledby="t-herr">
     <h2 id="t-herr">Herramientas</h2>
     <div class="herramientas">
-      <a class="herramienta" href="guia-4.html#conjugar"><b>Tabla de conjugación</b><span>Busca un verbo y míralo con iñche, eymi y fey, con negación y futuro.</span></a>
+      <a class="herramienta" href="conjugar.html"><b>Tabla de conjugación viva</b><span>Elige un verbo y una persona: la forma se arma con fichas de color.</span></a>
+      <a class="herramienta" href="fichas.html" style="--c:var(--rojo)"><b>Fichas de sufijos</b><span>Arrastra o toca las fichas para armar palabras de las guías.</span></a>
       <a class="herramienta" href="guia-2.html#verbos" style="--c:var(--eymi)"><b>Banco de verbos</b><span>Verbos por tema para conjugar en singular.</span></a>
       <a class="herramienta" href="guia-4.html#formas-estar" style="--c:var(--fey)"><b>Formas de estar</b><span>Responde ¿chumleymi? con -le- y -küle-.</span></a>
       <a class="herramienta" href="guia-1.html#rakin" style="--c:var(--rojo)"><b>Rakin</b><span>Arma cualquier número del 1 al 999.</span></a>
@@ -54,7 +77,9 @@
       <li><a class="guia-fila" href="clases.html" style="--c:var(--tinta)"><span class="num" aria-hidden="true">+</span><span><b>Presentaciones de cada kimeltun</b><small>Para revisar o descargar lo que vimos en clase.</small></span><span class="avance"></span></a></li>
     </ul>
   </section>
+  </div>
 </main>
+<script src="estudio.js"></script>
 <script>
 /* Avance de lectura de cada guía (lo anota marco.js) */
 (function () {

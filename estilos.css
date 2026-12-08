@@ -706,6 +706,126 @@ details>summary{min-height:44px;display:flex;align-items:center}
 .clase iframe{height:min(60vh,560px)}
 @media (min-width:700px){.cabeza{width:84px;height:84px;font-size:2rem}.rol{font-size:1.3rem}.wsp-msgs{height:400px}}
 
+/* ==========================================================================
+   PR B · Interacción en Estudio: buscador, conjugación viva y fichas de sufijos
+   ========================================================================== */
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.miga{margin:.2rem 0 0;font-family:var(--sans);font-weight:700}
+.miga a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- Sellos de validación ---------- */
+.sello{display:inline-block;font-family:var(--sans);font-size:.8rem;font-weight:800;letter-spacing:.03em;padding:.1rem .6rem;border-radius:999px;white-space:nowrap}
+.sello.val{background:#E3F1E4;color:#1B5E20}
+.sello.resp{background:var(--choz);color:var(--tinta)}
+.aviso-resp{font-family:var(--sans);font-size:.98rem;background:#FFF7DA;border-left:5px solid var(--choz);border-radius:0 10px 10px 0;padding:.5rem .8rem;margin:.6rem 0 0;max-width:none;color:var(--tinta)}
+
+/* ---------- Buscador ---------- */
+.bq-caja{display:flex;gap:.4rem;align-items:center}
+.bq-caja input{flex:1;min-width:0;font-size:1.2rem;padding:.6rem .9rem;border:2px solid var(--kallfu);border-radius:12px;min-height:52px}
+.bq-caja input{font-family:var(--sans)}
+#bq-borrar[hidden]{display:none}
+.buscador .interruptor{line-height:1.25;margin:.2rem 0 .5rem}
+.bq-filtros{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 0 .4rem;scrollbar-width:thin}
+.bq-filtros button{flex:none;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:44px;padding:.3rem .9rem;border:2px solid var(--linea);border-radius:999px;background:#fff;color:var(--tinta);cursor:pointer}
+.bq-filtros button[aria-pressed=true]{background:var(--kallfu);border-color:var(--kallfu);color:#fff}
+.bq-filtros i{font-style:normal;font-weight:400;opacity:.85}
+.bq-ejemplos{font-family:var(--sans);margin:.3rem 0;color:var(--gris)}
+.buscando .bq-ejemplos,.buscando .hub,.buscando .bq-leyenda{display:none}
+.bq-res{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.7rem}
+.res{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--kallfu);border-radius:12px;padding:.8rem .9rem;animation:aparece .25s both}
+.res-verbo{border-left-color:var(--rojo)} .res-suf{border-left-color:var(--tinta)} .res-exp{border-left-color:var(--eymi)}
+.res.es-resp{background:#FFFDF3}
+.res-cab{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.res-tipo{font-family:var(--sans);font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.res h3{font-size:1.45rem;margin:0;overflow-wrap:anywhere}
+.res p{margin:.25rem 0;max-width:none}
+.res-es{font-size:1.1rem}
+.res-meta,.res-nota{font-family:var(--sans);font-size:.92rem;color:var(--gris)}
+.res-ej{border-top:1px dashed var(--linea);padding-top:.35rem}
+.res-seg{font-family:var(--sans);font-size:.92rem;color:var(--gris);letter-spacing:.03em}
+.res-formas{margin:.4rem 0;padding-left:1.1rem;font-size:1rem}
+.res-formas li{margin:.3rem 0}
+.res-ej2{font-style:italic;color:var(--gris)}
+.res-mas{list-style:none;text-align:center}
+@media (min-width:900px){.bq-res{grid-template-columns:1fr 1fr}.res-mas{grid-column:1/-1}}
+
+/* ---------- Fichas de color: raíz + sufijos ---------- */
+.fichas-fila{display:flex;flex-wrap:wrap;align-items:stretch;gap:.35rem;margin:.6rem 0}
+.fichas-fila .mas{align-self:center;font-family:var(--sans);font-weight:800;color:var(--gris);font-size:1.3rem}
+.ficha{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-width:3.2rem;min-height:56px;padding:.35rem .7rem;border-radius:12px;
+  font-family:var(--sans);border:2px solid var(--tinta);background:var(--tinta);color:#fff;box-shadow:0 3px 0 rgba(22,25,43,.25);line-height:1.1}
+.ficha b{font-size:1.45rem;font-weight:800}
+.ficha small{font-size:.75rem;font-weight:700;letter-spacing:.02em;opacity:.95;white-space:nowrap}
+.ficha .fig{font-family:system-ui,sans-serif;margin-right:.2rem}
+.ficha.est{background:var(--kallfu);border-color:var(--kallfu)}
+.ficha.neg{background:#fff;color:var(--rojo);border-color:var(--rojo);border-style:dashed}
+.ficha.fut{background:var(--kallfu-claro);color:var(--kallfu);border-color:var(--kallfu-2)}
+.ficha.pers{background:var(--c);border-color:var(--c)}
+.fichas-fila .ficha{animation:cae .45s cubic-bezier(.3,1.4,.5,1) both}
+.leyenda-fichas .ficha{animation:none}
+.leyenda-fichas .ficha b{font-size:1.1rem}
+
+/* ---------- Conjugación viva ---------- */
+.cj-busca{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.cj-busca input{flex:1;min-width:0;font-size:1.1rem;padding:.5rem .8rem;border:2px solid var(--kallfu);border-radius:12px;min-height:48px;font-family:var(--sans)}
+#cj-verbos{max-height:176px}
+#cj-verbos button{min-height:40px}
+#cj-verbos .de-guia{border-color:var(--kallfu-claro)}
+.cj-elegido{font-family:var(--sans);margin:.7rem 0 0}
+.cj-personas{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0 .8rem}
+.cj-personas button{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-height:84px;padding:.5rem .2rem;border-radius:14px;border:3px solid var(--c);background:#fff;color:var(--tinta);
+  font-family:var(--sans);cursor:pointer;transition:transform .15s,background .15s}
+.cj-personas .fig{font-family:system-ui,sans-serif;font-size:1.3rem;color:var(--c);line-height:1}
+.cj-personas b{font-size:1.15rem}
+.cj-personas small{font-size:.8rem;color:var(--gris);line-height:1.15;text-align:center}
+.cj-personas button[aria-pressed=true]{background:var(--c);color:#fff;transform:translateY(-3px);box-shadow:0 6px 14px rgba(22,25,43,.2)}
+.cj-personas button[aria-pressed=true] .fig,.cj-personas button[aria-pressed=true] small{color:#fff}
+.cj-opciones{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:0}
+.cj-opciones .interruptor{min-height:44px}
+.cj-palabra{font-family:var(--sans);font-size:clamp(2.2rem,11vw,3.6rem);font-weight:800;line-height:1.05;margin:.4rem 0 .2rem;overflow-wrap:anywhere}
+.cj-es{font-family:var(--sans);font-size:1.05rem;margin:.2rem 0}
+.cj-regla{margin-top:.7rem;border-top:1px dashed var(--linea);padding-top:.5rem}
+.cj-regla p{margin:.3rem 0;font-size:1rem}
+.sello-linea{margin:.5rem 0 0}
+.cj-tabla{display:grid;gap:.45rem}
+.cj-fila{display:grid;grid-template-columns:8.2rem 1fr;align-items:center;gap:.6rem;text-align:left;min-height:56px;padding:.4rem .8rem;border-radius:12px;border:2px solid var(--linea);border-left:8px solid var(--c);
+  background:#fff;font-family:var(--sans);cursor:pointer;color:var(--tinta)}
+.cj-fila[aria-pressed=true]{border-color:var(--c);background:var(--kallfu-claro)}
+.cj-fila .forma{font-size:1.5rem;font-weight:800;overflow-wrap:anywhere}
+.cj-fila .chip{justify-self:start}
+@media (min-width:900px){
+  .cj-personas{max-width:34rem}
+  .cj-tabla{max-width:34rem}
+}
+
+/* ---------- Fichas de sufijos arrastrables ---------- */
+.fs{padding-top:2.6rem}
+.fs-cuenta{font-family:var(--sans);font-size:.92rem;color:var(--gris);margin:0}
+.fs-pide{font-size:1.35rem;color:var(--tinta);margin:.2rem 0 0;font-weight:700}
+.fs-es{display:block;font-size:clamp(1.7rem,8vw,2.6rem);font-weight:800;color:var(--kallfu);line-height:1.1}
+.fs-casillas{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0;padding:.7rem;border-radius:14px;background:var(--papel);border:2px solid var(--linea);min-height:92px;align-items:center}
+.fs-casilla{flex:1 1 4rem;min-width:4rem;max-width:8rem;min-height:68px;display:grid;border-radius:12px;border:3px dashed var(--gris);background:#fff;transition:background .15s,border-color .15s,transform .15s}
+.fs-casilla.llena{border-color:transparent;background:none}
+.fs-casilla.sobre{border-color:var(--kallfu);background:var(--kallfu-claro);transform:scale(1.05)}
+.fs-casilla.mal{outline:4px solid var(--rojo);outline-offset:2px;animation:tiembla .35s}
+.fs-casilla.ok .ficha{box-shadow:0 0 0 4px #A5D6A7}
+.fs-hueco{place-self:center;font-family:var(--sans);font-weight:800;font-size:1.2rem;color:var(--gris)}
+.fs-banco-t{font-family:var(--sans);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin:0 0 .3rem}
+.fs-banco{display:flex;flex-wrap:wrap;gap:.5rem;min-height:68px}
+.ficha-b{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font:inherit;font-family:var(--sans);min-height:64px;width:100%}
+.fs-banco .ficha-b{width:auto}
+.ficha-b:active{cursor:grabbing}
+.ficha-b.origen{opacity:.35}
+.ficha.arrastrando{position:fixed;left:0;top:0;z-index:300;pointer-events:none;box-shadow:0 14px 28px rgba(22,25,43,.35);opacity:.96}
+.ficha.hueco-banco{visibility:hidden}
+.fs-fb{min-height:1.5rem;margin-top:.9rem;font-family:var(--sans)}
+.fs-fb p{margin:.3rem 0;max-width:none}
+.fs-fb.bien{background:#E8F5E9;border-radius:12px;padding:.7rem .9rem;animation:aparece .3s both}
+.fs-fb.no{background:#FBEAEA;border-radius:12px;padding:.7rem .9rem}
+.fs-palabra{font-size:1.5rem}
+.fs-palabra .mz{font-size:1.2em}
+#fs-series{margin:.6rem 0 0}
+
 @media print{
   .pestanas,.indice,.saltar,.nimin.abajo{display:none!important}
   body{padding:0}
