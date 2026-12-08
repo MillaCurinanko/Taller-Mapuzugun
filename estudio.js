@@ -117,6 +117,7 @@
       const k = b.dataset.tipo;
       b.setAttribute('aria-pressed', k === tipo);
       b.querySelector('i').textContent = c ? c[k] : '';
+      if (k === tipo && filtros.scrollWidth > filtros.clientWidth) filtros.scrollLeft = Math.max(0, b.offsetLeft - filtros.offsetLeft - 8);
     });
   }
 
