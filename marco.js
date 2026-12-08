@@ -16,7 +16,7 @@
   ];
   const aqui = location.pathname.split('/').pop() || 'index.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
-    : /^practica/.test(aqui) ? 'practica.html'
+    : /^(practica|guion)/.test(aqui) ? 'practica.html'
     : /^iney/.test(aqui) ? 'iney.html' : 'estudio.html';
 
   /* Lo que se guarda queda solo en este navegador (localStorage): sin cuentas ni servidor */
