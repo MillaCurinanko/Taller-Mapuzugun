@@ -709,14 +709,14 @@
   "final": "consonante",
   "estado": "-küle-",
   "es": "entender",
-  "transitividad": null,
+  "transitividad": "transitivo",
   "campo": "Conocimiento",
-  "atestiguadas": "neweazumfalay («Algo que es complicado»)",
+  "atestiguadas": "neweazumfalay («Algo que es complicado»); azümfin «lo entendí», azümlafin «no lo entendí» (hablantes)",
   "ejemplo": "Neweazumfalay tañi küzaw",
   "ejemplo_es": "Mi trabajo es complicado",
   "validacion": "Validada",
   "origen": "hablantes",
-  "verificar": "La raíz se dedujo por regla (causativo -l- / -m-), no de una forma atestiguada.",
+  "verificar": null,
   "fuente_fuera": false
  },
  {

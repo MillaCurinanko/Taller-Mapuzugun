@@ -336,6 +336,20 @@
   "fuente_fuera": false
  },
  {
+  "id": "VOC-0706",
+  "mz": "chachay",
+  "es": "Hombre adulto mayor. También es trato amistoso hacia un amigo hombre",
+  "tipo": "Sustantivo — Trato",
+  "contexto": "Familia y personas",
+  "otras": null,
+  "ejemplo": "Mari mari chachay",
+  "ejemplo_es": "Saludo a un hombre mayor",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
   "id": "VOC-0025",
   "mz": "chafo",
   "es": "resfrío, catarro, tos",
@@ -5490,7 +5504,7 @@
  {
   "id": "VOC-0414",
   "mz": "pekankazugu",
-  "es": "Pen = mirar, encontrar. Lu es un sufijo que permite que el verbo se vuelva en infinitivo. Pelu = mirar/encontrar. También permite el tema de indicar \"cuando\" o \"cómo\". Pelu inche = cuando miré / pelu inche = cómo miré.",
+  "es": "Pen = mirar, encontrar. Lu es un sufijo que permite que el verbo se vuelva en infinitivo. Pelu = mirar/encontrar. También permite el tema de indicar \"cuando\" o \"cómo\". Pelu iñche = cuando miré / pelu iñche = cómo miré.",
   "tipo": "Sin clasificar",
   "contexto": "Otros",
   "otras": null,

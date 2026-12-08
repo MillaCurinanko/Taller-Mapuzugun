@@ -25,9 +25,9 @@
 
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const baraja = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  /* Para comparar respuestas escritas: se aceptan inche / iñche y la grafía anterior de kutxan y txipantu */
+  /* Para comparar respuestas escritas: se aceptan inche / iñche y la grafía anterior de kutxan, txipantu y wenhüy */
   const norm = s => String(s || '').toLowerCase().normalize('NFC').replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim()
-    .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch').replace(/kütxan/g, 'kutxan').replace(/txipantü/g, 'txipantu');
+    .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch').replace(/kütxan/g, 'kutxan').replace(/txipantü/g, 'txipantu').replace(/wenüy/g, 'wenhüy');
 
   /* ---------- Estado guardado en este navegador ---------- */
   const leeE = () => { try { return Object.assign({ items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (e) { return { items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }; } };
