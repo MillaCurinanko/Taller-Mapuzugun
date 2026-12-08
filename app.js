@@ -41,7 +41,8 @@ function rakin(n) {
 /* ---------- Normalización de respuestas ---------- */
 /* Se aceptan las dos escrituras: inche / iñche, inchiñ / iñchiñ, inchiw / iñchiw */
 const norm = s => (s || '').toLowerCase().normalize('NFC').replace(/[¿?¡!.,;:«»"“”()]/g, ' ').replace(/\s+/g, ' ').trim()
-  .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch');
+  .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch')
+  .replace(/kütxan/g, 'kutxan');   // se acepta la grafía anterior
 const sinU = s => norm(s).replace(/ü/g, 'u').replace(/ñ/g, 'n').replace(/y/g, 'i');
 function evaluar(valor, respuestas) {
   const lista = respuestas.split('|').map(norm);
@@ -186,7 +187,7 @@ function initPresentacion() {
     const partes = [
       ['Mari mari kom pu che.', 'Hola a todas las personas.'],
       [`Iñche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
-      [`Iñche ${r} txipantü nien.`, `Tengo ${edad || '___'} años.`],
+      [`Iñche ${r} txipantu nien.`, `Tengo ${edad || '___'} años.`],
       [`Tañi tuwün ${v('tuwun')} ${f.elements.tipo.value} mew.`, `Vengo de ${v('tuwun')}.`],
       [`Tañi küpan ${v('kupan')}.`, `Mi linaje es ${v('kupan')}.`],
       [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
@@ -257,7 +258,7 @@ Descanso:ürkütun=descansar;ürkün=cansarse;umawtun=dormir;kuzun=acostarse;pew
 Comida:putun=beber;güñün=tener hambre;wüywün=tener sed;afümün=cocer;zewmayalün=cocinar;masan=amasar;kofken=hacer pan;kofketun=comer pan;mürketun=comer harina tostada;kagkatun=asar;wazkün=hervir;kotün=tostar;chafün=pelar;katxün=cortar;chaytun=colar
 Campo:ketxan=arar;tukun=sembrar, poner;anümün=plantar;püramün=cosechar;witxukon=regar;rügan=cavar;challwan=pescar;mamülltun=hacer leña
 Telar y arte:füwün=hilar;güren=tejer;witxalün=tejer en telar;wizün=trabajar la greda;rütxan=trabajar la platería
-Salud:kütxantun=enfermarse;txemon=sanarse;chafon=toser;müñetun=bañarse;arofün=sudar
+Salud:kutxantun=enfermarse;txemon=sanarse;chafon=toser;müñetun=bañarse;arofün=sudar
 Espiritual:gellipun=rogar;gillatun=hacer rogativa;yamün=respetar;ülkantun=cantar
 Vida social:purun=bailar;kültxugtun=tocar kültxug;txawün=reunirse;wewün=ganar;awkantun=jugar;wirarün=gritar`;
 const CONSONANTE = /[^aeiouü]/;
@@ -274,7 +275,7 @@ const BANCO = BANCO_TXT.split('\n').flatMap(l => {
 const ESTADO_MZ = ['mülen', 'felen', 'gen', 'nien', 'mogen', 'kimün', 'zuamün', 'poyen', 'güñün', 'wüywün', 'llikan', 'kümezuamün'];
 const ES_FIJO = {
   kümentun: ['me gusta', 'te gusta', 'le gusta'], weñagkün: ['estoy triste', 'estás triste', 'está triste'],
-  kimuwün: ['me conocí con alguien', 'te conociste con alguien', 'se conoció con alguien'], kütxantun: ['me enfermé', 'te enfermaste', 'se enfermó']
+  kimuwün: ['me conocí con alguien', 'te conociste con alguien', 'se conoció con alguien'], kutxantun: ['me enfermé', 'te enfermaste', 'se enfermó']
 };
 const PRET_IRR = { ir: ['fui', 'fuiste', 'fue'], venir: ['vine', 'viniste', 'vino'], traer: ['traje', 'trajiste', 'trajo'], hacer: ['hice', 'hiciste', 'hizo'],
   dar: ['di', 'diste', 'dio'], ver: ['vi', 'viste', 'vio'], andar: ['anduve', 'anduviste', 'anduvo'], reír: ['reí', 'reíste', 'rio'], creer: ['creí', 'creíste', 'creyó'],
@@ -464,12 +465,12 @@ const GLOSA = {
   iñche: 'yo', eymi: 'tú', fey: 'él / ella / elle', ka: 'también, y', kay: '¿y…? (suele ir con eymi)',
   chumleymi: 'chum (cómo) + le (estado) + ymi (tú): ¿cómo estás?', chum: 'cómo',
   kümelkalen: 'küme (bueno) + le (estado) + n (yo): estoy bien', kümelkalelan: 'küme + le + la (no) + n: no estoy bien',
-  txemolen: 'estoy bien de salud', ürkülen: 'ür + küle (estado) + n: tengo cansancio', kütxankülen: 'estoy con enfermedad',
+  txemolen: 'estoy bien de salud', ürkülen: 'ürkü + le (estado) + n: tengo cansancio', kutxankülen: 'estoy con enfermedad',
   mañumkülen: 'estoy con gratitud', küme: 'bueno', pigen: 'pi (decir) + ge (me) + n: me dicen, me llamo',
   pigeymi: 'te dicen, te llamas (-ymi: tú)', iney: 'quién', chew: 'dónde', mew: 'en (lugar)',
   mülen: 'müle (estar) + n (yo): estoy', müleymi: 'estás (-ymi: tú)', müley: 'está (-y: fey)', fachantü: 'hoy',
   feley: 'de acuerdo, así es', pewkayal: 'hasta luego', mañum: 'gracias', tañi: 'mi', tuwün: 'lugar de origen', küpan: 'linaje; venir',
-  mapu: 'tierra, territorio', waria: 'ciudad', welu: 'pero', may: 'sí', txipantü: 'año', nien: 'tengo'
+  mapu: 'tierra, territorio', waria: 'ciudad', welu: 'pero', may: 'sí', txipantu: 'año', txipantü: 'salida del sol', nien: 'tengo'
 };
 function glosar(texto) {
   const t = norm(texto), out = [];
@@ -488,7 +489,7 @@ function initChat() {
   const box = $('#wsp-msgs'); if (!box) return;
   const inp = $('#wsp-in'), sug = $('#wsp-sug'), expl = $('#wsp-explica'), gl = $('#wsp-glosa');
   const hora = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-  const ESTADOS = ['kümelkalen', 'kümelkalelan', 'txemolen', 'ürkülen', 'kütxankülen', 'mañumkülen', 'txemolelan', 'ürkülelan'];
+  const ESTADOS = ['kümelkalen', 'kümelkalelan', 'txemolen', 'ürkülen', 'kutxankülen', 'mañumkülen', 'txemolelan', 'ürkülelan'];
   let nombre = '', paso = 0, fallos = 0, ocupado = false;
   const PASOS = [
     { ella: () => ['Mari mari lamgen!'], tarea: 'Responde el saludo.', sug: ['Mari mari lamgen', 'Mari mari peñi'],
@@ -557,8 +558,8 @@ const ESTADOS_ES = [
   [/me siento bien|de [aá]nimo/, 'kümezuam', 'küle', 'me siento bien de ánimo', 'Planilla', false],
   [/bien de salud|\bsan[oa]\b|\bsane\b/, 'txemo', 'le', 'bien de salud', 'Guía 1', false],
   [/\bbien\b/, 'kümelka', 'le', 'bien', 'Guía 1', false],
-  [/cansad|cansancio/, 'ür', 'küle', 'con cansancio', 'Guía 1', false],
-  [/enferm/, 'kütxan', 'küle', 'con enfermedad', 'Guía 1', false],
+  [/cansad|cansancio/, 'ürkü', 'le', 'con cansancio', 'Guía 1', false],
+  [/enferm/, 'kutxan', 'küle', 'con enfermedad', 'Guía 1', false],
   [/agradecid|gratitud/, 'mañum', 'küle', 'con gratitud', 'Guía 1', false],
   [/energ[ií]a|fuerza/, 'newen', 'küle', 'con energía (newen)', 'Planilla', false],
   [/content|feliz|alegr/, 'ayüw', 'küle', 'con alegría', 'Por verificar', true],

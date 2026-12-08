@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla de conjugación viva · Kimeltun mapuzugun</title>
+<meta name="description" content="Tabla de conjugación viva: elige un verbo y una persona y mira cómo se arma la forma en mapuzugun con fichas de color.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main>
+  <div class="intro-pag">
+    <p class="miga"><a href="estudio.html">‹ Estudio</a></p>
+    <h1>Tabla de conjugación viva<small>Elige un verbo y una persona. La forma se arma con fichas: raíz + sufijos.</small></h1>
+  </div>
+
+  <section class="bloque" aria-labelledby="t-verbo">
+    <h2 id="t-verbo">1. El verbo</h2>
+    <div class="cj-busca">
+      <label for="cj-busca" class="solo-lector">Buscar verbo en mapuzugun o en español</label>
+      <input id="cj-busca" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar verbo (amun, trabajar…)">
+      <span class="es" id="cj-cuenta" role="status"></span>
+    </div>
+    <div class="banco" id="cj-verbos" role="group" aria-label="Verbos"></div>
+    <p class="cj-elegido">Verbo elegido: <span id="cj-elegido"></span></p>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-persona">
+    <h2 id="t-persona">2. La persona</h2>
+    <div class="selector" id="cj-numero" role="group" aria-label="Número">
+      <button type="button" aria-pressed="true">Una persona</button>
+      <button type="button" aria-pressed="false">Dos</button>
+      <button type="button" aria-pressed="false">Más de dos</button>
+    </div>
+    <div class="cj-personas" id="cj-personas" role="group" aria-label="Persona">
+      <button type="button" class="p-inche" aria-pressed="true"></button>
+      <button type="button" class="p-eymi" aria-pressed="false"></button>
+      <button type="button" class="p-fey" aria-pressed="false"></button>
+    </div>
+    <p class="cj-opciones">
+      <label class="interruptor"><input type="checkbox" id="cj-neg"> Negación <span class="neg-m">-la-</span></label>
+      <label class="interruptor"><input type="checkbox" id="cj-fut"> Futuro <span class="fut-m">-a-</span></label>
+    </p>
+  </section>
+
+  <section class="bloque cj-resultado" aria-labelledby="t-forma">
+    <h2 id="t-forma">3. La forma</h2>
+    <div id="cj-escena" aria-live="polite"></div>
+    <h3>Las tres personas</h3>
+    <div class="cj-tabla" id="cj-tabla"></div>
+    <p class="nota">Sin marca de tiempo, los verbos de acción se entienden como acción realizada (<span class="mz">zugun</span> = hablé) y los de estado, en presente (<span class="mz">mülen</span> = estoy). Lo explica la <a href="guia-2.html#verbos">Guía 2</a>.</p>
+  </section>
+</main>
+<script src="conjugar.js"></script>
+</body>
+</html>

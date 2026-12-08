@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichas de sufijos · Kimeltun mapuzugun</title>
+<meta name="description" content="Fichas de sufijos: arrastra o toca las fichas para armar palabras en mapuzugun con la raíz, el estado, la negación y la persona.">
+<meta name="theme-color" content="#0A2D8F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main>
+  <div class="intro-pag">
+    <p class="miga"><a href="estudio.html">‹ Estudio</a></p>
+    <h1>Fichas de sufijos<small>Arma la palabra: arrastra cada ficha a su lugar, o tócala.</small></h1>
+  </div>
+
+  <div class="selector" id="fs-series" role="group" aria-label="Serie de palabras"></div>
+
+  <section class="ej fs" id="fs" aria-labelledby="fs-pide">
+    <p class="fs-cuenta" id="fs-cuenta"></p>
+    <h2 class="fs-pide" id="fs-pide"></h2>
+    <p class="es" id="fs-guia"></p>
+    <div class="fs-casillas" id="fs-casillas" role="list" aria-label="Lugares de la palabra"></div>
+    <p class="fs-banco-t">Fichas</p>
+    <div class="fs-banco" id="fs-banco" role="group" aria-label="Fichas disponibles"></div>
+    <div class="acciones">
+      <button type="button" class="btn revisar" id="fs-revisar">Revisar</button>
+      <button type="button" class="btn sec" id="fs-limpiar">Devolver las fichas</button>
+      <button type="button" class="btn sec" id="fs-otra">Saltar esta palabra</button>
+    </div>
+    <div class="fs-fb" id="fs-fb" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-leyenda">
+    <h2 id="t-leyenda">Qué es cada ficha</h2>
+    <div class="fichas-fila leyenda-fichas">
+      <span class="ficha raiz"><b>raíz</b><small>lo que se dice</small></span>
+      <span class="ficha est"><b>-le- / -küle-</b><small>estado</small></span>
+      <span class="ficha neg"><b>-la-</b><small>negación</small></span>
+      <span class="ficha pers p-inche"><b>-n / -ün</b><small><span class="fig" aria-hidden="true">●</span>iñche</small></span>
+      <span class="ficha pers p-eymi"><b>-ymi / -imi</b><small><span class="fig" aria-hidden="true">■</span>eymi</small></span>
+      <span class="ficha pers p-fey"><b>-y / -i</b><small><span class="fig" aria-hidden="true">▲</span>fey</small></span>
+    </div>
+    <p>Todas las palabras de esta página están en las guías 1, 2 y 4. El estado <b class="mz">-le-</b> va tras vocal y <b class="mz">-küle-</b> tras consonante; la negación <b class="mz">-la-</b> va justo antes de la persona.</p>
+  </section>
+</main>
+<script src="fichas.js"></script>
+</body>
+</html>

@@ -1,17 +1,18 @@
 /* Kimeltun mapuzugun · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-a2';
+const VERSION = 'km-2026-12-b2';
 const CACHE = 'kimeltun-' + VERSION;
 
 const BASE = [
   './', 'index.html', 'estudio.html', 'practica.html', 'iney.html',
   'guia-1.html', 'guia-2.html', 'guia-3.html', 'guia-4.html', 'clases.html', 'resultados.html',
+  'conjugar.html', 'fichas.html', 'estudio.js', 'conjugar.js', 'fichas.js',
   'estilos.css', 'marco.js', 'app.js', 'guia4.js', 'inicio.js', 'telar.js', 'config.js',
   'manifest.json',
   'fuentes/alegreya-latin-400-normal.woff2', 'fuentes/alegreya-latin-400-italic.woff2', 'fuentes/alegreya-latin-700-normal.woff2',
   'fuentes/alegreya-sans-latin-400-normal.woff2', 'fuentes/alegreya-sans-latin-700-normal.woff2', 'fuentes/alegreya-sans-latin-800-normal.woff2',
-  'datos/vocabulario.json', 'datos/verbos.json', 'datos/sufijos.json', 'datos/expresiones.json', 'datos/meta.json',
+  'datos/vocabulario.json', 'datos/verbos.json', 'datos/sufijos.json', 'datos/expresiones.json', 'datos/reglas.json', 'datos/meta.json',
   'img/kimeltun.webp', 'img/afafan.webp', 'img/feley.webp', 'img/fotx.webp',
   'img/iney/cristian-conversatorio.webp', 'img/iney/cristian-mesa.webp',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
