@@ -491,19 +491,25 @@ function initChat() {
   const hora = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
   const ESTADOS = ['kümelkalen', 'kümelkalelan', 'txemolen', 'ürkülen', 'kutxankülen', 'mañumkülen', 'txemolelan', 'ürkülelan'];
   let nombre = '', paso = 0, fallos = 0, ocupado = false;
+  /* Rayen responde según lo que dijo quien aprende: «Iñche ka…» (yo también) solo cuando está igual */
+  let estado = '', rayen = '';
+  const OTROS = ['kümelkalen', 'txemolen', 'ürkülen'];
+  const eligeRayen = e => { const o = OTROS.filter(x => x !== e); return Math.random() < 0.5 ? e : o[Math.floor(Math.random() * o.length)]; };
   const PASOS = [
     { ella: () => ['Mari mari lamgen!'], tarea: 'Responde el saludo.', sug: ['Mari mari lamgen', 'Mari mari peñi'],
       ok: t => t.includes('mari mari'),
       exp: () => '<p><b class="mz">Mari mari</b> es el saludo. <b class="mz">Mari</b> es «diez»: nos damos las dos manos.</p><p><b class="mz">Lamgen</b> se usa entre mujeres, o entre mujer y hombre. Entre hombres se dice <b class="mz">peñi</b>.</p>' },
     { ella: () => ['¿Chumleymi?'], tarea: 'Te pregunta cómo estás. Responde con una forma de estar.', sug: ['Kümelkalen', 'Ürkülen', 'Txemolen'],
       ok: t => ESTADOS.some(e => t.includes(e)),
-      exp: t => { const e = ESTADOS.find(x => t.includes(x)); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
+      exp: t => { const e = ESTADOS.find(x => t.includes(x)); estado = e; rayen = eligeRayen(e); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
     { ella: () => [], tarea: 'Ahora pregúntale de vuelta: ¿y tú?', sug: ['¿Eymi kay?', '¿Chumleymi?'],
       ok: t => /\be[yi]mi ka|chumle[yi]mi/.test(t),
       exp: () => '<p><b class="mz">¿Eymi kay?</b> = ¿y tú? <b class="mz">Kay</b> es una variación de <b class="mz">ka</b> que suele ir con eymi.</p>' },
-    { ella: () => ['Iñche ka kümelkalen.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'],
+    { ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'],
       ok: t => /pigen/.test(t),
-      antes: () => '<p><b class="mz">Iñche ka kümelkalen</b>: yo también estoy bien. <b class="mz">Ka</b> = también.</p>',
+      antes: () => rayen === estado
+        ? `<p><b class="mz">Iñche ka ${rayen}</b>: yo también. Rayen dice <b class="mz">ka</b> (también) porque está igual que tú: ${GLOSA[rayen] || ''}.</p>`
+        : `<p><b class="mz">Iñche ${rayen}</b>: ${GLOSA[rayen] || ''}. Rayen no dice <b class="mz">ka</b> (también) porque no está igual que tú: tú dijiste <b class="mz">${estado}</b>. <b class="mz">Iñche ka…</b> solo va cuando la otra persona está igual.</p>`,
       exp: t => { const m = t.match(/(?:iñche )?(\S+) pigen/); nombre = m && m[1] !== 'iñche' ? m[1][0].toUpperCase() + m[1].slice(1) : ''; return '<p><b class="mz">Pigen</b> = pi (decir) + ge (a mí) + <span class="suf p-inche">n</span> (iñche). Literalmente «me dicen».</p>'; } },
     { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Iñche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Iñche mülen ___ mew.', sug: ['Iñche mülen Santiago mew', 'Mülen ruka mew'],
       ok: t => /\bmülen\b/.test(t),
@@ -549,7 +555,7 @@ function initChat() {
     gl.innerHTML = glosar(inp.value).map(([w, d, c]) => `<span class="gl" style="--c:var(--${c})"><b>${w}</b>: ${d}</span>`).join('');
   });
   sug.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; inp.value = b.textContent; inp.focus(); inp.dispatchEvent(new Event('input')); });
-  $('#wsp-reinicia').addEventListener('click', () => { box.innerHTML = ''; paso = 0; fallos = 0; nombre = ''; expl.innerHTML = '<p>Aquí aparece la explicación de cada respuesta.</p>'; avanza(); });
+  $('#wsp-reinicia').addEventListener('click', () => { box.innerHTML = ''; paso = 0; fallos = 0; nombre = ''; estado = ''; rayen = ''; expl.innerHTML = '<p>Aquí aparece la explicación de cada respuesta.</p>'; avanza(); });
   avanza();
 }
 
