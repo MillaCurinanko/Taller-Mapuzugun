@@ -152,7 +152,7 @@
       <button type="button" data-m="kümelka|le|estoy bien|no estoy bien">kümelkalen</button>
       <button type="button" data-m="txemo|le|estoy bien de salud|no estoy bien de salud">txemolen</button>
       <button type="button" data-m="ür|küle|tengo cansancio|no tengo cansancio">ürkülen</button>
-      <button type="button" data-m="kütxan|küle|estoy con enfermedad|no estoy con enfermedad">kütxankülen</button>
+      <button type="button" data-m="kutxan|küle|estoy con enfermedad|no estoy con enfermedad">kutxankülen</button>
       <button type="button" data-m="mañum|küle|estoy con gratitud (agradezco)|">mañumkülen</button>
     </div>
     <label style="font-family:var(--sans);font-weight:700"><input type="checkbox" id="estado-neg"> Negar con -la</label>
@@ -172,7 +172,7 @@
     <tr><td class="mz">kümelkalen</td><td>estoy bien</td><td>kümelkalelan</td></tr>
     <tr><td class="mz">txemolen</td><td>estoy bien de salud</td><td>txemolelan</td></tr>
     <tr><td class="mz">ürkülen</td><td>tengo cansancio</td><td>ürkülelan</td></tr>
-    <tr><td class="mz">kütxankülen</td><td>estoy con enfermedad</td><td>kütxankülelan</td></tr>
+    <tr><td class="mz">kutxankülen</td><td>estoy con enfermedad</td><td>kutxankülelan</td></tr>
     <tr><td class="mz">mañumkülen</td><td>estoy con gratitud</td><td>—</td></tr>
   </table></div>
 </section>
@@ -248,7 +248,7 @@
     <tr><th>Parte</th><th>Mapuzugun</th><th>Español</th></tr>
     <tr><td>1. Chalin</td><td class="mz">Mari mari kom pu che.</td><td>Hola a todas las personas.</td></tr>
     <tr><td>2. Nombre</td><td class="mz">Iñche ______ pigen.</td><td>Me llamo ______.</td></tr>
-    <tr><td>3. Edad</td><td class="mz">Iñche ______ txipantü nien.</td><td>Tengo ______ años.</td></tr>
+    <tr><td>3. Edad</td><td class="mz">Iñche ______ txipantu nien.</td><td>Tengo ______ años.</td></tr>
     <tr><td>4. Tuwün</td><td class="mz">Tañi tuwün ______ mapu/waria mew.</td><td>Vengo de ______.</td></tr>
     <tr><td>5. Küpan</td><td class="mz">Tañi küpan ______.</td><td>Mi linaje es ______.</td></tr>
     <tr><td>6. Mülen</td><td class="mz">Fachantü mülen ______ mew.</td><td>Hoy vivo en ______.</td></tr>
@@ -256,6 +256,7 @@
     <tr><td>8. Cierre</td><td class="mz">Fey mütem. Mañum.</td><td>Eso no más. Gracias.</td></tr>
   </table></div>
   <p class="nota"><b>Rakin, para decir tu edad:</b> 1 kiñe, 2 epu, 3 küla, 4 meli, 5 kechu, 6 kayu, 7 reqle, 8 pura, 9 aylla, 10 mari. Las decenas se forman multiplicando: 20 epu mari, 30 küla mari. Luego se suma la unidad: 37 küla mari reqle. 100 es pataka.</p>
+  <p class="nota"><b>Ojo:</b> <span class="mz">txipantu</span> es «año, ciclo»; <span class="mz">txipantü</span>, con ü, es «salida del sol».</p>
 </section>
 
 <div class="faja solo-web" aria-hidden="true"></div>
@@ -302,11 +303,11 @@
   <div class="ej">
     <h3>1. Une cada pregunta con su respuesta</h3>
     <ol type="a">
-      <li><span class="mz">¿Iney pigeymi?</span> <select data-r="2"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chumleymi?</span> <select data-r="4"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chew tuwimi?</span> <select data-r="5"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chew müleymi?</span> <select data-r="1"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
-      <li><span class="mz">¿Chumten txipantü nieymi?</span> <select data-r="3"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantü nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Iney pigeymi?</span> <select data-r="2"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumleymi?</span> <select data-r="4"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew tuwimi?</span> <select data-r="5"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew müleymi?</span> <select data-r="1"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumten txipantu nieymi?</span> <select data-r="3"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
     </ol>
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
   </div>
@@ -341,11 +342,11 @@
     <ul class="lista-check solo-web" id="check-pres">
       <li data-k="mari mari">1. Chalin</li>
       <li data-k="pigen">2. Nombre (pigen)</li>
-      <li data-k="txipantü nien">3. Edad (txipantü nien)</li>
+      <li data-k="txipantu nien">3. Edad (txipantu nien)</li>
       <li data-k="tuwün">4. Tuwün</li>
       <li data-k="küpan">5. Küpan</li>
       <li data-k="mülen">6. Mülen</li>
-      <li data-k="kümelkalen|txemolen|ürkülen|mañumkülen|kütxankülen">7. Estado</li>
+      <li data-k="kümelkalen|txemolen|ürkülen|mañumkülen|kutxankülen">7. Estado</li>
       <li data-k="mañum|fey mütem">8. Cierre</li>
     </ul>
   </div>

@@ -34,7 +34,7 @@ function conj(v, { p, n = 0, modo = 'ind', neg = false, fut = false, fu = false 
   if (fu) { st += 'fu'; cons = false; }
   if (fut) { st += st.endsWith('a') ? 'ya' : 'a'; cons = false; }
   let f = FIN.ind[cons ? 'c' : 'v'][n][p];
-  if (f === 'iñ' && st.endsWith('a')) f = 'yiñ';   // zugulayiñ, amuayiñ
+  /* 1ª plural -iñ: tras a, e, o, u no se toca (regla validada por hablantes): zugulaiñ, amuaiñ */
   return st + f;
 }
 /* Versión con colores: raíz + sufijos + persona */
@@ -75,7 +75,7 @@ const BANCO_G4 = {
   presentarse: [
     { id: 'pr01', n: 'b', t: '«¿Iney pigeymi?»', s: 'Te preguntan tu nombre. ¿Qué respondes?', o: ['Ana pigen', 'Ana pigeymi', 'Ana pigey'], p: 'Hablas de ti: busca la terminación de iñche ●.', e: 'Pige-n: -n es iñche ●. Pigen = me dicen, me llamo.' },
     { id: 'pr02', n: 'b', t: 'Quieres saber el nombre de tu lamgen.', s: '¿Cómo le preguntas?', o: ['¿Iney pigeymi?', '¿Iney pigey?', '¿Iney pigen?'], p: 'Le hablas directo a ella: eymi ■.', e: 'Pige-ymi: -ymi es eymi ■, la persona a quien le hablas.' },
-    { id: 'pr03', n: 'b', t: '«¿Chumten txipantü nieymi?»', s: 'Tienes 25 años.', o: ['Epu mari kechu txipantü nien', 'Kechu mari epu txipantü nien', 'Epu mari kechu txipantü nieymi'], p: 'Primero las decenas: epu mari = 20. Y hablas de ti ●.', e: 'Epu mari (2 × 10) + kechu (5) = 25. Nie-n: tengo.' },
+    { id: 'pr03', n: 'b', t: '«¿Chumten txipantu nieymi?»', s: 'Tienes 25 años.', o: ['Epu mari kechu txipantu nien', 'Kechu mari epu txipantu nien', 'Epu mari kechu txipantu nieymi'], p: 'Primero las decenas: epu mari = 20. Y hablas de ti ●.', e: 'Epu mari (2 × 10) + kechu (5) = 25. Nie-n: tengo.' },
     { id: 'pr04', n: 'b', t: 'Llegas a una reunión con mucha gente.', s: '¿Cómo saludas a todos?', o: ['Mari mari kom pu che', 'Mari mari peñi', 'Pewkayal kom pu che'], p: 'Kom = todos; pu che = las personas.', e: 'Mari mari kom pu che: hola a todas las personas. Pewkayal es para despedirse.' },
     { id: 'pr05', n: 'b', t: '«Mülen Santiago mew»', s: '¿Qué significa?', o: ['Estoy en Santiago', 'Estás en Santiago', 'Está en Santiago'], p: 'Müle-n: ¿qué persona termina en -n?', e: '-n es iñche ●: estoy. Mew marca el lugar y va al final.' },
     { id: 'pr06', n: 'b', t: 'Estoy en Ñuñoa.', s: '¿Cuál es el orden más usado?', o: ['Mülen Ñuñoa mew', 'Ñuñoa mew mülen', 'Mew Ñuñoa mülen'], p: 'El verbo va antes y mew queda al final.', e: 'Se suele decir primero el verbo y dejar al final el lugar con mew: mülen Ñuñoa mew.' },
@@ -104,7 +104,7 @@ const BANCO_G4 = {
     { id: 'pq04', n: 'b', t: '«¿Chumley tami lamgen?»', s: 'Tu hermana está con cansancio.', o: ['Ürküley', 'Ürkülen', 'Ürküleymi'], p: 'Hablas de ella: ▲.', e: 'Ür-küle-y: está con cansancio. Ür termina en consonante, por eso lleva -küle-.' },
     { id: 'pq05', n: 'b', t: 'Estoy trabajando.', s: 'küzaw- (trabajar) + estado', o: ['Küzawkülen', 'Küzawlen', 'Küzawkülan'], p: 'Raíz en vocal → -le-; raíz en consonante → -küle-.', e: 'Küzaw termina en consonante: küzaw-küle-n. Con raíz en vocal sería zugu-le-n.' },
     { id: 'pq06', n: 'b', t: '«¿Chew müley tami ruka?»', s: '¿Qué preguntan?', o: ['¿Dónde está tu casa?', '¿Cómo está tu casa?', '¿Quién está en tu casa?'], p: 'Chew = dónde.', e: 'Chew = dónde. Müle-y: está (fey). Tami ruka: tu casa.' },
-    { id: 'pq07', n: 'b', t: '«¿Chumten txipantü niey tami ñuke?»', s: '¿Qué preguntan?', o: ['¿Cuántos años tiene tu madre?', '¿Cuántos años tienes?', '¿Cómo se llama tu madre?'], p: 'Chumten = cuánto. Nie-y: tiene (fey).', e: 'Chumten txipantü = cuántos años. Nie-y: tiene ella.' },
+    { id: 'pq07', n: 'b', t: '«¿Chumten txipantu niey tami ñuke?»', s: '¿Qué preguntan?', o: ['¿Cuántos años tiene tu madre?', '¿Cuántos años tienes?', '¿Cómo se llama tu madre?'], p: 'Chumten = cuánto. Nie-y: tiene (fey).', e: 'Chumten txipantu = cuántos años. Nie-y: tiene ella.' },
     { id: 'pq08', n: 'b', t: '«Kümelkalelay tañi ñarki»', s: '¿Qué significa?', o: ['Mi gato no está bien', 'Mi gato está bien', 'Tu gato no está bien'], p: '-la- = no. Tañi = mi.', e: 'Kümelka-le-la-y: no está bien (fey). Tañi ñarki: mi gato.' },
     { id: 'pq09', n: 'b', t: '¿Qué palabra pregunta «dónde»?', s: '', o: ['chew', 'chum', 'iney'], p: 'Chew müleymi = ¿dónde estás?', e: 'Chew = dónde; chum = cómo; iney = quién; chem = qué; chumten = cuánto.' },
     { id: 'pq10', n: 'b', t: '¿Qué palabra pregunta «quién»?', s: '', o: ['iney', 'chem', 'chew'], p: '¿Iney pigeymi? = ¿quién te dicen? (¿cómo te llamas?)', e: 'Iney = quién. Chem = qué. Chew = dónde.' },
@@ -127,7 +127,7 @@ const BANCO_G4 = {
     { id: 'gb03', n: 'b', t: 'Rayen: «Iñche ka kümelkalen. ¿Iney pigeymi?»', s: '¿Qué responde Antü?', o: ['Iñche Antü pigen', 'Iñche Antü pigey', 'Eymi Antü pigeymi'], p: 'Antü dice su nombre ●.', e: 'Iñche ___ pige-n: me llamo ___.' },
     { id: 'gb12', n: 'b', t: 'Rayen: «¿Chew tuwimi?»', s: 'Antü es de Temuko.', o: ['Tañi tuwün Temuko mew', 'Tami tuwün Temuko mew', 'Temuko mew tuwimi'], p: 'Tuwün = origen. Es el origen de Antü: tañi.', e: 'Tañi tuwün Temuko mew: mi origen es Temuko.' },
     { id: 'gb04', n: 'b', t: 'Rayen: «¿Chew müleymi fachantü?»', s: 'Antü vive en Santiago.', o: ['Mülen Santiago mew', 'Müley Santiago mew', 'Müleymi Santiago mew'], p: 'Antü habla de sí ●.', e: 'Müle-n Santiago mew: estoy (vivo) en Santiago.' },
-    { id: 'gb05', n: 'b', t: 'Rayen: «¿Chumten txipantü nieymi?»', s: 'Antü tiene 30 años.', o: ['Küla mari txipantü nien', 'Küla mari txipantü nieymi', 'Mari küla txipantü nien'], p: '30 = 3 × 10.', e: 'Küla mari = 30 (mari küla sería 13). Nie-n: tengo.' },
+    { id: 'gb05', n: 'b', t: 'Rayen: «¿Chumten txipantu nieymi?»', s: 'Antü tiene 30 años.', o: ['Küla mari txipantu nien', 'Küla mari txipantu nieymi', 'Mari küla txipantu nien'], p: '30 = 3 × 10.', e: 'Küla mari = 30 (mari küla sería 13). Nie-n: tengo.' },
     { id: 'gb06', n: 'b', t: 'Rayen: «¿Iney pigey tami ñuke?»', s: 'La madre de Antü se llama Rosa.', o: ['Tañi ñuke Rosa pigey', 'Tami ñuke Rosa pigey', 'Tañi ñuke Rosa pigen'], p: 'Es su madre (tañi) y no está ahí (▲).', e: 'Tañi ñuke: mi madre. Pige-y: se llama (fey).' },
     { id: 'gb07', n: 'b', t: 'Rayen: «¿Chumley tami ñuke?»', s: 'La madre de Antü está bien.', o: ['Kümelkaley', 'Kümelkalen', 'Kümelkaleymi'], p: 'Hablan de la madre: fey ▲.', e: 'Kümelka-le-y: está bien (ella).' },
     { id: 'gb08', n: 'b', t: 'Rayen: «¿Nieymi txewa?»', s: 'Antü tiene un perro.', o: ['May, kiñe txewa nien', 'May, kiñe txewa nieymi', 'May, kiñe txewa niey'], p: 'May = sí. Antü habla de sí ●.', e: 'Nie-n: tengo. May = sí.' },
@@ -357,7 +357,7 @@ const CLAVE_ES = [
 const FUT_RAIZ = { venir: 'vendr', tener: 'tendr', salir: 'saldr', poner: 'pondr', hacer: 'har', decir: 'dir', saber: 'sabr', poder: 'podr', querer: 'querr', caber: 'cabr', valer: 'valdr' };
 const FUT_FIJO = {
   kümentun: ['me gustará', 'te gustará', 'le gustará'], weñagkün: ['estaré triste', 'estarás triste', 'estará triste'],
-  kimuwün: ['me conoceré con alguien', 'te conocerás con alguien', 'se conocerá con alguien'], kütxantun: ['me enfermaré', 'te enfermarás', 'se enfermará']
+  kimuwün: ['me conoceré con alguien', 'te conocerás con alguien', 'se conocerá con alguien'], kutxantun: ['me enfermaré', 'te enfermarás', 'se enfermará']
 };
 function futuroEs(mz, gl) {
   if (FUT_FIJO[mz]) return FUT_FIJO[mz];
@@ -431,7 +431,7 @@ function initTablaConj() {
 /* ---------- Formas de estar ---------- */
 /* [raíz, -le / -küle, complemento en español, nota] */
 const ESTADOS4 = [
-  ['kümelka', 'le', 'bien'], ['txemo', 'le', 'bien de salud'], ['ür', 'küle', 'con cansancio'], ['kütxan', 'küle', 'con enfermedad'],
+  ['kümelka', 'le', 'bien'], ['txemo', 'le', 'bien de salud'], ['ür', 'küle', 'con cansancio'], ['kutxan', 'küle', 'con enfermedad'],
   ['mañum', 'küle', 'con gratitud'], ['newen', 'küle', 'con energía (newen)'], ['kümezuam', 'küle', 'de buen ánimo'],
   ['tun', 'küle', 'tranquila/o, en paz'], ['küzaw', 'küle', 'trabajando'], ['zugu', 'le', 'hablando']
 ];
@@ -460,9 +460,9 @@ function initEstados4() {
 const MEM = [
   ['¿Chumleymi?', '¿Cómo estás?'], ['¿Eymi kay?', '¿Y tú?'], ['Iñche ka kümelkalen', 'Yo también estoy bien'],
   ['¿Chumley tami ñuke?', '¿Cómo está tu madre?'], ['¿Kümelkaleymi?', '¿Estás bien?'], ['¿Iney pigeymi?', '¿Cómo te llamas?'],
-  ['¿Chew müleymi?', '¿Dónde estás (vives)?'], ['¿Chew tuwimi?', '¿De dónde eres?'], ['¿Chumten txipantü nieymi?', '¿Cuántos años tienes?'],
+  ['¿Chew müleymi?', '¿Dónde estás (vives)?'], ['¿Chew tuwimi?', '¿De dónde eres?'], ['¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
   ['kümelkalen', 'estoy bien'], ['kümelkalelan', 'no estoy bien'], ['txemolen', 'estoy bien de salud'], ['ürkülen', 'estoy con cansancio'],
-  ['kütxankülen', 'estoy con enfermedad'], ['mañumkülen', 'estoy con gratitud'], ['newenkülen', 'estoy con energía'],
+  ['kutxankülen', 'estoy con enfermedad'], ['mañumkülen', 'estoy con gratitud'], ['newenkülen', 'estoy con energía'],
   ['kümezuamkülen', 'estoy de buen ánimo'], ['tunkülen', 'estoy tranquila/o'], ['küzawkülen', 'estoy trabajando'],
   ['Mañum', 'Gracias'], ['Feley', 'De acuerdo, así es'], ['Pewkayal', 'Hasta luego']
 ];
@@ -547,7 +547,7 @@ function initTarjeta() {
     const edad = val('edad'), r = rakin(edad);
     const l = [['Mari mari kom pu che.', 'Hola a todas las personas.']];
     l.push([`Iñche ${val('nombre') || '______'} pigen.`, `Me llamo ${val('nombre') || '______'}.`]);
-    if (r) l.push([`${r[0].toUpperCase() + r.slice(1)} txipantü nien.`, `Tengo ${edad} años.`]);
+    if (r) l.push([`${r[0].toUpperCase() + r.slice(1)} txipantu nien.`, `Tengo ${edad} años.`]);
     if (val('tuwun')) l.push([`Tañi tuwün ${val('tuwun')} mew.`, `Soy de ${val('tuwun')}.`]);
     if (val('mulen')) l.push([`Fachantü mülen ${val('mulen')} mew.`, `Hoy vivo en ${val('mulen')}.`]);
     const est = f.elements.estado; l.push([`Fachantü ${est.value}.`, `Hoy ${est.selectedOptions[0].dataset.es}.`]);
