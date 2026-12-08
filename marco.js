@@ -12,7 +12,7 @@
     ['index.html', 'Inicio', 'waglen', '0 0 549 554'],
     ['estudio.html', 'Estudio', 'cruz', '0 0 235 244'],
     ['practica.html', 'Práctica', 'rombo', '0 0 311 336'],
-    ['iney.html', 'Iney ta iñche', 'luku1', '0 0 225 360']
+    ['iney.html', 'Iney ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
   ];
   const aqui = location.pathname.split('/').pop() || 'index.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
@@ -32,8 +32,8 @@
         '<svg viewBox="0 0 549 554" aria-hidden="true"><use href="#waglen"/></svg>' +
         '<span><b>Kimeltun mapuzugun</b><small>Iney am ta iñche mapuzugun mew</small></span></a>' +
       '<nav class="pestanas" aria-label="Secciones del sitio">' +
-        PESTANAS.map(([h, t, s, vb]) =>
-          `<a href="${h}"${h === activa ? ' aria-current="page"' : ''}><svg viewBox="${vb}" aria-hidden="true"><use href="#${s}"/></svg><span>${t}</span></a>`).join('') +
+        PESTANAS.map(([h, t, s, vb, es]) =>
+          `<a href="${h}"${h === activa ? ' aria-current="page"' : ''}><svg viewBox="${vb}" aria-hidden="true"><use href="#${s}"/></svg><span>${t}${es ? `<small>${es}</small>` : ''}</span></a>`).join('') +
       '</nav>' +
     '</div></header>' +
     '<div class="nimin" aria-hidden="true"></div>';
