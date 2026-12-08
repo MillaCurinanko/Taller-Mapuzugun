@@ -12,7 +12,7 @@ const BASE = [
   'manifest.json',
   'fuentes/alegreya-latin-400-normal.woff2', 'fuentes/alegreya-latin-400-italic.woff2', 'fuentes/alegreya-latin-700-normal.woff2',
   'fuentes/alegreya-sans-latin-400-normal.woff2', 'fuentes/alegreya-sans-latin-700-normal.woff2', 'fuentes/alegreya-sans-latin-800-normal.woff2',
-  'datos/vocabulario.json', 'datos/verbos.json', 'datos/sufijos.json', 'datos/expresiones.json', 'datos/meta.json',
+  'datos/vocabulario.json', 'datos/verbos.json', 'datos/sufijos.json', 'datos/expresiones.json', 'datos/reglas.json', 'datos/meta.json',
   'img/kimeltun.webp', 'img/afafan.webp', 'img/feley.webp', 'img/fotx.webp',
   'img/iney/cristian-conversatorio.webp', 'img/iney/cristian-mesa.webp',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',

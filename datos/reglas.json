@@ -1,0 +1,191 @@
+[
+ {
+  "id": "R01",
+  "ambito": "Sintaxis",
+  "regla": "Orden de tiempo y lugar",
+  "contenido": "Las expresiones de tiempo van al principio; los lugares con mew, al final: Liwen mew gillatukey che; Iñche mülen waria mew",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R02",
+  "ambito": "Grafía",
+  "regla": "Semivocales",
+  "contenido": "y / w cierran sílaba: eymi, iney, mew, kuyfi, feypifin",
+  "fuente": "CONADI p.120-121; Cristian"
+ },
+ {
+  "id": "R03",
+  "ambito": "Grafía",
+  "regla": "1ª plural -iñ",
+  "contenido": "Tras i se agrega y: piyiñ, kimfiyiñ, zugufiyiñ. Tras a, e, o, u no se toca: kümelkaleafuiñ, niefuiñ, taiñ",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R04",
+  "ambito": "Grafía",
+  "regla": "1ª singular con -fi-",
+  "contenido": "Se escribe -fin (zugufin, kimfin, ayüfin). Los libros (Unificado, K) escriben -fiñ: queda como otra grafía",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R05",
+  "ambito": "Grafía",
+  "regla": "Interdentales",
+  "contenido": "lh/nh solo si CONADI, Kuyfike o hablantes lo confirman: lhafkenh, lhaku, kelhü, punh, konha, nhome, wenhüy, münha, alhün, lhüfün, nhon, lhan, lhagümün, küyenh, lawenh",
+  "fuente": "CONADI p.113-118, 131; Cristian"
+ },
+ {
+  "id": "R06",
+  "ambito": "Grafía",
+  "regla": "Suavización afectiva ch ~ t ~ sh",
+  "contenido": "chaw / taw (papito); ñarki / ñashki; kuze / kuche / kute; müchay / mutay; füchkü / füshkü; zügüll / shügüll; pezkiñ / peshkiñ",
+  "fuente": "Hablantes (Cristian); CONADI p.121"
+ },
+ {
+  "id": "R07",
+  "ambito": "Grafía",
+  "regla": "kutxan",
+  "contenido": "Con u y con n (enfermedad, dolor). La forma «kvxag» de la Hoja 1 queda corregida",
+  "fuente": "CONADI p.128; Cristian"
+ },
+ {
+  "id": "R08",
+  "ambito": "Léxico",
+  "regla": "zugü / zugun",
+  "contenido": "zugü = asunto, cosa, tema (con sexta vocal); zugun = hablar. En los libros aparece zugu",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R09",
+  "ambito": "Léxico",
+  "regla": "txipantu / txipantü",
+  "contenido": "txipantu = año, ciclo («volvió a salir»); txipantü = salida del sol",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R10",
+  "ambito": "Léxico",
+  "regla": "Préstamos",
+  "contenido": "Se usan con acento mapuche: centavo, manchana, üfiza, kawellu",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R11",
+  "ambito": "Léxico",
+  "regla": "Comer",
+  "contenido": "Casi no se dice in, itun ni ilon. Se dice yafutun (reponerse) o mogetun (revivir). ilotun = carnear, también matar; pocas veces «comer carne»",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R12",
+  "ambito": "Verbo",
+  "regla": "Final de raíz",
+  "contenido": "Raíz en vocal: -n, 3ª -y, estado -le- (amun, amuy, amuley). Raíz en consonante: -ün, 3ª -i, estado -küle- (konün, koni, konkülen; puwün, puwi, puwimi; mañumkülen)",
+  "fuente": "Gramática §5.2; Cristian"
+ },
+ {
+  "id": "R13",
+  "ambito": "Verbo",
+  "regla": "Raíz en ü",
+  "contenido": "El lema en -ün engaña: anün (anüymi, anüley), ayün (ayüfin), nün (nüfimün), llazkün (llazküley)",
+  "fuente": "Textos; Cristian (anüymi)"
+ },
+ {
+  "id": "R14",
+  "ambito": "Verbo",
+  "regla": "-le- / -küle- frente a -meke-",
+  "contenido": "-le-/-küle-: la persona quedó en un estado (küzawkülen «quedé trabajando», weñagkülen). -meke-: está haciendo (küzawmekey «está trabajando»)",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R15",
+  "ambito": "Verbo",
+  "regla": "-fi- e inversos",
+  "contenido": "zugun «hablé»; zugufin «le hablé»; zugugen «me hablaron»; zuguenew «me habló (alguien)»; zuguen «háblame»",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R16",
+  "ambito": "Verbo",
+  "regla": "-ñma-",
+  "contenido": "Cuando la acción toca algo que es de otro o va hacia otro: allküñmafin ñi zugun «le escuché sus palabras»; ayüñmafin «me gusta algo suyo»; wülñmafin «se lo entregué»",
+  "fuente": "Hablantes (Cristian); gramática §8.3"
+ },
+ {
+  "id": "R17",
+  "ambito": "Verbo",
+  "regla": "-tu-",
+  "contenido": "La acción se vuelve a hacer o se vuelve a un estado: yamnagtuy «se entristeció (de nuevo)»; con allkü- forma el verbo de uso (allkütun, allkütufin)",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R18",
+  "ambito": "Verbo",
+  "regla": "-we- + -tu-",
+  "contenido": "«Se volvió / ya»: küzawetuy «se puso trabajoso»; felewetuy; kimwetulay «no lo reconocí»",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R19",
+  "ambito": "Verbo",
+  "regla": "-pe-",
+  "contenido": "Lo recién hecho: tukupen «acabo de sembrar»",
+  "fuente": "Hablantes (Cristian); KT 3"
+ },
+ {
+  "id": "R20",
+  "ambito": "Verbo",
+  "regla": "-wiye-",
+  "contenido": "«Hace un rato»: akuwiyen. Zúñiga lo escribe -uye (perfecto)",
+  "fuente": "Hablantes (Cristian); KT; Zúñiga p.163"
+ },
+ {
+  "id": "R21",
+  "ambito": "Verbo",
+  "regla": "-lu",
+  "contenido": "Con pronombre: zugulu iñche «yo hablé / cuando yo hablé / como yo hablé / quien habló fui yo». Sin pronombre: zugulu «quien habló, cuando habló, como habló»",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R22",
+  "ambito": "Verbo",
+  "regla": "Verbos que no van solos",
+  "contenido": "pepi siempre con la acción (iñche pepi zugun). anün casi siempre con dirección: anüpage, anüpaymi, anüntukupaymi",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R23",
+  "ambito": "Verbo",
+  "regla": "matukelge / matukelege",
+  "contenido": "«Apúrate»: matu (rápido) + -kel-, que se usa para mandar; función exacta de -kel- sin aclarar",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R24",
+  "ambito": "Verbo",
+  "regla": "-ñmu-",
+  "contenido": "Se deja como aparece en los textos (kuñiwtuñmuaymi). Zúñiga (p.177): conveniencia o interés propio (küzawüñmun «trabajé para mí mismo»). No reconocido por los hablantes consultados",
+  "fuente": "KT; Zúñiga p.177"
+ },
+ {
+  "id": "R25",
+  "ambito": "Protocolo",
+  "regla": "wülülzugun / welulzugun",
+  "contenido": "Entregar la palabra a alguien con respeto / devolver la palabra, responder sosteniendo la idea del otro",
+  "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R26",
+  "ambito": "Verbo",
+  "regla": "-fi- con algo específico",
+  "contenido": "Sin -fi- se habla de la acción en general; cuando se agrega algo específico o focal aparece -fi-: ayüken «me suele gustar»; ayükefin ñi (o tañi) welhelün «me suele gustar nadar». El ta del posesivo es optativo",
+  "fuente": "Hablantes (Cristian); Zúñiga p.115"
+ },
+ {
+  "id": "R27",
+  "ambito": "Verbo",
+  "regla": "-mu- (ustedes a mí / a nosotros)",
+  "contenido": "lelimun «ustedes me miraron», lelimuyu, lelimuiñ; explica fentekünumuchi «déjenme hasta aquí»",
+  "fuente": "Zúñiga p.120; PN"
+ }
+]

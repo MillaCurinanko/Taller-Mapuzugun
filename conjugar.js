@@ -1,7 +1,8 @@
 /* Kimeltun mapuzugun · Tabla de conjugación viva
    Eliges un verbo y una persona, y la forma se arma con fichas de color: raíz + sufijos.
-   Las terminaciones vienen de la pestaña Sufijos del banco de datos (S001 a S009, S028, S031)
-   y de las reglas validadas por hablantes (gramática, sección 19). Toda forma que no esté
+   Las terminaciones vienen de la pestaña Sufijos del Diccionario maestro (indicativo, negación -la-
+   y futuro -a-) y de las reglas validadas por hablantes (pestaña «Reglas validadas» y gramática,
+   sección 19): la 1ª plural -iñ no cambia tras a, e, o, u; la raíz en ü se conjuga como vocal. Toda forma que no esté
    escrita en una guía lleva el aviso «verificar con hablante». */
 (function () {
   'use strict';
@@ -59,6 +60,7 @@
     const r = [];
     if (!neg && !fut) {
       if (v.final === 'consonante') r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en consonante: las terminaciones son -ün, -imi, -i.`);
+      else if (v.final === 'ü') r.push(`El lema en -ün engaña: la raíz es <b class="mz">${v.raiz}-</b>, termina en ü y lleva las terminaciones de vocal: -n, -ymi, -y.`);
       else if (v.final === 'i') r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en i: eymi lleva -mi y fey queda sin terminación (Ø).`);
       else r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en vocal: las terminaciones son -n, -ymi, -y.`);
     }
@@ -89,6 +91,7 @@
         `<p class="cj-es"><span class="chip p-${PID[p]}"><span class="fig">${FIG[p].repeat(n + 1)}</span> ${PRON[n][p]}</span> ${PRON_ES[n][p]} · «${v.es}»${marcas ? ' · ' + marcas : ''}</p>` +
         (enGuia ? '<p class="sello-linea"><span class="sello val">Forma de las guías</span></p>'
           : '<p class="aviso-resp"><b>Verificar con hablante.</b> Esta forma se armó por regla (raíz + sufijos); no está escrita en las guías.</p>') +
+        (v.ver ? `<p class="aviso-resp"><b>Raíz por verificar:</b> ${v.ver}</p>` : '') +
         (v.val === 'Respaldada' ? '<p class="aviso-resp"><b>Verbo respaldado:</b> aparece en dos fuentes escritas y falta confirmarlo con hablantes.</p>' : '') +
         `<div class="cj-regla">${regla(v)}</div>`;
     }
@@ -126,9 +129,9 @@
   fetch('datos/verbos.json').then(r => r.json()).then(datos => {
     const vistos = new Set(GUIAS.map(v => v.mz));
     /* Solo verbos de un lema, con raíz registrada y coherente con el lema */
-    const extra = datos.filter(v => /^[a-zñü]+$/.test(v.mz) && v.raiz && !vistos.has(v.mz) &&
+    const extra = datos.filter(v => /^[a-zñü]+$/.test(v.mz) && v.raiz && !vistos.has(v.mz) && ['vocal', 'consonante', 'i', 'ü'].includes(v.final) &&
       (v.final === 'consonante' ? v.mz === v.raiz + 'ün' : v.mz === v.raiz + 'n'))
-      .map(v => ({ mz: v.mz, raiz: v.raiz, final: v.final, es: v.es, val: v.validacion }));
+      .map(v => ({ mz: v.mz, raiz: v.raiz, final: v.final, es: v.es, val: v.validacion, ver: v.verificar }));
     /* pigen y nien también están en el banco: se respeta su validación */
     GUIAS.forEach(g => { const d = datos.find(v => v.mz === g.mz); if (d) g.val = d.validacion; });
     VERBOS = [...GUIAS, ...extra];
