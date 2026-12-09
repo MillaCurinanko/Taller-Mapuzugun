@@ -1,7 +1,7 @@
 /* Kimeltun mapuzugun · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-c4';
+const VERSION = 'km-2026-12-c5';
 const CACHE = 'kimeltun-' + VERSION;
 
 const BASE = [
@@ -14,6 +14,7 @@ const BASE = [
   'fuentes/alegreya-sans-latin-400-normal.woff2', 'fuentes/alegreya-sans-latin-700-normal.woff2', 'fuentes/alegreya-sans-latin-800-normal.woff2',
   'datos/vocabulario.json', 'datos/verbos.json', 'datos/sufijos.json', 'datos/expresiones.json', 'datos/reglas.json', 'datos/practica.json', 'datos/meta.json',
   'img/kimeltun.webp', 'img/afafan.webp', 'img/feley.webp', 'img/fotx.webp',
+  'img/fondos/lino.webp', 'img/fondos/franja.webp', 'img/fondos/araucarias.webp', 'img/fondos/estrella.webp', 'img/fondos/portada.webp',
   'img/iney/cristian-conversatorio.webp', 'img/iney/cristian-mesa.webp',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
   'audios/lista.json'
