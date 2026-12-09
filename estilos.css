@@ -1007,6 +1007,35 @@ main>section>h2::after,.hub>section>h2::after,.bloque>h2:first-child::after{cont
 /* Pie */
 .pie{background:var(--kallfu) url("img/fondos/estrella.webp") right -30px center/190px no-repeat;background-blend-mode:soft-light}
 
+/* ---------- Criterio didáctico: el color significa algo ----------
+   Rojo ●, azul ■ y verde ▲ quedan reservados para iñche, eymi y fey dentro del
+   contenido. Lo decorativo usa ocre; la acción principal, un solo botón por pantalla. */
+:root{--ocre:#B8862B}
+main>section>h2::after,.hub>section>h2::after,.bloque>h2:first-child::after,.intro-pag h1::after{background:var(--ocre)}
+.guia-fila{--c:var(--kallfu)!important}
+.herramienta{--c:var(--ocre)!important}
+.pasos-practica li{--c:var(--kallfu)!important}
+.tarjeta-inicio{border-top-color:var(--ocre)}
+.tarjeta-inicio .etq{color:var(--tinta)}
+.tarjeta-inicio .sigue-barra i{background:var(--ocre)}
+.indice-barra i{background:var(--ocre)}
+.indice-pct,.guia-fila .avance{color:var(--kallfu)}
+/* Las guías como camino: una línea une los rombos en orden */
+@media (max-width:759px){
+  .lista-guias li{position:relative}
+  .lista-guias li+li::before{content:"";position:absolute;left:calc(1.1rem + 1.3rem - 2px);top:-.6rem;height:.6rem;border-left:4px dotted var(--ocre)}
+}
+/* Lectura: líneas cortas y mapuzugun siempre distinguible del español */
+.bloque p,.bloque li{max-width:62ch}
+.es{color:#4A4636}
+/* Lectura (crema) distinta de actividad (lino con borde azul y rótulo) */
+.ej,.traductor{background:var(--papel);border:0;border-left:6px solid var(--kallfu);box-shadow:none;border-radius:0 var(--r) var(--r) 0}
+.ej::before{top:0;left:0;border-radius:0 0 var(--r) 0}
+.nota{background:#EEF1FA}
+/* El telar vacío no compite con «Sigue donde quedaste» */
+.tarjeta-inicio.telar .telar-mini{max-height:90px}
+@media (min-width:700px){.inicio-dos{grid-template-columns:1.4fr 1fr}}
+
 @media print{
   .pestanas,.indice,.saltar,.nimin.abajo{display:none!important}
   body{padding:0;background:#fff}
