@@ -216,10 +216,10 @@
   <h2>VI. Presentación personal<small>Ocho partes</small></h2>
   <div class="grid">
     <p><b class="mz">Tuwün</b>: lugar de procedencia territorial, de dónde viene mi gente. <span class="mz">¿Chew tuwimi?</span> Ojo: tuwün también es el verbo «sujetar».</p>
-    <p><b class="mz">Küpan</b>: linaje, las familias de las que vengo (por ejemplo, los apellidos de mi madre y de mi padre). Ojo: küpan también es el verbo «venir».</p>
+    <p><b class="mz">Küpan</b>: linaje, las familias y las personas mayores de las que vengo. Por eso en la presentación se nombra a quienes nos anteceden. Ojo: küpan también es el verbo «venir».</p>
     <p><b class="mz">Mülen</b>: estar, vivir. Dónde estoy o vivo hoy. <span class="mz">¿Chew müleymi?</span></p>
   </div>
-  <p class="nota aviso">La forma de nombrar el küpan varía entre hablantes: pregunta en tu familia o comunidad cómo se dice. En algunos lugares se menciona directamente a las personas mayores de la familia.</p>
+  <p class="nota aviso">El küpan no se dice con una frase corta: no se usa «tañi küpan» más un apellido. Se presenta a las personas mayores de la familia: cómo se llaman, sus apellidos y de dónde vienen. Por ejemplo: <span class="mz">Tañi ñuke ___ pigey, fey tuwi ___ mapu mew, fey mülerkey tañi küpan</span> (Mi madre se llama ___, ella viene de ___, ahí está mi linaje). Esta parte pide más preparación: pregunta en tu familia por los nombres y los lugares de tus mayores.</p>
 
   <h3>Arma tu presentación</h3>
   <div class="present solo-web">
@@ -229,7 +229,12 @@
       <label for="p3">Tuwün (lugar de origen)</label><input id="p3" name="tuwun" value="Lumako">
       <label for="p4">¿Es campo o ciudad?</label>
       <select id="p4" name="tipo"><option value="mapu">mapu (tierra, territorio)</option><option value="waria">waria (ciudad)</option></select>
-      <label for="p5">Küpan (linaje)</label><input id="p5" name="kupan" value="Painemal ka Huenchumil">
+      <label for="p5">Küpan: ¿a quién de tus mayores presentas?</label>
+      <select id="p5" name="mayor"><option value="ñuke" data-es="Mi madre" data-pro="ella">ñuke (madre)</option><option value="chaw" data-es="Mi padre" data-pro="él">chaw (padre)</option></select>
+      <label for="p5b">Su nombre y apellidos</label><input id="p5b" name="mnombre" value="Rayen Painemal">
+      <label for="p5c">¿De dónde viene?</label><input id="p5c" name="mlugar" value="Puren">
+      <label for="p5d">¿Es campo o ciudad?</label>
+      <select id="p5d" name="mtipo"><option value="mapu">mapu (tierra, territorio)</option><option value="waria">waria (ciudad)</option></select>
       <label for="p6">Mülen (dónde vives hoy)</label><input id="p6" name="mulen" value="Pudahuel">
       <label for="p7">¿Cómo estás hoy?</label>
       <select id="p7" name="estado">
@@ -242,6 +247,7 @@
     <div class="salida">
       <ol id="pres-salida"></ol>
       <div class="acciones"><button class="btn sec" id="pres-copiar" type="button">Copiar texto</button></div>
+      <p class="nota aviso" id="pres-aviso" hidden>La frase del küpan viene de hablantes con ñuke y mapu. Con chaw o con waria se arma igual, por regla: verifícala con hablante.</p>
     </div>
   </div>
   <div class="tabla-wrap solo-print"><table>
@@ -250,7 +256,7 @@
     <tr><td>2. Nombre</td><td class="mz">Iñche ______ pigen.</td><td>Me llamo ______.</td></tr>
     <tr><td>3. Edad</td><td class="mz">Iñche ______ txipantu nien.</td><td>Tengo ______ años.</td></tr>
     <tr><td>4. Tuwün</td><td class="mz">Tañi tuwün ______ mapu/waria mew.</td><td>Vengo de ______.</td></tr>
-    <tr><td>5. Küpan</td><td class="mz">Tañi küpan ______.</td><td>Mi linaje es ______.</td></tr>
+    <tr><td>5. Küpan</td><td class="mz">Tañi ñuke ______ pigey, fey tuwi ______ mapu mew, fey mülerkey tañi küpan.</td><td>Mi madre se llama ______, ella viene de ______, ahí está mi linaje.</td></tr>
     <tr><td>6. Mülen</td><td class="mz">Fachantü mülen ______ mew.</td><td>Hoy vivo en ______.</td></tr>
     <tr><td>7. Estado</td><td class="mz">Fachantü kümelkalen.</td><td>Hoy estoy bien.</td></tr>
     <tr><td>8. Cierre</td><td class="mz">Fey mütem. Mañum.</td><td>Eso no más. Gracias.</td></tr>
@@ -344,7 +350,7 @@
       <li data-k="pigen">2. Nombre (pigen)</li>
       <li data-k="txipantu nien">3. Edad (txipantu nien)</li>
       <li data-k="tuwün">4. Tuwün</li>
-      <li data-k="küpan">5. Küpan</li>
+      <li data-k="ñuke|chaw">5. Küpan (tus mayores)</li>
       <li data-k="mülen">6. Mülen</li>
       <li data-k="kümelkalen|txemolen|ürkülen|mañumkülen|kutxankülen">7. Estado</li>
       <li data-k="mañum|fey mütem">8. Cierre</li>
