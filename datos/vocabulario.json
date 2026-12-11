@@ -294,6 +294,20 @@
   "fuente_fuera": false
  },
  {
+  "id": "VOC-0701",
+  "mz": "azkazi",
+  "es": "Compañero o compañera; quien acompaña. También pareja que no vive en el mismo hogar (pololo, polola). Sin distinción de género",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "azkazi",
+  "ejemplo": "Azkazienew",
+  "ejemplo_es": "Me acompañó",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
   "id": "VOC-0022",
   "mz": "azküpazugü",
   "es": "Forma de ser",
@@ -324,14 +338,14 @@
  {
   "id": "VOC-0024",
   "mz": "chacha",
-  "es": "Señor (anciano) / señora (anciana): trato respetuoso",
+  "es": "Trato cariñoso hacia un hombre. En los libros también aparece como trato respetuoso a una persona mayor",
   "tipo": "Sustantivo — Trato",
   "contexto": "Familia y personas",
   "otras": null,
   "ejemplo": "Feley tati, papay / Kümey tati, fücha chacha",
   "ejemplo_es": "Está bien, señora / Estuvo bien, señor",
   "validacion": "Validada",
-  "origen": "3+ fuentes",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -1676,6 +1690,20 @@
   "ejemplo_es": "Mi esposo tiene otra mujer",
   "validacion": "Validada",
   "origen": "3+ fuentes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0693",
+  "mz": "füta che",
+  "es": "Persona mayor; también persona alta (füta refiere a tamaño y antigüedad)",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "fvta che",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -3164,6 +3192,20 @@
   "fuente_fuera": false
  },
  {
+  "id": "VOC-0700",
+  "mz": "konpay",
+  "es": "Pareja que vive junta, en el mismo hogar. Sin distinción de género",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "konpai; konpag",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
   "id": "VOC-0241",
   "mz": "konüw",
   "es": "Es cuando la persona está poseída, es un espíritu que se mete en el cuerpo",
@@ -3556,6 +3598,20 @@
   "fuente_fuera": false
  },
  {
+  "id": "VOC-0694",
+  "mz": "kuyfiche",
+  "es": "Persona mayor antigua; muchas veces alguien que ya no está en este plano",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "kuifiche",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
   "id": "VOC-0271",
   "mz": "kuyfikeche",
   "es": "antepasados",
@@ -3564,8 +3620,22 @@
   "otras": null,
   "ejemplo": null,
   "ejemplo_es": null,
-  "validacion": "Respaldada",
-  "origen": "2 fuentes",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0695",
+  "mz": "kuyfikecheyem",
+  "es": "Los antiguos que ya fallecieron",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "kuifikecheyem",
+  "ejemplo": "Fey pikefuy iñ kuyfikecheyem",
+  "ejemplo_es": "Así decían nuestros antiguos",
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -3762,6 +3832,20 @@
   "ejemplo_es": "Yo no tengo chamall para ir a la ceremonia",
   "validacion": "Validada",
   "origen": "3+ fuentes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0697",
+  "mz": "küpan",
+  "es": "Linaje: las familias y los mayores de los que uno viene",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": "kvpan",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -4574,6 +4658,20 @@
   "ejemplo_es": "En diez días habrá una reunión",
   "validacion": "Validada",
   "origen": "3+ fuentes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0698",
+  "mz": "mate",
+  "es": "mate (la bebida y el recipiente)",
+  "tipo": "Sustantivo",
+  "contexto": "Comida y cocina",
+  "otras": null,
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -5414,6 +5512,20 @@
   "ejemplo_es": "Remedio de palqui",
   "validacion": "Validada",
   "origen": "3+ fuentes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0699",
+  "mz": "palu",
+  "es": "tía paterna",
+  "tipo": "Sustantivo",
+  "contexto": "Familia y personas",
+  "otras": null,
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
@@ -6907,7 +7019,7 @@
   "es": "perdiz chilena, tinamú (Nothoprocta perdicaria; )xvii; Perdiz (ave)",
   "tipo": "Sustantivo",
   "contexto": "Animales y aves",
-  "otras": null,
+  "otras": "zillo",
   "ejemplo": "Chi füzü ñi zañe müley chi kachu mew",
   "ejemplo_es": "El nido de la perdiz está en el pasto",
   "validacion": "Validada",
@@ -8662,6 +8774,20 @@
   "ejemplo_es": "El pato yeco habita en el mar y en los ríos",
   "validacion": "Validada",
   "origen": "3+ fuentes",
+  "verificar": null,
+  "fuente_fuera": false
+ },
+ {
+  "id": "VOC-0696",
+  "mz": "yem",
+  "es": "Detrás de una persona: que ya falleció, que no está en este plano. Tras w se dice em: chawem",
+  "tipo": "Partícula",
+  "contexto": "Partículas y conectores",
+  "otras": "em; wem",
+  "ejemplo": "peñi yem / lamgen yem / ñukeyem / chawem",
+  "ejemplo_es": "hermano fallecido / hermana fallecida / madre fallecida / padre fallecido",
+  "validacion": "Validada",
+  "origen": "hablantes",
   "verificar": null,
   "fuente_fuera": false
  },
