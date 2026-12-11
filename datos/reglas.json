@@ -194,5 +194,103 @@
   "regla": "iñche ka",
   "contenido": "«Iñche ka…» es «yo también»: se usa cuando la persona está igual que quien habló antes (—Kümelkalen. —Iñche ka kümelkalen). Si está distinta, no va ka",
   "fuente": "Hablantes (Cristian)"
+ },
+ {
+  "id": "R29",
+  "ambito": "Verbo",
+  "regla": "chumleymi / chumlefuymi",
+  "contenido": "chumleymi «¿cómo estás?»; chumlefuymi «¿cómo has estado?»: abarca más tiempo, es más profundo y protocolar, invita a una respuesta larga. -fu- es pasado imperfecto y suele responderse con welu: Kümelkalefun, welu…",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R30",
+  "ambito": "Verbo",
+  "regla": "Preguntar por un estado",
+  "contenido": "El estado también se pregunta: ¿kümelkaleymi?, ¿kümelkalefuymi am? A veces el ka cambia de lugar: ¿kümelekaymi?, ¿kümelekafuymi am?",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R31",
+  "ambito": "Partícula",
+  "regla": "am optativo",
+  "contenido": "am enfatiza la pregunta; puede ir o no: ¿Chumleymi? / ¿Chumleymi am?",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R32",
+  "ambito": "Verbo",
+  "regla": "-küle- para lo que está siendo",
+  "contenido": "Cuando el trabajo (o cualquier cosa) está siendo, va con -le- / -küle-: Rume küzawkülen «estoy con mucho trabajo». Rume küzawün se entiende más como pasado, pero también está bien",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R33",
+  "ambito": "Léxico",
+  "regla": "fachantü / tüfachi ke antü mew",
+  "contenido": "fachantü = hoy. Para «estos días, llevo varios días así»: tüfachi ke antü mew",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R34",
+  "ambito": "Sintaxis",
+  "regla": "Dos sustantivos juntos (sin ñi)",
+  "contenido": "Cuando el primero dice cómo es el segundo, funciona como adjetivo y va delante: folo lawenh «remedio de boldo, remedio con características de folo». Con ñi se marca de quién es: Kolüpi ñi chaw",
+  "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
+ },
+ {
+  "id": "R40",
+  "ambito": "Verbo",
+  "regla": "Modo imperativo (mandar)",
+  "contenido": "iñche -chi; eymi -ge; fey -pe; iñchiw e iñchiñ no tienen forma propia (para proponer se usa -yu / -iñ: amuyu); eymu -mu; eymün -mün; feyegu y feyegün -pe. Ej.: zuguchi, zuguge, zugupe, zugumu, zugumün.",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026) («igual verifica», concuerda con Gramática 5.4 y 20.3)"
+ },
+ {
+  "id": "R41",
+  "ambito": "Verbo",
+  "regla": "Negar en imperativo: -kil-",
+  "contenido": "El imperativo se niega con -kil-, no con -la-: zugulaymi «no hablaste» / zugukilge «no hables».",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R42",
+  "ambito": "Léxico",
+  "regla": "yem / em: persona fallecida",
+  "contenido": "peñi yem, lamgen yem, ñukeyem; si la palabra termina en w se omite la y: chawem. kuyfikecheyem: los antiguos que ya no están.",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R43",
+  "ambito": "Léxico",
+  "regla": "Tratos de cariño",
+  "contenido": "chacha: trato cariñoso hacia un hombre. chachay: hombre mayor, también afectivo. füta che: persona mayor (y persona alta).",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R44",
+  "ambito": "Léxico",
+  "regla": "Agradecer",
+  "contenido": "Enseñar primero mañum. Mañumün es más formal; mañumkülen («estoy, quedé agradecido») es lo más correcto; chaltu may es otra forma. Mostrar que hay varias, unas más formales que otras.",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R45",
+  "ambito": "Presentación",
+  "regla": "Tuwün",
+  "contenido": "Tañi tuwün ___ mapu mew (lugar); Tañi tuwün ___ waria mew (ciudad). Iñche tuwün ___ mew se oye, pero es más breve y menos formal: enseñar con posesivo.",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R46",
+  "ambito": "Presentación",
+  "regla": "Küpan",
+  "contenido": "küpan es el linaje, pero no se dice «tañi küpan + apellido». Se presenta a los mayores: nombre, apellidos y de dónde vienen. Ej.: Tañi ñuke ___ pigey, fey tuwi ___ mapu mew, fey mülerkey tañi küpan.",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R47",
+  "ambito": "Léxico",
+  "regla": "Pareja",
+  "contenido": "konpay: pareja que vive junta. azkazi: compañero/a; pareja que no convive (también quien acompaña: azkazienew). poyen: amor, con cariño. Los tres sin distinción de género. tañi zomo / tañi füta suenan poco cariñosos; tañi kure no suena bien (kure refiere al acto sexual).",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
  }
 ]

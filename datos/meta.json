@@ -1,5 +1,5 @@
 {
- "exportado": "2026-12-08",
+ "exportado": "2026-12-11",
  "maestro": "Diccionario maestro del mapuzugun — versión 6 (7 de diciembre de 2026)",
  "grafemario": "Azümchefe",
  "criterio": [
@@ -7,10 +7,10 @@
   "Validada"
  ],
  "conteos": {
-  "vocabulario": 669,
-  "verbos": 431,
+  "vocabulario": 678,
+  "verbos": 436,
   "sufijos": 118,
-  "expresiones": 399,
-  "reglas": 28
+  "expresiones": 418,
+  "reglas": 42
  }
 }

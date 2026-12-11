@@ -22,6 +22,10 @@ Opciones:
                «Una fuente» y «Por confirmar» nunca se exportan.
     --salida   carpeta de destino (por defecto: datos/ junto a este repositorio)
     --informe  archivo de texto con lo que quedó fuera. Guárdalo fuera del repositorio.
+    --no-publicar  lista privada de entradas que no van al sitio. Si no se indica, se usa
+               «no-publicar.txt» junto al Excel, si existe. Una entrada por línea: un ID
+               (EXP-0000, VOC-0000, VRB-0000) o «regla: nombre exacto de la regla».
+               Las líneas que empiezan con # son comentarios. Guárdala fuera del repositorio.
 
 Qué no se exporta:
     - La columna «Observaciones (Cristian)»: son notas de trabajo.
@@ -114,15 +118,39 @@ def validacion(texto):
 
 
 class Filtro:
-    def __init__(self, minimo):
+    def __init__(self, minimo, privadas=()):
         self.aceptadas = NIVELES[minimo]
         self.fuera = Counter()
+        self.privadas = {clave(x) for x in privadas}
+        self.usadas = set()
+
+    def privada(self, hoja, *claves):
+        """True si la entrada está en la lista privada «no publicar»."""
+        for c in claves:
+            if c and clave(c) in self.privadas:
+                self.usadas.add(clave(c))
+                self.fuera[f"{hoja}: lista privada «no publicar»"] += 1
+                return True
+        return False
 
     def pasa(self, hoja, nivel):
         if nivel not in self.aceptadas:
             self.fuera[f"{hoja}: {nivel or 'sin validación'}"] += 1
             return False
         return True
+
+
+def clave(t):
+    return limpio(t).casefold()
+
+
+def leer_privadas(ruta):
+    lineas = Path(ruta).read_text(encoding="utf-8").splitlines()
+    return [l.strip() for l in lineas if l.strip() and not l.strip().startswith("#")]
+
+
+def ids_de(v):
+    return [x.strip() for x in limpio(v).split("/") if x.strip()]
 
 
 def fuente_fuera(fila):
@@ -141,6 +169,8 @@ def exportar_vocabulario(wb, f):
             continue
         nivel, origen, raiz = validacion(r.get("Validación"))
         if not f.pasa("Diccionario", nivel):
+            continue
+        if f.privada("Diccionario", *ids_de(r.get("ID original"))):
             continue
         es = sin_duplicados(r.get("Significado"))
         if not es:
@@ -168,6 +198,8 @@ def exportar_verbos(wb, f):
     for r in leer(wb["Verbos"]):
         nivel, origen, raiz_duda = validacion(r.get("Validación"))
         if not f.pasa("Verbos", nivel):
+            continue
+        if f.privada("Verbos", *ids_de(r.get("ID original"))):
             continue
         lema = mz(r.get("Lema"))
         aclaracion = None
@@ -250,6 +282,8 @@ def exportar_expresiones(wb, f):
         nivel, origen, _ = validacion(r.get("Validación"))
         if not f.pasa("Expresiones", nivel):
             continue
+        if f.privada("Expresiones", *ids_de(r.get("ID original"))):
+            continue
         situacion = limpio(r.get("Situación"))
         if "POR CONFIRMAR" in situacion.upper():
             f.fuera["Expresiones: situación por confirmar"] += 1
@@ -269,14 +303,15 @@ def exportar_expresiones(wb, f):
     return out
 
 
-def exportar_reglas(wb):
+def exportar_reglas(wb, f):
     return [{
         "id": f"R{n:02d}",
         "ambito": limpio(r.get("Ámbito")),
         "regla": mz(r.get("Regla")),
         "contenido": mz(r.get("Contenido")),
         "fuente": limpio(r.get("Fuente")) or None,
-    } for n, r in enumerate(leer(wb["Reglas validadas"]), 1)]
+    } for n, r in enumerate(leer(wb["Reglas validadas"]), 1)
+        if not f.privada("Reglas", "regla: " + limpio(r.get("Regla")))]
 
 
 def indice_practica(datos):
@@ -313,6 +348,8 @@ def main():
     ap.add_argument("--minimo", choices=NIVELES, default="respaldada")
     ap.add_argument("--salida", default=str(RAIZ_REPO / "datos"))
     ap.add_argument("--informe", help="Archivo de texto con el detalle de lo que quedó fuera")
+    ap.add_argument("--no-publicar", dest="no_publicar",
+                    help="Lista privada de entradas que no van al sitio (por defecto: no-publicar.txt junto al Excel)")
     a = ap.parse_args()
 
     maestro = Path(a.maestro).expanduser()
@@ -322,14 +359,18 @@ def main():
     faltan = [h for h in HOJAS if h not in wb.sheetnames]
     if faltan:
         sys.exit("Este programa espera el Excel maestro v6. Faltan las pestañas: " + ", ".join(faltan))
-    f = Filtro(a.minimo)
+    ruta_lista = Path(a.no_publicar).expanduser() if a.no_publicar else maestro.with_name("no-publicar.txt")
+    if a.no_publicar and not ruta_lista.exists():
+        sys.exit(f"No encuentro la lista «no publicar»: {ruta_lista}")
+    privadas = leer_privadas(ruta_lista) if ruta_lista.exists() else []
+    f = Filtro(a.minimo, privadas)
 
     datos = {
         "vocabulario": exportar_vocabulario(wb, f),
         "verbos": exportar_verbos(wb, f),
         "sufijos": exportar_sufijos(wb, f),
         "expresiones": exportar_expresiones(wb, f),
-        "reglas": exportar_reglas(wb),
+        "reglas": exportar_reglas(wb, f),
     }
     salida = Path(a.salida)
     salida.mkdir(parents=True, exist_ok=True)
@@ -352,6 +393,13 @@ def main():
     for k, v in meta["conteos"].items():
         print(f"  {k:12} {v:4} entradas")
     print(f"  inche → iñche: {sum(cambios_inche.values())} cambios (conviene corregirlos en el Excel)")
+    if privadas:
+        print(f"  Lista «no publicar»: {len(privadas)} líneas ({ruta_lista.name})")
+        sin_uso = [x for x in privadas if clave(x) not in f.usadas]
+        if sin_uso:
+            print("  OJO: líneas de la lista que no calzaron con ninguna fila: " + "; ".join(sin_uso))
+    else:
+        print("  Lista «no publicar»: no hay (no se encontró no-publicar.txt junto al Excel)")
     print(f"  Filas fuera: {sum(f.fuera.values())}")
     for k, n in f.fuera.most_common():
         print(f"    {k}: {n}")
