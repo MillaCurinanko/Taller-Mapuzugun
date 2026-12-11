@@ -556,7 +556,7 @@ function initTarjeta() {
     if (val('tuwun')) l.push([`Tañi tuwün ${val('tuwun')} ${val('tipo') || 'mapu'} mew.`, `Mi origen es ${val('tuwun')}.`]);
     if (val('mulen')) l.push([`Fachantü mülen ${val('mulen')} mew.`, `Hoy vivo en ${val('mulen')}.`]);
     const est = f.elements.estado; l.push([`Fachantü ${est.value}.`, `Hoy ${est.selectedOptions[0].dataset.es}.`]);
-    if (val('nuke')) l.push(val('nukeLugar') ? [`Tañi ñuke ${val('nuke')} pigey, fey tuwi ${val('nukeLugar')} mapu mew.`, `Mi madre se llama ${val('nuke')}, ella viene de ${val('nukeLugar')}.`] : [`Tañi ñuke ${val('nuke')} pigey.`, `Mi madre se llama ${val('nuke')}.`]);
+    if (val('nuke')) l.push(val('nukeLugar') ? [`Tañi ñuke ${val('nuke')} pigey, fey tuwi ${val('nukeLugar')} ${val('nukeTipo') || 'mapu'} mew.`, `Mi madre se llama ${val('nuke')}, ella viene de ${val('nukeLugar')}.`] : [`Tañi ñuke ${val('nuke')} pigey.`, `Mi madre se llama ${val('nuke')}.`]);
     if (val('mascota')) l.push([f.elements.tiene.value === 'si' ? `Kiñe ${val('mascota')} nien.` : `Nielan ${val('mascota')}.`, f.elements.tiene.value === 'si' ? `Tengo ${ANIMAL_ES[val('mascota')][0]}.` : `No tengo ${ANIMAL_ES[val('mascota')][1]}.`]);
     const tiene = val('mascota') && f.elements.tiene.value === 'si';
     if ($('#tj-mascota-nombre')) $('#tj-mascota-nombre').hidden = !tiene;

@@ -42,13 +42,11 @@ En `img/esquemas/`:
 
 - `sonidos.svg`: tabla grande de ü, g y tx (Guía 1).
 - `chalin-roles.svg`: tarjetas de rol del chalin (Guía 1).
-- `tuwun-mulen.svg`: mapa simple del tuwün y el mülen (Guía 2).
+- `tuwun-mulen.svg`: mapa simple del tuwün (mapu mew o waria mew) y el mülen (Guía 2).
 - `visita.svg`: escena de la visita con mate y pan, sin personas (Guía 4).
 
 El árbol familiar de la Guía 3 se dibuja en el navegador, con ● ■ ▲.
 
-## Imágenes que no se usaron
-
-`img/gato-*.jpg` y `img/gatos-chalin.jpg` son memes de internet. Tienen marcas de agua de terceros y escriben con la grafía antigua («inche ta pangi pigen»). No son las imágenes de Gemini y no tienen licencia, así que no se usan en el sitio. Cristian decide si se borran del repositorio.
+## Imágenes de Gemini
 
 Las imágenes hechas en Gemini para el proyecto no aparecieron en el repositorio, en su historial ni en `/mnt/attach`.

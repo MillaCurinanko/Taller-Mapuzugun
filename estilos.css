@@ -1195,3 +1195,4 @@ details[open]>summary::before{transform:rotate(90deg)}
 .ruta-txt small{display:block;line-height:1.35}
 .ruta-txt b{line-height:1.25}
 @media (max-width:899px){.ruta-paso a{grid-template-columns:2.6rem 1fr}.ruta-estado{grid-column:2;justify-self:start}}
+.ej select{max-width:100%}

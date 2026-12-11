@@ -111,10 +111,12 @@ window.PRACTICA_BANCO = [
       ['txipantu-nien', '___ txipantu nien', 'Tengo ___ años'],
       ['chew-tuwimi', '¿Chew tuwimi?', '¿De dónde eres?'],
       ['tani-tuwun-mew', 'Tañi tuwün ___ mew', 'Mi origen es ___'],
+      ['tani-tuwun-mapu-mew', 'Tañi tuwün ___ mapu mew', 'Mi origen es ___ (un territorio, un campo)'],
+      ['tani-tuwun-waria-mew', 'Tañi tuwün ___ waria mew', 'Mi origen es ___ (una ciudad)'],
       ['chew-muleymi', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
       ['mulen-mew', 'Mülen ___ mew', 'Estoy en ___'],
       ['welu', 'welu', 'pero'],
-      ['tani-nuke-pigey-tuwi', 'Tañi ñuke ___ pigey, fey tuwi ___ mapu mew', 'Mi madre se llama ___, ella viene de ___'],
+      ['tani-nuke-pigey-tuwi', 'Tañi ñuke ___ pigey, fey tuwi ___ mapu mew (o waria mew)', 'Mi madre se llama ___, ella viene de ___'],
       ['fachantu', 'fachantü', 'hoy'],
       ['fachantu-kumelkalen', 'Fachantü kümelkalen', 'Hoy estoy bien'],
       ['fey-muten-manum', 'Fey müten. Mañum.', 'Eso no más. Gracias.']
@@ -132,7 +134,7 @@ window.PRACTICA_BANCO = [
         ['A', '¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
         ['B', '___ txipantu nien.', 'Tengo ___ años.'],
         ['A', '¿Chew tuwimi?', '¿De dónde eres?'],
-        ['B', 'Tañi tuwün ___ mew.', 'Mi origen es ___.'],
+        ['B', 'Tañi tuwün ___ waria mew.', 'Mi origen es ___ (una ciudad).'],
         ['A', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
         ['B', 'Mülen ___ mew.', 'Estoy en ___.']
       ]
