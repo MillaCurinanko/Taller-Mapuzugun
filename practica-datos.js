@@ -269,8 +269,54 @@ window.PRACTICA_BANCO = [
     mision: 'Muestra una foto de tu familia a alguien que hable mapuzugun y presenta a una persona: su nombre, de dónde viene y cómo está.'
   },
   {
-    id: 'g4-preguntas', donde: 'Guía 4 · III y IV. Preguntas', href: 'guia-4.html#preguntas',
-    titulo: 'Ramtun: iney, chem, chew, chum, chumten, chumgelu',
+    id: 'g4-recibir', donde: 'Guía 4 · Witxan · I y II. Recibir y el mate', href: 'guia-witxan.html#recibir',
+    titulo: 'Witxan: recibir a alguien',
+    items: [
+      ['kumey-tami-akun', 'Kümey tami akun', 'Qué bueno que llegaste'],
+      ['kume-akukonpaymi', 'küme akukonpaymi', 'bienvenida, bienvenido'],
+      ['konpage', 'Konpage', 'Entra (hacia acá)'],
+      ['anupage', 'Anüpage', 'Pasa a sentarte'],
+      ['wagkutupage', 'Wagkutupage', 'Toma asiento acá'],
+      ['matetuayu', 'Matetuayu', 'Tomemos mate, tú y yo'],
+      ['manumeyu', 'Mañumeyu', 'Te agradezco'],
+      ['rume-manumeyu', 'rume mañumeyu', 'te agradezco mucho']
+    ],
+    armar: [
+      { t: 'palabras', mz: 'Kümey tami akun', es: 'Qué bueno que llegaste' }
+    ],
+    dialogo: {
+      titulo: 'Llega una visita',
+      lineas: [
+        ['A', 'Mari mari lamgen. Kümey tami akun.', 'Hola lamgen. Qué bueno que llegaste.'],
+        ['B', 'Mari mari papay.', 'Hola, papay.'],
+        ['A', 'Konpage. Anüpage.', 'Entra. Pasa a sentarte.'],
+        ['B', 'Mañumeyu.', 'Te agradezco.'],
+        ['A', 'Matetuayu.', 'Tomemos mate.']
+      ]
+    },
+    dupla: 'Una persona toca la puerta y la otra la recibe: Kümey tami akun, Konpage, Anüpage. La visita agradece con Mañumeyu. Después cambien.',
+    mision: 'Recibe a alguien en tu casa con Kümey tami akun y Anüpage.'
+  },
+  {
+    id: 'g4-nutxam', donde: 'Guía 4 · Witxan · III y IV. La familia y el nütxam', href: 'guia-witxan.html#pu-che',
+    titulo: 'Preguntar por la familia y pedir una opinión',
+    items: [
+      ['chumley-tami-pu-che', '¿Chumley tami pu che?', '¿Cómo está tu gente?'],
+      ['chem-piley-tami-rakizuam', '¿Chem piley tami rakizuam?', '¿Qué dice tu pensamiento? ¿Qué opinas?'],
+      ['chem-piley-tami-piwke', '¿Chem piley tami piwke?', '¿Qué dice tu corazón?'],
+      ['nutxam', 'nütxam', 'conversación, relato'],
+      ['mizawun', 'mizawün', 'compartir, muchas veces alimentos']
+    ],
+    armar: [
+      { t: 'palabras', mz: '¿Chem piley tami rakizuam?', es: '¿Qué opinas?' },
+      { t: 'palabras', mz: '¿Chumley tami pu che?', es: '¿Cómo está tu gente?' }
+    ],
+    dupla: 'Tomen un mate o un vaso de agua. Una persona pregunta ¿Chumley tami pu che? y ¿Chem piley tami rakizuam? La otra responde. Cambien.',
+    mision: 'En una visita, pregunta ¿Chumley tami pu che? y ¿Chem piley tami rakizuam? Anota cómo te responden.'
+  },
+  {
+    id: 'g4-preguntas', donde: 'Repaso de Básico 1 · III. Preguntas', href: 'repaso.html#preguntas',
+    titulo: 'Ramtun: iney, chem, chew, chum, chumten y chumgelu',
     items: [
       ['iney', 'iney', 'quién'], ['chem', 'chem', 'qué'], ['chew', 'chew', 'dónde'], ['chum', 'chum', 'cómo'],
       ['chumten', 'chumten', 'cuánto'], ['chumgelu', 'chumgelu', 'por qué'],
@@ -295,7 +341,7 @@ window.PRACTICA_BANCO = [
     mision: 'Pregúntale a alguien ¿chumley tami ñuke? y ¿chumten txipantu nieymi? Fíjate cómo responde y anótalo para el próximo kimeltun.'
   },
   {
-    id: 'g4-negacion', donde: 'Guía 4 · V. Negación -la-', href: 'guia-4.html#negacion',
+    id: 'g4-negacion', donde: 'Repaso de Básico 1 · V. Negación -la-', href: 'repaso.html#negacion',
     titulo: 'Negar: -la- entre la raíz y la persona',
     items: [
       ['nielan', 'nielan', 'no tengo'],

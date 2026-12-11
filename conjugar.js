@@ -66,7 +66,7 @@
     }
     if (neg) r.push('La negación <b class="mz">-la-</b> va entre la raíz y la persona. Después de -la- la palabra sigue en vocal.');
     if (fut) r.push(`El futuro <b class="mz">-a-</b> va antes de la persona${neg ? '; después de -la- se escribe <b class="mz">-ya-</b>' : ''}.`);
-    if (n) r.push('Dual y plural son para más adelante: en las guías 1 a 4 trabajamos el singular.');
+    if (n) r.push('Dual y plural son para más adelante: en Básico 1 trabajamos el singular.');
     return r.map(x => `<p>${x}</p>`).join('');
   }
 
