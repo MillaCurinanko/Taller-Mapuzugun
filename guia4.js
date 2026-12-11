@@ -572,17 +572,17 @@ function initTarjeta() {
     const l = lineas(), W = 1080, H = 260 + l.length * 118, c = document.createElement('canvas');
     c.width = W; c.height = H; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#0A2D8F'; x.fillRect(0, 0, W, 150);
+    x.fillStyle = '#213272'; x.fillRect(0, 0, W, 150);
     x.fillStyle = '#B3262E'; x.fillRect(0, 150, W, 10);
     ['#C62828', '#1E63D6', '#2E7D32'].forEach((col, k) => { x.fillStyle = col; x.fillRect(W - 210 + k * 60, 55, 40, 40); });
     x.fillStyle = '#fff'; x.font = '800 54px "Alegreya Sans", sans-serif'; x.fillText('Tañi chalin', 60, 95);
-    x.font = '400 26px "Alegreya", serif'; x.fillText('Kimeltun mapuzugun', 62, 132);
+    x.font = '400 26px "Alegreya", serif'; x.fillText('Wiñokintun mapuzugun mew', 62, 132);
     l.forEach(([mz, es], k) => {
       const y = 240 + k * 118;
-      x.fillStyle = '#0A2D8F'; x.font = '800 44px "Alegreya Sans", sans-serif'; x.fillText(mz, 60, y, W - 120);
+      x.fillStyle = '#213272'; x.font = '800 44px "Alegreya Sans", sans-serif'; x.fillText(mz, 60, y, W - 120);
       x.fillStyle = '#5A6078'; x.font = 'italic 30px "Alegreya", serif'; x.fillText(es, 60, y + 42, W - 120);
     });
-    x.strokeStyle = '#0A2D8F'; x.lineWidth = 12; x.strokeRect(6, 6, W - 12, H - 12);
+    x.strokeStyle = '#213272'; x.lineWidth = 12; x.strokeRect(6, 6, W - 12, H - 12);
     const a = document.createElement('a');
     a.download = `mi-presentacion-${(val('nombre') || 'mapuzugun').toLowerCase().replace(/[^a-zñü0-9]+/g, '-')}.png`;
     a.href = c.toDataURL('image/png'); a.click();

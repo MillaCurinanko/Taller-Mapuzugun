@@ -1,7 +1,7 @@
 {
-  "name": "Kimeltun mapuzugun",
-  "short_name": "Kimeltun",
-  "description": "Taller de mapuzugun nivel básico: guías de estudio y práctica diaria. Grafemario Azümchefe.",
+  "name": "Wiñokintun mapuzugun mew",
+  "short_name": "Wiñokintun",
+  "description": "Wiñokintun mapuzugun mew. Taller de mapuzugun nivel básico: guías de estudio y práctica diaria. Grafemario Azümchefe.",
   "lang": "es",
   "dir": "ltr",
   "id": "./",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0A2D8F",
-  "theme_color": "#0A2D8F",
+  "background_color": "#F3EFE4",
+  "theme_color": "#213272",
   "categories": ["education"],
   "icons": [
     { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
