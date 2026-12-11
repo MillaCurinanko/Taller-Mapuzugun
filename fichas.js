@@ -2,7 +2,7 @@
    Se arma una palabra con fichas: raíz + estado + negación + persona.
    Las fichas se pueden arrastrar (dedo o ratón) y también tocar: un toque las lleva al
    primer lugar libre, y otro toque las devuelve. Funciona con teclado.
-   Todas las palabras están escritas en las guías 1, 2 y 4: aquí no se arma nada por regla. */
+   Todas las palabras están escritas en las guías de Básico 1 y en el repaso: aquí no se arma nada por regla. */
 (function () {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);

@@ -1165,3 +1165,5 @@ details[open]>summary::before{transform:rotate(90deg)}
 .arbol-dice{font-size:1.25rem;text-align:center;min-height:2.4em}
 .arbol-dice .fig{color:var(--c)}
 @media (min-width:900px){.arbol-zona{grid-template-columns:260px 1fr}.arbol-dice{grid-column:1/-1}}
+.inicio-quiz details>summary{color:#fff;font-family:var(--sans);font-weight:700}
+.inicio-quiz details>summary::before{border-left-color:var(--choz)}

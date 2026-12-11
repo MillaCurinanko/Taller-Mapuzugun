@@ -1,6 +1,6 @@
 /* Kimeltun mapuzugun · PRÁCTICA
    Sesiones de 5 a 7 minutos, una tarea por pantalla y respuesta inmediata.
-   - Solo entra lo que está en las guías 1 a 4 (practica-datos.js) y pasa la revisión contra
+   - Solo entra lo que está en las guías de Básico 1 y el repaso (practica-datos.js) y pasa la revisión contra
      datos/*.json: cada palabra debe estar en el banco de datos, o ser la forma regular de un
      verbo validado y sin dudas abiertas.
    - Oír antes de leer, recordar antes de ver, repaso espaciado (cajas de Leitner en este navegador).

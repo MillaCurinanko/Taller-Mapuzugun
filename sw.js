@@ -1,12 +1,12 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-d3';
+const VERSION = 'km-2026-12-d4';
 const CACHE = 'kimeltun-' + VERSION;
 
 const BASE = [
   './', 'index.html', 'estudio.html', 'practica.html', 'iney.html',
-  'guia-chalin.html', 'guia-iney.html', 'guia-pu-che.html',
+  'guia-chalin.html', 'guia-iney.html', 'guia-pu-che.html', 'guia-witxan.html', 'repaso.html',
   'guia-1.html', 'guia-2.html', 'guia-3.html', 'guia-4.html', 'clases.html', 'resultados.html',
   'conjugar.html', 'fichas.html', 'guion.html', 'estudio.js', 'conjugar.js', 'fichas.js', 'practica-datos.js', 'practica.js',
   'estilos.css', 'marco.js', 'app.js', 'guia4.js', 'inicio.js', 'telar.js', 'config.js',

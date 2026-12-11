@@ -1,4 +1,4 @@
-/* Kimeltun mapuzugun · Guía 4 (resumen). Usa app.js (rakin, azar, norm, BANCO, VERBOS, QUIZ, conjugaEs). */
+/* Kimeltun mapuzugun · Repaso de Básico 1 (antes Guía 4, resumen). Usa app.js (rakin, azar, norm, BANCO, VERBOS, QUIZ, conjugaEs). */
 
 /* ---------- Personas: color + forma ---------- */
 const P3 = ['iñche', 'eymi', 'fey'];
@@ -245,7 +245,7 @@ function armar(act, nivel) {
 }
 
 /* ---------- Motor del awkantun (dos intentos, pista antes de la respuesta) ---------- */
-const SESION_G4 = new URLSearchParams(location.search).get('sesion') || 'guia-4';
+const SESION_G4 = new URLSearchParams(location.search).get('sesion') || 'guia-4';   // se mantiene para que el panel siga juntando los resultados
 const textoPlano = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ').trim(); };
 function initAwkantun() {
   const caja = $('#quiz'); if (!caja || !$('#g4-actividades')) return;
@@ -317,6 +317,8 @@ function initAwkantun() {
     $('#g4-aviso').hidden = nivel !== 'intermedio';
     $('#g4-nivel-desc').hidden = nivel === 'intermedio';
   });
+  /* El nivel intermedio está plegado: al cerrar el bloque se vuelve a Básico 1 */
+  $('#g4-mas')?.addEventListener('toggle', e => { if (!e.target.open) $('#g4-nivel button[data-nivel=basico]').click(); });
   $('#g4-actividades').addEventListener('click', e => {
     const b = e.target.closest('button[data-act]'); if (!b) return;
     dupla = $('#quiz-dupla').value.trim();
@@ -542,19 +544,19 @@ function initMemorice() {
 const ANIMAL_ES = { txewa: ['un perro', 'perro', 'Mi perro'], ñarki: ['un gato', 'gato', 'Mi gato'], achawall: ['una gallina', 'gallina', 'Mi gallina'], kawellu: ['un caballo', 'caballo', 'Mi caballo'] };
 function initTarjeta() {
   const f = $('#tj-form'); if (!f) return;
-  const val = k => (f.elements[k].value || '').trim();
+  const val = k => ((f.elements[k] || {}).value || '').trim();
   const lineas = () => {
     const edad = val('edad'), r = rakin(edad);
     const l = [['Mari mari kom pu che.', 'Hola a todas las personas.']];
     l.push([`Iñche ${val('nombre') || '______'} pigen.`, `Me llamo ${val('nombre') || '______'}.`]);
     if (r) l.push([`${r[0].toUpperCase() + r.slice(1)} txipantu nien.`, `Tengo ${edad} años.`]);
-    if (val('tuwun')) l.push([`Tañi tuwün ${val('tuwun')} mew.`, `Soy de ${val('tuwun')}.`]);
+    if (val('tuwun')) l.push([`Tañi tuwün ${val('tuwun')} ${val('tipo') || 'mapu'} mew.`, `Mi origen es ${val('tuwun')}.`]);
     if (val('mulen')) l.push([`Fachantü mülen ${val('mulen')} mew.`, `Hoy vivo en ${val('mulen')}.`]);
     const est = f.elements.estado; l.push([`Fachantü ${est.value}.`, `Hoy ${est.selectedOptions[0].dataset.es}.`]);
-    if (val('nuke')) l.push([`Tañi ñuke ${val('nuke')} pigey.`, `Mi madre se llama ${val('nuke')}.`]);
+    if (val('nuke')) l.push(val('nukeLugar') ? [`Tañi ñuke ${val('nuke')} pigey, fey tuwi ${val('nukeLugar')} mapu mew.`, `Mi madre se llama ${val('nuke')}, ella viene de ${val('nukeLugar')}.`] : [`Tañi ñuke ${val('nuke')} pigey.`, `Mi madre se llama ${val('nuke')}.`]);
     if (val('mascota')) l.push([f.elements.tiene.value === 'si' ? `Kiñe ${val('mascota')} nien.` : `Nielan ${val('mascota')}.`, f.elements.tiene.value === 'si' ? `Tengo ${ANIMAL_ES[val('mascota')][0]}.` : `No tengo ${ANIMAL_ES[val('mascota')][1]}.`]);
     const tiene = val('mascota') && f.elements.tiene.value === 'si';
-    $('#tj-mascota-nombre').hidden = !tiene;
+    if ($('#tj-mascota-nombre')) $('#tj-mascota-nombre').hidden = !tiene;
     if (tiene && val('mascotaNombre')) l.push([`Tañi ${val('mascota')} ${val('mascotaNombre')} pigey.`, `${ANIMAL_ES[val('mascota')][2]} se llama ${val('mascotaNombre')}.`]);
     l.push(['Fey müten. Mañum.', 'Eso no más. Gracias.']);
     return l;
