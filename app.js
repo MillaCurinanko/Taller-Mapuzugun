@@ -21,6 +21,13 @@ const VERBOS = [
   ['putun', 'tomar, beber', 'putu', 'n', ['tomé', 'tomaste', 'tomó']],
   ['pigen', 'llamarse (me llaman)', 'pige', 'n', ['me llamo', 'te llamas', 'se llama']]
 ];
+/* Módulo 3 (Guía 2): solo los verbos de la presentación */
+const VERBOS_M3 = [
+  ['pigen', 'llamarse (me llaman)', 'pige', 'n', ['me llamo', 'te llamas', 'se llama']],
+  ['nien', 'tener', 'nie', 'n', ['tengo', 'tienes', 'tiene']],
+  ['mülen', 'estar, vivir', 'müle', 'n', ['estoy, vivo', 'estás, vives', 'está, vive']],
+  ['tuwün', 'venir de', 'tuw', 'ün', ['vengo de', 'vienes de', 'viene de']]
+];
 /* Azümchefe: tras vocal -ymi / -y; tras consonante -imi / -i */
 const sufijo = (v, p) => (v[3] === 'ün' ? ['ün', 'imi', 'i'] : ['n', 'ymi', 'y'])[p];
 const forma = (v, p) => v[2] + sufijo(v, p);
@@ -178,29 +185,35 @@ function initEstados() {
   $('button', c).click();
 }
 
-/* ---------- Guía 1: constructor de presentación ---------- */
+/* ---------- Guía 2: constructor de presentación ---------- */
 function initPresentacion() {
   const f = $('#pres-form'); if (!f) return;
-  const v = id => (f.elements[id].value.trim() || '______');
+  const el = f.elements, v = id => (el[id].value.trim() || '______');
+  /* Mayores: frase de hablantes (EXP-0480, R46). Con chaw o con waria se arma por regla */
+  const MAYOR = { n: ['ñuke', 'Mi madre', 'ella'], c: ['chaw', 'Mi padre', 'él'] };
   function pinta() {
-    const edad = f.elements.edad.value, r = rakin(edad) || '______';
-    const may = f.elements.mayor.selectedOptions[0];
+    const edad = el.edad.value, r = rakin(edad) || '______';
+    const mayores = ['n', 'c'].filter(k => el[k === 'n' ? 'conNuke' : 'conChaw'].checked);
     const partes = [
       ['Mari mari kom pu che.', 'Hola a todas las personas.'],
       [`Iñche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
       [`Iñche ${r} txipantu nien.`, `Tengo ${edad || '___'} años.`],
-      [`Tañi tuwün ${v('tuwun')} ${f.elements.tipo.value} mew.`, `Vengo de ${v('tuwun')}.`],
-      [`Tañi ${may.value} ${v('mnombre')} pigey, fey tuwi ${v('mlugar')} ${f.elements.mtipo.value} mew, fey mülerkey tañi küpan.`,
-       `${may.dataset.es} se llama ${v('mnombre')}, ${may.dataset.pro} viene de ${v('mlugar')}, ahí está mi linaje.`],
-      [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
-      [`Fachantü ${f.elements.estado.value}.`, 'Hoy ' + f.elements.estado.selectedOptions[0].dataset.es + '.'],
-      ['Fey müten. Mañum.', 'Eso no más. Gracias.']
+      [`Tañi tuwün ${v('tuwun')} ${el.tipo.value} mew.`, `Mi origen es ${v('tuwun')}.`]
     ];
+    mayores.forEach((k, i) => {
+      const [mz, es, pro] = MAYOR[k], kupan = el.kupan.checked && i === mayores.length - 1;
+      partes.push([`Tañi ${mz} ${v(k + 'Nombre')} pigey, fey tuwi ${v(k + 'Lugar')} ${el[k + 'Tipo'].value} mew${kupan ? ', fey mülerkey tañi küpan' : ''}.`,
+        `${es} se llama ${v(k + 'Nombre')}, ${pro} viene de ${v(k + 'Lugar')}${kupan ? ', ahí está mi linaje' : ''}.`]);
+    });
+    const distinto = norm(el.mulen.value) && norm(el.mulen.value) !== norm(el.tuwun.value);
+    partes.push([`${distinto ? 'Welu fachantü' : 'Fachantü'} mülen ${v('mulen')} mew.`, `${distinto ? 'Pero hoy' : 'Hoy'} vivo en ${v('mulen')}.`]);
+    partes.push(['Fey müten. Mañum.', 'Eso no más. Gracias.']);
     $('#pres-salida').innerHTML = partes.map(p => `<li><span class="mz">${p[0]}</span><span class="es">${p[1]}</span></li>`).join('');
     $('#pres-rakin').textContent = rakin(edad) ? `${edad} = ${rakin(edad)}` : '';
-    $('#pres-aviso').hidden = may.value === 'ñuke' && f.elements.mtipo.value === 'mapu';
+    $('#pres-aviso').hidden = !mayores.some(k => k === 'c' || el[k + 'Tipo'].value === 'waria');
+    $$('.pres-mayor').forEach((fs, i) => fs.classList.toggle('apagado', !el[i ? 'conChaw' : 'conNuke'].checked));
   }
-  f.addEventListener('input', pinta); pinta();
+  f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
   $('#pres-copiar').addEventListener('click', e => {
     navigator.clipboard.writeText($$('#pres-salida .mz').map(x => x.textContent).join(' '));
     e.target.textContent = 'Copiado'; setTimeout(() => e.target.textContent = 'Copiar texto', 1500);
@@ -230,7 +243,7 @@ function initEscena() {
       p.classList.toggle('habla', i === habla);
       $('.rol', p).innerHTML = `${PERS[rol].toUpperCase()}<small>${['la persona que habla', 'a quien le hablo', 'de quien hablo'][rol]}</small>`;
       $('.burbuja', p)?.remove();
-      if (i === habla) p.insertAdjacentHTML('afterbegin', `<span class="burbuja">Iñche küpan</span>`);
+      if (i === habla) p.insertAdjacentHTML('afterbegin', `<span class="burbuja">Iñche mülen tüfa mew</span>`);
     });
     $('#escena-texto').innerHTML = `Habla <b>${'ABC'[habla]}</b> y le habla a <b>${'ABC'[oye]}</b>. ${'ABC'[3 - habla - oye]} no participa: es <span class="chip p-fey">fey</span>.`;
     $$('#escena-habla button').forEach((b, i) => b.setAttribute('aria-pressed', i === habla));
@@ -319,6 +332,9 @@ function initConjugador() {
   const t = $('#tabla-verbos');
   if (t) t.innerHTML = VERBOS.filter(v => v[0] !== 'pigen').map(v => `<tr><td><b class="mz">${v[0]}</b><br><span class="es">${v[1]}</span></td>` +
     PERS.map((p, k) => `<td><span class="mz">${formaHTML(v, k)}</span><br><span class="es">${v[4][k]}</span></td>`).join('') + '</tr>').join('');
+  const t3 = $('#tabla-m3');
+  if (t3) t3.innerHTML = VERBOS_M3.map(v => `<tr><td><b class="mz">${v[0]}</b><br><span class="es">${v[1]}</span></td>` +
+    [0, 1].map(k => `<td><span class="mz">${formaHTML(v, k)}</span><br><span class="es">${v[4][k]}</span></td>`).join('') + '</tr>').join('');
   if (!banco) return;
   const cats = ['Todos', ...new Set(BANCO.map(v => v[5]))];
   let cat = 'Todos';
@@ -338,9 +354,10 @@ function initConjugador() {
 /* ---------- Semáforo con todos los verbos ---------- */
 function initSemaforo() {
   const s = $('#semaforo'); if (!s) return;
+  const lista = s.dataset.verbos === 'm3' ? VERBOS_M3 : BANCO, np = +(s.dataset.personas || 3);
   let actual, puntos = 0, total = 0, racha = 0, espera = false;
   const nueva = () => {
-    const v = BANCO[Math.floor(Math.random() * BANCO.length)], p = Math.floor(Math.random() * 3);
+    const v = lista[Math.floor(Math.random() * lista.length)], p = Math.floor(Math.random() * np);
     actual = { v, p }; espera = false;
     $('#sem-palabra').textContent = forma(v, p);
     $('#sem-fb').textContent = '¿Quién hace la acción?'; $('#sem-fb').className = 'fb';
@@ -357,7 +374,7 @@ function initSemaforo() {
     setTimeout(nueva, bien ? 1600 : 3200);
   };
   $$('#semaforo .sem-botones button').forEach((b, k) => b.addEventListener('click', () => responde(k)));
-  document.addEventListener('keydown', e => { if (['1', '2', '3'].includes(e.key) && !e.target.matches('input,textarea,select')) responde(+e.key - 1); });
+  document.addEventListener('keydown', e => { if (['1', '2', '3'].slice(0, np).includes(e.key) && !e.target.matches('input,textarea,select')) responde(+e.key - 1); });
   nueva();
 }
 
@@ -396,10 +413,11 @@ function initGeneradores() {
 /* ---------- Conjuga tú (ejercicio generado) ---------- */
 function initConjuga() {
   const ol = $('#conjuga-lista'); if (!ol) return;
+  const z = $('#conjuga'), m3 = z.dataset.verbos === 'm3', np = +(z.dataset.personas || 3);
   const genera = () => {
-    const usados = [...BANCO].sort(() => Math.random() - .5).slice(0, 6);
+    const usados = (m3 ? [...VERBOS_M3, ...VERBOS_M3] : [...BANCO]).sort(() => Math.random() - .5).slice(0, 6);
     ol.innerHTML = usados.map((v, i) => {
-      const p = i % 3;
+      const p = i % np;
       return `<li><span class="chip p-${PID[p]}">${PERS[p]}</span> + <span class="mz">${v[0]}</span> <span class="es">(${v[1]})</span><br><input class="medio" data-r="${forma(v, p)}" aria-label="${PERS[p]} ${v[0]}"></li>`;
     }).join('');
     $('#conjuga .fb').textContent = '';

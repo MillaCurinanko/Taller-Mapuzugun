@@ -102,7 +102,7 @@ window.PRACTICA_BANCO = [
     mision: 'Pregúntale ¿chumleymi? a alguien que hable mapuzugun. Escucha qué forma de estar usa y anótala, aunque no esté en la guía.'
   },
   {
-    id: 'g1-presentacion', donde: 'Guía 2 · Iney am ta iñche · I. Presentación', href: 'guia-iney.html#presentacion',
+    id: 'g1-presentacion', donde: 'Guía 2 · Iney am ta iñche · I a V. Presentación', href: 'guia-iney.html#presentacion',
     titulo: 'Presentarse: nombre, edad, tuwün y dónde vives',
     items: [
       ['iney-pigeymi', '¿Iney pigeymi?', '¿Cómo te llamas?'],
@@ -113,6 +113,8 @@ window.PRACTICA_BANCO = [
       ['tani-tuwun-mew', 'Tañi tuwün ___ mew', 'Mi origen es ___'],
       ['chew-muleymi', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
       ['mulen-mew', 'Mülen ___ mew', 'Estoy en ___'],
+      ['welu', 'welu', 'pero'],
+      ['tani-nuke-pigey-tuwi', 'Tañi ñuke ___ pigey, fey tuwi ___ mapu mew', 'Mi madre se llama ___, ella viene de ___'],
       ['fachantu', 'fachantü', 'hoy'],
       ['fachantu-kumelkalen', 'Fachantü kümelkalen', 'Hoy estoy bien'],
       ['fey-muten-manum', 'Fey müten. Mañum.', 'Eso no más. Gracias.']
@@ -136,10 +138,10 @@ window.PRACTICA_BANCO = [
       ]
     },
     dupla: 'Una persona hace las cuatro preguntas y la otra responde con sus propios datos. Después cambien.',
-    mision: 'Preséntate ante alguien de tu familia o comunidad: nombre, edad, tuwün y dónde vives hoy. Pregúntale también cómo se dice tu tuwün.'
+    mision: 'Preséntate ante alguien de tu familia o comunidad: nombre, edad, tuwün, tus mayores y dónde vives hoy. Pregúntale también cómo se dice tu tuwün.'
   },
   {
-    id: 'g1-rakin', donde: 'Guía 2 · Iney am ta iñche · II. Rakin', href: 'guia-iney.html#rakin',
+    id: 'g1-rakin', donde: 'Guía 2 · Iney am ta iñche · I y II. Rakin', href: 'guia-iney.html#rakin',
     titulo: 'Rakin: contar del 1 al 10',
     items: [
       ['kine', 'kiñe', '1, uno'], ['epu', 'epu', '2, dos'], ['kula', 'küla', '3, tres'], ['meli', 'meli', '4, cuatro'], ['kechu', 'kechu', '5, cinco'],
@@ -155,7 +157,7 @@ window.PRACTICA_BANCO = [
     mision: 'Cuenta en voz alta del 1 al 10 delante de alguien. Si esa persona habla mapuzugun, pídele que te diga su edad.'
   },
   {
-    id: 'g2-personas', donde: 'Guía 2 · I a III. Iñche, eymi, fey', href: 'guia-2.html#personas',
+    id: 'g2-personas', donde: 'Guía 2 · Iney am ta iñche · VII. Quién habla', href: 'guia-iney.html#quien-habla',
     titulo: 'Quién hace la acción: -n, -ymi, -y',
     items: [
       ['inche-zugun', 'Iñche zugun', 'Yo hablé'],
@@ -164,7 +166,6 @@ window.PRACTICA_BANCO = [
       ['chumley', '¿Chumley?', '¿Cómo está? (otra persona)'],
       ['kumelkaley', 'Kümelkaley', 'Está bien'],
       ['iney-pigey', '¿Iney pigey?', '¿Cómo se llama?'],
-      ['pigeymi', 'pigeymi', 'te llamas'],
       ['pigey', 'pigey', 'se llama'],
       ['iney-pigey-tami-nuke', '¿Iney pigey tami ñuke?', '¿Cómo se llama tu madre?']
     ],
@@ -180,31 +181,26 @@ window.PRACTICA_BANCO = [
     mision: 'Pregúntale a alguien de tu familia o comunidad ¿iney pigey tami ñuke? y ¿chumley tami ñuke? Escucha cómo responde y anota las formas que usa.'
   },
   {
-    id: 'g2-verbos', donde: 'Guía 2 · IV. Los verbos del Kimeltun 3', href: 'guia-2.html#verbos',
-    titulo: 'Diez verbos para conjugar',
+    id: 'g2-verbos', donde: 'Guía 2 · Iney am ta iñche · VII. Final de raíz', href: 'guia-iney.html#final-raiz',
+    titulo: 'Raíz en vocal o en consonante: -n/-ün, -ymi/-imi',
     items: [
-      ['zugun', 'zugun', 'hablar · hablé'],
-      ['allkutun', 'allkütun', 'escuchar · escuché'],
-      ['azumun', 'azümün', 'entender · entendí'],
-      ['kupan', 'küpan', 'venir · vine'],
-      ['amun', 'amun', 'ir · fui'],
-      ['txipan', 'txipan', 'salir · salí'],
-      ['mulen', 'mülen', 'estar · estoy'],
-      ['kuzawun', 'küzawün', 'trabajar · trabajé'],
-      ['ulkantun', 'ülkantun', 'cantar · canté'],
-      ['putun', 'putun', 'tomar, beber · tomé']
+      ['pigeymi', 'pigeymi', 'te llamas'],
+      ['nien', 'nien', 'tengo'],
+      ['nieymi', 'nieymi', 'tienes'],
+      ['mulen', 'mülen', 'estoy, vivo'],
+      ['muleymi', 'müleymi', 'estás, vives'],
+      ['tuwun', 'tuwün', 'vengo de'],
+      ['tuwimi', 'tuwimi', 'vienes de']
     ],
     armar: [
-      { t: 'fichas', p: 'küpa|ymi:1', es: 'viniste' },
-      { t: 'fichas', p: 'amu|y:2', es: 'fue' },
-      { t: 'fichas', p: 'küzaw|imi:1', es: 'trabajaste' },
-      { t: 'fichas', p: 'küzaw|i:2', es: 'trabajó' },
-      { t: 'fichas', p: 'ülkantu|y:2', es: 'cantó' },
-      { t: 'fichas', p: 'allkütu|ymi:1', es: 'escuchaste' },
-      { t: 'fichas', p: 'txipa|n:0', es: 'salí' }
+      { t: 'fichas', p: 'pige|ymi:1', es: 'te llamas' },
+      { t: 'fichas', p: 'tuw|imi:1', es: 'vienes de' },
+      { t: 'fichas', p: 'tuw|ün:0', es: 'vengo de' },
+      { t: 'fichas', p: 'müle|ymi:1', es: 'estás, vives' },
+      { t: 'fichas', p: 'nie|n:0', es: 'tengo' }
     ],
-    dupla: 'Una persona dice un verbo con iñche (küpan) y la otra lo pasa a eymi (küpaymi) y a fey (küpay). Cinco verbos y cambian.',
-    mision: 'Cuéntale a alguien tres cosas de tu semana con estos verbos, una con iñche, una con eymi y una con fey.'
+    dupla: 'Una persona dice una forma con iñche (pigen, tuwün) y la otra la pasa a eymi (pigeymi, tuwimi). Cuatro verbos y cambian.',
+    mision: 'Hazle a alguien que hable mapuzugun las preguntas de la presentación: ¿Iney pigeymi?, ¿Chew tuwimi?, ¿Chew müleymi?'
   },
   {
     id: 'g3-posesivos', donde: 'Guía 3 · Tañi, tami, ñi', href: 'guia-3.html#posesivos',
