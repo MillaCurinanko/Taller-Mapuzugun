@@ -1,4 +1,4 @@
-/* Kimeltun mapuzugun · marco del sitio
+/* Wiñokintun mapuzugun mew · marco del sitio
    Un solo lugar para la cabecera, las cuatro pestañas, el pie, los símbolos de witxal,
    el índice de las guías y la instalación como app (PWA).
    Se carga con <script src="marco.js"></script> justo al abrir <body>. */
@@ -29,8 +29,8 @@
     '<a class="saltar" href="#contenido">Saltar al contenido</a>' +
     '<header class="cab"><div class="cab-in">' +
       '<a class="marca" href="index.html">' +
-        '<svg viewBox="0 0 549 554" aria-hidden="true"><use href="#waglen"/></svg>' +
-        '<span><b>Kimeltun mapuzugun</b><small>Iney am ta iñche mapuzugun mew</small></span></a>' +
+        '<img src="img/marca/simbolo.svg" alt="" width="556" height="615">' +
+        '<span><b>Wiñokintun</b><b>mapuzugun mew</b></span></a>' +
       '<nav class="pestanas" aria-label="Secciones del sitio">' +
         PESTANAS.map(([h, t, s, vb, es]) =>
           `<a href="${h}"${h === activa ? ' aria-current="page"' : ''}><svg viewBox="${vb}" aria-hidden="true"><use href="#${s}"/></svg><span>${t}${es ? `<small>${es}</small>` : ''}</span></a>`).join('') +
@@ -44,9 +44,9 @@
   const pie =
     '<div class="nimin abajo" aria-hidden="true"></div>' +
     '<footer class="pie">' +
-      '<svg class="pie-waglen" viewBox="0 0 549 554" aria-hidden="true"><use href="#waglen"/></svg>' +
-      '<p><b>Taller de mapuzugun nivel básico</b> · Grafemario Azümchefe</p>' +
-      '<p>Kimelfe: Cristián Milla Curiñanco</p>' +
+      '<img class="pie-logo" src="img/marca/logo-horizontal-blanco.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1634" height="616" loading="lazy" decoding="async">' +
+      '<p class="pie-nombre">Kimelfe: <b>Cristian Milla Curiñanco</b></p>' +
+      '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
       '<p class="pie-correos">' + CORREOS.map(c => `<a data-correo>${c}</a>`).join('') + '</p>' +
       '<p class="pie-creditos">Ilustraciones: Fiestóforo · Tipografía Alegreya · Las guías son gratuitas</p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +
