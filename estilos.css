@@ -1151,3 +1151,17 @@ details[open]>summary::before{transform:rotate(90deg)}
 .pres-mayor.apagado>:not(legend){opacity:.45}
 .present form label:has(>input[type=checkbox]){display:flex;align-items:center;gap:.5rem;margin:.6rem 0}
 .present form label>input[type=checkbox]{width:auto;margin:0;flex:none;min-height:0}
+.arbol-zona{display:grid;gap:1rem;margin:1rem 0}
+.arbol-etq{font-family:var(--sans);font-weight:700;margin:.4rem 0 .2rem}
+.arbol svg{width:100%;max-width:560px;height:auto;display:block;margin:auto}
+.arbol-lineas path{fill:none;stroke:#B08A3E;stroke-width:2}
+.arbol-nodo{cursor:pointer}
+.arbol-nodo rect{fill:#FFFDF8;stroke:#B08A3E;stroke-width:2}
+.arbol-nodo text,.arbol-ego text{font-family:var(--sans);font-weight:800;font-size:15px;text-anchor:middle;fill:var(--kallfu)}
+.arbol-nodo:hover rect,.arbol-nodo:focus rect,.arbol-nodo.activo rect{fill:var(--choz)}
+.arbol-nodo:focus{outline:none}
+.arbol-ego :is(circle,rect,path){fill:var(--c)}
+.arbol-ego text{fill:var(--c)}
+.arbol-dice{font-size:1.25rem;text-align:center;min-height:2.4em}
+.arbol-dice .fig{color:var(--c)}
+@media (min-width:900px){.arbol-zona{grid-template-columns:260px 1fr}.arbol-dice{grid-column:1/-1}}
