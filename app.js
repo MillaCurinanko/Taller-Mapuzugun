@@ -184,18 +184,21 @@ function initPresentacion() {
   const v = id => (f.elements[id].value.trim() || '______');
   function pinta() {
     const edad = f.elements.edad.value, r = rakin(edad) || '______';
+    const may = f.elements.mayor.selectedOptions[0];
     const partes = [
       ['Mari mari kom pu che.', 'Hola a todas las personas.'],
       [`Iñche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
       [`Iñche ${r} txipantu nien.`, `Tengo ${edad || '___'} años.`],
       [`Tañi tuwün ${v('tuwun')} ${f.elements.tipo.value} mew.`, `Vengo de ${v('tuwun')}.`],
-      [`Tañi küpan ${v('kupan')}.`, `Mi linaje es ${v('kupan')}.`],
+      [`Tañi ${may.value} ${v('mnombre')} pigey, fey tuwi ${v('mlugar')} ${f.elements.mtipo.value} mew, fey mülerkey tañi küpan.`,
+       `${may.dataset.es} se llama ${v('mnombre')}, ${may.dataset.pro} viene de ${v('mlugar')}, ahí está mi linaje.`],
       [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
       [`Fachantü ${f.elements.estado.value}.`, 'Hoy ' + f.elements.estado.selectedOptions[0].dataset.es + '.'],
       ['Fey mütem. Mañum.', 'Eso no más. Gracias.']
     ];
     $('#pres-salida').innerHTML = partes.map(p => `<li><span class="mz">${p[0]}</span><span class="es">${p[1]}</span></li>`).join('');
     $('#pres-rakin').textContent = rakin(edad) ? `${edad} = ${rakin(edad)}` : '';
+    $('#pres-aviso').hidden = may.value === 'ñuke' && f.elements.mtipo.value === 'mapu';
   }
   f.addEventListener('input', pinta); pinta();
   $('#pres-copiar').addEventListener('click', e => {
