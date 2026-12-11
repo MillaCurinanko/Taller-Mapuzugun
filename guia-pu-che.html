@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 3 · Tañi pu che · Wiñokintun mapuzugun mew</title>
+<meta name="description" content="Guía 3 del taller de mapuzugun Básico 1: nombrar a tu familia y a tu pareja, preguntar por la familia de otra persona y presentar a alguien. Posesivos, tercera persona, pu y ke.">
+<meta name="theme-color" content="#213272">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main data-guia="pu-che">
+<section class="bloque"><div class="intro-guia"><div>
+  <div class="faja corta" aria-hidden="true"></div>
+  <h2>Guía 3 · Tañi pu che<small>Módulo 4 · sesiones 9 a 12 de Básico 1</small></h2>
+  <div class="al-terminar">
+    <h3>Al terminar podrás…</h3>
+    <ul>
+      <li>nombrar a tu familia y a tu pareja;</li>
+      <li>preguntar por la familia de otra persona;</li>
+      <li>decir cómo está alguien y cómo es;</li>
+      <li>presentar a una tercera persona.</li>
+    </ul>
+    <p class="hito-etq"><b>Hito 3 · sesión 12:</b> presentar a alguien con una foto.</p>
+  </div>
+  <div class="acciones"><a class="btn" href="#hito">Ir al hito 3</a><button class="btn sec imprimir">Guardar como PDF</button></div>
+</div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku3"/></svg></div></section>
+
+<!-- I. FAMILIA -->
+<section class="bloque" id="familia">
+  <h2>I. Tañi pu che<small>Sesiones 9 y 10 · Mi familia</small></h2>
+  <div class="dialogo">
+    <div class="globo"><b>A</b><span class="mz">Tañi ñuke Rosa pigey.</span><span class="es">Mi madre se llama Rosa.</span></div>
+    <div class="globo"><b>A</b><span class="mz">Tañi chuchu Mercedes pigey.</span><span class="es">Mi abuela materna se llama Mercedes.</span></div>
+  </div>
+  <p>Toca una persona del árbol. Cambia quién habla y de quién es la familia.</p>
+  <div class="arbol-zona">
+    <div class="arbol-ctrl">
+      <p class="arbol-etq">Quien habla es:</p>
+      <div class="selector" id="arbol-quien"><button type="button" aria-pressed="true" data-q="zomo">mujer</button><button type="button" data-q="wentxu">hombre</button></div>
+      <p class="arbol-etq">¿De quién es la familia?</p>
+      <div class="selector" id="arbol-de">
+        <button type="button" class="p-inche" aria-pressed="true"><span class="fig">●</span> tañi · mía</button>
+        <button type="button" class="p-eymi"><span class="fig">■</span> tami · tuya</button>
+        <button type="button" class="p-fey"><span class="fig">▲</span> ñi · suya</button>
+      </div>
+    </div>
+    <div id="arbol" class="arbol" aria-live="polite"></div>
+    <p id="arbol-dice" class="arbol-dice"></p>
+  </div>
+  <div class="tabla-wrap"><table>
+    <tr><th>Mapuzugun</th><th>Quién es</th></tr>
+    <tr><td class="mz">ñuke · chaw</td><td>madre · padre</td></tr>
+    <tr><td class="mz">peñi</td><td>hermano de un hombre</td></tr>
+    <tr><td class="mz">lamgen</td><td>hermana; también el hermano de una mujer</td></tr>
+    <tr><td class="mz">püñeñ</td><td>hija o hijo de una mujer</td></tr>
+    <tr><td class="mz">fotüm · ñawe</td><td>hijo · hija de un hombre</td></tr>
+    <tr><td class="mz">chuchu · chezki</td><td>abuela · abuelo por parte de madre</td></tr>
+    <tr><td class="mz">kuku · lhaku</td><td>abuela · abuelo por parte de padre</td></tr>
+  </table></div>
+  <p class="nota">Algunas palabras cambian según <b>quién habla</b>. Un hombre dice <span class="mz">fotüm</span> a su hijo. Una mujer dice <span class="mz">püñeñ</span>. Las palabras de los abuelos también nombran a los nietos: la chuchu le dice <span class="mz">chuchu</span> a su nieta.</p>
+  <p class="nota aviso"><b>Por verificar con hablante:</b> <span class="mz">kuku</span> es abuela paterna en dos fuentes, pero un glosario la da como materna.</p>
+  <details><summary>Para Básico 2: tíos, suegros y cuñados</summary>
+    <p>Esas palabras también cambian según quién habla y por qué lado de la familia. Las vemos en Básico 2.</p>
+  </details>
+</section>
+
+<!-- II. CHUMLEY TAMI ÑUKE -->
+<section class="bloque" id="chumley">
+  <h2>II. ¿Chumley tami ñuke?<small>Sesión 10 · Preguntar por la familia de otra persona</small></h2>
+  <div class="dialogo">
+    <div class="globo"><b>A</b><span class="mz">¿Chumley tami ñuke?</span><span class="es">¿Cómo está tu madre?</span></div>
+    <div class="globo b"><b>B</b><span class="mz">Kümelkaley tañi ñuke.</span><span class="es">Mi madre está bien.</span></div>
+    <div class="globo"><b>A</b><span class="mz">¿Iney pigey tami chaw?</span><span class="es">¿Cómo se llama tu padre?</span></div>
+    <div class="globo b"><b>B</b><span class="mz">Tañi chaw Pedro pigey.</span><span class="es">Mi padre se llama Pedro.</span></div>
+  </div>
+  <div class="pregunta-par">
+    <div class="par p-eymi"><span class="es">Le pregunto a quien tengo al frente</span><div class="q">¿Chumle<span class="suf p-eymi">ymi</span>?</div><span class="es">¿Cómo estás?</span></div>
+    <div class="par p-fey"><span class="es">Pregunto por alguien que no está</span><div class="q">¿Chumle<span class="suf p-fey">y</span> <span class="pos p-eymi">tami</span> ñuke?</div><span class="es">¿Cómo está tu madre?</span></div>
+  </div>
+  <div class="ej solo-web">
+    <h3>Elige la forma</h3>
+    <p>Preguntas cómo está el padre de tu lamgen.</p>
+    <div class="opc" data-fb="¿Chumley tami chaw? Preguntas por alguien que no está: -y."><button>¿Chumleymi tami chaw?</button><button data-ok>¿Chumley tami chaw?</button><button>¿Chumley tañi chaw?</button></div><p class="fb"></p>
+    <p>Respondes que tu abuela materna está bien.</p>
+    <div class="opc" data-fb="Kümelkaley tañi chuchu: tañi porque es tu abuela, -y porque hablas de ella."><button>Kümelkalen tañi chuchu</button><button>Kümelkaley tami chuchu</button><button data-ok>Kümelkaley tañi chuchu</button></div><p class="fb"></p>
+  </div>
+</section>
+
+<div class="faja solo-web" aria-hidden="true"></div>
+
+<!-- III. PAREJA -->
+<section class="bloque" id="pareja">
+  <h2>III. Tañi poyen<small>Sesión 11 · Pareja y amistades</small></h2>
+  <div class="tabla-wrap"><table>
+    <tr><th>Mapuzugun</th><th>Quién es</th></tr>
+    <tr><td class="mz">tañi konpay</td><td>mi pareja: vivimos juntos</td></tr>
+    <tr><td class="mz">tañi azkazi</td><td>mi pareja: no vivimos juntos. También quien me acompaña</td></tr>
+    <tr><td class="mz">tañi poyen</td><td>mi amor, mi pareja, con cariño</td></tr>
+    <tr><td class="mz">tañi wenhüy</td><td>mi amiga, mi amigo</td></tr>
+  </table></div>
+  <p>Las cuatro palabras sirven para cualquier género.</p>
+  <div class="nota aviso">
+    <p><b>Ojo con estas formas.</b> <span class="mz">Zomo</span> es «mujer» y <span class="mz">füta</span> es «esposo». Pero «tañi zomo» y «tañi füta» suenan poco cariñosos: nombran a la persona como mujer o como marido, no como pareja.</p>
+    <p>«Tañi kure» no suena bien: <span class="mz">kure</span> se relaciona con el acto sexual. Para tu pareja, di <span class="mz">tañi konpay</span>, <span class="mz">tañi azkazi</span> o <span class="mz">tañi poyen</span>.</p>
+  </div>
+</section>
+
+<!-- IV. CÓMO ES -->
+<section class="bloque" id="como-es">
+  <h2>IV. Küme che gey<small>Sesión 11 · Decir cómo es alguien</small></h2>
+  <div class="dialogo">
+    <div class="globo"><b>A</b><span class="mz">Tañi chezki küme che gey.</span><span class="es">Mi abuelo es buena persona.</span></div>
+    <div class="globo"><b>A</b><span class="mz">tañi pu lamgen</span><span class="es">mis hermanas</span></div>
+  </div>
+  <div class="grid">
+    <p><b class="mz">küme</b> bueno · <b class="mz">weza</b> malo</p>
+    <p><b class="mz">fücha</b> viejo, mayor · <b class="mz">pichi</b> pequeño</p>
+    <p><b class="mz">pu</b> y <b class="mz">ke</b>: cuando son varios</p>
+  </div>
+  <div class="traductor solo-web">
+    <h3>Arma la frase</h3>
+    <div class="selector" id="pk-persona"><button type="button" class="p-inche" aria-pressed="true"><span class="fig">●</span> tañi</button><button type="button" class="p-eymi"><span class="fig">■</span> tami</button><button type="button" class="p-fey"><span class="fig">▲</span> ñi</button></div>
+    <div class="acciones" style="margin-top:.4rem">
+      <select id="pk-cosa" aria-label="Persona de la familia" data-lista="familia"></select>
+      <select id="pk-adj" aria-label="Cómo es"><option value="">sin adjetivo</option><option value="küme">küme · bueno</option><option value="weza">weza · malo</option><option value="fücha">fücha · viejo</option><option value="pichi">pichi · pequeño</option></select>
+      <label class="interruptor"><input type="checkbox" id="pk-pu"> Varios</label>
+    </div>
+    <div id="pk-salida" aria-live="polite"></div>
+  </div>
+  <p class="nota aviso"><b>Por verificar con hablante:</b> <span class="mz">küme che gey</span> sigue el modelo de <span class="mz">maña che gey</span>, que sí está en los datos. Las combinaciones de esta herramienta se arman por regla.</p>
+</section>
+
+<div class="faja solo-web" aria-hidden="true"></div>
+
+<!-- V. CÓMO SE ARMA -->
+<section class="bloque" id="como-se-arma">
+  <h2>V. Cómo se arma lo que ya dijiste<small>Sesión 11 · Tercera persona, posesivos, fey, tüfachi, pu y ke</small></h2>
+
+  <h3 id="tercera">La tercera persona: -y / -i</h3>
+  <p>Ya dijiste <span class="mz">pigey</span>, <span class="mz">kümelkaley</span> y <span class="mz">tuwi</span>. Hablas de alguien que no participa en la conversación: <span class="chip p-fey"><span class="fig">▲</span> fey</span>.</p>
+  <div class="tabla-wrap"><table class="resumen conj3">
+    <tr><th></th><th class="p-inche" style="background:var(--c)">● iñche</th><th class="p-eymi" style="background:var(--c)">■ eymi</th><th class="p-fey" style="background:var(--c)">▲ fey</th></tr>
+    <tr><th>llamarse</th><td class="mz">pige<span class="suf p-inche">n</span></td><td class="mz">pige<span class="suf p-eymi">ymi</span></td><td class="mz">pige<span class="suf p-fey">y</span></td></tr>
+    <tr><th>estar bien</th><td class="mz">kümelkale<span class="suf p-inche">n</span></td><td class="mz">kümelkale<span class="suf p-eymi">ymi</span></td><td class="mz">kümelkale<span class="suf p-fey">y</span></td></tr>
+    <tr><th>venir de</th><td class="mz">tuw<span class="suf p-inche">ün</span></td><td class="mz">tuw<span class="suf p-eymi">imi</span></td><td class="mz">tuw<span class="suf p-fey">i</span></td></tr>
+  </table></div>
+  <p>Raíz en vocal: <b class="suf p-fey">-y</b>. Raíz en consonante: <b class="suf p-fey">-i</b>. <b class="mz">Fey</b> no distingue género: es él, ella o elle.</p>
+
+  <h3 id="posesivos">De quién es: tañi, tami, ñi</h3>
+  <div class="pregunta-par">
+    <div class="par p-inche"><span class="es">De quien habla</span><div class="q"><span class="pos p-inche">tañi</span> ñuke</div><span class="es">mi madre</span></div>
+    <div class="par p-eymi"><span class="es">De quien escucha</span><div class="q"><span class="pos p-eymi">tami</span> ñuke</div><span class="es">tu madre</span></div>
+    <div class="par p-fey"><span class="es">De quien no participa</span><div class="q"><span class="pos p-fey">ñi</span> ñuke</div><span class="es">su madre · también: fey tañi ñuke</span></div>
+  </div>
+  <p class="nota">El <b>ta</b> es optativo: <b class="mz">tañi</b> o <b class="mz">ñi</b>, <b class="mz">tami</b> o <b class="mz">mi</b>. Ojo: <b class="mz">mi</b> en mapuzugun es «tu».</p>
+  <div class="dos-preg">
+    <div class="par" style="--c:var(--inche)"><div class="q"><span class="pos p-inche">Tañi</span> ñuke kümelkale<span class="suf p-fey">y</span></div><span class="es">Mi madre está bien.</span><p>tañi: la madre es de iñche. -y: quien está bien es la madre, fey.</p></div>
+    <div class="par" style="--c:var(--eymi)"><div class="q"><span class="pos p-eymi">Tami</span> chaw tuw<span class="suf p-fey">i</span> Lumako mew</div><span class="es">Tu padre viene de Lumako.</span><p>tami: el padre es de eymi. -i: quien viene es el padre, fey.</p></div>
+  </div>
+  <p>El posesivo dice <b>de quién es</b>. La terminación del verbo dice <b>quién hace la acción</b>.</p>
+
+  <h3 id="senalar">Señalar: fey y tüfachi</h3>
+  <div class="grid">
+    <p><b class="mz">fey</b>: él, ella, eso. <span class="mz">Fey tuwi Puren mapu mew</span>: ella viene de Puren.</p>
+    <p><b class="mz">tüfachi</b> va antes de la palabra: «este, esta». <span class="mz">tüfachi txipantu</span>: este año.</p>
+    <p><b class="mz">tüfa</b> va sola: «esto». La conoces de la Guía 1.</p>
+  </div>
+
+  <h3 id="pu-ke">Cómo es y cuántos: adjetivo, pu y ke</h3>
+  <div class="grid">
+    <p>El adjetivo va <b>antes</b>: <span class="mz">küme che</span>, buena persona; <span class="mz">pichi ruka</span>, casa pequeña.</p>
+    <p><b class="mz">pu</b> marca varios y va antes de la persona: <span class="mz">tañi pu lamgen</span>, mis hermanas.</p>
+    <p>Con adjetivo, el plural es <b class="mz">ke</b> y va entre los dos: <span class="mz">küme ke che</span>, gente buena.</p>
+  </div>
+
+  <details><summary>Para más adelante: la ruka y los animales</summary>
+    <p>Los posesivos sirven para todo, no solo para la familia: <span class="mz">tañi ruka</span> (mi casa), <span class="mz">tami txewa</span> (tu perro), <span class="mz">ñi ñarki</span> (su gato), <span class="mz">tañi pu txewa</span> (mis perros), <span class="mz">tañi küme ke txewa</span> (mis perros buenos).</p>
+    <div class="traductor solo-web">
+      <h3>¿De quién es?</h3>
+      <div class="selector" id="pos-persona"><button type="button" class="p-inche" aria-pressed="true"><span class="fig">●</span> iñche · mío</button><button type="button" class="p-eymi"><span class="fig">■</span> eymi · tuyo</button><button type="button" class="p-fey"><span class="fig">▲</span> fey · suyo</button></div>
+      <div class="selector" id="pos-cosa"></div>
+      <div id="pos-salida" aria-live="polite"></div>
+    </div>
+    <p>En mapuzugun se suele decir primero el verbo y dejar al final la palabra con <b class="mz">mew</b>: <span class="mz">Iñche mülen tami ruka mew</span>, estoy en tu casa.</p>
+  </details>
+</section>
+
+<!-- VI. AWKANTUN -->
+<section class="bloque solo-web" id="awkantun">
+  <h2>VI. Awkantun en dupla<small>Diez preguntas, una a la vez</small></h2>
+  <div class="inicio-quiz">
+    <div class="lukus" aria-hidden="true"><svg viewBox="0 0 225 360"><use href="#luku1"/></svg><svg viewBox="0 0 225 360"><use href="#luku2"/></svg><svg viewBox="0 0 225 360"><use href="#luku3"/></svg></div>
+    <div>
+      <h3>Tañi pu che</h3>
+      <p>Respondan en dupla desde un celular. Escriban un nombre para su dupla. No hace falta usar nombres propios.</p>
+      <div class="acciones" style="margin-top:.4rem"><input id="quiz-dupla" placeholder="Nombre de la dupla" aria-label="Nombre de la dupla" maxlength="40"><button class="btn" type="button" id="quiz-llitun" data-quiz="familia">Llitun · Comenzar</button></div>
+      <p id="quiz-aviso" style="color:var(--choz);font-family:var(--sans);font-weight:700"></p>
+    </div>
+  </div>
+</section>
+
+<!-- VII. HITO 3 -->
+<section class="bloque" id="hito">
+  <h2>VII. Hito 3: presenta a alguien<small>Sesión 12 · Con una foto de tu familia o de una amistad</small></h2>
+  <div class="ej">
+    <h3>1. ¿Qué palabra usa?</h3>
+    <ol>
+      <li>Una mujer habla de su hermano. <select data-r="lamgen"><option value="">—</option><option>lamgen</option><option>peñi</option><option>ñawe</option></select></li>
+      <li>Un hombre habla de su hija. <select data-r="ñawe"><option value="">—</option><option>püñeñ</option><option>ñawe</option><option>fotüm</option></select></li>
+      <li>Una mujer habla de su hijo. <select data-r="püñeñ"><option value="">—</option><option>fotüm</option><option>püñeñ</option><option>peñi</option></select></li>
+      <li>Hablas de la madre de tu madre. <select data-r="chuchu"><option value="">—</option><option>kuku</option><option>chuchu</option><option>lhaku</option></select></li>
+      <li>Hablas de tu pareja, con quien vives. <select data-r="konpay"><option value="">—</option><option>azkazi</option><option>konpay</option><option>wenhüy</option></select></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej">
+    <h3>2. Completa con tañi, tami o ñi, y con -y o -i</h3>
+    <ol>
+      <li><span class="chip p-inche"><span class="fig">●</span> iñche</span> <input class="corto" data-r="tañi|ñi" aria-label="posesivo"> <span class="mz">ñuke Rosa pige</span><input class="corto" data-r="y" aria-label="terminación"> <span class="es">Mi madre se llama Rosa.</span></li>
+      <li><span class="chip p-eymi"><span class="fig">■</span> eymi</span> <input class="corto" data-r="tami|mi" aria-label="posesivo"> <span class="mz">chaw tuw</span><input class="corto" data-r="i" aria-label="terminación"> <span class="mz">Lumako mew</span> <span class="es">Tu padre viene de Lumako.</span></li>
+      <li><span class="mz">¿Chumle</span><input class="corto" data-r="y" aria-label="terminación"> <input class="corto" data-r="tami|mi" aria-label="posesivo"> <span class="mz">chuchu?</span> <span class="es">¿Cómo está tu abuela?</span></li>
+      <li><span class="mz">Kümelkale</span><input class="corto" data-r="y" aria-label="terminación"> <input class="corto" data-r="tañi|ñi" aria-label="posesivo"> <span class="mz">lhaku.</span> <span class="es">Mi abuelo está bien.</span></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej">
+    <h3>3. Traduce al mapuzugun</h3>
+    <ol>
+      <li>¿Cómo está tu madre?<br><input class="largo" data-r="chumley tami ñuke|chumley mi ñuke"></li>
+      <li>Mis hermanos. <span class="es">(dicho por un hombre)</span><br><input class="largo" data-r="tañi pu peñi"></li>
+      <li>Gente buena.<br><input class="largo" data-r="küme ke che"></li>
+      <li>Mi pareja se llama Antü. <span class="es">(vivimos juntos)</span><br><input class="largo" data-r="tañi konpay antü pigey"></li>
+    </ol>
+    <p class="es">Puede haber otras formas correctas. Si la tuya es distinta, pregunta en clase.</p>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <h3>4. Prepara tu presentación de una tercera persona</h3>
+  <p>Elige una foto. Completa los datos y di la presentación en voz alta mientras muestras la foto.</p>
+  <div class="present solo-web">
+    <form id="otro-form" onsubmit="return false">
+      <label for="o1">¿Quién es?</label>
+      <select id="o1" name="quien">
+        <option value="ñuke|Mi madre|f">ñuke · madre</option><option value="chaw|Mi padre|m">chaw · padre</option>
+        <option value="lamgen|Mi hermana|f">lamgen · hermana</option><option value="peñi|Mi hermano|m">peñi · hermano (si eres hombre)</option>
+        <option value="chuchu|Mi abuela|f">chuchu · abuela materna</option><option value="chezki|Mi abuelo|m">chezki · abuelo materno</option>
+        <option value="kuku|Mi abuela|f">kuku · abuela paterna</option><option value="lhaku|Mi abuelo|m">lhaku · abuelo paterno</option>
+        <option value="konpay|Mi pareja|f">konpay · pareja</option><option value="wenhüy|Mi amiga o amigo|m">wenhüy · amiga o amigo</option>
+      </select>
+      <label for="o2">Su nombre</label><input id="o2" name="nombre" value="Rosa">
+      <label for="o3">¿De dónde viene?</label><input id="o3" name="lugar" value="Puren">
+      <label for="o4">¿Cómo está?</label>
+      <select id="o4" name="estado"><option value="kümelkaley|está bien">kümelkaley · está bien</option><option value="txemoley|está bien de salud">txemoley · bien de salud</option><option value="ürküley|tiene cansancio">ürküley · con cansancio</option><option value="kutxanküley|está con enfermedad">kutxanküley · con enfermedad</option></select>
+      <label><input type="checkbox" name="kume" checked> Decir que es buena persona</label>
+    </form>
+    <div class="salida">
+      <ol id="otro-salida"></ol>
+      <p class="nota aviso" id="otro-aviso">Las formas con -y de txemolen, ürkülen y kutxankülen se arman por regla: verifícalas con hablante.</p>
+    </div>
+  </div>
+  <textarea data-check="#check-otro" aria-label="Tu presentación de otra persona"></textarea>
+  <ul class="lista-check solo-web" id="check-otro">
+    <li data-k="tañi">Dices de quién es (tañi)</li>
+    <li data-k="pigey">Su nombre (pigey)</li>
+    <li data-k="tuwi">De dónde viene (tuwi)</li>
+    <li data-k="kümelkaley|txemoley|ürküley|kutxanküley">Cómo está</li>
+    <li data-k="che gey">Cómo es</li>
+  </ul>
+</section>
+
+<!-- MISIÓN -->
+<section class="bloque mision" id="mision">
+  <h2>Misión de la semana<small>Práctica con una persona real</small></h2>
+  <ol>
+    <li>Pregúntale a alguien que hable mapuzugun <b class="mz">¿Chumley tami ñuke?</b> y <b class="mz">¿Iney pigey tami chaw?</b></li>
+    <li>Escucha si dice <b class="mz">tañi</b> o <b class="mz">ñi</b>, y <b class="mz">tami</b> o <b class="mz">mi</b>.</li>
+    <li>Pregúntale cómo se dice abuela y abuelo en su familia.</li>
+    <li>Muéstrale una foto y presenta a esa persona.</li>
+  </ol>
+  <details class="solo-print"><summary>Solucionario</summary>
+    <p>1) lamgen, ñawe, püñeñ, chuchu, konpay. 2) tañi, y; tami, i; y, tami; y, tañi. 3) ¿Chumley tami ñuke? Tañi pu peñi. Küme ke che. Tañi konpay Antü pigey.</p>
+  </details>
+</section>
+</main>
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Awkantun en dupla">
+  <div class="quiz-cab"><span>Awkantun · <span id="quiz-cont"></span></span><button type="button" id="quiz-cerrar">Cerrar ✕</button></div>
+  <div class="barra"><i></i></div>
+  <div class="quiz-cuerpo"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

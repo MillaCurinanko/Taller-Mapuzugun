@@ -156,30 +156,7 @@ window.PRACTICA_BANCO = [
     dupla: 'Una persona muestra un número con los dedos y la otra lo dice en mapuzugun. Diez números y cambian.',
     mision: 'Cuenta en voz alta del 1 al 10 delante de alguien. Si esa persona habla mapuzugun, pídele que te diga su edad.'
   },
-  {
-    id: 'g2-personas', donde: 'Guía 2 · Iney am ta iñche · VII. Quién habla', href: 'guia-iney.html#quien-habla',
-    titulo: 'Quién hace la acción: -n, -ymi, -y',
-    items: [
-      ['inche-zugun', 'Iñche zugun', 'Yo hablé'],
-      ['eymi-zuguymi', 'Eymi zuguymi', 'Tú hablaste'],
-      ['fey-zuguy', 'Fey zuguy', 'Habló (él, ella)'],
-      ['chumley', '¿Chumley?', '¿Cómo está? (otra persona)'],
-      ['kumelkaley', 'Kümelkaley', 'Está bien'],
-      ['iney-pigey', '¿Iney pigey?', '¿Cómo se llama?'],
-      ['pigey', 'pigey', 'se llama'],
-      ['iney-pigey-tami-nuke', '¿Iney pigey tami ñuke?', '¿Cómo se llama tu madre?']
-    ],
-    armar: [
-      { t: 'fichas', p: 'zugu|n:0', es: 'hablé' },
-      { t: 'fichas', p: 'zugu|ymi:1', es: 'hablaste' },
-      { t: 'fichas', p: 'zugu|y:2', es: 'habló' },
-      { t: 'fichas', p: 'chum|le:e|y:2', es: '¿cómo está?' },
-      { t: 'fichas', p: 'kümelka|le:e|y:2', es: 'está bien' },
-      { t: 'fichas', p: 'pige|y:2', es: 'se llama' }
-    ],
-    dupla: 'Una persona dice un verbo terminado en -n, -ymi o -y, y la otra responde quién hizo la acción: iñche, eymi o fey.',
-    mision: 'Pregúntale a alguien de tu familia o comunidad ¿iney pigey tami ñuke? y ¿chumley tami ñuke? Escucha cómo responde y anota las formas que usa.'
-  },
+
   {
     id: 'g2-verbos', donde: 'Guía 2 · Iney am ta iñche · VII. Final de raíz', href: 'guia-iney.html#final-raiz',
     titulo: 'Raíz en vocal o en consonante: -n/-ün, -ymi/-imi',
@@ -202,29 +179,94 @@ window.PRACTICA_BANCO = [
     dupla: 'Una persona dice una forma con iñche (pigen, tuwün) y la otra la pasa a eymi (pigeymi, tuwimi). Cuatro verbos y cambian.',
     mision: 'Hazle a alguien que hable mapuzugun las preguntas de la presentación: ¿Iney pigeymi?, ¿Chew tuwimi?, ¿Chew müleymi?'
   },
+
   {
-    id: 'g3-posesivos', donde: 'Guía 3 · Tañi, tami, ñi', href: 'guia-3.html#posesivos',
-    titulo: 'Tañi, tami, ñi: decir de quién es algo',
+    id: 'g3-posesivos', donde: 'Guía 3 · Tañi pu che · I. Mi familia', href: 'guia-pu-che.html#familia',
+    titulo: 'Tañi pu che: nombrar a mi familia',
     items: [
-      ['tani-ruka', 'tañi ruka', 'mi casa'],
-      ['tami-ruka', 'tami ruka', 'tu casa'],
-      ['ni-ruka', 'ñi ruka', 'su casa'],
-      ['tani-pu-txewa', 'tañi pu txewa', 'mis perros'],
-      ['tami-pu-narki', 'tami pu ñarki', 'tus gatos'],
-      ['tani-kume-ke-txewa', 'tañi küme ke txewa', 'mis perros buenos'],
-      ['tani-nuke-kuzawi', 'Tañi ñuke küzawi', 'Mi madre trabajó'],
-      ['tami-chaw-ulkantuy', 'Tami chaw ülkantuy', 'Tu padre cantó'],
-      ['inche-mulen-tami-ruka-mew', 'Iñche mülen tami ruka mew', 'Estoy en tu casa'],
-      ['inche-mulen-waria-mew', 'Iñche mülen waria mew', 'Estoy en la ciudad']
+      ['tani-nuke', 'tañi ñuke', 'mi madre'],
+      ['tami-chaw', 'tami chaw', 'tu padre'],
+      ['ni-nuke', 'ñi ñuke', 'su madre'],
+      ['peni', 'peñi', 'hermano de un hombre'],
+      ['lamgen', 'lamgen', 'hermana; hermano de una mujer'],
+      ['punen', 'püñeñ', 'hija o hijo de una mujer'],
+      ['fotum', 'fotüm', 'hijo de un hombre'],
+      ['nawe', 'ñawe', 'hija de un hombre']
     ],
     armar: [
-      { t: 'palabras', mz: 'Iñche mülen waria mew', es: 'Estoy en la ciudad' },
-      { t: 'palabras', mz: 'Iñche mülen tami ruka mew', es: 'Estoy en tu casa' },
-      { t: 'palabras', mz: 'Tañi ñuke küzawi', es: 'Mi madre trabajó' },
-      { t: 'palabras', mz: 'tañi küme ke txewa', es: 'mis perros buenos' }
+      { t: 'palabras', mz: 'Tañi ñuke Rosa pigey', es: 'Mi madre se llama Rosa' }
     ],
-    dupla: 'Una persona muestra algo suyo y dice tañi ___. La otra lo señala y responde tami ___. Después hablen de alguien que no está: ñi ___.',
-    mision: 'Pregúntale a alguien de tu familia o comunidad ¿iney pigey tami ñuke? Fíjate si dice tañi o ñi, y tami o mi.'
+    dupla: 'Una persona dice quién habla y de quién (una mujer, su hijo) y la otra dice la palabra (püñeñ). Cinco vueltas y cambian.',
+    mision: 'Pregúntale a alguien de tu familia o comunidad cómo nombra a sus hijos y a sus hermanos en mapuzugun.'
+  },
+  {
+    id: 'g3-abuelos', donde: 'Guía 3 · Tañi pu che · I y II. Abuelos y ¿chumley tami ñuke?', href: 'guia-pu-che.html#chumley',
+    titulo: 'Abuelos, y preguntar por la familia',
+    items: [
+      ['chuchu', 'chuchu', 'abuela por parte de madre'],
+      ['kuku', 'kuku', 'abuela por parte de padre'],
+      ['lhaku', 'lhaku', 'abuelo por parte de padre'],
+      ['chezki', 'chezki', 'abuelo por parte de madre'],
+      ['chumley-tami-nuke', '¿Chumley tami ñuke?', '¿Cómo está tu madre?'],
+      ['kumelkaley-tani-nuke', 'Kümelkaley tañi ñuke', 'Mi madre está bien'],
+      ['iney-pigey-tami-nuke', '¿Iney pigey tami ñuke?', '¿Cómo se llama tu madre?']
+    ],
+    armar: [
+      { t: 'palabras', mz: '¿Chumley tami ñuke?', es: '¿Cómo está tu madre?' },
+      { t: 'palabras', mz: 'Kümelkaley tañi ñuke', es: 'Mi madre está bien' }
+    ],
+    dialogo: {
+      titulo: 'Preguntar por alguien que no está',
+      lineas: [
+        ['A', '¿Chumleymi?', '¿Cómo estás?'],
+        ['B', 'Kümelkalen. ¿Eymi kay?', 'Estoy bien. ¿Y tú?'],
+        ['A', 'Iñche ka kümelkalen. ¿Chumley tami ñuke?', 'Yo también estoy bien. ¿Cómo está tu madre?'],
+        ['B', 'Kümelkaley tañi ñuke.', 'Mi madre está bien.']
+      ]
+    },
+    dupla: 'Una persona pregunta ¿Chumley tami ___? con una persona de la familia y la otra responde. Tres preguntas y cambian.',
+    mision: 'Pregúntale a alguien ¿Chumley tami ñuke? Fíjate si dice tañi o ñi, y tami o mi.'
+  },
+  {
+    id: 'g2-personas', donde: 'Guía 3 · Tañi pu che · V. Tercera persona', href: 'guia-pu-che.html#tercera',
+    titulo: 'La tercera persona: -y / -i',
+    items: [
+      ['chumley', '¿Chumley?', '¿Cómo está? (otra persona)'],
+      ['kumelkaley', 'Kümelkaley', 'Está bien'],
+      ['iney-pigey', '¿Iney pigey?', '¿Cómo se llama?'],
+      ['pigey', 'pigey', 'se llama'],
+      ['tuwi', 'tuwi', 'viene de']
+    ],
+    armar: [
+      { t: 'fichas', p: 'pige|y:2', es: 'se llama' },
+      { t: 'fichas', p: 'chum|le:e|y:2', es: '¿cómo está?' },
+      { t: 'fichas', p: 'kümelka|le:e|y:2', es: 'está bien' },
+      { t: 'fichas', p: 'tuw|i:2', es: 'viene de' }
+    ],
+    dupla: 'Una persona dice una forma con iñche (pigen, tuwün) y la otra la pasa a fey (pigey, tuwi).',
+    mision: 'Cuéntale a alguien cómo se llama una persona de tu familia y de dónde viene: Tañi ___ ___ pigey, fey tuwi ___ mew.'
+  },
+  {
+    id: 'g3-pareja', donde: 'Guía 3 · Tañi pu che · III y IV. Pareja y cómo es', href: 'guia-pu-che.html#pareja',
+    titulo: 'Pareja, amistades y cómo es alguien',
+    items: [
+      ['konpay', 'tañi konpay', 'mi pareja (vivimos juntos)'],
+      ['azkazi', 'tañi azkazi', 'mi pareja (no vivimos juntos)'],
+      ['poyen', 'tañi poyen', 'mi amor, mi pareja'],
+      ['wenhuy', 'wenhüy', 'amiga, amigo'],
+      ['kume', 'küme', 'bueno'],
+      ['weza', 'weza', 'malo'],
+      ['fucha', 'fücha', 'viejo, mayor'],
+      ['pichi', 'pichi', 'pequeño'],
+      ['tani-pu-lamgen', 'tañi pu lamgen', 'mis hermanas'],
+      ['kume-ke-che', 'küme ke che', 'gente buena']
+    ],
+    armar: [
+      { t: 'palabras', mz: 'tañi pu lamgen', es: 'mis hermanas' },
+      { t: 'palabras', mz: 'küme ke che', es: 'gente buena' }
+    ],
+    dupla: 'Muestren una foto de alguien. Una persona dice quién es y cómo es (Tañi chezki. Küme che gey) y la otra pregunta ¿Iney pigey?',
+    mision: 'Muestra una foto de tu familia a alguien que hable mapuzugun y presenta a una persona: su nombre, de dónde viene y cómo está.'
   },
   {
     id: 'g4-preguntas', donde: 'Guía 4 · III y IV. Preguntas', href: 'guia-4.html#preguntas',
@@ -233,9 +275,7 @@ window.PRACTICA_BANCO = [
       ['iney', 'iney', 'quién'], ['chem', 'chem', 'qué'], ['chew', 'chew', 'dónde'], ['chum', 'chum', 'cómo'],
       ['chumten', 'chumten', 'cuánto'], ['chumgelu', 'chumgelu', 'por qué'],
       ['chem-nieymi', '¿Chem nieymi?', '¿Qué tienes?'],
-      ['chew-muley-tami-ruka', '¿Chew müley tami ruka?', '¿Dónde está tu casa?'],
-      ['chumley-tami-nuke', '¿Chumley tami ñuke?', '¿Cómo está tu madre?'],
-      ['kumelkaley-tani-nuke', 'Kümelkaley tañi ñuke', 'Mi madre está bien']
+      ['chew-muley-tami-ruka', '¿Chew müley tami ruka?', '¿Dónde está tu casa?']
     ],
     armar: [
       { t: 'palabras', mz: '¿Chew müley tami ruka?', es: '¿Dónde está tu casa?' },

@@ -8,7 +8,7 @@
   const s = lee('km-sigue', null);
   /* Las guías de antes (guia-1.html y siguientes) se reorganizaron por módulos: si lo último
      leído fue una de ellas, la tarjeta vuelve a ofrecer la Guía 1 nueva */
-  if (s && s.href && !/^guia-[12]\.html/.test(s.href)) {
+  if (s && s.href && !/^guia-[123]\.html/.test(s.href)) {
     $('#sigue').href = s.href;
     $('#sigue-titulo').textContent = s.guia;
     $('#sigue-seccion').textContent = s.seccion;

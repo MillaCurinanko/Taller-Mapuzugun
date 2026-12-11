@@ -646,27 +646,92 @@ function initPosesivos() {
   selector($('#pos-cosa'), b => { c = $$('#pos-cosa button').indexOf(b); pinta(); });
   pinta();
 }
+/* Guía 3: la familia para pu, ke y los adjetivos */
+const FAMILIA = [['ñuke', 'madre', 'madres', 'f'], ['chaw', 'padre', 'padres', 'm'], ['lamgen', 'hermana', 'hermanas', 'f'], ['peñi', 'hermano', 'hermanos', 'm'],
+  ['püñeñ', 'hija o hijo', 'hijas o hijos', 'm'], ['chuchu', 'abuela', 'abuelas', 'f'], ['lhaku', 'abuelo', 'abuelos', 'm'], ['wenhüy', 'amiga o amigo', 'amigas o amigos', 'm'], ['che', 'persona', 'personas', 'f']];
+const ADJ = { küme: ['bueno', 'buena'], weza: ['malo', 'mala'], fücha: ['viejo', 'vieja'], pichi: ['pequeño', 'pequeña'] };
 function initPuKe() {
   const per = $('#pk-persona'); if (!per) return;
+  const lista = $('#pk-cosa').dataset.lista === 'familia' ? FAMILIA : COSAS.slice(0, 7);
   let p = 0;
   const pinta = () => {
-    const x = COSAS[+$('#pk-cosa').value], pl = $('#pk-pu').checked, adj = $('#pk-kume').checked;
+    const x = lista[+$('#pk-cosa').value], pl = $('#pk-pu').checked;
+    const adj = $('#pk-adj') ? $('#pk-adj').value : ($('#pk-kume').checked ? 'küme' : '');
     const partes = [`<span class="pers p-${PID[p]}" data-t="${PERS[p]}">${POS[p][0]}</span>`];
     if (pl && !adj) partes.push('<span class="neg" data-t="plural">pu</span>');
-    if (adj) partes.push('<span data-t="bueno">küme</span>');
+    if (adj) partes.push(`<span data-t="${ADJ[adj][0]}">${adj}</span>`);
     if (pl && adj) partes.push('<span class="neg" data-t="plural">ke</span>');
     partes.push(`<span data-t="${x[1]}">${x[0]}</span>`);
-    const frase = [POS[p][0], pl && !adj ? 'pu' : '', adj ? 'küme' : '', pl && adj ? 'ke' : '', x[0]].filter(Boolean).join(' ');
-    const bueno = x[3] === 'f' ? (pl ? 'buenas' : 'buena') : (pl ? 'buenos' : 'bueno');
+    const frase = [POS[p][0], pl && !adj ? 'pu' : '', adj, pl && adj ? 'ke' : '', x[0]].filter(Boolean).join(' ');
+    const es = adj ? ADJ[adj][x[3] === 'f' ? 1 : 0] + (pl ? 's' : '') : '';
     $('#pk-salida').innerHTML = `<div class="morf" style="margin-top:1rem">${partes.join('')}</div><p class="frase-pos">${frase}</p>` +
-      `<p class="es" style="font-size:1.3rem">${pl ? POS[p][2] : POS[p][1]} ${pl ? x[2] : x[1]}${adj ? ' ' + bueno : ''}</p>` +
-      `<p>${pl ? (adj ? '<b class="mz">ke</b> pluraliza y va entre el adjetivo y el sustantivo.' : '<b class="mz">pu</b> pluraliza y va antes del sustantivo.') : 'Una sola cosa: no se agrega pu ni ke.'}</p>`;
+      `<p class="es" style="font-size:1.3rem">${pl ? POS[p][2] : POS[p][1]} ${pl ? x[2] : x[1]}${es ? ' ' + es : ''}</p>` +
+      `<p>${pl ? (adj ? '<b class="mz">ke</b> marca varios y va entre el adjetivo y la palabra.' : '<b class="mz">pu</b> marca varios y va antes de la palabra.') : adj ? 'El adjetivo va antes de la palabra.' : 'Una sola persona: no va pu ni ke.'}</p>`;
   };
-  $('#pk-cosa').innerHTML = COSAS.slice(0, 7).map((x, i) => `<option value="${i}">${x[0]} (${x[1]})</option>`).join('');
+  $('#pk-cosa').innerHTML = lista.map((x, i) => `<option value="${i}">${x[0]} (${x[1]})</option>`).join('');
   selector(per, b => { p = $$('button', per).indexOf(b); pinta(); });
-  ['#pk-cosa', '#pk-pu', '#pk-kume'].forEach(q => $(q).addEventListener('change', pinta));
+  ['#pk-cosa', '#pk-pu', '#pk-kume', '#pk-adj'].forEach(q => $(q)?.addEventListener('change', pinta));
   pinta();
 }
+
+/* ---------- Guía 3: árbol familiar (● tañi, ■ tami, ▲ ñi) ---------- */
+function initArbol() {
+  const caja = $('#arbol'); if (!caja) return;
+  let quien = 'zomo', de = 0;
+  /* x, y, palabra según quien habla [mujer, hombre], español */
+  const NODOS = [
+    [55, 30, ['chezki', 'chezki'], 'abuelo por parte de madre'], [135, 30, ['chuchu', 'chuchu'], 'abuela por parte de madre'],
+    [225, 30, ['lhaku', 'lhaku'], 'abuelo por parte de padre'], [305, 30, ['kuku', 'kuku'], 'abuela por parte de padre'],
+    [95, 115, ['ñuke', 'ñuke'], 'madre'], [265, 115, ['chaw', 'chaw'], 'padre'],
+    [60, 200, ['lamgen', 'peñi'], 'hermano'], [300, 200, ['lamgen', 'lamgen'], 'hermana'],
+    [120, 285, ['püñeñ', 'fotüm'], 'hijo'], [240, 285, ['püñeñ', 'ñawe'], 'hija']
+  ];
+  const EGO = [180, 200];
+  const FIGS = [
+    (x, y) => `<circle cx="${x}" cy="${y}" r="17"/>`,
+    (x, y) => `<rect x="${x - 16}" y="${y - 16}" width="32" height="32" rx="3"/>`,
+    (x, y) => `<path d="M${x} ${y - 19}L${x + 18} ${y + 13}H${x - 18}Z"/>`
+  ];
+  const lin = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}V${(y1 + y2) / 2}H${x2}V${y2}"/>`;
+  const pinta = () => {
+    const k = quien === 'zomo' ? 0 : 1, pos = POS[de][0], ego = PERS[de];
+    caja.innerHTML = `<svg viewBox="0 0 360 330" role="img" aria-label="Árbol familiar: ${['tu familia vista desde iñche', 'la familia de eymi', 'la familia de fey'][de]}">` +
+      `<g class="arbol-lineas">${lin(55, 46, 95, 98)}${lin(135, 46, 95, 98)}${lin(225, 46, 265, 98)}${lin(305, 46, 265, 98)}` +
+      `${lin(95, 132, 180, 181)}${lin(265, 132, 180, 181)}${lin(95, 132, 60, 183)}${lin(265, 132, 300, 183)}${lin(180, 246, 120, 268)}${lin(180, 246, 240, 268)}</g>` +
+      NODOS.map(([x, y, w, es], i) => `<g class="arbol-nodo" tabindex="0" role="button" data-i="${i}" aria-label="${pos} ${w[k]}: ${es}"><rect x="${x - 38}" y="${y - 15}" width="76" height="30" rx="15"/><text x="${x}" y="${y + 5}">${w[k]}</text></g>`).join('') +
+      `<g class="arbol-ego p-${PID[de]}">${FIGS[de](EGO[0], EGO[1])}<text x="${EGO[0]}" y="${EGO[1] + 38}">${ego}</text></g>` +
+      `</svg>`;
+    $('#arbol-dice').innerHTML = `<span class="fig p-${PID[de]}">${'●■▲'[de]}</span> Toca a una persona para decir <b class="mz">${pos} ___</b>.`;
+  };
+  const dice = i => {
+    const [, , w, es] = NODOS[i], k = quien === 'zomo' ? 0 : 1;
+    const de3 = ['mi', 'tu', 'su'][de];
+    const nota = (i >= 6) ? ` <span class="es">(${quien === 'zomo' ? 'lo dice una mujer' : 'lo dice un hombre'})</span>` : '';
+    $('#arbol-dice').innerHTML = `<span class="pos p-${PID[de]}">${POS[de][0]}</span> <b class="mz">${w[k]}</b>: ${de3} ${es}${nota}.`;
+    $$('.arbol-nodo', caja).forEach(n => n.classList.toggle('activo', n.dataset.i == i));
+  };
+  caja.addEventListener('click', e => { const n = e.target.closest('.arbol-nodo'); if (n) dice(+n.dataset.i); });
+  caja.addEventListener('keydown', e => { const n = e.target.closest('.arbol-nodo'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dice(+n.dataset.i); } });
+  selector($('#arbol-quien'), b => { quien = b.dataset.q; pinta(); });
+  selector($('#arbol-de'), b => { de = $$('#arbol-de button').indexOf(b); pinta(); });
+  pinta();
+}
+
+/* ---------- Guía 3: presentar a una tercera persona (hito 3) ---------- */
+function initOtro() {
+  const f = $('#otro-form'); if (!f) return;
+  const el = f.elements;
+  const pinta = () => {
+    const [mz, es] = el.quien.value.split('|'), n = el.nombre.value.trim() || '______', l = el.lugar.value.trim() || '______';
+    const [est, estEs] = el.estado.value.split('|');
+    const partes = [[`Tañi ${mz} ${n} pigey.`, `${es} se llama ${n}.`], [`Fey tuwi ${l} mapu mew.`, `Viene de ${l}.`], [`${est[0].toUpperCase() + est.slice(1)}.`, `${estEs[0].toUpperCase() + estEs.slice(1)}.`]];
+    if (el.kume.checked) partes.push(['Küme che gey.', 'Es buena persona.']);
+    $('#otro-salida').innerHTML = partes.map(p => `<li><span class="mz">${p[0]}</span><span class="es">${p[1]}</span></li>`).join('');
+    $('#otro-aviso').hidden = est === 'kümelkaley' && !el.kume.checked;
+  };
+  f.addEventListener('input', pinta); f.addEventListener('change', pinta); pinta();
+}
+
 /* Ordenar palabras */
 const ORDENAR = [
   ['Iñche mülen waria mew', 'Estoy en la ciudad.'], ['Tañi ñuke müley Santiago mew', 'Mi madre está en Santiago.'],
@@ -721,8 +786,20 @@ const QUIZ = [
   ['q18', 'Si escuchas «mi chaw»…', '¿qué significa?', ['tu padre', 'mi padre', 'su padre'], 'El ta es optativo: mi es la forma corta de tami (tu). No es el «mi» del español.'],
   ['q19', '¿Cómo se dice «tus gatos»?', '', ['tami pu ñarki', 'tañi pu ñarki', 'tami ñarki pu'], 'Tami = tu; pu pluraliza antes del sustantivo.'],
   ['q20', '¿Chumley tami ñuke?', '¿Qué significa?', ['¿Cómo está tu madre?', '¿Cómo estás, madre?', '¿Dónde está tu madre?'], 'Chum-le-y: cómo está (fey). Tami ñuke: tu madre.'],
-  ['q21', 'Tañi ñuke müley Santiago mew', '¿Qué significa?', ['Mi madre está en Santiago', 'Tu madre está en Santiago', 'Mi madre estoy en Santiago'], 'Tañi = mi. Müley (-y): quien está es fey, la madre.']
+  ['q21', 'Tañi ñuke müley Santiago mew', '¿Qué significa?', ['Mi madre está en Santiago', 'Tu madre está en Santiago', 'Mi madre estoy en Santiago'], 'Tañi = mi. Müley (-y): quien está es fey, la madre.'],
+  ['q22', P('fey', '· ___ chaw'), 'su padre', ['ñi chaw', 'tami chaw', 'tañi pu chaw'], 'Ñi = su: el padre es de quien no participa (fey).'],
+  ['q23', 'Una mujer habla de su hermano', '¿Qué palabra usa?', ['lamgen', 'peñi', 'ñawe'], 'Peñi es entre hombres. Una mujer le dice lamgen a su hermano.'],
+  ['q24', 'Un hombre habla de su hija', '¿Qué palabra usa?', ['ñawe', 'püñeñ', 'fotüm'], 'Un hombre dice ñawe a su hija y fotüm a su hijo. Una mujer dice püñeñ.'],
+  ['q25', 'Una mujer habla de su hijo', '¿Qué palabra usa?', ['püñeñ', 'fotüm', 'peñi'], 'Püñeñ es hija o hijo de una mujer.'],
+  ['q26', 'Kümelkaley tañi chuchu', '¿Qué significa?', ['Mi abuela está bien', 'Tu abuela está bien', 'Estoy bien, abuela'], 'Tañi = mi. Kümelkale-y: está bien (fey). Chuchu es la abuela por parte de madre.'],
+  ['q27', '¿Cómo se dice «mis hermanos»?', 'Lo dice un hombre', ['tañi pu peñi', 'pu tañi peñi', 'tañi peñi pu'], 'Pu marca varios y va justo antes de la palabra.'],
+  ['q28', '¿Cómo se dice «gente buena»?', '', ['küme ke che', 'ke küme che', 'che küme ke'], 'Con adjetivo, el plural es ke y va entre küme y che.'],
+  ['q29', 'Tu pareja, con quien vives', '¿Cómo le dices?', ['tañi konpay', 'tañi zomo', 'tañi kure'], 'Konpay: pareja que vive junta. Tañi zomo suena poco cariñoso y tañi kure no suena bien.'],
+  ['q30', 'Tami chaw tuwi Lumako mapu mew', '¿Qué significa?', ['Tu padre viene de Lumako', 'Mi padre viene de Lumako', 'Tú vienes de Lumako'], 'Tami = tu. Tuw-i: viene (fey). La raíz tuw- termina en consonante: -i.'],
+  ['q31', 'Tañi ñuke Rosa pigey', '¿Quién se llama Rosa?', ['mi madre', 'yo', 'tú'], 'Pige-y termina en -y: se llama otra persona, fey. Tañi dice que es mi madre.']
 ];
+/* La Guía 3 · Tañi pu che usa solo las preguntas de familia */
+const QUIZ_FAMILIA = ['q02', 'q05', 'q13', 'q18', 'q20', 'q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31'];
 const quizPorId = id => QUIZ.find(q => q[0] === id);
 const SESION = new URLSearchParams(location.search).get('sesion') || 'kimeltun-4';
 function numMz(n) { return n === 0 ? '0' : rakin(n); }
@@ -787,7 +864,8 @@ function initQuiz() {
       body: JSON.stringify({ sesion: SESION, actividad: 'posesivos', nivel: 'basico', dupla, puntaje: pts, respuestas: resp }) })
       .then(() => reg.textContent = 'Resultado registrado.').catch(() => reg.textContent = 'No se pudo registrar (revisa la conexión).');
   };
-  const empieza = () => { preg = azar(QUIZ, 10); i = 0; resp = []; abre(); muestra(); };
+  const fuente = $('#quiz-llitun').dataset.quiz === 'familia' ? QUIZ.filter(q => QUIZ_FAMILIA.includes(q[0])) : QUIZ;
+  const empieza = () => { preg = azar(fuente, 10); i = 0; resp = []; abre(); muestra(); };
   $('#quiz-llitun').addEventListener('click', () => {
     dupla = $('#quiz-dupla').value.trim();
     if (!dupla) { $('#quiz-dupla').focus(); $('#quiz-aviso').textContent = 'Escriban un nombre para su dupla.'; return; }
@@ -878,5 +956,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initGeneradores(); initGrafemario(); initChat(); initTraductor();
   initEjercicios(); initTeclado(); initVarios(); initChalin(); initEstados();
   initPresentacion(); initChecklist(); initEscena(); initConjugador(); initSemaforo(); initConjuga(); initPigei(); initRakin();
-  initPosesivos(); initPuKe(); initOrdenar(); initQuiz(); initPanel(); initEtiquetas();
+  initPosesivos(); initPuKe(); initArbol(); initOtro(); initOrdenar(); initQuiz(); initPanel(); initEtiquetas();
 });
