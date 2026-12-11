@@ -1129,3 +1129,20 @@ details>summary{list-style:none;gap:.5rem}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--rojo);transition:transform .2s}
 details[open]>summary::before{transform:rotate(90deg)}
+
+/* =================== Básico 1: guías por módulo =================== */
+.al-terminar{background:rgba(255,255,255,.1);border-left:4px solid var(--choz);border-radius:0 12px 12px 0;padding:.8rem 1.1rem;margin:1rem 0;max-width:62ch}
+.al-terminar h3{margin:0 0 .3rem;color:#fff;font-size:1.2rem}
+.al-terminar ul{margin:0;padding-left:1.2rem}
+.al-terminar li{margin:.15rem 0}
+.al-terminar .hito-etq{margin:.6rem 0 0;font-family:var(--sans)}
+.mision{border-left:6px solid var(--choz)!important}
+.mision ol{padding-left:1.3rem;max-width:68ch}
+.mision li{margin:.3rem 0}
+.guia-fila .etapa{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.8rem;background:var(--choz);color:var(--tinta);border-radius:999px;padding:.05rem .55rem;margin-left:.35rem;vertical-align:middle}
+.guia-fila.pronto{opacity:.75}
+.mapa-modulos{font-family:var(--sans);font-size:1rem;color:var(--tinta);opacity:.85;margin:.2rem 0 1rem}
+@media print{.al-terminar{border:1px solid #999;background:none}.al-terminar h3{color:#000}}
+.bloque:has(>.intro-guia) .al-terminar .mz{color:var(--choz)}
+.guia-fila.pronto::after,.guia-fila.pronto .avance::after{content:none!important}
+.guia-fila.pronto .avance:empty::before{content:none}

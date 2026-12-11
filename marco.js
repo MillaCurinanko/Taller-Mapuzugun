@@ -76,7 +76,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
     document.addEventListener('click', e => { if (!nav.contains(e.target)) cierra(); });
 
-    const guia = main.dataset.guia, nombre = document.title.split(' · ')[0];
+    const guia = main.dataset.guia, nombre = document.title.replace(/ · Wiñokintun mapuzugun mew$/, '');
     let espera = false, ultimo = -1, movido = false;
     const mide = () => {
       espera = false;

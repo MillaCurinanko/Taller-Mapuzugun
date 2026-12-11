@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 2 · Iney am ta iñche · Wiñokintun mapuzugun mew</title>
+<meta name="description" content="Guía 2 del taller de mapuzugun Básico 1: presentarme y presentar a mis mayores. Nombre, edad, tuwün, dónde vivo y rakin.">
+<meta name="theme-color" content="#213272">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main data-guia="iney">
+<section class="bloque"><div class="intro-guia"><div>
+  <div class="faja corta" aria-hidden="true"></div>
+  <h2>Guía 2 · Iney am ta iñche<small>Módulo 3 · sesiones 5 a 8 de Básico 1</small></h2>
+  <div class="al-terminar">
+    <h3>Al terminar podrás…</h3>
+    <ul>
+      <li>decir tu nombre, tu edad, tu tuwün y dónde vives;</li>
+      <li>presentar a tus mayores con su nombre y su tuwün;</li>
+      <li>preguntar lo mismo a otra persona.</li>
+    </ul>
+    <p class="hito-etq"><b>Hito 2 · sesión 8:</b> tu presentación personal.</p>
+  </div>
+  <p class="es">Esta guía se está reorganizando. Mientras tanto, la conjugación con iñche, eymi y fey está en la <a href="guia-2.html">guía anterior</a>.</p>
+  <div class="acciones"><a class="btn" href="#presentacion">Arma tu presentación</a><button class="btn sec imprimir">Guardar como PDF</button></div>
+</div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku2"/></svg></div></section>
+
+<section class="bloque" id="presentacion">
+  <h2>I. Presentación personal<small>Ocho partes</small></h2>
+  <div class="grid">
+    <p><b class="mz">Tuwün</b>: lugar de procedencia territorial, de dónde viene mi gente. <span class="mz">¿Chew tuwimi?</span> Ojo: tuwün también es el verbo «sujetar».</p>
+    <p><b class="mz">Küpan</b>: linaje, las familias y las personas mayores de las que vengo. Por eso en la presentación se nombra a quienes nos anteceden. Ojo: küpan también es el verbo «venir».</p>
+    <p><b class="mz">Mülen</b>: estar, vivir. Dónde estoy o vivo hoy. <span class="mz">¿Chew müleymi?</span></p>
+  </div>
+  <p class="nota aviso">El küpan no se dice con una frase corta: no se usa «tañi küpan» más un apellido. Se presenta a las personas mayores de la familia: cómo se llaman, sus apellidos y de dónde vienen. Por ejemplo: <span class="mz">Tañi ñuke ___ pigey, fey tuwi ___ mapu mew, fey mülerkey tañi küpan</span> (Mi madre se llama ___, ella viene de ___, ahí está mi linaje). Esta parte pide más preparación: pregunta en tu familia por los nombres y los lugares de tus mayores.</p>
+
+  <h3>Arma tu presentación</h3>
+  <div class="present solo-web">
+    <form id="pres-form" onsubmit="return false">
+      <label for="p1">Üy (nombre)</label><input id="p1" name="nombre" value="Antü">
+      <label for="p2">Edad</label><input id="p2" name="edad" type="number" min="1" max="120" value="30"><span class="es" id="pres-rakin"></span>
+      <label for="p3">Tuwün (lugar de origen)</label><input id="p3" name="tuwun" value="Lumako">
+      <label for="p4">¿Es campo o ciudad?</label>
+      <select id="p4" name="tipo"><option value="mapu">mapu (tierra, territorio)</option><option value="waria">waria (ciudad)</option></select>
+      <label for="p5">Küpan: ¿a quién de tus mayores presentas?</label>
+      <select id="p5" name="mayor"><option value="ñuke" data-es="Mi madre" data-pro="ella">ñuke (madre)</option><option value="chaw" data-es="Mi padre" data-pro="él">chaw (padre)</option></select>
+      <label for="p5b">Su nombre y apellidos</label><input id="p5b" name="mnombre" value="Rayen Painemal">
+      <label for="p5c">¿De dónde viene?</label><input id="p5c" name="mlugar" value="Puren">
+      <label for="p5d">¿Es campo o ciudad?</label>
+      <select id="p5d" name="mtipo"><option value="mapu">mapu (tierra, territorio)</option><option value="waria">waria (ciudad)</option></select>
+      <label for="p6">Mülen (dónde vives hoy)</label><input id="p6" name="mulen" value="Pudahuel">
+      <label for="p7">¿Cómo estás hoy?</label>
+      <select id="p7" name="estado">
+        <option value="kümelkalen" data-es="estoy bien">kümelkalen</option>
+        <option value="txemolen" data-es="estoy bien de salud">txemolen</option>
+        <option value="ürkülen" data-es="tengo cansancio">ürkülen</option>
+        <option value="mañumkülen" data-es="estoy agradecido">mañumkülen</option>
+      </select>
+    </form>
+    <div class="salida">
+      <ol id="pres-salida"></ol>
+      <div class="acciones"><button class="btn sec" id="pres-copiar" type="button">Copiar texto</button></div>
+      <p class="nota aviso" id="pres-aviso" hidden>La frase del küpan viene de hablantes con ñuke y mapu. Con chaw o con waria se arma igual, por regla: verifícala con hablante.</p>
+    </div>
+  </div>
+  <div class="tabla-wrap solo-print"><table>
+    <tr><th>Parte</th><th>Mapuzugun</th><th>Español</th></tr>
+    <tr><td>1. Chalin</td><td class="mz">Mari mari kom pu che.</td><td>Hola a todas las personas.</td></tr>
+    <tr><td>2. Nombre</td><td class="mz">Iñche ______ pigen.</td><td>Me llamo ______.</td></tr>
+    <tr><td>3. Edad</td><td class="mz">Iñche ______ txipantu nien.</td><td>Tengo ______ años.</td></tr>
+    <tr><td>4. Tuwün</td><td class="mz">Tañi tuwün ______ mapu/waria mew.</td><td>Vengo de ______.</td></tr>
+    <tr><td>5. Küpan</td><td class="mz">Tañi ñuke ______ pigey, fey tuwi ______ mapu mew, fey mülerkey tañi küpan.</td><td>Mi madre se llama ______, ella viene de ______, ahí está mi linaje.</td></tr>
+    <tr><td>6. Mülen</td><td class="mz">Fachantü mülen ______ mew.</td><td>Hoy vivo en ______.</td></tr>
+    <tr><td>7. Estado</td><td class="mz">Fachantü kümelkalen.</td><td>Hoy estoy bien.</td></tr>
+    <tr><td>8. Cierre</td><td class="mz">Fey müten. Mañum.</td><td>Eso no más. Gracias.</td></tr>
+  </table></div>
+  <p class="nota"><b>Rakin, para decir tu edad:</b> 1 kiñe, 2 epu, 3 küla, 4 meli, 5 kechu, 6 kayu, 7 reqle, 8 pura, 9 aylla, 10 mari. Las decenas se forman multiplicando: 20 epu mari, 30 küla mari. Luego se suma la unidad: 37 küla mari reqle. 100 es pataka.</p>
+  <p class="nota"><b>Ojo:</b> <span class="mz">txipantu</span> es «año, ciclo»; <span class="mz">txipantü</span>, con ü, es «salida del sol».</p>
+  <p class="nota"><b class="mz">Fey müten</b> es «eso no más». También se oye <b class="mz">mütem</b>: es una variante.</p>
+</section>
+
+<div class="faja solo-web" aria-hidden="true"></div>
+<section class="bloque" id="rakin">
+  <h2>II. Rakin<small>Contar en mapuzugun</small></h2>
+  <p>El mapuzugun cuenta con base diez. Aprende del 1 al 10 y con eso puedes formar cualquier número.</p>
+  <div class="numeros" id="numeros"></div>
+  <h3 style="margin-top:1.6rem">¿Cómo se forman los demás?</h3>
+  <div class="grid">
+    <p><b>Decenas:</b> el número va <b>antes</b> de mari y se multiplica.<br><span class="mz">epu mari</span> = 2 × 10 = 20<br><span class="mz">küla mari</span> = 3 × 10 = 30</p>
+    <p><b>Unidades:</b> van <b>después</b> y se suman.<br><span class="mz">mari kiñe</span> = 10 + 1 = 11<br><span class="mz">epu mari kechu</span> = 20 + 5 = 25</p>
+    <p><b>Centenas:</b> <span class="mz">pataka</span> = 100<br><span class="mz">epu pataka</span> = 200<br><span class="mz">pataka mari</span> = 110</p>
+  </div>
+  <div class="traductor solo-web">
+    <h3>Arma un número</h3>
+    <p>Mueve la barra o escribe un número.</p>
+    <div class="acciones" style="margin-top:0"><input type="range" id="rk-rango" min="1" max="199" value="37" style="flex:1;min-width:200px"><input type="number" id="rk-num" min="1" max="999" value="37" class="corto"></div>
+    <div id="rk-salida" aria-live="polite" style="margin-top:1rem"></div>
+  </div>
+  <div class="ej" data-gen="rakin">
+    <h3>Escribe en mapuzugun</h3>
+    <ol>
+      <li>12 <input class="largo" data-r="mari epu"></li>
+      <li>20 <input class="largo" data-r="epu mari"></li>
+      <li>37 <input class="largo" data-r="küla mari reqle"></li>
+      <li>48 <input class="largo" data-r="meli mari pura"></li>
+      <li>100 <input class="largo" data-r="pataka|kiñe pataka"></li>
+    </ol>
+    <h3>¿Qué número es?</h3>
+    <ol>
+      <li><span class="mz">küla mari aylla</span> <input class="corto" data-r="39"></li>
+      <li><span class="mz">meli mari kayu</span> <input class="corto" data-r="46"></li>
+      <li><span class="mz">mari reqle</span> <input class="corto" data-r="17"></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+</section>
+
+<!-- VIII. EJERCICIOS -->
+<section class="bloque">
+  <h2>III. Ejercicios<small>Escribe y presiona «Revisar». Si fallas, vuelve a intentar antes de ver las respuestas.</small></h2>
+
+  <div class="ej">
+    <h3>1. Une cada pregunta con su respuesta</h3>
+    <ol type="a">
+      <li><span class="mz">¿Iney pigeymi?</span> <select data-r="2"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumleymi?</span> <select data-r="4"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew tuwimi?</span> <select data-r="5"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chew müleymi?</span> <select data-r="1"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+      <li><span class="mz">¿Chumten txipantu nieymi?</span> <select data-r="3"><option value="">—</option><option value="1">Mülen ___ mew.</option><option value="2">Iñche ___ pigen.</option><option value="3">___ txipantu nien.</option><option value="4">Kümelkalen.</option><option value="5">Tañi tuwün ___ mapu mew.</option></select></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej">
+    <h3>2. Traduce al mapuzugun</h3>
+    <ol>
+      <li>Me llamo Ayelen.<br><input class="largo" data-r="iñche ayelen pigen|ayelen pigen"></li>
+      <li>Estoy cansado.<br><input class="largo" data-r="ürkülen|iñche ürkülen"></li>
+      <li>¿Y tú?<br><input class="largo" data-r="eymi kay"></li>
+      <li>Mi lugar de origen es Temuco, pero vivo en Santiago. <span class="es">(pero = welu)</span><br><input class="largo" data-r="tañi tuwün temuko mapu mew welu mülen santiago mew|tañi tuwün temuko waria mew welu mülen santiago mew|tañi tuwün temuco mapu mew welu mülen santiago mew|tañi tuwün temuco waria mew welu mülen santiago mew|tañi tuwün temuko mapu mew welu iñche mülen santiago mew"></li>
+      <li>Hoy estoy bien de salud.<br><input class="largo" data-r="fachantü txemolen|fachantü iñche txemolen"></li>
+    </ol>
+    <p class="es">Puede haber otras formas correctas. Si la tuya es distinta, compárala con la respuesta y pregunta en clase.</p>
+    <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej">
+    <h3>3. Escribe tu presentación y léela en voz alta tres veces</h3>
+    <p class="solo-web">Mientras escribes, se marcan las partes que ya incluiste.</p>
+    <textarea data-check="#check-pres" aria-label="Tu presentación"></textarea>
+    <ul class="lista-check solo-web" id="check-pres">
+      <li data-k="mari mari">1. Chalin</li>
+      <li data-k="pigen">2. Nombre (pigen)</li>
+      <li data-k="txipantu nien">3. Edad (txipantu nien)</li>
+      <li data-k="tuwün">4. Tuwün</li>
+      <li data-k="ñuke|chaw">5. Küpan (tus mayores)</li>
+      <li data-k="mülen">6. Mülen</li>
+      <li data-k="kümelkalen|txemolen|ürkülen|mañumkülen|kutxankülen">7. Estado</li>
+      <li data-k="mañum|fey müten|fey mütem">8. Cierre</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bloque mision" id="mision">
+  <h2>Misión de la semana<small>Práctica con una persona real</small></h2>
+  <ol>
+    <li>Pregunta en tu familia el nombre y el tuwün de tu ñuke o de tu chaw.</li>
+    <li>Preséntate ante alguien que hable mapuzugun: nombre, edad, tuwün y dónde vives.</li>
+    <li>Pregúntale cómo se dice tu tuwün en su territorio.</li>
+  </ol>
+  <details class="solo-print"><summary>Solucionario</summary>
+    <p>1) a-2, b-4, c-5, d-1, e-3. 2) Iñche Ayelen pigen. Ürkülen. ¿Eymi kay? Tañi tuwün Temuko mapu (o waria) mew, welu mülen Santiago mew. Fachantü txemolen.</p>
+  </details>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

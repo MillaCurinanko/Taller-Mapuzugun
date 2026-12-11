@@ -291,7 +291,7 @@ function initAwkantun() {
     else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 al primer intento${conPista ? ` · ${conPista} más con pista` : ''} · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
-      `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
+      `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey müten<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;
     botones(); registra(pts, conPista);
   };
@@ -300,7 +300,7 @@ function initAwkantun() {
       return `<li><b>${rakin(k + 1)}.</b> <span class="mz">${q.t}</span> ${q.s ? `<span class="es">${q.s}</span>` : ''}<br>` +
         (r.ok ? `<span class="buena">✔ ${r.correcta}${r.intento === 2 ? ' (con pista)' : ''}</span>` : `<span class="tuya">✘ Eligieron: ${r.elegida}</span><br><span class="buena">✔ Correcta: ${r.correcta}</span>`) +
         `<br><span class="es">${q.e}</span></li>`; }).join('')}</ol>` +
-      `<div class="acciones"><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div></div>`;
+      `<div class="acciones"><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey müten<small>Eso nada más</small></button></div></div>`;
     botones(); cuerpo.scrollTop = 0; caja.scrollTop = 0;
   };
   const botones = () => { $('#q-rev')?.addEventListener('click', revision); $('#q-otra')?.addEventListener('click', empieza); $('#q-fin')?.addEventListener('click', cierra); };
@@ -556,7 +556,7 @@ function initTarjeta() {
     const tiene = val('mascota') && f.elements.tiene.value === 'si';
     $('#tj-mascota-nombre').hidden = !tiene;
     if (tiene && val('mascotaNombre')) l.push([`Tañi ${val('mascota')} ${val('mascotaNombre')} pigey.`, `${ANIMAL_ES[val('mascota')][2]} se llama ${val('mascotaNombre')}.`]);
-    l.push(['Fey mütem. Mañum.', 'Eso no más. Gracias.']);
+    l.push(['Fey müten. Mañum.', 'Eso no más. Gracias.']);
     return l;
   };
   const pinta = () => {
