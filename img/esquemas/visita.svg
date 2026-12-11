@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d">
+  <title id="t">La visita: puerta, asiento y mate</title>
+  <desc id="d">Una casa por dentro, sin personas. En la puerta se dice konpage. Junto a la silla, anüpage. Sobre la mesa hay un mate, una tetera y pan: matetuayu.</desc>
+  <style>
+    .w{font:800 30px "Alegreya Sans",system-ui,sans-serif;fill:#0A2D8F;text-anchor:middle}
+    .s{font:italic 20px "Alegreya",Georgia,serif;fill:#16192B;text-anchor:middle}
+    .o{fill:#B08A3E} .k{fill:#0A2D8F} .c{fill:#FFFDF8}
+    .l{stroke:#7A5A1E;stroke-width:5;fill:none;stroke-linecap:round}
+  </style>
+  <rect width="900" height="420" rx="24" fill="#F3EFE4"/>
+  <path class="o" opacity=".25" d="M20 300H880V400H20Z"/>
+  <!-- puerta -->
+  <rect x="60" y="70" width="150" height="230" rx="6" class="k"/>
+  <rect x="78" y="88" width="114" height="194" rx="4" fill="#1B45B8"/>
+  <circle cx="178" cy="190" r="7" fill="#F2B705"/>
+  <text class="w" x="135" y="345">Konpage</text><text class="s" x="135" y="375">entra</text>
+  <!-- silla -->
+  <g class="o"><rect x="300" y="160" width="14" height="140"/><rect x="300" y="215" width="90" height="14"/><rect x="376" y="215" width="14" height="85"/><rect x="300" y="160" width="14" height="60"/></g>
+  <text class="w" x="345" y="345">Anüpage</text><text class="s" x="345" y="375">pasa a sentarte</text>
+  <!-- mesa -->
+  <rect x="470" y="200" width="380" height="16" rx="4" class="o"/>
+  <rect x="495" y="216" width="14" height="84" class="o"/><rect x="811" y="216" width="14" height="84" class="o"/>
+  <!-- mate con bombilla -->
+  <path d="M545 200c-30 0-38-38-26-60c6-10 46-10 52 0c12 22 4 60-26 60z" fill="#5B6E2E"/>
+  <rect x="520" y="134" width="50" height="10" rx="4" fill="#7A5A1E"/>
+  <path class="l" d="M552 140L572 96" stroke="#C9C9C9"/>
+  <!-- tetera -->
+  <path d="M620 200h70c4-30-6-52-35-52s-39 22-35 52z" class="k"/>
+  <path class="l" d="M690 178c18-6 24-20 26-30" stroke="#0A2D8F"/>
+  <path class="l" d="M640 150c0-14 30-14 30 0" stroke="#0A2D8F"/>
+  <!-- pan -->
+  <ellipse cx="775" cy="190" rx="44" ry="14" fill="#E9C98A" stroke="#B08A3E" stroke-width="3"/>
+  <ellipse cx="775" cy="182" rx="36" ry="12" fill="#F2D9A6" stroke="#B08A3E" stroke-width="3"/>
+  <text class="w" x="660" y="345">Matetuayu</text><text class="s" x="660" y="375">tomemos mate, tú y yo</text>
+</svg>

@@ -34,6 +34,21 @@
   <div class="acciones"><a class="btn" href="#presentacion">Arma tu presentación</a><button class="btn sec imprimir">Guardar como PDF</button></div>
 </div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku2"/></svg></div></section>
 
+<!-- CHALIN DE ENTRADA -->
+<section class="bloque entrada" id="entrada">
+  <h2>Chalin de entrada<small>Para empezar · repaso de la Guía 1</small></h2>
+  <p>Lean este chalin en voz alta, en dupla. Después responde la pregunta.</p>
+  <div class="dialogo">
+    <div class="globo"><b>A</b><span class="mz">Mari mari lamgen. ¿Chumleymi?</span><span class="es">Hola lamgen. ¿Cómo estás?</span></div>
+    <div class="globo b"><b>B</b><span class="mz">Kümelkalen. ¿Eymi kay?</span><span class="es">Estoy bien. ¿Y tú?</span></div>
+    <div class="globo"><b>A</b><span class="mz">Iñche ka kümelkalen.</span><span class="es">Yo también estoy bien.</span></div>
+  </div>
+  <div class="ej solo-web">
+    <p>Rayen dice <span class="mz">Txemolen. ¿Eymi kay?</span> Tú tienes cansancio. ¿Qué respondes?</p>
+    <div class="opc" data-fb="Iñche ürkülen: estás distinta o distinto, por eso no va ka."><button data-no="Iñche ka… solo va si estás igual que Rayen.">Iñche ka ürkülen</button><button data-ok>Iñche ürkülen</button><button data-no="Txemolen es «estoy bien de salud». Tú tienes cansancio.">Iñche ka txemolen</button></div><p class="fb"></p>
+  </div>
+</section>
+
 <!-- I. NOMBRE Y EDAD -->
 <section class="bloque" id="nombre">
   <h2>I. ¿Iney pigeymi?<small>Sesión 5 · Tu nombre y tu edad</small></h2>
@@ -104,6 +119,7 @@
     <div class="globo"><b>A</b><span class="mz">¿Chew müleymi?</span><span class="es">¿Dónde vives?</span></div>
     <div class="globo b"><b>B</b><span class="mz">Welu fachantü mülen Pudahuel mew.</span><span class="es">Pero hoy vivo en Pudahuel.</span></div>
   </div>
+  <figure class="esquema"><img src="img/esquemas/tuwun-mulen.svg" width="900" height="400" alt="A la izquierda el campo: tuwün, de donde viene tu gente, mapu mew. A la derecha la ciudad: mülen, donde vives hoy, waria mew." loading="lazy" decoding="async"></figure>
   <div class="grid">
     <p><b class="mz">Tuwün</b>: el lugar de donde viene tu gente. Si es campo o territorio, di <span class="mz">mapu mew</span>. Si es ciudad, <span class="mz">waria mew</span>.</p>
     <p><b class="mz">Mülen</b>: estar, vivir. Dónde estás hoy.</p>
@@ -295,9 +311,10 @@
   </details>
 </section>
 
-<!-- VIII. HITO 2 -->
-<section class="bloque" id="hito">
-  <h2>VIII. Hito 2: tu presentación<small>Sesión 8 · Ejercicios y preparación</small></h2>
+<!-- VIII. EJERCICIOS -->
+<section class="bloque" id="ejercicios">
+  <h2>VIII. Ejercicios<small>Sesión 8 · De unir a traducir</small></h2>
+  <p>Primero une, después completa y al final traduce. Si te equivocas, lee la pista antes de ver las respuestas.</p>
   <div class="ej">
     <h3>1. Une cada pregunta con su respuesta</h3>
     <ol type="a">
@@ -313,11 +330,11 @@
     <h3>2. Completa la terminación</h3>
     <p>Mira si la raíz termina en vocal o en consonante.</p>
     <ol>
-      <li><span class="mz">¿Iney pige</span><input class="corto" data-r="ymi"><span class="mz">?</span> <span class="es">¿Cómo te llamas?</span></li>
-      <li><span class="mz">¿Chew tuw</span><input class="corto" data-r="imi"><span class="mz">?</span> <span class="es">¿De dónde vienes?</span></li>
+      <li><span class="mz">¿Iney pige</span><input class="corto" data-r="ymi" data-pista="pige- termina en vocal: eymi lleva -ymi."><span class="mz">?</span> <span class="es">¿Cómo te llamas?</span></li>
+      <li><span class="mz">¿Chew tuw</span><input class="corto" data-r="imi" data-pista="tuw- termina en consonante: eymi lleva -imi."><span class="mz">?</span> <span class="es">¿De dónde vienes?</span></li>
       <li><span class="mz">¿Chew müle</span><input class="corto" data-r="ymi"><span class="mz">?</span> <span class="es">¿Dónde vives?</span></li>
       <li><span class="mz">¿Chumten txipantu nie</span><input class="corto" data-r="ymi"><span class="mz">?</span> <span class="es">¿Cuántos años tienes?</span></li>
-      <li><span class="mz">Iñche Ayelen pige</span><input class="corto" data-r="n"> <span class="es">Me llamo Ayelen.</span></li>
+      <li><span class="mz">Iñche Ayelen pige</span><input class="corto" data-r="n" data-pista="Hablas de ti, iñche: raíz en vocal + -n."> <span class="es">Me llamo Ayelen.</span></li>
       <li><span class="mz">Fachantü müle</span><input class="corto" data-r="n"> <span class="mz">Temuko mew.</span> <span class="es">Hoy vivo en Temuko.</span></li>
     </ol>
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
@@ -335,8 +352,14 @@
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
   </div>
 
+</section>
+
+<!-- IX. HITO 2 -->
+<section class="bloque" id="hito">
+  <h2>IX. Hito 2: tu presentación<small>Sesión 8 · Escríbela, ensáyala en dupla y preséntala</small></h2>
+  <p>Usa lo que armaste en la sección V. En dupla, una persona hace las preguntas de la presentación y la otra responde. Después cambien.</p>
   <div class="ej">
-    <h3>4. Escribe tu presentación y léela en voz alta tres veces</h3>
+    <h3>Escribe tu presentación y léela en voz alta tres veces</h3>
     <p class="solo-web">Mientras escribes, se marcan las partes que ya incluiste.</p>
     <textarea data-check="#check-pres" aria-label="Tu presentación"></textarea>
     <ul class="lista-check solo-web" id="check-pres">
@@ -349,6 +372,19 @@
       <li data-k="mañum|fey müten|fey mütem">7. Cierre</li>
     </ul>
   </div>
+</section>
+
+<!-- YA PUEDO -->
+<section class="bloque ya-puedo" id="ya-puedo" data-clave="iney">
+  <h2>Ya puedo…<small>Marca lo que ya puedes hacer. Queda guardado en este navegador.</small></h2>
+  <ul class="ya-lista">
+      <li><label><input type="checkbox"> <span>Decir mi nombre y mi edad.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decir mi tuwün y dónde vivo.</span></label></li>
+      <li><label><input type="checkbox"> <span>Presentar a mi ñuke o a mi chaw con su nombre y su tuwün.</span></label></li>
+      <li><label><input type="checkbox"> <span>Preguntar <span class="mz">¿Iney pigeymi?</span>, <span class="mz">¿Chew tuwimi?</span> y <span class="mz">¿Chew müleymi?</span></span></label></li>
+      <li><label><input type="checkbox"> <span>Contar del 1 al 99.</span></label></li>
+  </ul>
+  <p class="ya-estado" aria-live="polite"></p>
 </section>
 
 <!-- MISIÓN -->
@@ -364,6 +400,7 @@
     <p>1) a-2, b-4, c-1, d-3. 2) ymi, imi, ymi, ymi, n, n. 3) Iñche Ayelen pigen. Küla mari txipantu nien. Tañi tuwün Temuko mapu (o waria) mew, welu fachantü mülen Santiago mew. Tañi ñuke Rosa pigey.</p>
   </details>
 </section>
+<nav class="siguiente" aria-label="Siguiente paso"><a class="btn rojo grande" href="guia-pu-che.html">Siguiente: Guía 3 · Tañi pu che ›</a></nav>
 </main>
 
 <script src="app.js"></script>

@@ -14,12 +14,12 @@
     $('#sigue-seccion').textContent = s.seccion;
     $('#sigue-barra').style.width = (s.pct || 0) + '%';
     $('#sigue-ir').textContent = 'Continuar ›';
+  } else if (window.KM) {
+    /* Sin lectura guardada: la guía en curso de la ruta */
+    const g = KM.enCurso();
+    $('#sigue').href = g.href; $('#sigue-titulo').textContent = g.n; $('#sigue-seccion').textContent = `${g.mod} · ${g.ses}`;
   }
-  const av = lee('km-avance', {});
-  document.querySelectorAll('[data-avance]').forEach(e => {
-    const p = av[e.dataset.avance];
-    if (p) e.textContent = p >= 97 ? 'Leída' : p + ' %';
-  });
+  /* El estado de cada guía (sin empezar, en curso, lista) lo pinta marco.js */
 
   /* Tu telar en miniatura: las últimas corridas */
   if (window.Telar) {

@@ -195,15 +195,18 @@ function itemConjAvanzado() {
 
 /* Mezcla de lo antiguo: guía 3, rakin y vocabulario del maestro */
 function itemsAntiguos(k) {
-  const g3 = azar(QUIZ, 3).map(q => ({ id: q[0], n: 'b', t: q[1], s: q[2], o: q[3], p: 'Recuerda la guía 3: tañi (mío), tami (tuyo), ñi (suyo). La terminación dice quién hace la acción.', e: q[4], viejo: 'Guía 3' }));
+  const g3 = azar(QUIZ.filter(q => QUIZ_FAMILIA.includes(q[0])), 3).map(q => ({ id: q[0], n: 'b', t: q[1], s: q[2], o: q[3], p: 'Recuerda la Guía 3: tañi (mío), tami (tuyo), ñi (suyo). La terminación dice quién hace la acción.', e: q[4], viejo: 'Guía 3' }));
   const n = 11 + Math.floor(Math.random() * 88);
   const mal = [...new Set([n + 10 > 99 ? n - 10 : n + 10, (n % 10) * 10 + Math.floor(n / 10), n + 1, n - 1].filter(x => x > 0 && x !== n).map(rakin))];
-  const rk = { id: `gen:rk:${n}`, n: 'b', t: `${n}`, s: '¿Cómo se dice este número?', o: [rakin(n), ...mal.slice(0, 2)], p: 'Primero las decenas (… mari), después las unidades.', e: `${n} = ${rakin(n)}.`, viejo: 'Guía 1' };
+  const rk = { id: `gen:rk:${n}`, n: 'b', t: `${n}`, s: '¿Cómo se dice este número?', o: [rakin(n), ...mal.slice(0, 2)], p: 'Primero las decenas (… mari), después las unidades.', e: `${n} = ${rakin(n)}.`, viejo: 'Guía 2' };
   const vocab = [];
-  if (DATOS_VOCAB.length > 10) {
-    const w = azar(DATOS_VOCAB, 1)[0];
-    const mismos = DATOS_VOCAB.filter(x => x.contexto === w.contexto && glosa(x.es) !== glosa(w.es));
-    const dis = azar(mismos.length >= 2 ? mismos : DATOS_VOCAB.filter(x => x !== w), 2).map(x => glosa(x.es));
+  /* Solo palabras de Básico 1: las que están en las guías (practica-datos.js) */
+  const B1 = new Set((window.PRACTICA_BANCO || []).flatMap(u => u.items.flatMap(i => norm(i[1]).split(' '))));
+  const VOC = B1.size ? DATOS_VOCAB.filter(x => B1.has(norm(x.mz))) : DATOS_VOCAB;
+  if (VOC.length > 6) {
+    const w = azar(VOC, 1)[0];
+    const mismos = VOC.filter(x => x.contexto === w.contexto && glosa(x.es) !== glosa(w.es));
+    const dis = azar(mismos.length >= 2 ? mismos : VOC.filter(x => x !== w), 2).map(x => glosa(x.es));
     if (dis.length === 2) vocab.push({ id: `voc:${w.id}`, n: 'b', t: `<span class="mz">${w.mz}</span>`, s: '¿Qué significa?', o: [glosa(w.es), ...dis], p: `Es una palabra del tema «${w.contexto.toLowerCase()}».`, e: `${w.mz} = ${w.es}.${w.ejemplo ? ` <span class="mz">${w.ejemplo}</span>${w.ejemplo_es ? ` (${w.ejemplo_es})` : ''}` : ''}`, viejo: 'Vocabulario' });
   }
   return azar([...g3, rk, ...vocab], k);

@@ -34,6 +34,21 @@
   <div class="acciones"><a class="btn" href="#hito">Ir al hito 3</a><button class="btn sec imprimir">Guardar como PDF</button></div>
 </div><svg class="luku" viewBox="0 0 225 360" aria-hidden="true"><use href="#luku3"/></svg></div></section>
 
+<!-- CHALIN DE ENTRADA -->
+<section class="bloque entrada" id="entrada">
+  <h2>Chalin de entrada<small>Para empezar · repaso de la Guía 2</small></h2>
+  <p>Lean este chalin en voz alta, en dupla. Después responde la pregunta.</p>
+  <div class="dialogo">
+    <div class="globo"><b>A</b><span class="mz">Mari mari peñi. ¿Iney pigeymi?</span><span class="es">Hola peñi. ¿Cómo te llamas?</span></div>
+    <div class="globo b"><b>B</b><span class="mz">Iñche Antü pigen. ¿Chew tuwimi?</span><span class="es">Me llamo Antü. ¿De dónde vienes?</span></div>
+    <div class="globo"><b>A</b><span class="mz">Tañi tuwün Lumako mapu mew.</span><span class="es">Mi origen es Lumako.</span></div>
+  </div>
+  <div class="ej solo-web">
+    <p>Completa la pregunta: <span class="mz">¿Chew müle___?</span> (¿Dónde vives?)</p>
+    <div class="opc" data-fb="¿Chew müleymi? müle- termina en vocal: -ymi."><button data-ok>-ymi</button><button data-no="-imi va tras consonante, como en tuw-imi. müle- termina en vocal.">-imi</button><button data-no="-n es para iñche. Aquí le preguntas a eymi.">-n</button></div><p class="fb"></p>
+  </div>
+</section>
+
 <!-- I. FAMILIA -->
 <section class="bloque" id="familia">
   <h2>I. Tañi pu che<small>Sesiones 9 y 10 · Mi familia</small></h2>
@@ -194,28 +209,15 @@
   </details>
 </section>
 
-<!-- VI. AWKANTUN -->
-<section class="bloque solo-web" id="awkantun">
-  <h2>VI. Awkantun en dupla<small>Diez preguntas, una a la vez</small></h2>
-  <div class="inicio-quiz">
-    <div class="lukus" aria-hidden="true"><svg viewBox="0 0 225 360"><use href="#luku1"/></svg><svg viewBox="0 0 225 360"><use href="#luku2"/></svg><svg viewBox="0 0 225 360"><use href="#luku3"/></svg></div>
-    <div>
-      <h3>Tañi pu che</h3>
-      <p>Respondan en dupla desde un celular. Escriban un nombre para su dupla. No hace falta usar nombres propios.</p>
-      <div class="acciones" style="margin-top:.4rem"><input id="quiz-dupla" placeholder="Nombre de la dupla" aria-label="Nombre de la dupla" maxlength="40"><button class="btn" type="button" id="quiz-llitun" data-quiz="familia">Llitun · Comenzar</button></div>
-      <p id="quiz-aviso" style="color:var(--choz);font-family:var(--sans);font-weight:700"></p>
-    </div>
-  </div>
-</section>
-
-<!-- VII. HITO 3 -->
-<section class="bloque" id="hito">
-  <h2>VII. Hito 3: presenta a alguien<small>Sesión 12 · Con una foto de tu familia o de una amistad</small></h2>
+<!-- VI. EJERCICIOS -->
+<section class="bloque" id="ejercicios">
+  <h2>VI. Ejercicios<small>Sesión 11 · Reconocer, completar y traducir</small></h2>
+  <p>Primero elige, después completa y al final traduce. Si te equivocas, lee la pista antes de ver las respuestas.</p>
   <div class="ej">
     <h3>1. ¿Qué palabra usa?</h3>
     <ol>
-      <li>Una mujer habla de su hermano. <select data-r="lamgen"><option value="">—</option><option>lamgen</option><option>peñi</option><option>ñawe</option></select></li>
-      <li>Un hombre habla de su hija. <select data-r="ñawe"><option value="">—</option><option>püñeñ</option><option>ñawe</option><option>fotüm</option></select></li>
+      <li>Una mujer habla de su hermano. <select data-r="lamgen" data-pista="Peñi es solo entre hombres. Una mujer dice lamgen."><option value="">—</option><option>lamgen</option><option>peñi</option><option>ñawe</option></select></li>
+      <li>Un hombre habla de su hija. <select data-r="ñawe" data-pista="Püñeñ lo dice una mujer. Un hombre dice ñawe a su hija y fotüm a su hijo."><option value="">—</option><option>püñeñ</option><option>ñawe</option><option>fotüm</option></select></li>
       <li>Una mujer habla de su hijo. <select data-r="püñeñ"><option value="">—</option><option>fotüm</option><option>püñeñ</option><option>peñi</option></select></li>
       <li>Hablas de la madre de tu madre. <select data-r="chuchu"><option value="">—</option><option>kuku</option><option>chuchu</option><option>lhaku</option></select></li>
       <li>Hablas de tu pareja, con quien vives. <select data-r="konpay"><option value="">—</option><option>azkazi</option><option>konpay</option><option>wenhüy</option></select></li>
@@ -246,7 +248,26 @@
     <div class="acciones"><button class="btn revisar">Revisar</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
   </div>
 
-  <h3>4. Prepara tu presentación de una tercera persona</h3>
+</section>
+
+<!-- VII. AWKANTUN -->
+<section class="bloque solo-web" id="awkantun">
+  <h2>VII. Awkantun en dupla<small>Sesión 11 · Diez preguntas, una a la vez</small></h2>
+  <div class="inicio-quiz">
+    <div class="lukus" aria-hidden="true"><svg viewBox="0 0 225 360"><use href="#luku1"/></svg><svg viewBox="0 0 225 360"><use href="#luku2"/></svg><svg viewBox="0 0 225 360"><use href="#luku3"/></svg></div>
+    <div>
+      <h3>Tañi pu che</h3>
+      <p>Respondan en dupla desde un celular. Escriban un nombre para su dupla. No hace falta usar nombres propios.</p>
+      <div class="acciones" style="margin-top:.4rem"><input id="quiz-dupla" placeholder="Nombre de la dupla" aria-label="Nombre de la dupla" maxlength="40"><button class="btn" type="button" id="quiz-llitun" data-quiz="familia">Llitun · Comenzar</button></div>
+      <p id="quiz-aviso" style="color:var(--choz);font-family:var(--sans);font-weight:700"></p>
+    </div>
+  </div>
+</section>
+
+<!-- VIII. HITO 3 -->
+<section class="bloque" id="hito">
+  <h2>VIII. Hito 3: presenta a alguien<small>Sesión 12 · Con una foto de tu familia o de una amistad</small></h2>
+  <h3>Prepara tu presentación de una tercera persona</h3>
   <p>Elige una foto. Completa los datos y di la presentación en voz alta mientras muestras la foto.</p>
   <div class="present solo-web">
     <form id="otro-form" onsubmit="return false">
@@ -279,6 +300,19 @@
   </ul>
 </section>
 
+<!-- YA PUEDO -->
+<section class="bloque ya-puedo" id="ya-puedo" data-clave="pu-che">
+  <h2>Ya puedo…<small>Marca lo que ya puedes hacer. Queda guardado en este navegador.</small></h2>
+  <ul class="ya-lista">
+      <li><label><input type="checkbox"> <span>Nombrar a mi familia: padres, hermanos, hijos y abuelos.</span></label></li>
+      <li><label><input type="checkbox"> <span>Preguntar <span class="mz">¿Chumley tami ñuke?</span> y responder por mi familia.</span></label></li>
+      <li><label><input type="checkbox"> <span>Hablar de mi pareja con <span class="mz">konpay</span>, <span class="mz">azkazi</span> o <span class="mz">poyen</span>.</span></label></li>
+      <li><label><input type="checkbox"> <span>Decir cómo es alguien: <span class="mz">küme che gey</span>.</span></label></li>
+      <li><label><input type="checkbox"> <span>Presentar a una tercera persona con una foto.</span></label></li>
+  </ul>
+  <p class="ya-estado" aria-live="polite"></p>
+</section>
+
 <!-- MISIÓN -->
 <section class="bloque mision" id="mision">
   <h2>Misión de la semana<small>Práctica con una persona real</small></h2>
@@ -292,6 +326,7 @@
     <p>1) lamgen, ñawe, püñeñ, chuchu, konpay. 2) tañi, y; tami, i; y, tami; y, tañi. 3) ¿Chumley tami ñuke? Tañi pu peñi. Küme ke che. Tañi konpay Antü pigey.</p>
   </details>
 </section>
+<nav class="siguiente" aria-label="Siguiente paso"><a class="btn rojo grande" href="guia-witxan.html">Siguiente: Guía 4 · Witxan ›</a></nav>
 </main>
 
 <div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Awkantun en dupla">

@@ -67,6 +67,7 @@ function initEjercicios() {
       acc.insertAdjacentHTML('beforeend', '<button class="btn sec reintentar" type="button">Volver a intentar</button>');
       $('.reintentar', ej).addEventListener('click', () => {
         $$('[data-r]', ej).forEach(c => { c.value = ''; c.classList.remove('ok', 'mal', 'casi', 'visto'); });
+        $$('.pista', ej).forEach(x => x.remove());
         fb.textContent = ''; fb.className = 'fb';
         $('[data-r]', ej)?.focus();
       });
@@ -74,14 +75,21 @@ function initEjercicios() {
     $('.revisar', ej)?.addEventListener('click', () => {
       const campos = $$('[data-r]', ej);
       let ok = 0, casi = 0;
+      let pistas = 0;
+      $$('.pista', ej).forEach(x => x.remove());
       campos.forEach(c => {
         c.classList.remove('ok', 'mal', 'casi');
         const r = evaluar(c.value, c.dataset.r);
         c.classList.add(r);
         if (r === 'ok') ok++; if (r === 'casi') casi++;
+        /* Pista que explica el error, junto al campo */
+        const linea = c.closest('li, p') || c.parentElement;
+        if (r === 'mal' && c.dataset.pista) { linea.insertAdjacentHTML('beforeend', `<span class="pista">Pista: ${c.dataset.pista}</span>`); pistas++; }
+        if (r === 'casi') { linea.insertAdjacentHTML('beforeend', `<span class="pista">Casi: revisa la ü, la ñ o la y.${c.dataset.pista ? ' ' + c.dataset.pista : ''}</span>`); }
       });
       let t = `${ok} de ${campos.length} correctas.`;
       if (casi) t += ` ${casi} casi: revisa la ü, la ñ o la y.`;
+      if (pistas) t += ' Lee las pistas y vuelve a intentar.';
       if (ok === campos.length) t = `¡Kümey! ${campos.length} de ${campos.length}.`;
       fb.textContent = t;
       fb.className = 'fb ' + (ok === campos.length ? 'bien' : 'no');
@@ -106,7 +114,7 @@ function initEjercicios() {
       b.classList.remove('ok', 'mal'); void b.offsetWidth;
       b.classList.add(bien ? 'ok' : 'mal');
       if (fb && fb.classList.contains('fb')) {
-        fb.textContent = bien ? (g.dataset.fb || '¡Kümey!') : 'Welulay: prueba otra opción.';
+        fb.textContent = bien ? (g.dataset.fb || '¡Kümey!') : 'Welulay. ' + (b.dataset.no || 'Prueba otra opción.');
         fb.className = 'fb ' + (bien ? 'bien' : 'no');
       }
     });

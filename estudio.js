@@ -90,9 +90,16 @@
     return `<li class="res res-${e.t}${e.val === 'Respaldada' ? ' es-resp' : ''}"><div class="res-cab"><span class="res-tipo">${TIPOS[e.t]}</span>${sello(e)}</div>${cuerpo}${avisos(e)}</li>`;
   }
 
+  /* «Solo Básico 1»: palabras que aparecen en las guías (practica-datos.js) y los sufijos que se explican en ellas.
+     Las reglas validadas se muestran siempre. */
+  const soloB1 = $('#bq-basico');
+  const B1 = new Set((window.PRACTICA_BANCO || []).flatMap(u => u.items.flatMap(i => plano(azum(i[1])).split(' '))).filter(w => w && w.length > 1));
+  const SUF_B1 = new Set(['n', 'un', 'ymi', 'imi', 'y', 'i', 'le', 'kule', 'la']);
+  const enB1 = e => e.t === 'regla' || (e.t === 'suf' ? SUF_B1.has(plano(e.mz).replace(/\s/g, '')) : e.pm.split(' ').filter(Boolean).every(w => B1.has(w)));
   function busca() {
     const q = plano(azum(caja.value.replace(/^-+|-+$/g, '')));
-    const base = TODO.filter(e => !soloVal.checked || (e.val === 'Validada' && !e.ver));
+    const todos = TODO.filter(e => !soloVal.checked || (e.val === 'Validada' && !e.ver));
+    const base = soloB1 && soloB1.checked && B1.size ? todos.filter(enB1) : todos;
     /* Sin texto y con un tipo elegido se puede hojear ese tipo completo (por ejemplo, todas las reglas) */
     const hojea = !q && tipo !== 'todo';
     document.body.classList.toggle('buscando', q.length > 0 || hojea);
@@ -107,6 +114,7 @@
     const lista = hallados.filter(x => tipo === 'todo' || x[1].t === tipo);
     estado.textContent = hojea ? `${lista.length} ${PLURAL[tipo]} en el banco de datos.`
       : lista.length ? `${lista.length} ${lista.length === 1 ? 'resultado' : 'resultados'} para «${caja.value.trim()}».`
+      : (base !== todos && todos.some(e => puntos(e, q) > 0)) ? `Sin resultados en Básico 1 para «${caja.value.trim()}». Hay resultados en el resto del diccionario: desmarca «Solo Básico 1» para verlos.`
       : `Sin resultados para «${caja.value.trim()}». Si la palabra falta en el banco de datos, no la inventamos: pregúntale a tu kimelfe.`;
     salida.innerHTML = lista.slice(0, limite).map(x => tarjeta(x[1])).join('') +
       (lista.length > limite ? `<li class="res-mas"><button type="button" class="btn sec" id="bq-mas">Mostrar más (${lista.length - limite})</button></li>` : '');
@@ -125,6 +133,7 @@
   caja.addEventListener('input', () => { clearTimeout(t); limite = 30; t = setTimeout(busca, 120); });
   $('#bq-form').addEventListener('submit', e => { e.preventDefault(); busca(); caja.blur(); });
   soloVal.addEventListener('change', busca);
+  soloB1?.addEventListener('change', busca);
   filtros.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tipo = b.dataset.tipo; limite = 30; busca(); });
   salida.addEventListener('click', e => { if (e.target.closest('#bq-mas')) { limite += 30; busca(); } });
   $('#bq-ejemplos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; caja.value = b.textContent; busca(); });
