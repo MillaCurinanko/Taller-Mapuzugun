@@ -12,7 +12,7 @@
   const PID = ['inche', 'eymi', 'fey'], FIG = ['●', '■', '▲'], PRON = ['iñche', 'eymi', 'fey'];
   /* Cada palabra: fichas separadas por «|». Sin marca = raíz; :e estado; :n negación; :0 :1 :2 persona */
   const SERIES = [
-    { nombre: 'Formas de estar', guia: 'Guía 1, sección IV', palabras: [
+    { nombre: 'Formas de estar', guia: 'Guía 1 · Chalin, secciones IV y VII', palabras: [
       ['kümelka|le:e|n:0', 'estoy bien'], ['txemo|le:e|n:0', 'estoy bien de salud'], ['ürkü|le:e|n:0', 'tengo cansancio'],
       ['mañum|küle:e|n:0', 'estoy con gratitud'], ['chum|le:e|ymi:1', '¿cómo estás?'], ['chum|le:e|y:2', '¿cómo está?'],
       ['kümelka|le:e|y:2', 'está bien'], ['kümelka|le:e|ymi:1', 'estás bien'] ] },
@@ -20,7 +20,7 @@
       ['zugu|n:0', 'hablé'], ['zugu|ymi:1', 'hablaste'], ['zugu|y:2', 'habló'], ['azüm|ün:0', 'entendí'], ['azüm|imi:1', 'entendiste'],
       ['küzaw|i:2', 'trabajó'], ['küpa|n:0', 'vine'], ['amu|y:2', 'fue'], ['müle|ymi:1', 'estás'], ['pige|n:0', 'me llamo'],
       ['pige|y:2', 'se llama'], ['nie|ymi:1', 'tienes'] ] },
-    { nombre: 'Negación -la-', guia: 'Guía 1, sección IV, y Guía 4, sección V', palabras: [
+    { nombre: 'Negación -la-', guia: 'Guía 1 · Chalin, sección VII, y Repaso, sección V', palabras: [
       ['kümelka|le:e|la:n|n:0', 'no estoy bien'], ['nie|la:n|n:0', 'no tengo'], ['nie|la:n|y:2', 'no tiene'], ['pige|la:n|n:0', 'no me llamo'],
       ['küzaw|la:n|n:0', 'no trabajé'], ['txemo|le:e|la:n|n:0', 'no estoy bien de salud'], ['ürkü|le:e|la:n|n:0', 'no tengo cansancio'],
       ['kümelka|le:e|la:n|y:2', 'no está bien'] ] }

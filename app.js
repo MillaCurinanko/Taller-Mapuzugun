@@ -194,7 +194,7 @@ function initPresentacion() {
        `${may.dataset.es} se llama ${v('mnombre')}, ${may.dataset.pro} viene de ${v('mlugar')}, ahí está mi linaje.`],
       [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
       [`Fachantü ${f.elements.estado.value}.`, 'Hoy ' + f.elements.estado.selectedOptions[0].dataset.es + '.'],
-      ['Fey mütem. Mañum.', 'Eso no más. Gracias.']
+      ['Fey müten. Mañum.', 'Eso no más. Gracias.']
     ];
     $('#pres-salida').innerHTML = partes.map(p => `<li><span class="mz">${p[0]}</span><span class="es">${p[1]}</span></li>`).join('');
     $('#pres-rakin').textContent = rakin(edad) ? `${edad} = ${rakin(edad)}` : '';
@@ -473,7 +473,8 @@ const GLOSA = {
   pigeymi: 'te dicen, te llamas (-ymi: tú)', iney: 'quién', chew: 'dónde', mew: 'en (lugar)',
   mülen: 'müle (estar) + n (yo): estoy', müleymi: 'estás (-ymi: tú)', müley: 'está (-y: fey)', fachantü: 'hoy',
   feley: 'de acuerdo, así es', pewkayal: 'hasta luego', mañum: 'gracias', tañi: 'mi', tuwün: 'lugar de origen', küpan: 'linaje; venir',
-  mapu: 'tierra, territorio', waria: 'ciudad', welu: 'pero', may: 'sí', txipantu: 'año', txipantü: 'salida del sol', nien: 'tengo'
+  mapu: 'tierra, territorio', waria: 'ciudad', welu: 'pero', may: 'sí', txipantu: 'año', txipantü: 'salida del sol', nien: 'tengo',
+  pewayu: 'nos vemos (entre dos personas)', chaltu: 'chaltu may: gracias', kuyfi: 'hace tiempo, antes', tüfa: 'esto', azümfin: 'lo entendí', kelluafen: '¿me puedes ayudar?', mañumün: 'agradecer (más formal)'
 };
 function glosar(texto) {
   const t = norm(texto), out = [];
@@ -518,9 +519,19 @@ function initChat() {
       ok: t => /\bmülen\b/.test(t),
       exp: () => '<p><b class="mz">Mew</b> marca el lugar (en) y se suele decir al final: mülen Santiago mew. <b class="mz">Müle-<span class="suf p-inche">n</span></b>: estoy. Ella preguntó <b class="mz">müle-<span class="suf p-eymi">ymi</span></b>: estás.</p>' },
     { ella: () => ['Iñche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'],
-      ok: t => /pewkayal|feley|mañum/.test(t),
+      ok: t => /pewkayal|pewayu|feley|mañum/.test(t),
       exp: () => '<p><b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Feley</b>: de acuerdo, así es. <b class="mz">Mañum</b>: gracias.</p>' }
   ];
+  /* Guía 1 · Chalin: la conversación llega solo hasta el saludo, el estado y la despedida.
+     La presentación (nombre, dónde vives) es de la Guía 2. */
+  if (box.closest('[data-chat="chalin"]')) {
+    PASOS.splice(3, 3, {
+      ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', 'Feley. Pewkayal lamgen!'], tarea: 'Agradece y despídete.', sug: ['Mañum. Pewkayal lamgen', 'Feley. Pewayu lamgen'],
+      ok: t => /pewkayal|pewayu|mañum|chaltu may/.test(t),
+      antes: PASOS[3].antes,
+      exp: () => '<p><b class="mz">Mañum</b>: gracias. <b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Pewayu</b>: nos vemos, entre dos personas.</p>'
+    });
+  }
   const agrega = (html, quien) => { box.insertAdjacentHTML('beforeend', `<div class="msg ${quien}">${html}${quien !== 'sis' ? `<small>${hora()}</small>` : ''}</div>`); box.scrollTop = box.scrollHeight; };
   const escribe = (lineas, fin) => {
     ocupado = true;
@@ -733,7 +744,7 @@ function initQuiz() {
     else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
-      `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
+      `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey müten<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;
     botonesFinal();
     registra(pts);
@@ -743,7 +754,7 @@ function initQuiz() {
       return `<li><b>${rakin(k + 1)}.</b> <span class="mz">${q[1]}</span> ${q[2] ? `<span class="es">${q[2]}</span>` : ''}<br>` +
         (r.ok ? `<span class="buena">✔ ${r.correcta}</span>` : `<span class="tuya">✘ Elegiste: ${r.elegida}</span><br><span class="buena">✔ Correcta: ${r.correcta}</span>`) +
         `<br><span class="es">${q[4]}</span></li>`; }).join('')}</ol>` +
-      `<div class="acciones"><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div></div>`;
+      `<div class="acciones"><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey müten<small>Eso nada más</small></button></div></div>`;
     botonesFinal(); cuerpo.scrollTop = 0; caja.scrollTop = 0;
   };
   const botonesFinal = () => {

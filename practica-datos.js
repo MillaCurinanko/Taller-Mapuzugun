@@ -1,5 +1,6 @@
 /* Kimeltun mapuzugun · Banco de PRÁCTICA
-   Todo lo que está aquí está escrito y explicado en las guías 1 a 4: no hay ninguna forma nueva.
+   Todo lo que está aquí está escrito y explicado en las guías de Básico 1: no hay ninguna forma nueva.
+   El orden de las unidades sigue el de los módulos: la práctica ofrece primero lo de la Guía 1.
    Antes de usar un elemento, practica.js lo compara con datos/*.json (Diccionario maestro):
    solo entra si cada palabra está en el banco de datos, o si es la forma regular de un verbo
    validado y sin dudas abiertas. Lo que no pasa queda fuera de la práctica y aparece en guion.html.
@@ -9,7 +10,27 @@
    Fichas: partes separadas por «|». Sin marca = raíz; :e estado; :n negación; :0 iñche, :1 eymi, :2 fey. */
 window.PRACTICA_BANCO = [
   {
-    id: 'g1-chalin', donde: 'Guía 1 · II. Chalin', href: 'guia-1.html#chalin',
+    id: 'g1-ramtun', donde: 'Guía 1 · Chalin · II. Frases para la clase', href: 'guia-chalin.html#ramtun',
+    titulo: 'En clase: pedir ayuda también es hablar mapuzugun',
+    items: [
+      ['mari-mari', 'Mari mari', 'Hola (saludo para todo el día)'],
+      ['feley', 'Feley', 'De acuerdo, así es'],
+      ['manum', 'Mañum', 'Gracias'],
+      ['tufa', 'tüfa', 'esto'],
+      ['chumgechi-pigey-tufa', '¿Chumgechi pigey tüfa mapuzugun mew?', '¿Cómo se dice esto en mapuzugun?'],
+      ['chem-am-ta-wigkazugun-mew', '¿Chem am ta ___ wigkazugun mew?', '¿Qué significa ___ en castellano?'],
+      ['kelluafen', '¿Kelluafen?', '¿Me puedes ayudar?'],
+      ['azumfin', 'azümfin', 'lo entendí'],
+      ['azumlafin', 'azümlafin', 'no lo entendí']
+    ],
+    armar: [
+      { t: 'palabras', mz: '¿Chumgechi pigey tüfa mapuzugun mew?', es: '¿Cómo se dice esto en mapuzugun?' }
+    ],
+    dupla: 'Una persona señala algo y pregunta ¿Chumgechi pigey tüfa mapuzugun mew? La otra responde o pide ayuda con ¿Kelluafen? Cierren con mañum.',
+    mision: 'En tu próxima sesión, usa en voz alta una de estas frases: ¿Kelluafen?, ¿Chumgechi pigey tüfa mapuzugun mew? o Mañum.'
+  },
+  {
+    id: 'g1-chalin', donde: 'Guía 1 · Chalin · III. Chalin', href: 'guia-chalin.html#chalin',
     titulo: 'Chalin: el saludo cambia según la persona',
     pide: '¿A quién se saluda así?',
     items: [
@@ -17,7 +38,7 @@ window.PRACTICA_BANCO = [
       ['mari-mari-lamgen', 'Mari mari lamgen', 'Entre mujeres, o entre mujer y hombre'],
       ['mari-mari-peni', 'Mari mari peñi', 'Entre hombres'],
       ['mari-mari-nana', 'Mari mari ñaña', 'Hacia una mujer cercana'],
-      ['mari-mari-chacha', 'Mari mari chacha', 'Hacia un hombre cercano'],
+      ['mari-mari-chacha', 'Mari mari chacha', 'Con cariño, hacia un hombre'],
       ['mari-mari-papay', 'Mari mari papay', 'Hacia una mujer mayor'],
       ['mari-mari-chachay', 'Mari mari chachay', 'Hacia un hombre mayor']
     ],
@@ -28,15 +49,16 @@ window.PRACTICA_BANCO = [
     mision: 'Saluda con mari mari a alguien de tu familia o comunidad que hable mapuzugun. Fíjate qué palabra usa para saludarte a ti.'
   },
   {
-    id: 'g1-mensajes', donde: 'Guía 1 · III. Un chalin por mensajes', href: 'guia-1.html#mensajes',
+    id: 'g1-mensajes', donde: 'Guía 1 · Chalin · IV a VI. ¿Chumleymi? y despedida', href: 'guia-chalin.html#estar',
     titulo: '¿Chumleymi? Preguntar y responder cómo estás',
     items: [
       ['chumleymi', '¿Chumleymi?', '¿Cómo estás?'],
       ['kumelkalen', 'Kümelkalen', 'Estoy bien'],
       ['eymi-kay', '¿Eymi kay?', '¿Y tú?'],
       ['inche-ka-kumelkalen', 'Iñche ka kümelkalen', 'Yo también estoy bien'],
-      ['feley', 'Feley', 'De acuerdo, así es'],
-      ['pewkayal', 'Pewkayal', 'Hasta luego']
+      ['pewkayal', 'Pewkayal', 'Hasta luego'],
+      ['pewayu', 'Pewayu', 'Nos vemos (entre dos personas)'],
+      ['chaltu-may', 'Chaltu may', 'Gracias (otra forma)']
     ],
     armar: [
       { t: 'fichas', p: 'chum|le:e|ymi:1', es: '¿cómo estás?' },
@@ -57,7 +79,7 @@ window.PRACTICA_BANCO = [
     mision: 'Saluda con mari mari a alguien de tu familia o comunidad que hable mapuzugun y pregúntale ¿chumleymi? Anota cómo responde y si usa otras formas de estar.'
   },
   {
-    id: 'g1-estar', donde: 'Guía 1 · IV. Algunas formas de estar', href: 'guia-1.html#estar',
+    id: 'g1-estar', donde: 'Guía 1 · Chalin · IV y VII. Formas de estar y -la-', href: 'guia-chalin.html#como-se-arma',
     titulo: 'Formas de estar: -le, -küle y la negación -la',
     items: [
       ['txemolen', 'txemolen', 'estoy bien de salud'],
@@ -66,8 +88,7 @@ window.PRACTICA_BANCO = [
       ['manumkulen', 'mañumkülen', 'estoy con gratitud'],
       ['kumelkalelan', 'kümelkalelan', 'no estoy bien'],
       ['txemolelan', 'txemolelan', 'no estoy bien de salud'],
-      ['urkulelan', 'ürkülelan', 'no tengo cansancio'],
-      ['fachantu-kumelkalen', 'Fachantü kümelkalen', 'Hoy estoy bien']
+      ['urkulelan', 'ürkülelan', 'no tengo cansancio']
     ],
     armar: [
       { t: 'fichas', p: 'txemo|le:e|n:0', es: 'estoy bien de salud' },
@@ -81,28 +102,7 @@ window.PRACTICA_BANCO = [
     mision: 'Pregúntale ¿chumleymi? a alguien que hable mapuzugun. Escucha qué forma de estar usa y anótala, aunque no esté en la guía.'
   },
   {
-    id: 'g1-ramtun', donde: 'Guía 1 · V. Preguntas para usar en clase', href: 'guia-1.html#ramtun',
-    titulo: 'Preguntar también es hablar mapuzugun',
-    items: [
-      ['inche-nien-kine-ramtun', 'Iñche nien kiñe ramtun', 'Tengo una pregunta'],
-      ['chumgechi-am', '¿Chumgechi am?', '¿Cómo?'],
-      ['kelluafen', '¿Kelluafen?', '¿Me puedes ayudar?'],
-      ['manum', 'Mañum', 'Gracias'],
-      ['fachantu', 'fachantü', 'hoy'],
-      ['kom-pu-che', 'kom pu che', 'toda la gente'],
-      ['rume-manumeyu', 'rume mañumeyu', 'te agradezco mucho'],
-      ['azumfin', 'azümfin', 'lo entendí'],
-      ['azumlafin', 'azümlafin', 'no lo entendí'],
-      ['kume-akukonpaymi', 'küme akukonpaymi', 'bienvenido']
-    ],
-    armar: [
-      { t: 'palabras', mz: 'Iñche nien kiñe ramtun', es: 'Tengo una pregunta' }
-    ],
-    dupla: 'Una persona hace de kimelfe. La otra pide ayuda con ¿kelluafen? y avisa que tiene una pregunta. Cierren con mañum.',
-    mision: 'En tu próximo kimeltun, usa una de estas frases en voz alta: Iñche nien kiñe ramtun, ¿Kelluafen? o Mañum.'
-  },
-  {
-    id: 'g1-presentacion', donde: 'Guía 1 · VI. Presentación personal', href: 'guia-1.html#presentacion',
+    id: 'g1-presentacion', donde: 'Guía 2 · Iney am ta iñche · I. Presentación', href: 'guia-iney.html#presentacion',
     titulo: 'Presentarse: nombre, edad, tuwün y dónde vives',
     items: [
       ['iney-pigeymi', '¿Iney pigeymi?', '¿Cómo te llamas?'],
@@ -113,7 +113,9 @@ window.PRACTICA_BANCO = [
       ['tani-tuwun-mew', 'Tañi tuwün ___ mew', 'Mi origen es ___'],
       ['chew-muleymi', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
       ['mulen-mew', 'Mülen ___ mew', 'Estoy en ___'],
-      ['fey-mutem-manum', 'Fey mütem. Mañum.', 'Eso no más. Gracias.']
+      ['fachantu', 'fachantü', 'hoy'],
+      ['fachantu-kumelkalen', 'Fachantü kümelkalen', 'Hoy estoy bien'],
+      ['fey-muten-manum', 'Fey müten. Mañum.', 'Eso no más. Gracias.']
     ],
     armar: [
       { t: 'fichas', p: 'pige|ymi:1', es: 'te llamas' },
@@ -137,7 +139,7 @@ window.PRACTICA_BANCO = [
     mision: 'Preséntate ante alguien de tu familia o comunidad: nombre, edad, tuwün y dónde vives hoy. Pregúntale también cómo se dice tu tuwün.'
   },
   {
-    id: 'g1-rakin', donde: 'Guía 1 · VII. Rakin', href: 'guia-1.html#rakin',
+    id: 'g1-rakin', donde: 'Guía 2 · Iney am ta iñche · II. Rakin', href: 'guia-iney.html#rakin',
     titulo: 'Rakin: contar del 1 al 10',
     items: [
       ['kine', 'kiñe', '1, uno'], ['epu', 'epu', '2, dos'], ['kula', 'küla', '3, tres'], ['meli', 'meli', '4, cuatro'], ['kechu', 'kechu', '5, cinco'],
