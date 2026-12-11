@@ -1,7 +1,7 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-d4';
+const VERSION = 'km-2026-12-e2';
 const CACHE = 'kimeltun-' + VERSION;
 
 const BASE = [
@@ -17,6 +17,7 @@ const BASE = [
   'img/kimeltun.webp', 'img/afafan.webp', 'img/feley.webp', 'img/fotx.webp',
   'img/fondos/lino.webp', 'img/fondos/franja.webp', 'img/fondos/araucarias.webp', 'img/fondos/estrella.webp', 'img/fondos/portada.webp',
   'img/marca/simbolo.svg', 'img/marca/estrella.svg', 'img/marca/ramas.svg', 'img/marca/texto-una-linea.svg', 'img/marca/texto-dos-lineas.svg', 'img/marca/logo-horizontal-blanco.svg',
+  'img/esquemas/sonidos.svg', 'img/esquemas/chalin-roles.svg', 'img/esquemas/tuwun-mulen.svg', 'img/esquemas/visita.svg',
   'img/iney/cristian-conversatorio.webp', 'img/iney/cristian-mesa.webp',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
   'audios/lista.json'

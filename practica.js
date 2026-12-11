@@ -117,16 +117,25 @@
   /* ---------- Sesión ---------- */
   const todos = () => UNIDADES.flatMap(u => u.items);
   const unidadDe = i => UNIDADES.find(u => u.id === i.u);
+  /* Solo entra lo nuevo de las guías que ya abriste: la práctica sigue la ruta de Básico 1 */
+  const GUIA_DE = { 'guia-chalin.html': 1, 'guia-iney.html': 2, 'guia-pu-che.html': 3, 'guia-witxan.html': 4, 'repaso.html': 4 };
+  const guiaDe = u => GUIA_DE[u.href.split('#')[0]] || 4;
+  function tope() {
+    const G = window.KM && KM.GUIAS; if (!G) return { n: 4, g: null };
+    let k = 0; G.forEach((g, i) => { if (KM.estado(g.clave).t !== 'nueva') k = i; });
+    return { n: k + 1, g: G[k] };
+  }
   function plan() {
-    const st = E.items;
-    const uNueva = UNIDADES.find(u => u.items.some(i => !st[i.id]));
+    const st = E.items, t = tope();
+    const uNueva = UNIDADES.find(u => guiaDe(u) <= t.n && u.items.some(i => !st[i.id]));
     const nuevos = uNueva ? uNueva.items.filter(i => !st[i.id]).slice(0, Math.min(NUEVOS, 10)) : [];
     const vistos = todos().filter(i => st[i.id]);
     let repaso = vistos.filter(i => st[i.id].v <= HOY).sort((a, b) => st[a.id].c - st[b.id].c || st[a.id].v - st[b.id].v).slice(0, nuevos.length ? REPASO : 10);
     let libre = false;
     if (!nuevos.length && !repaso.length) { libre = true; repaso = [...vistos].sort((a, b) => st[a.id].c - st[b.id].c || st[a.id].v - st[b.id].v).slice(0, 8); }
     const u = uNueva || (repaso[0] && unidadDe(repaso[0])) || UNIDADES[0];
-    return { u, nuevos, repaso, libre };
+    const pendiente = !uNueva && UNIDADES.some(u => u.items.some(i => !st[i.id]));
+    return { u, nuevos, repaso, libre, t, pendiente };
   }
   function arma(p) {
     const { u, nuevos, repaso } = p;
@@ -430,7 +439,9 @@
     if (p.nuevos.length) partes.push(`${p.nuevos.length} ${p.nuevos.length === 1 ? 'elemento nuevo' : 'elementos nuevos'}`);
     if (p.repaso.length) partes.push(`${p.repaso.length} de repaso`);
     $('#pr-resumen').innerHTML = (p.libre ? 'Hoy no hay repasos pendientes: puedes hacer un repaso libre. ' : '') + `<b>${partes.join(' y ')}</b> · ${n} tareas · unos ${min} minutos.`;
-    $('#pr-unidad').innerHTML = `${p.nuevos.length ? 'Tema de hoy' : 'Repaso de'}: <b>${esc(p.u.titulo)}</b>. Está explicado en <a href="${p.u.href}">${esc(p.u.donde)}</a>.`;
+    $('#pr-unidad').innerHTML = (p.t.g ? `<span class="pr-sugerencia">Tu guía más avanzada: <a href="${p.t.g.href}">${esc(p.t.g.n)}</a>. La práctica trae lo nuevo hasta esa guía.</span><br>` : '') +
+      `${p.nuevos.length ? 'Tema de hoy' : 'Repaso de'}: <b>${esc(p.u.titulo)}</b>. Está explicado en <a href="${p.u.href}">${esc(p.u.donde)}</a>.` +
+      (p.pendiente && p.t.n < 4 ? ` Ya viste todo lo nuevo hasta aquí. <a href="${KM.GUIAS[p.t.n].href}">Abre la ${esc(KM.GUIAS[p.t.n].n)}</a> para sumar palabras nuevas.` : '');
     $('#pr-empezar').disabled = !n;
     $('#pr-empezar').textContent = E.sesiones ? `Empezar la sesión (${min} min)` : `Empezar mi primera sesión (${min} min)`;
     $('#pr-mudo').checked = !!E.mudo; $('#pr-vibra').checked = E.vibra !== false;

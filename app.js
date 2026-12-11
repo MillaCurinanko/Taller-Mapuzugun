@@ -67,6 +67,7 @@ function initEjercicios() {
       acc.insertAdjacentHTML('beforeend', '<button class="btn sec reintentar" type="button">Volver a intentar</button>');
       $('.reintentar', ej).addEventListener('click', () => {
         $$('[data-r]', ej).forEach(c => { c.value = ''; c.classList.remove('ok', 'mal', 'casi', 'visto'); });
+        $$('.pista', ej).forEach(x => x.remove());
         fb.textContent = ''; fb.className = 'fb';
         $('[data-r]', ej)?.focus();
       });
@@ -74,14 +75,21 @@ function initEjercicios() {
     $('.revisar', ej)?.addEventListener('click', () => {
       const campos = $$('[data-r]', ej);
       let ok = 0, casi = 0;
+      let pistas = 0;
+      $$('.pista', ej).forEach(x => x.remove());
       campos.forEach(c => {
         c.classList.remove('ok', 'mal', 'casi');
         const r = evaluar(c.value, c.dataset.r);
         c.classList.add(r);
         if (r === 'ok') ok++; if (r === 'casi') casi++;
+        /* Pista que explica el error, junto al campo */
+        const linea = c.closest('li, p') || c.parentElement;
+        if (r === 'mal' && c.dataset.pista) { linea.insertAdjacentHTML('beforeend', `<span class="pista">Pista: ${c.dataset.pista}</span>`); pistas++; }
+        if (r === 'casi') { linea.insertAdjacentHTML('beforeend', `<span class="pista">Casi: revisa la ü, la ñ o la y.${c.dataset.pista ? ' ' + c.dataset.pista : ''}</span>`); }
       });
       let t = `${ok} de ${campos.length} correctas.`;
       if (casi) t += ` ${casi} casi: revisa la ü, la ñ o la y.`;
+      if (pistas) t += ' Lee las pistas y vuelve a intentar.';
       if (ok === campos.length) t = `¡Kümey! ${campos.length} de ${campos.length}.`;
       fb.textContent = t;
       fb.className = 'fb ' + (ok === campos.length ? 'bien' : 'no');
@@ -106,7 +114,7 @@ function initEjercicios() {
       b.classList.remove('ok', 'mal'); void b.offsetWidth;
       b.classList.add(bien ? 'ok' : 'mal');
       if (fb && fb.classList.contains('fb')) {
-        fb.textContent = bien ? (g.dataset.fb || '¡Kümey!') : 'Welulay: prueba otra opción.';
+        fb.textContent = bien ? (g.dataset.fb || '¡Kümey!') : 'Welulay. ' + (b.dataset.no || 'Prueba otra opción.');
         fb.className = 'fb ' + (bien ? 'bien' : 'no');
       }
     });
@@ -490,7 +498,7 @@ const GLOSA = {
   mañumkülen: 'estoy con gratitud', küme: 'bueno', pigen: 'pi (decir) + ge (me) + n: me dicen, me llamo',
   pigeymi: 'te dicen, te llamas (-ymi: tú)', iney: 'quién', chew: 'dónde', mew: 'en (lugar)',
   mülen: 'müle (estar) + n (yo): estoy', müleymi: 'estás (-ymi: tú)', müley: 'está (-y: fey)', fachantü: 'hoy',
-  feley: 'de acuerdo, así es', pewkayal: 'hasta luego', mañum: 'gracias', tañi: 'mi', tuwün: 'lugar de origen', küpan: 'linaje; venir',
+  feley: 'de acuerdo, así es', pewkayal: 'hasta luego', mañum: 'gracias', tañi: 'mi', tuwün: 'lugar de origen (mapu mew o waria mew)', küpan: 'linaje; venir',
   mapu: 'tierra, territorio', waria: 'ciudad', welu: 'pero', may: 'sí', txipantu: 'año', txipantü: 'salida del sol', nien: 'tengo',
   pewayu: 'nos vemos (entre dos personas)', chaltu: 'chaltu may: gracias', kuyfi: 'hace tiempo, antes', tüfa: 'esto', azümfin: 'lo entendí', kelluafen: '¿me puedes ayudar?', mañumün: 'agradecer (más formal)'
 };
@@ -511,43 +519,100 @@ function initChat() {
   const box = $('#wsp-msgs'); if (!box) return;
   const inp = $('#wsp-in'), sug = $('#wsp-sug'), expl = $('#wsp-explica'), gl = $('#wsp-glosa');
   const hora = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-  const ESTADOS = ['kümelkalen', 'kümelkalelan', 'txemolen', 'ürkülen', 'kutxankülen', 'mañumkülen', 'txemolelan', 'ürkülelan'];
+  /* Formas de estar de la Guía 1: solo estas cuentan como respuesta a ¿chumleymi? */
+  const ESTADOS = ['kümelkalen', 'txemolen', 'ürkülen', 'kutxankülen', 'mañumkülen', 'kümelkalelan', 'txemolelan', 'ürkülelan', 'kutxankülelan'];
   let nombre = '', paso = 0, fallos = 0, ocupado = false;
   /* Rayen responde según lo que dijo quien aprende: «Iñche ka…» (yo también) solo cuando está igual */
   let estado = '', rayen = '';
   const OTROS = ['kümelkalen', 'txemolen', 'ürkülen'];
   const eligeRayen = e => { const o = OTROS.filter(x => x !== e); return Math.random() < 0.5 ? e : o[Math.floor(Math.random() * o.length)]; };
+  /* Para comparar sin ü ni ñ: se acepta con un aviso de «casi» */
+  const sinU2 = w => w.replace(/ü/g, 'u').replace(/ñ/g, 'n');
+  /* Busca en la respuesta una de las formas: exacta, o «casi» (sin ü / ñ). Devuelve { f, casi } o null */
+  const busca = (pal, formas) => {
+    for (const f of formas) if (pal.includes(f)) return { f, casi: false };
+    for (const f of formas) if (pal.some(w => sinU2(w) === sinU2(f))) return { f, casi: true };
+    return null;
+  };
+  const casiNota = r => r && r.casi ? `<p class="fb no">Casi: se escribe <b class="mz">${r.f}</b>. Revisa la ü, la ñ o la y.</p>` : '';
+  /* Cada paso: valida(pal, t) devuelve { ok: true, r } o { error, pista }. modelo: la forma correcta tras dos fallos */
   const PASOS = [
-    { ella: () => ['Mari mari lamgen!'], tarea: 'Responde el saludo.', sug: ['Mari mari lamgen', 'Mari mari peñi'],
-      ok: t => t.includes('mari mari'),
+    { ella: () => ['Mari mari lamgen!'], tarea: 'Responde el saludo.', sug: ['Mari mari lamgen', 'Mari mari'], modelo: 'Mari mari lamgen',
+      valida: (pal, t) => {
+        const saluda = /\bmari ?mari\b/.test(t);
+        if (!saluda && /pewkayal|pewayu/.test(t)) return { error: 'Eso es una despedida. Rayen te está saludando.', pista: 'Responde con Mari mari.' };
+        if (!saluda) return { error: 'Para responder un saludo se dice Mari mari.', pista: 'Escribe Mari mari y, si quieres, lamgen.' };
+        if (pal.includes('peñi')) return { error: 'Peñi es solo entre hombres. Rayen es mujer.', pista: 'Dile Mari mari lamgen.' };
+        if (pal.some(w => ['papay', 'chachay', 'chacha'].includes(w))) return { error: 'Papay, chacha y chachay no corresponden: Rayen es una lamgen de tu edad.', pista: 'Dile Mari mari lamgen.' };
+        return { ok: true };
+      },
       exp: () => '<p><b class="mz">Mari mari</b> es el saludo. <b class="mz">Mari</b> es «diez»: nos damos las dos manos.</p><p><b class="mz">Lamgen</b> se usa entre mujeres, o entre mujer y hombre. Entre hombres se dice <b class="mz">peñi</b>.</p>' },
-    { ella: () => ['¿Chumleymi?'], tarea: 'Te pregunta cómo estás. Responde con una forma de estar.', sug: ['Kümelkalen', 'Ürkülen', 'Txemolen'],
-      ok: t => ESTADOS.some(e => t.includes(e)),
-      exp: t => { const e = ESTADOS.find(x => t.includes(x)); estado = e; rayen = eligeRayen(e); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
-    { ella: () => [], tarea: 'Ahora pregúntale de vuelta: ¿y tú?', sug: ['¿Eymi kay?', '¿Chumleymi?'],
-      ok: t => /\be[yi]mi ka|chumle[yi]mi/.test(t),
-      exp: () => '<p><b class="mz">¿Eymi kay?</b> = ¿y tú? <b class="mz">Kay</b> es una variación de <b class="mz">ka</b> que suele ir con eymi.</p>' },
-    { ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'],
-      ok: t => /pigen/.test(t),
+    { ella: () => ['¿Chumleymi?'], tarea: 'Te pregunta cómo estás. Responde con una forma de estar de la guía.', sug: ['Kümelkalen', 'Ürkülen', 'Txemolen'], modelo: 'Kümelkalen',
+      valida: pal => {
+        const r = busca(pal, ESTADOS);
+        if (r) return { ok: true, r };
+        const w = pal.find(x => /(le|küle|kule)(la)?(y|ymi|imi)$/.test(x));
+        if (w && /ymi$|imi$/.test(w)) return { error: `«${w}» termina en -ymi: es «tú estás». Rayen pregunta por ti.`, pista: 'Para hablar de ti, la forma termina en -n: kümelkalen.' };
+        if (w) return { error: `«${w}» termina en -y: habla de otra persona (fey).`, pista: 'Para hablar de ti, la forma termina en -n: kümelkalen.' };
+        if (pal.some(x => /^chumle/.test(x))) return { error: 'Esa es la pregunta. Ahora te toca responder.', pista: 'Di cómo estás: kümelkalen, txemolen, ürkülen…' };
+        if (pal.some(x => /(len|lan)$/.test(x))) return { error: 'Esa forma de estar no está en la guía.', pista: 'Usa una de estas: kümelkalen, txemolen, ürkülen, kutxankülen o mañumkülen.' };
+        return { error: 'Eso no dice cómo estás.', pista: 'Responde con una forma de estar: kümelkalen, txemolen, ürkülen…' };
+      },
+      exp: (t, v) => { const e = v.r.f; estado = e; rayen = eligeRayen(ESTADOS.slice(0, 3).includes(e) ? e : 'kümelkalen'); return casiNota(v.r) + `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
+    { ella: () => [], tarea: 'Ahora pregúntale de vuelta: ¿y tú?', sug: ['¿Eymi kay?', '¿Chumleymi?'], modelo: '¿Eymi kay?',
+      valida: (pal, t) => {
+        if (/\beymi kay\b/.test(t) || pal.includes('chumleymi')) return { ok: true };
+        if (/\beymi ka\b/.test(t)) return { error: 'Con eymi se dice kay, no ka.', pista: 'Escribe ¿Eymi kay?' };
+        if (/\biñche ka\b/.test(t)) return { error: 'Iñche ka es «yo también». Aquí tienes que preguntar.', pista: 'Pregunta ¿Eymi kay?' };
+        if (pal.includes('chumley')) return { error: 'Chumley pregunta por otra persona (fey). Le hablas a Rayen.', pista: 'Escribe ¿Chumleymi? o ¿Eymi kay?' };
+        if (/\be[iy]mi ka[iy]\b/.test(t) || pal.includes('chumleimi')) return { ok: true, r: { f: /chumle/.test(t) ? 'chumleymi' : 'eymi kay', casi: true } };
+        if (pal.includes('eymi')) return { error: 'Falta kay: «¿y tú?» se dice ¿Eymi kay?', pista: 'Escribe ¿Eymi kay?' };
+        return { error: 'Falta la pregunta de vuelta.', pista: 'Escribe ¿Eymi kay? (¿y tú?).' };
+      },
+      exp: (t, v) => casiNota(v.r) + '<p><b class="mz">¿Eymi kay?</b> = ¿y tú? <b class="mz">Kay</b> es una variación de <b class="mz">ka</b> que suele ir con eymi.</p>' },
+    { ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'], modelo: 'Iñche Antü pigen',
+      valida: (pal, t) => {
+        if (pal.includes('pigeymi')) return { error: 'Pigeymi es «te llamas» (eymi). Hablas de ti.', pista: 'Escribe Iñche y tu nombre y pigen: Iñche Antü pigen.' };
+        if (pal.includes('pigey')) return { error: 'Pigey habla de otra persona (fey).', pista: 'Para tu nombre: Iñche ___ pigen.' };
+        if (!pal.includes('pigen')) return { error: 'Para decir tu nombre se usa pigen.', pista: 'Escribe Iñche, tu nombre y pigen: Iñche Antü pigen.' };
+        if (pal.filter(w => w !== 'iñche' && w !== 'pigen' && w !== '___').length === 0) return { error: 'Falta tu nombre.', pista: 'Escribe tu nombre antes de pigen: Iñche Antü pigen.' };
+        return { ok: true };
+      },
       antes: () => rayen === estado
         ? `<p><b class="mz">Iñche ka ${rayen}</b>: yo también. Rayen dice <b class="mz">ka</b> (también) porque está igual que tú: ${GLOSA[rayen] || ''}.</p>`
         : `<p><b class="mz">Iñche ${rayen}</b>: ${GLOSA[rayen] || ''}. Rayen no dice <b class="mz">ka</b> (también) porque no está igual que tú: tú dijiste <b class="mz">${estado}</b>. <b class="mz">Iñche ka…</b> solo va cuando la otra persona está igual.</p>`,
       exp: t => { const m = t.match(/(?:iñche )?(\S+) pigen/); nombre = m && m[1] !== 'iñche' ? m[1][0].toUpperCase() + m[1].slice(1) : ''; return '<p><b class="mz">Pigen</b> = pi (decir) + ge (a mí) + <span class="suf p-inche">n</span> (iñche). Literalmente «me dicen».</p>'; } },
-    { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Iñche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Iñche mülen ___ mew.', sug: ['Iñche mülen Santiago mew', 'Mülen ruka mew'],
-      ok: t => /\bmülen\b/.test(t),
-      exp: () => '<p><b class="mz">Mew</b> marca el lugar (en) y se suele decir al final: mülen Santiago mew. <b class="mz">Müle-<span class="suf p-inche">n</span></b>: estoy. Ella preguntó <b class="mz">müle-<span class="suf p-eymi">ymi</span></b>: estás.</p>' },
-    { ella: () => ['Iñche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'],
-      ok: t => /pewkayal|pewayu|feley|mañum/.test(t),
+    { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Iñche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Iñche mülen ___ mew.', sug: ['Iñche mülen Santiago mew', 'Mülen ruka mew'], modelo: 'Iñche mülen Santiago mew',
+      valida: pal => {
+        if (pal.includes('müleymi')) return { error: 'Müleymi es «estás» (eymi). Hablas de ti.', pista: 'Escribe mülen: Iñche mülen Santiago mew.' };
+        if (pal.includes('müley')) return { error: 'Müley habla de otra persona (fey).', pista: 'Escribe mülen: Iñche mülen Santiago mew.' };
+        const r = busca(pal, ['mülen']);
+        if (!r) return { error: 'Para decir dónde estás se usa mülen.', pista: 'Escribe Iñche mülen, el lugar y mew.' };
+        if (!pal.includes('mew')) return { error: 'Falta mew, que marca el lugar.', pista: 'Pon mew al final: mülen Santiago mew.' };
+        return { ok: true, r };
+      },
+      exp: (t, v) => casiNota(v.r) + '<p><b class="mz">Mew</b> marca el lugar (en) y se suele decir al final: mülen Santiago mew. <b class="mz">Müle-<span class="suf p-inche">n</span></b>: estoy. Ella preguntó <b class="mz">müle-<span class="suf p-eymi">ymi</span></b>: estás.</p>' },
+    { ella: () => ['Iñche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'], modelo: 'Mañum. Pewkayal lamgen',
+      valida: (pal, t) => despide(pal, t),
       exp: () => '<p><b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Feley</b>: de acuerdo, así es. <b class="mz">Mañum</b>: gracias.</p>' }
   ];
+  /* Despedida: pewkayal, pewayu, mañum o chaltu may */
+  function despide(pal, t) {
+    if (/\bpewkayal\b|\bpewayu\b|\bmañum|\bchaltu may\b/.test(t)) return { ok: true };
+    const r = busca(pal, ['pewkayal', 'pewayu', 'mañum']);
+    if (r) return { ok: true, r };
+    if (/\bmari ?mari\b/.test(t)) return { error: 'Mari mari es para saludar, no para despedirse.', pista: 'Despídete con pewkayal o agradece con mañum.' };
+    if (pal.includes('feley')) return { error: 'Feley es «de acuerdo». Falta la despedida.', pista: 'Agrega pewkayal: Feley. Pewkayal lamgen.' };
+    return { error: 'Eso no es una despedida.', pista: 'Usa mañum (gracias) y pewkayal (hasta luego).' };
+  }
   /* Guía 1 · Chalin: la conversación llega solo hasta el saludo, el estado y la despedida.
      La presentación (nombre, dónde vives) es de la Guía 2. */
   if (box.closest('[data-chat="chalin"]')) {
     PASOS.splice(3, 3, {
-      ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', 'Feley. Pewkayal lamgen!'], tarea: 'Agradece y despídete.', sug: ['Mañum. Pewkayal lamgen', 'Feley. Pewayu lamgen'],
-      ok: t => /pewkayal|pewayu|mañum|chaltu may/.test(t),
+      ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', 'Feley. Pewkayal lamgen!'], tarea: 'Agradece y despídete.', sug: ['Mañum. Pewkayal lamgen', 'Feley. Pewayu lamgen'], modelo: 'Mañum. Pewkayal lamgen',
+      valida: (pal, t) => despide(pal, t),
       antes: PASOS[3].antes,
-      exp: () => '<p><b class="mz">Mañum</b>: gracias. <b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Pewayu</b>: nos vemos, entre dos personas.</p>'
+      exp: (t, v) => casiNota(v.r) + '<p><b class="mz">Mañum</b>: gracias. <b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Pewayu</b>: nos vemos, entre dos personas.</p>'
     });
   }
   const agrega = (html, quien) => { box.insertAdjacentHTML('beforeend', `<div class="msg ${quien}">${html}${quien !== 'sis' ? `<small>${hora()}</small>` : ''}</div>`); box.scrollTop = box.scrollHeight; };
@@ -574,12 +639,20 @@ function initChat() {
     if (p.antes) expl.innerHTML = p.antes();
     escribe(p.ella(), muestraPaso);
   };
+  /* Sin mayúsculas, signos ni tildes del castellano (se conservan ü y ñ); inche se lee iñche */
+  const limpia = x => norm(x).normalize('NFD').replace(/[\u0300\u0301]/g, '').normalize('NFC');
   const envia = () => {
-    const txt = inp.value.trim(); if (!txt || ocupado) return;
+    if (ocupado || paso >= PASOS.length) return;
+    const txt = inp.value.trim(), p = PASOS[paso];
+    if (!txt) { agrega(`Escribe tu respuesta antes de enviar. Pista: ${p.tarea}`, 'sis'); inp.focus(); return; }
     agrega(txt.replace(/</g, '&lt;'), 'yo'); inp.value = ''; gl.innerHTML = '';
-    const t = norm(txt), p = PASOS[paso];
-    if (p.ok(t)) { fallos = 0; expl.innerHTML = p.exp(t); paso++; setTimeout(avanza, 500); }
-    else { fallos++; agrega(`Pista: ${p.tarea} ${fallos > 1 ? 'Toca una sugerencia si necesitas ayuda.' : ''}`, 'sis'); }
+    const t = limpia(txt), pal = t.split(' ').filter(Boolean), v = p.valida(pal, t);
+    if (v.ok) { if (v.r && v.r.casi) agrega(`Casi: se escribe <b class="mz">${v.r.f}</b>. Revisa la ü, la ñ o la y.`, 'sis'); fallos = 0; expl.innerHTML = p.exp(t, v); paso++; setTimeout(avanza, 500); return; }
+    fallos++;
+    if (fallos >= 2) {
+      agrega(`${v.error} Se dice así: <b class="mz">${p.modelo}</b>${/[.?!]$/.test(p.modelo) ? '' : '.'} Escríbelo tú.`, 'sis');
+      sug.innerHTML = `<button type="button">${p.modelo}</button>`;
+    } else agrega(`${v.error} Pista: ${v.pista}`, 'sis');
   };
   $('#wsp-env').addEventListener('click', envia);
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') envia(); });
@@ -724,7 +797,7 @@ function initOtro() {
   const pinta = () => {
     const [mz, es] = el.quien.value.split('|'), n = el.nombre.value.trim() || '______', l = el.lugar.value.trim() || '______';
     const [est, estEs] = el.estado.value.split('|');
-    const partes = [[`Tañi ${mz} ${n} pigey.`, `${es} se llama ${n}.`], [`Fey tuwi ${l} mapu mew.`, `Viene de ${l}.`], [`${est[0].toUpperCase() + est.slice(1)}.`, `${estEs[0].toUpperCase() + estEs.slice(1)}.`]];
+    const partes = [[`Tañi ${mz} ${n} pigey.`, `${es} se llama ${n}.`], [`Fey tuwi ${l} ${el.tipo ? el.tipo.value : 'mapu'} mew.`, `Viene de ${l}.`], [`${est[0].toUpperCase() + est.slice(1)}.`, `${estEs[0].toUpperCase() + estEs.slice(1)}.`]];
     if (el.kume.checked) partes.push(['Küme che gey.', 'Es buena persona.']);
     $('#otro-salida').innerHTML = partes.map(p => `<li><span class="mz">${p[0]}</span><span class="es">${p[1]}</span></li>`).join('');
     $('#otro-aviso').hidden = est === 'kümelkaley' && !el.kume.checked;
@@ -795,7 +868,7 @@ const QUIZ = [
   ['q27', '¿Cómo se dice «mis hermanos»?', 'Lo dice un hombre', ['tañi pu peñi', 'pu tañi peñi', 'tañi peñi pu'], 'Pu marca varios y va justo antes de la palabra.'],
   ['q28', '¿Cómo se dice «gente buena»?', '', ['küme ke che', 'ke küme che', 'che küme ke'], 'Con adjetivo, el plural es ke y va entre küme y che.'],
   ['q29', 'Tu pareja, con quien vives', '¿Cómo le dices?', ['tañi konpay', 'tañi zomo', 'tañi kure'], 'Konpay: pareja que vive junta. Tañi zomo suena poco cariñoso y tañi kure no suena bien.'],
-  ['q30', 'Tami chaw tuwi Lumako mapu mew', '¿Qué significa?', ['Tu padre viene de Lumako', 'Mi padre viene de Lumako', 'Tú vienes de Lumako'], 'Tami = tu. Tuw-i: viene (fey). La raíz tuw- termina en consonante: -i.'],
+  ['q30', 'Tami chaw tuwi Temuko waria mew', '¿Qué significa?', ['Tu padre viene de Temuko', 'Mi padre viene de Temuko', 'Tú vienes de Temuko'], 'Tami = tu. Tuw-i: viene (fey). La raíz tuw- termina en consonante: -i.'],
   ['q31', 'Tañi ñuke Rosa pigey', '¿Quién se llama Rosa?', ['mi madre', 'yo', 'tú'], 'Pige-y termina en -y: se llama otra persona, fey. Tañi dice que es mi madre.']
 ];
 /* La Guía 3 · Tañi pu che usa solo las preguntas de familia */

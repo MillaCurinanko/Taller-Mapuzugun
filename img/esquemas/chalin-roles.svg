@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="t d">
+  <title id="t">Tarjetas de rol para el chalin</title>
+  <desc id="d">Siete tarjetas: kom pu che, a todo el grupo; peñi, entre hombres; lamgen, entre mujeres o entre mujer y hombre; ñaña, a una mujer cercana; chacha, con cariño a un hombre; papay, a una mujer mayor; chachay, a un hombre mayor.</desc>
+  <style>
+    .c{fill:#FFFDF8;stroke:#B08A3E;stroke-width:3}
+    .p{fill:#0A2D8F}
+    .h{fill:#F2B705}
+    .w{font:800 30px "Alegreya Sans",system-ui,sans-serif;fill:#0A2D8F;text-anchor:middle}
+    .s{font:italic 19px "Alegreya",Georgia,serif;fill:#16192B;text-anchor:middle}
+    .b{stroke:#7A5A1E;stroke-width:5;stroke-linecap:round;fill:none}
+  </style>
+  <defs>
+    <g id="per"><circle cx="0" cy="-30" r="13"/><path d="M-20 8a20 22 0 0 1 40 0z"/></g>
+    <path id="cor" d="M0 6C-12-4-10-16 0-10C10-16 12-4 0 6z"/>
+  </defs>
+  <rect width="900" height="470" rx="24" fill="#F3EFE4"/>
+  <!-- fila 1 -->
+  <g transform="translate(20 20)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="45" y="95" transform="scale(.8)" transform-origin="45 95"/><use href="#per" x="75" y="85"/><use href="#per" x="100" y="95"/><use href="#per" x="125" y="85"/><use href="#per" x="155" y="95" transform="scale(.8)" transform-origin="155 95"/></g>
+    <text class="w" x="100" y="150">kom pu che</text><text class="s" x="100" y="180">a todo el grupo</text>
+  </g>
+  <g transform="translate(240 20)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="75" y="90"/><use href="#per" x="125" y="90"/></g>
+    <text class="w" x="100" y="150">peñi</text><text class="s" x="100" y="180">entre hombres</text>
+  </g>
+  <g transform="translate(460 20)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="75" y="90"/><use href="#per" x="125" y="90"/></g>
+    <text class="w" x="100" y="150">lamgen</text><text class="s" x="100" y="174" style="font-size:16px">entre mujeres, o</text><text class="s" x="100" y="193" style="font-size:16px">entre mujer y hombre</text>
+  </g>
+  <g transform="translate(680 20)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="85" y="90"/></g><use class="h" href="#cor" x="130" y="55" transform="scale(1.6)" transform-origin="130 55"/>
+    <text class="w" x="100" y="150">ñaña</text><text class="s" x="100" y="180">a una mujer cercana</text>
+  </g>
+  <!-- fila 2 -->
+  <g transform="translate(130 245)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="85" y="90"/></g><use class="h" href="#cor" x="130" y="55" transform="scale(1.6)" transform-origin="130 55"/>
+    <text class="w" x="100" y="150">chacha</text><text class="s" x="100" y="180">con cariño, a un hombre</text>
+  </g>
+  <g transform="translate(350 245)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="90" y="92"/></g><path class="b" d="M122 50V100M122 50q8-10 14 0"/>
+    <text class="w" x="100" y="150">papay</text><text class="s" x="100" y="180">a una mujer mayor</text>
+  </g>
+  <g transform="translate(570 245)">
+    <rect class="c" width="200" height="200" rx="18"/>
+    <g class="p"><use href="#per" x="90" y="92"/></g><path class="b" d="M122 50V100M122 50q8-10 14 0"/>
+    <text class="w" x="100" y="150">chachay</text><text class="s" x="100" y="180">a un hombre mayor</text>
+  </g>
+</svg>

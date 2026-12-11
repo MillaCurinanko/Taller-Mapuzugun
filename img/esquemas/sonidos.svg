@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="t d">
+  <title id="t">Tres sonidos: ü, g y tx</title>
+  <desc id="d">ü suena como una i dicha con la lengua atrás. g suena como la n de «tengo». tx es un solo sonido, como «tr» dicho de un golpe.</desc>
+  <style>
+    .c{fill:#FFFDF8;stroke:#B08A3E;stroke-width:4}
+    .l{font:800 150px "Alegreya Sans",system-ui,sans-serif;fill:#0A2D8F;text-anchor:middle}
+    .e{font:800 34px "Alegreya Sans",system-ui,sans-serif;fill:#0A2D8F;text-anchor:middle}
+    .m{fill:#F2B705}
+    .s{font:italic 22px "Alegreya",Georgia,serif;fill:#16192B;text-anchor:middle}
+    .q{font:700 19px "Alegreya Sans",system-ui,sans-serif;fill:#7A5A1E;text-anchor:middle}
+  </style>
+  <rect width="900" height="380" rx="24" fill="#F3EFE4"/>
+  <g>
+    <rect class="c" x="20" y="20" width="270" height="340" rx="22"/>
+    <text class="l" x="155" y="175">ü</text>
+    <text class="e" x="155" y="232">k<tspan class="m">ü</tspan>me</text>
+    <text class="s" x="155" y="275">como una i dicha</text>
+    <text class="s" x="155" y="302">con la lengua atrás</text>
+    <text class="q" x="155" y="340">Unificado ü · Ragileo v</text>
+  </g>
+  <g>
+    <rect class="c" x="315" y="20" width="270" height="340" rx="22"/>
+    <text class="l" x="450" y="175">g</text>
+    <text class="e" x="450" y="232">lam<tspan class="m">g</tspan>en</text>
+    <text class="s" x="450" y="275">como la n de «tengo»,</text>
+    <text class="s" x="450" y="302">sin decir la g</text>
+    <text class="q" x="450" y="340">Unificado ng · Ragileo g</text>
+  </g>
+  <g>
+    <rect class="c" x="610" y="20" width="270" height="340" rx="22"/>
+    <text class="l" x="745" y="175">tx</text>
+    <text class="e" x="745" y="232"><tspan class="m">tx</tspan>awün</text>
+    <text class="s" x="745" y="275">un solo sonido, como</text>
+    <text class="s" x="745" y="302">«tr» dicho de un golpe</text>
+    <text class="q" x="745" y="340">Unificado tr · Ragileo x</text>
+  </g>
+</svg>

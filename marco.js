@@ -22,7 +22,23 @@
   /* Lo que se guarda queda solo en este navegador (localStorage): sin cuentas ni servidor */
   const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const lee = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
-  window.KM = { guarda, lee };
+  /* Las cuatro guías de Básico 1, en orden. Una sola fuente para la ruta de Inicio y Estudio */
+  const GUIAS = [
+    { clave: 'chalin', href: 'guia-chalin.html', n: 'Guía 1 · Chalin', mod: 'Módulos 1 y 2', ses: 'Sesiones 1 a 4' },
+    { clave: 'iney', href: 'guia-iney.html', n: 'Guía 2 · Iney am ta iñche', mod: 'Módulo 3', ses: 'Sesiones 5 a 8' },
+    { clave: 'pu-che', href: 'guia-pu-che.html', n: 'Guía 3 · Tañi pu che', mod: 'Módulo 4', ses: 'Sesiones 9 a 12' },
+    { clave: 'witxan', href: 'guia-witxan.html', n: 'Guía 4 · Witxan', mod: 'Módulo 5', ses: 'Sesiones 13 a 15' }
+  ];
+  /* Estado de una guía: lista si marcaste todo en «Ya puedo…» o la leíste completa; en curso si empezaste */
+  const estado = clave => {
+    const pct = lee('km-avance', {})[clave] || 0, ya = lee('km-yapuedo', {})[clave] || [];
+    if ((ya.length && ya.every(Boolean)) || pct >= 97) return { t: 'lista', txt: 'Lista' };
+    if (pct > 0 || ya.some(Boolean)) return { t: 'curso', txt: `En curso${pct ? ' · ' + pct + ' %' : ''}` };
+    return { t: 'nueva', txt: 'Sin empezar' };
+  };
+  /* La guía en curso: la primera que no está lista (o la última) */
+  const enCurso = () => GUIAS.find(g => estado(g.clave).t !== 'lista') || GUIAS[GUIAS.length - 1];
+  window.KM = { guarda, lee, GUIAS, estado, enCurso };
 
   const cab =
     SIMBOLOS +
@@ -135,10 +151,38 @@
     if (!enApp && esApple) document.querySelectorAll('[data-instalar-ios]').forEach(x => { x.hidden = false; });
   }
 
+  /* ---------- Ruta Módulo 1 → 5 (Inicio y Estudio) ---------- */
+  function initRuta() {
+    document.querySelectorAll('[data-ruta]').forEach(ol => {
+      const actual = enCurso().clave;
+      ol.innerHTML = GUIAS.map((g, i) => {
+        const e = estado(g.clave);
+        return `<li class="ruta-paso ${e.t}${g.clave === actual ? ' actual' : ''}"><a href="${g.href}"><span class="ruta-num" aria-hidden="true">${i + 1}</span>` +
+          `<span class="ruta-txt"><b>${g.n}</b><small>${g.mod} · ${g.ses}</small></span><span class="ruta-estado">${e.txt}</span></a></li>`;
+      }).join('') + '<li class="ruta-paso repaso"><a href="repaso.html"><span class="ruta-num" aria-hidden="true">↺</span><span class="ruta-txt"><b>Repaso de Básico 1</b><small>Para antes del mizawün</small></span><span class="ruta-estado"></span></a></li>';
+    });
+    document.querySelectorAll('[data-avance]').forEach(e => { if (GUIAS.some(g => g.clave === e.dataset.avance)) e.textContent = estado(e.dataset.avance).txt; });
+  }
+
+  /* ---------- Autoevaluación «Ya puedo…» (se guarda en este navegador) ---------- */
+  function initYaPuedo() {
+    document.querySelectorAll('.ya-puedo[data-clave]').forEach(sec => {
+      const clave = sec.dataset.clave, cajas = [...sec.querySelectorAll('input[type=checkbox]')], txt = sec.querySelector('.ya-estado');
+      const marcadas = lee('km-yapuedo', {})[clave] || [];
+      cajas.forEach((c, i) => { c.checked = !!marcadas[i]; });
+      const pinta = () => {
+        const n = cajas.filter(c => c.checked).length;
+        if (txt) txt.textContent = n === cajas.length ? '¡Kümey! Esta guía queda lista. Sigue con la siguiente.' : `${n} de ${cajas.length}. Lo que falta, repásalo en la guía y en la práctica diaria.`;
+      };
+      sec.addEventListener('change', () => { const t = lee('km-yapuedo', {}); t[clave] = cajas.map(c => c.checked); guarda('km-yapuedo', t); pinta(); });
+      pinta();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const main = document.querySelector('main'); if (main && !main.id) main.id = 'contenido';
     document.body.insertAdjacentHTML('beforeend', pie);
     document.querySelectorAll('a[data-correo]').forEach(a => { a.href = 'mailto:' + a.textContent.trim(); });
-    initMarcos(); initIndice(); initPWA();
+    initMarcos(); initIndice(); initPWA(); initRuta(); initYaPuedo();
   });
 })();

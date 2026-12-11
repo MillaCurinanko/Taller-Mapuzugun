@@ -1167,3 +1167,32 @@ details[open]>summary::before{transform:rotate(90deg)}
 @media (min-width:900px){.arbol-zona{grid-template-columns:260px 1fr}.arbol-dice{grid-column:1/-1}}
 .inicio-quiz details>summary{color:#fff;font-family:var(--sans);font-weight:700}
 .inicio-quiz details>summary::before{border-left-color:var(--choz)}
+
+/* Etapa 5: esquemas, ruta, autoevaluación, pistas y «Siguiente» */
+.esquema{margin:1.2rem 0}
+.esquema img{width:100%;max-width:900px;height:auto;border-radius:14px;margin:auto}
+.pista{display:block;font-family:var(--sans);font-size:.95rem;color:var(--casi);margin:.25rem 0 .4rem}
+.ruta{list-style:none;padding:0;margin:.6rem 0 1.4rem;display:grid;gap:.6rem}
+.ruta-paso a{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.8rem;align-items:center;text-decoration:none;color:var(--tinta);background:var(--crema);border-radius:14px;padding:.7rem .9rem;box-shadow:var(--sombra);border-left:6px solid var(--linea)}
+.ruta-num{width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;background:var(--kallfu);color:#fff;font-family:var(--sans);font-weight:800}
+.ruta-txt b{display:block;font-family:var(--sans);color:var(--kallfu);font-size:1.1rem}
+.ruta-txt small{font-size:.92rem;opacity:.8}
+.ruta-estado{font-family:var(--sans);font-weight:800;font-size:.85rem;border-radius:999px;padding:.15rem .6rem;background:#EEE9DC;white-space:nowrap}
+.ruta-paso.curso a{border-left-color:var(--choz)} .ruta-paso.curso .ruta-estado{background:var(--choz)}
+.ruta-paso.lista a{border-left-color:var(--ok)} .ruta-paso.lista .ruta-estado{background:var(--ok);color:#fff}
+.ruta-paso.actual a{outline:3px solid var(--choz);outline-offset:2px}
+.ruta-paso.repaso .ruta-num{background:var(--tinta)}
+.ruta-paso.repaso .ruta-estado{display:none}
+@media (min-width:900px){.ruta{grid-template-columns:repeat(5,1fr)}.ruta-paso a{grid-template-columns:1fr;text-align:center;justify-items:center;height:100%}}
+.ya-lista{list-style:none;padding:0;display:grid;gap:.4rem}
+.ya-lista label{display:flex;gap:.6rem;align-items:flex-start;font-size:1.1rem;cursor:pointer}
+.ya-lista input{width:1.4rem;height:1.4rem;margin-top:.2rem;flex:none;accent-color:var(--ok)}
+.ya-estado{font-family:var(--sans);font-weight:700}
+.siguiente{display:flex;justify-content:flex-end;margin:1.6rem 0}
+.entrada{border-left:6px solid var(--linea)}
+.pr-sugerencia{font-family:var(--sans)}
+@media print{.siguiente,.ruta{display:none}}
+.ruta-txt small{display:block;line-height:1.35}
+.ruta-txt b{line-height:1.25}
+@media (max-width:899px){.ruta-paso a{grid-template-columns:2.6rem 1fr}.ruta-estado{grid-column:2;justify-self:start}}
+.ej select{max-width:100%}
