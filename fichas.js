@@ -16,7 +16,7 @@
       ['kümelka|le:e|n:0', 'estoy bien'], ['txemo|le:e|n:0', 'estoy bien de salud'], ['ürkü|le:e|n:0', 'tengo cansancio'],
       ['mañum|küle:e|n:0', 'estoy con gratitud'], ['chum|le:e|ymi:1', '¿cómo estás?'], ['chum|le:e|y:2', '¿cómo está?'],
       ['kümelka|le:e|y:2', 'está bien'], ['kümelka|le:e|ymi:1', 'estás bien'] ] },
-    { nombre: 'Iñche, eymi, fey', guia: 'Guía 2, sección IV', palabras: [
+    { nombre: 'Iñche, eymi, fey', guia: 'Guía 2 · Iney am ta iñche, sección VII', palabras: [
       ['zugu|n:0', 'hablé'], ['zugu|ymi:1', 'hablaste'], ['zugu|y:2', 'habló'], ['azüm|ün:0', 'entendí'], ['azüm|imi:1', 'entendiste'],
       ['küzaw|i:2', 'trabajó'], ['küpa|n:0', 'vine'], ['amu|y:2', 'fue'], ['müle|ymi:1', 'estás'], ['pige|n:0', 'me llamo'],
       ['pige|y:2', 'se llama'], ['nie|ymi:1', 'tienes'] ] },
