@@ -1886,5 +1886,21 @@
   "validacion": "Validada",
   "origen": null,
   "verificar": null
+ },
+ {
+  "id": "S134",
+  "morfema": "turpu",
+  "variantes": null,
+  "tipo": "Raíz auxiliar (antes de la raíz)",
+  "funcion": "Nunca; exige negación",
+  "base": "Antes de una raíz verbal",
+  "formula": "turpu + RAÍZ + la + flexión",
+  "segmentado": "turpu-kim-la-y",
+  "ejemplo": "turpukimlay",
+  "es": "nunca sabe",
+  "nota": "Va siempre con -la-: turpukümelkalelay «nunca está bien»",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
  }
 ]
