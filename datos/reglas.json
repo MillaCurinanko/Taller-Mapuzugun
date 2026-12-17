@@ -276,15 +276,15 @@
   "id": "R45",
   "ambito": "Presentación",
   "regla": "Tuwün",
-  "contenido": "Tañi tuwün ___ mapu mew (lugar); Tañi tuwün ___ waria mew (ciudad). Iñche tuwün ___ mew se oye, pero es más breve y menos formal: enseñar con posesivo.",
-  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+  "contenido": "Tañi tuwün ___ mapu mew (lugar); Tañi tuwün ___ waria mew (ciudad). Iñche tuwün ___ mew se oye, pero es más breve y menos formal: enseñar con posesivo. Para otra persona: fey (ta)ñi tuwün, no «fey tuwi». Por el lado de cada familia: tañi ñuke püle tañi tuwün ___ mapu, ka tañi chaw püle… (17 dic.).",
+  "fuente": "Hablantes (Cristian, chat 10 y 17 dic. 2026)"
  },
  {
   "id": "R46",
   "ambito": "Presentación",
   "regla": "Küpan",
-  "contenido": "küpan es el linaje, pero no se dice «tañi küpan + apellido». Se presenta a los mayores: nombre, apellidos y de dónde vienen. Ej.: Tañi ñuke ___ pigey, fey tuwi ___ mapu mew, fey mülerkey tañi küpan.",
-  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+  "contenido": "küpan es el linaje, pero no se dice «tañi küpan + apellido». Se presenta a los mayores: nombre, apellidos y de dónde vienen. Ej.: Tañi ñuke ___ pigey, fey tañi tuwün ___ mapu mew, fey mülerkey tañi küpan. No decir «fey tuwi» (se entiende «se agarró»; 17 dic.).",
+  "fuente": "Hablantes (Cristian, chat 10 y 17 dic. 2026)"
  },
  {
   "id": "R47",
@@ -292,5 +292,103 @@
   "regla": "Pareja",
   "contenido": "konpay: pareja que vive junta. azkazi: compañero/a; pareja que no convive (también quien acompaña: azkazienew). poyen: amor, con cariño. Los tres sin distinción de género. tañi zomo / tañi füta suenan poco cariñosos; tañi kure no suena bien (kure refiere al acto sexual).",
   "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R48",
+  "ambito": "Verbo",
+  "regla": "turpu + negación",
+  "contenido": "turpu va antes de la raíz y siempre con -la-: turpukimlay «nunca sabe», turpukümelkalelay «nunca está bien»",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R49",
+  "ambito": "Verbo",
+  "regla": "-pe-la- «debe estar»",
+  "contenido": "mülepelay «debe estar ahí», küzawkülepelay «debe estar trabajando». Ese -la- no es negación. No se usa con verbos como akun: no se dice akulen («quedé llegando»); al llegar se dice akun",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R50",
+  "ambito": "Verbo",
+  "regla": "petu + verbo",
+  "contenido": "petu = todavía: petu kimün «todavía aprendo / sé», aún aprendiendo. kimkülen es «quedé aprendiendo», sin la idea de todavía",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R51",
+  "ambito": "Verbo",
+  "regla": "-le condicional 3ª persona",
+  "contenido": "konpale «si es que entra»; konpay «entró». Konpapüllüle machi «si le entra el püllü a la machi»",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R52",
+  "ambito": "Verbo",
+  "regla": "-li condicional 1ª persona",
+  "contenido": "Chem zugü kimeli «qué cosa voy a saber (si…)»",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R53",
+  "ambito": "Verbo",
+  "regla": "Usos de konün",
+  "contenido": "Entrar; llegar cuando se entra a un lugar (konpan, entrar acá); participar o ser parte: konkelu che «participantes», Mapu mew konkülekey pu mapuche «los mapuche son parte de la tierra»",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R54",
+  "ambito": "Léxico",
+  "regla": "ñal ñi",
+  "contenido": "ñal ñi = «solo por el hecho de que…»; el resto de la frase dice si eso basta o no. Ñal ñi txemün willi mapu kimalu «no porque creció en el campo tiene que saber»; Ñal ñi küme felen «todo porque está bien»",
+  "fuente": "Hablantes (Cristian, chat 10 dic. 2026)"
+ },
+ {
+  "id": "R55",
+  "ambito": "Gramática",
+  "regla": "Posesivo de 3ª persona",
+  "contenido": "El posesivo de 3ª (ñi, tañi) es igual al de 1ª y se entiende por contexto: Tañi ñuke ___ pigey, tañi tuwün ___ mapu (se entiende que es el tuwün de ella). ta es optativo. Para aclarar se repite la persona (tañi ñuke tañi tuwün) o lo poseído va antes (tañi tuwün ñuke).",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R56",
+  "ambito": "Verbo",
+  "regla": "-rke-: relato y aseveración",
+  "contenido": "-rke- dice que algo efectivamente es o fue así, a veces porque se vio o se oyó (mülerkeymi «efectivamente estás ahí»). Es de relatos y aseveraciones: no se usa para preguntar dónde vive alguien. En una presentación está bien: fey mülerkey tañi küpan.",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R57",
+  "ambito": "Presentación",
+  "regla": "Dónde vivo",
+  "contenido": "¿Chew müleymi? puede entenderse «¿dónde estás?». Para preguntar dónde vive: ¿Chew mületuymi? (dónde te quedas) o ¿Chew müley tami ruka? Para responder basta Mülen ___ waria mew.",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R58",
+  "ambito": "Sintaxis",
+  "regla": "Edad",
+  "contenido": "Muchas veces nien va al final: Iñche epu mari txipantu nien. También se dice Nien ___ txipantu.",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R59",
+  "ambito": "Léxico",
+  "regla": "püle",
+  "contenido": "püle = «por», de ubicación: faw püle (por acá; se usa harto para que alguien pase), allew püle (por allá), ruka püle, inaltu ___ püle (por cerca de; a veces sin püle). ñuke püle / chaw püle: por el lado de la madre o del padre.",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R60",
+  "ambito": "Grafía",
+  "regla": "-ymi / -imi, -y / -i",
+  "contenido": "Son la misma terminación de eymi y de fey. En Azümchefe y se escribe tras vocal (pigeymi, pigey) e i tras consonante, porque ahí suena como vocal (tuwimi, tuwi). En las guías se enseña como una sola terminación.",
+  "fuente": "Grafemario Azümchefe (CONADI p. 120-121); consulta de Cristian, 17 dic. 2026"
+ },
+ {
+  "id": "R61",
+  "ambito": "Léxico",
+  "regla": "Personas por edad",
+  "contenido": "ülcha (ülcha zomo): mujer joven. weche (weche wentxu): hombre joven. kuze (kude; kuche es la forma suavizada): mujer mayor; también se le dice papay.",
+  "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
  }
 ]

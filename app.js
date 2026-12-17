@@ -190,8 +190,8 @@ function initPresentacion() {
       [`Iñche ${v('nombre')} pigen.`, `Me llamo ${v('nombre')}.`],
       [`Iñche ${r} txipantu nien.`, `Tengo ${edad || '___'} años.`],
       [`Tañi tuwün ${v('tuwun')} ${f.elements.tipo.value} mew.`, `Vengo de ${v('tuwun')}.`],
-      [`Tañi ${may.value} ${v('mnombre')} pigey, fey tuwi ${v('mlugar')} ${f.elements.mtipo.value} mew, fey mülerkey tañi küpan.`,
-       `${may.dataset.es} se llama ${v('mnombre')}, ${may.dataset.pro} viene de ${v('mlugar')}, ahí está mi linaje.`],
+      [`Tañi ${may.value} ${v('mnombre')} pigey, fey tañi tuwün ${v('mlugar')} ${f.elements.mtipo.value} mew, fey mülerkey tañi küpan.`,
+       `${may.dataset.es} se llama ${v('mnombre')}, su tuwün es ${v('mlugar')}, ahí está mi linaje.`],
       [`Fachantü mülen ${v('mulen')} mew.`, `Hoy vivo en ${v('mulen')}.`],
       [`Fachantü ${f.elements.estado.value}.`, 'Hoy ' + f.elements.estado.selectedOptions[0].dataset.es + '.'],
       ['Fey mütem. Mañum.', 'Eso no más. Gracias.']
