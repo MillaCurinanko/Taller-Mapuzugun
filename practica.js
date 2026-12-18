@@ -38,7 +38,7 @@
   /* ---------- Revisión contra el banco de datos ---------- */
   const plano = s => String(s || '').toLowerCase().replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch')
     .replace(/\([^)]*\)|«[^»]*»/g, ' ').replace(/[^a-zñü ]+/g, ' ').replace(/\s+/g, ' ').trim();
-  let PALABRAS = new Set(), REGULARES = new Set(), AUDIOS = {}, UNIDADES = [], FUERA = [];
+  let PALABRAS = new Set(), REGULARES = new Set(), AUDIOS = {}, UNIDADES = [], FUERA = [], FRASES = [];
 
   /* datos/practica.json lo escribe scripts/exportar_datos.py desde el Excel maestro: las palabras de las
      entradas sin dudas abiertas y los verbos sin dudas (raíz, vocal o consonante, estado) */
@@ -87,11 +87,20 @@
 
   function carga() {
     const trae = n => fetch(n).then(r => r.ok ? r.json() : Promise.reject(new Error(n)));
-    return Promise.all([trae('datos/practica.json'), fetch('audios/lista.json').then(r => r.ok ? r.json() : []).catch(() => [])])
-      .then(([d, lista]) => {
+    const opcional = n => fetch(n).then(r => r.ok ? r.json() : null).catch(() => null);
+    return Promise.all([trae('datos/practica.json'), opcional('audios/lista.json'), opcional('audios/frases.json')])
+      .then(([d, lista, frases]) => {
         indice(d);
         (Array.isArray(lista) ? lista : []).forEach(f => { AUDIOS[String(f).replace(/\.[a-z0-9]+$/i, '')] = 'audios/' + f; });
         prepara();
+        /* Una frase grabada sirve para cualquier tarea que diga lo mismo (pregunta y afirmación aparte) */
+        FRASES = frases && Array.isArray(frases.frases) ? frases.frases : [];
+        const clave = t => norm(String(t).replace(/…/g, ' ')) + (/\?/.test(t) ? '?' : '');
+        const porTexto = {};
+        FRASES.forEach(f => { porTexto[clave(f.mz)] = porTexto[clave(f.mz)] || 'audios/' + f.archivo; });
+        UNIDADES.forEach(u => [...u.items, ...(u.dialogo ? u.dialogo.lineas : [])].forEach(i => {
+          if (!AUDIOS[i.id] && porTexto[clave(i.mz)]) AUDIOS[i.id] = porTexto[clave(i.mz)];
+        }));
       });
   }
 
@@ -103,7 +112,12 @@
     const total = UNIDADES.reduce((n, u) => n + u.items.length + (u.dialogo ? u.dialogo.lineas.length : 0), 0);
     const hechos = UNIDADES.reduce((n, u) => n + u.items.filter(i => AUDIOS[i.id]).length + (u.dialogo ? u.dialogo.lineas.filter(l => AUDIOS[l.id]).length : 0), 0);
     $('#guion-resumen').textContent = `${hechos} de ${total} audios grabados. ${FUERA.length} formas de las guías quedan fuera de la práctica.`;
-    g.innerHTML = UNIDADES.map(u =>
+    /* Para revisar la grabación: cada línea del guion de la guía con su audio */
+    const revisa = FRASES.length ? '<section class="bloque" id="revisar-audios"><h2>Audios grabados de la Guía 1<small>Escucha cada uno y avisa si alguno no calza con su frase</small></h2>' +
+      '<ol class="rev-audios">' +
+      FRASES.map(f => `<li><p><code>${esc(f.id)}</code> <span class="mz">${esc(f.mz)}</span></p><audio controls preload="none" src="audios/${esc(f.archivo)}"></audio></li>`).join('') +
+      '</ol></section>' : '';
+    g.innerHTML = revisa + UNIDADES.map(u =>
       `<section class="bloque"><h2>${esc(u.titulo)}<small>${esc(u.donde)}</small></h2><div class="tabla-ancha"><table class="tabla guion-tabla"><thead><tr><th>Di</th><th>Significa</th><th>Archivo</th><th>Audio</th></tr></thead><tbody>` +
       u.items.map(i => fila(i.id, i.mz.replace(/___/g, '(pausa)'), i.es, audio(i.id))).join('') +
       (u.dialogo ? u.dialogo.lineas.map(l => fila(l.id, `${l.rol}: ${l.mz.replace(/___/g, '(pausa)')}`, l.es, audio(l.id))).join('') : '') +
