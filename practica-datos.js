@@ -111,7 +111,7 @@ window.PRACTICA_BANCO = [
       ['txipantu-nien', '___ txipantu nien', 'Tengo ___ años'],
       ['chew-tuwimi', '¿Chew tuwimi?', '¿De dónde eres?'],
       ['tani-tuwun-mew', 'Tañi tuwün ___ mew', 'Mi origen es ___'],
-      ['chew-muleymi', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
+      ['chew-muleymi', '¿Chew müleymi?', '¿Dónde estás?'],
       ['mulen-mew', 'Mülen ___ mew', 'Estoy en ___'],
       ['fey-mutem-manum', 'Fey mütem. Mañum.', 'Eso no más. Gracias.']
     ],
@@ -129,7 +129,7 @@ window.PRACTICA_BANCO = [
         ['B', '___ txipantu nien.', 'Tengo ___ años.'],
         ['A', '¿Chew tuwimi?', '¿De dónde eres?'],
         ['B', 'Tañi tuwün ___ mew.', 'Mi origen es ___.'],
-        ['A', '¿Chew müleymi?', '¿Dónde estás (vives)?'],
+        ['A', '¿Chew müleymi?', '¿Dónde estás?'],
         ['B', 'Mülen ___ mew.', 'Estoy en ___.']
       ]
     },

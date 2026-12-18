@@ -15,7 +15,10 @@
   /* Para comparar: sin mayúsculas, sin tildes, y sin distinguir ü / u ni ñ / n */
   const plano = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  let TODO = [], tipo = 'todo', limite = 30;
+  let TODO = [], tipo = 'todo', limite = 30, VOZ = {};
+  /* Voz grabada (audios/frases.json): pregunta y afirmación se distinguen */
+  const claveVoz = t => plano(azum(t)) + (/\?/.test(t) ? '?' : '');
+  const oye = mz => { const src = VOZ[claveVoz(mz)]; return src ? `<button type="button" class="oir" data-src="${esc(src)}" aria-label="Escuchar: ${esc(mz)}" title="Escuchar (voz de Cristian)"></button>` : ''; };
 
   function prepara(v, t) {
     const e = { t, id: v.id, val: v.validacion, ver: v.verificar, d: v };
@@ -87,6 +90,7 @@
         `<p class="res-meta">${esc([v.situacion, v.registro].filter(Boolean).join(' · '))}</p>` +
         (v.ejemplo && v.ejemplo !== v.mz ? ejemplo(v.ejemplo, v.ejemplo_es) : '');
     }
+    if (e.t !== 'suf' && e.t !== 'regla') cuerpo = cuerpo.replace('</h3>', oye(v.mz) + '</h3>');
     return `<li class="res res-${e.t}${e.val === 'Respaldada' ? ' es-resp' : ''}"><div class="res-cab"><span class="res-tipo">${TIPOS[e.t]}</span>${sello(e)}</div>${cuerpo}${avisos(e)}</li>`;
   }
 
@@ -127,6 +131,14 @@
   soloVal.addEventListener('change', busca);
   filtros.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tipo = b.dataset.tipo; limite = 30; busca(); });
   salida.addEventListener('click', e => { if (e.target.closest('#bq-mas')) { limite += 30; busca(); } });
+  const voz = new Audio();
+  salida.addEventListener('click', e => {
+    const b = e.target.closest('.oir'); if (!b) return;
+    salida.querySelectorAll('.oir.suena').forEach(x => x.classList.remove('suena'));
+    voz.src = b.dataset.src; voz.currentTime = 0; b.classList.add('suena');
+    voz.onended = voz.onerror = () => b.classList.remove('suena');
+    voz.play().catch(() => b.classList.remove('suena'));
+  });
   $('#bq-ejemplos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; caja.value = b.textContent; busca(); });
   $('#bq-borrar').addEventListener('click', () => { caja.value = ''; tipo = 'todo'; busca(); caja.focus(); });
   /* Enlaces del propio Estudio, como «Reglas validadas» (estudio.html?tipo=regla) */
@@ -138,8 +150,11 @@
 
   estado.textContent = 'Cargando el banco de datos…';
   const NOMBRES = ['vocabulario', 'verbos', 'sufijos', 'expresiones', 'reglas'], CLAVES = ['voc', 'verbo', 'suf', 'exp', 'regla'];
-  Promise.all(NOMBRES.map(n => fetch(`datos/${n}.json`).then(r => r.json())))
+  const frases = fetch('audios/frases.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([...NOMBRES.map(n => fetch(`datos/${n}.json`).then(r => r.json())), frases])
     .then(listas => {
+      const fr = listas.pop();
+      if (fr && Array.isArray(fr.frases)) fr.frases.forEach(f => { const k = claveVoz(f.mz); VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
       TODO = listas.flatMap((l, k) => l.map(v => prepara(v, CLAVES[k])));
       const par = new URLSearchParams(location.search);
       if (par.get('q')) caja.value = par.get('q');
