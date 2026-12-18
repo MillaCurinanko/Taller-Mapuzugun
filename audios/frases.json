@@ -6,312 +6,1079 @@
   {
    "id": "A01",
    "mz": "ülkantun",
-   "archivo": "ulkantun.mp3"
+   "archivo": "ulkantun.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A02",
    "mz": "kümelkalen",
-   "archivo": "kumelkalen.mp3"
+   "archivo": "kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A03",
    "mz": "lamgen",
-   "archivo": "lamgen.mp3"
+   "archivo": "lamgen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A04",
    "mz": "pigen",
-   "archivo": "pigen.mp3"
+   "archivo": "pigen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A05",
    "mz": "txemolen",
-   "archivo": "txemolen.mp3"
+   "archivo": "txemolen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A06",
    "mz": "txipantu",
-   "archivo": "txipantu.mp3"
+   "archivo": "txipantu.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A07",
    "mz": "zugun",
-   "archivo": "zugun.mp3"
+   "archivo": "zugun.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "A08",
    "mz": "mapuzugun",
-   "archivo": "mapuzugun.mp3"
+   "archivo": "mapuzugun.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B01",
    "mz": "Mari mari kom pu che.",
-   "archivo": "mari-mari-kom-pu-che.mp3"
+   "archivo": "mari-mari-kom-pu-che.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B02",
    "mz": "Mari mari peñi.",
-   "archivo": "mari-mari-peni.mp3"
+   "archivo": "mari-mari-peni.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B03",
    "mz": "Mari mari lamgen.",
-   "archivo": "mari-mari-lamgen.mp3"
+   "archivo": "mari-mari-lamgen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B04",
    "mz": "Mari mari ñaña.",
-   "archivo": "mari-mari-nana.mp3"
+   "archivo": "mari-mari-nana.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B05",
    "mz": "Mari mari chacha.",
-   "archivo": "mari-mari-chacha.mp3"
+   "archivo": "mari-mari-chacha.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B06",
    "mz": "Mari mari papay.",
-   "archivo": "mari-mari-papay.mp3"
+   "archivo": "mari-mari-papay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "B07",
    "mz": "Mari mari chachay.",
-   "archivo": "mari-mari-chachay.mp3"
+   "archivo": "mari-mari-chachay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C01",
    "mz": "¿Chumleymi?",
-   "archivo": "chumleymi.mp3"
+   "archivo": "chumleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C02",
    "mz": "¿Chumleymi am?",
-   "archivo": "chumleymi-am.mp3"
+   "archivo": "chumleymi-am.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C03",
    "mz": "¿Kümelkaleymi?",
-   "archivo": "kumelkaleymi.mp3"
+   "archivo": "kumelkaleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C04",
    "mz": "¿Txemoleymi?",
-   "archivo": "txemoleymi.mp3"
+   "archivo": "txemoleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C05",
    "mz": "Kümelkalen.",
-   "archivo": "kumelkalen.mp3"
+   "archivo": "kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C06",
    "mz": "Txemolen.",
-   "archivo": "txemolen.mp3"
+   "archivo": "txemolen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C07",
    "mz": "Ürkülen.",
-   "archivo": "urkulen.mp3"
+   "archivo": "urkulen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C08",
    "mz": "Kutxankülen.",
-   "archivo": "kutxankulen.mp3"
+   "archivo": "kutxankulen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C09",
    "mz": "Mañumkülen.",
-   "archivo": "manumkulen.mp3"
+   "archivo": "manumkulen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C10",
    "mz": "¿Chumlefuymi am?",
-   "archivo": "chumlefuymi-am.mp3"
+   "archivo": "chumlefuymi-am.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C11",
    "mz": "Kümelkalefun, welu…",
-   "archivo": "kumelkalefun-welu.mp3"
+   "archivo": "kumelkalefun-welu.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C12",
    "mz": "¿Eymi kay?",
-   "archivo": "eymi-kay.mp3"
+   "archivo": "eymi-kay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C13",
    "mz": "Iñche ka kümelkalen.",
-   "archivo": "inche-ka-kumelkalen.mp3"
+   "archivo": "inche-ka-kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "C14",
    "mz": "Iñche kümelkalen.",
-   "archivo": "inche-kumelkalen.mp3"
+   "archivo": "inche-kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D01",
    "mz": "Kümelkalelan.",
-   "archivo": "kumelkalelan.mp3"
+   "archivo": "kumelkalelan.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D02",
    "mz": "Txemolelan.",
-   "archivo": "txemolelan.mp3"
+   "archivo": "txemolelan.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D03",
    "mz": "Ürkülelan.",
-   "archivo": "urkulelan.mp3"
+   "archivo": "urkulelan.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D04",
    "mz": "Kutxankülelan.",
-   "archivo": "kutxankulelan.mp3"
+   "archivo": "kutxankulelan.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D05",
    "mz": "Iñche newe kümelkalelan.",
-   "archivo": "inche-newe-kumelkalelan.mp3"
+   "archivo": "inche-newe-kumelkalelan.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "D06",
    "mz": "Iñche newe kümelkalelan ñi fentxen küzawkülen.",
-   "archivo": "inche-newe-kumelkalelan-ni-fentxen-kuzawkulen.mp3"
+   "archivo": "inche-newe-kumelkalelan-ni-fentxen-kuzawkulen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E01",
    "mz": "Mañum.",
-   "archivo": "manum.mp3"
+   "archivo": "manum.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E02",
    "mz": "Mañumün.",
-   "archivo": "manumun.mp3"
+   "archivo": "manumun.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E03",
    "mz": "Mañumkülen.",
-   "archivo": "manumkulen.mp3"
+   "archivo": "manumkulen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E04",
    "mz": "Chaltu may.",
-   "archivo": "chaltu-may.mp3"
+   "archivo": "chaltu-may.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E05",
    "mz": "Feley.",
-   "archivo": "feley.mp3"
+   "archivo": "feley.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E06",
    "mz": "Pewkayal.",
-   "archivo": "pewkayal.mp3"
+   "archivo": "pewkayal.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E07",
    "mz": "Pewkayael.",
-   "archivo": "pewkayael.mp3"
+   "archivo": "pewkayael.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E08",
    "mz": "Pewkallael.",
-   "archivo": "pewkallael.mp3"
+   "archivo": "pewkallael.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E09",
    "mz": "Pewayu.",
-   "archivo": "pewayu.mp3"
+   "archivo": "pewayu.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E10",
    "mz": "Feley, pewkayal. Mañum.",
-   "archivo": "feley-pewkayal-manum.mp3"
+   "archivo": "feley-pewkayal-manum.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "E11",
    "mz": "Kuyfi ñi penofiel.",
-   "archivo": "kuyfi-ni-penofiel.mp3"
+   "archivo": "kuyfi-ni-penofiel.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F01",
    "mz": "Mari mari lamgen. ¿Chumleymi?",
-   "archivo": "mari-mari-lamgen-chumleymi.mp3"
+   "archivo": "mari-mari-lamgen-chumleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F02",
    "mz": "Kümelkalen. ¿Eymi kay?",
-   "archivo": "kumelkalen-eymi-kay.mp3"
+   "archivo": "kumelkalen-eymi-kay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F03",
    "mz": "Iñche ka kümelkalen.",
-   "archivo": "inche-ka-kumelkalen.mp3"
+   "archivo": "inche-ka-kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F04",
    "mz": "Feley. Pewkayal, lamgen.",
-   "archivo": "feley-pewkayal-lamgen.mp3"
+   "archivo": "feley-pewkayal-lamgen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F05",
    "mz": "Mari mari peñi. ¿Chumleymi?",
-   "archivo": "mari-mari-peni-chumleymi.mp3"
+   "archivo": "mari-mari-peni-chumleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F06",
    "mz": "Kutxankülen. ¿Eymi kay?",
-   "archivo": "kutxankulen-eymi-kay.mp3"
+   "archivo": "kutxankulen-eymi-kay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F07",
    "mz": "Iñche kümelkalen.",
-   "archivo": "inche-kumelkalen.mp3"
+   "archivo": "inche-kumelkalen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "F08",
    "mz": "Feley. Pewayu, peñi.",
-   "archivo": "feley-pewayu-peni.mp3"
+   "archivo": "feley-pewayu-peni.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "G01",
    "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
-   "archivo": "chumgechi-pigey-tufa-mapuzugun-mew.mp3"
+   "archivo": "chumgechi-pigey-tufa-mapuzugun-mew.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "G02",
    "mz": "¿Kelluafen?",
-   "archivo": "kelluafen.mp3"
+   "archivo": "kelluafen.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H01",
    "mz": "Kümelkaleymi.",
-   "archivo": "kumelkaleymi-afirma.mp3"
+   "archivo": "kumelkaleymi-afirma.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H02",
    "mz": "Kümelkalelaymi.",
-   "archivo": "kumelkalelaymi.mp3"
+   "archivo": "kumelkalelaymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H03",
    "mz": "Kümelkaley.",
-   "archivo": "kumelkaley.mp3"
+   "archivo": "kumelkaley.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H04",
    "mz": "Kümelkalelay.",
-   "archivo": "kumelkalelay.mp3"
+   "archivo": "kumelkalelay.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H05",
    "mz": "Kutxanküleymi.",
-   "archivo": "kutxankuleymi.mp3"
+   "archivo": "kutxankuleymi.mp3",
+   "grupo": "Guía 1"
   },
   {
    "id": "H06",
    "mz": "Kutxanküley.",
-   "archivo": "kutxankuley.mp3"
+   "archivo": "kutxankuley.mp3",
+   "grupo": "Guía 1"
+  },
+  {
+   "id": "P01",
+   "mz": "ruka",
+   "archivo": "ruka.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P02",
+   "mz": "ñuke",
+   "archivo": "nuke.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P03",
+   "mz": "chaw",
+   "archivo": "chaw.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P04",
+   "mz": "che",
+   "archivo": "che.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P05",
+   "mz": "zomo",
+   "archivo": "zomo.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P06",
+   "mz": "wentxu",
+   "archivo": "wentxu.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P07",
+   "mz": "mapu",
+   "archivo": "mapu.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P08",
+   "mz": "waria",
+   "archivo": "waria.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P09",
+   "mz": "txewa",
+   "archivo": "txewa.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P10",
+   "mz": "ñarki",
+   "archivo": "narki.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P11",
+   "mz": "kiñe",
+   "archivo": "kine.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kine"
+   ]
+  },
+  {
+   "id": "P12",
+   "mz": "epu",
+   "archivo": "epu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "epu"
+   ]
+  },
+  {
+   "id": "P13",
+   "mz": "küla",
+   "archivo": "kula.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kula"
+   ]
+  },
+  {
+   "id": "P14",
+   "mz": "meli",
+   "archivo": "meli.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "meli"
+   ]
+  },
+  {
+   "id": "P15",
+   "mz": "kechu",
+   "archivo": "kechu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kechu"
+   ]
+  },
+  {
+   "id": "P16",
+   "mz": "kayu",
+   "archivo": "kayu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kayu"
+   ]
+  },
+  {
+   "id": "P17",
+   "mz": "reqle",
+   "archivo": "reqle.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "reqle"
+   ]
+  },
+  {
+   "id": "P18",
+   "mz": "pura",
+   "archivo": "pura.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "pura"
+   ]
+  },
+  {
+   "id": "P19",
+   "mz": "aylla",
+   "archivo": "aylla.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "aylla"
+   ]
+  },
+  {
+   "id": "P20",
+   "mz": "mari",
+   "archivo": "mari.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "mari"
+   ]
+  },
+  {
+   "id": "P21",
+   "mz": "fachantü",
+   "archivo": "fachantu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "fachantu"
+   ]
+  },
+  {
+   "id": "P22",
+   "mz": "Fachantü kümelkalen.",
+   "archivo": "fachantu-kumelkalen.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "fachantu-kumelkalen"
+   ]
+  },
+  {
+   "id": "P23",
+   "mz": "Iñche nien kiñe ramtun.",
+   "archivo": "inche-nien-kine-ramtun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "inche-nien-kine-ramtun"
+   ]
+  },
+  {
+   "id": "P24",
+   "mz": "¿Chumgechi am?",
+   "archivo": "chumgechi-am.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumgechi-am"
+   ]
+  },
+  {
+   "id": "P25",
+   "mz": "kom pu che",
+   "archivo": "kom-pu-che.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kom-pu-che"
+   ]
+  },
+  {
+   "id": "P26",
+   "mz": "Rume mañumeyu.",
+   "archivo": "rume-manumeyu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "rume-manumeyu"
+   ]
+  },
+  {
+   "id": "P27",
+   "mz": "Azümfin.",
+   "archivo": "azumfin.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "azumfin"
+   ]
+  },
+  {
+   "id": "P28",
+   "mz": "Azümlafin.",
+   "archivo": "azumlafin.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "azumlafin"
+   ]
+  },
+  {
+   "id": "P29",
+   "mz": "Küme akukonpaymi.",
+   "archivo": "kume-akukonpaymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kume-akukonpaymi"
+   ]
+  },
+  {
+   "id": "P30",
+   "mz": "¿Iney pigeymi?",
+   "archivo": "iney-pigeymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "iney-pigeymi",
+    "g1-presentacion-d1"
+   ]
+  },
+  {
+   "id": "P31",
+   "mz": "Iñche Sayen pigen.",
+   "archivo": "inche-pigen.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "inche-pigen",
+    "g1-presentacion-d2"
+   ]
+  },
+  {
+   "id": "P32",
+   "mz": "¿Chumten txipantu nieymi?",
+   "archivo": "chumten-txipantu-nieymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumten-txipantu-nieymi",
+    "g1-presentacion-d3"
+   ]
+  },
+  {
+   "id": "P33",
+   "mz": "Iñche epu mari küla txipantu nien.",
+   "archivo": "txipantu-nien.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "txipantu-nien",
+    "g1-presentacion-d4"
+   ]
+  },
+  {
+   "id": "P34",
+   "mz": "¿Chew tuwimi?",
+   "archivo": "chew-tuwimi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chew-tuwimi",
+    "g1-presentacion-d5"
+   ]
+  },
+  {
+   "id": "P35",
+   "mz": "Tañi tuwün Eltume mapu mew.",
+   "archivo": "tani-tuwun-mew.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tani-tuwun-mew",
+    "g1-presentacion-d6"
+   ]
+  },
+  {
+   "id": "P36",
+   "mz": "¿Chew müleymi?",
+   "archivo": "chew-muleymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chew-muleymi",
+    "g1-presentacion-d7"
+   ]
+  },
+  {
+   "id": "P37",
+   "mz": "¿Chew mületuymi?",
+   "archivo": "chew-muletuymi.mp3",
+   "grupo": "Palabras de la app"
+  },
+  {
+   "id": "P38",
+   "mz": "Mülen Santiago waria mew.",
+   "archivo": "mulen-mew.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "mulen-mew",
+    "g1-presentacion-d8"
+   ]
+  },
+  {
+   "id": "P39",
+   "mz": "Fey mütem. Mañum.",
+   "archivo": "fey-mutem-manum.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "fey-mutem-manum"
+   ]
+  },
+  {
+   "id": "P40",
+   "mz": "Iñche zugun.",
+   "archivo": "inche-zugun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "inche-zugun"
+   ]
+  },
+  {
+   "id": "P41",
+   "mz": "Eymi zuguymi.",
+   "archivo": "eymi-zuguymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "eymi-zuguymi"
+   ]
+  },
+  {
+   "id": "P42",
+   "mz": "Fey zuguy.",
+   "archivo": "fey-zuguy.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "fey-zuguy"
+   ]
+  },
+  {
+   "id": "P43",
+   "mz": "¿Chumley?",
+   "archivo": "chumley.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumley"
+   ]
+  },
+  {
+   "id": "P44",
+   "mz": "¿Iney pigey?",
+   "archivo": "iney-pigey.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "iney-pigey"
+   ]
+  },
+  {
+   "id": "P45",
+   "mz": "pigeymi",
+   "archivo": "pigeymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "pigeymi"
+   ]
+  },
+  {
+   "id": "P46",
+   "mz": "pigey",
+   "archivo": "pigey.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "pigey"
+   ]
+  },
+  {
+   "id": "P47",
+   "mz": "¿Iney pigey tami ñuke?",
+   "archivo": "iney-pigey-tami-nuke.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "iney-pigey-tami-nuke"
+   ]
+  },
+  {
+   "id": "P48",
+   "mz": "allkütun",
+   "archivo": "allkutun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "allkutun"
+   ]
+  },
+  {
+   "id": "P49",
+   "mz": "azümün",
+   "archivo": "azumun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "azumun"
+   ]
+  },
+  {
+   "id": "P50",
+   "mz": "küpan",
+   "archivo": "kupan.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kupan"
+   ]
+  },
+  {
+   "id": "P51",
+   "mz": "amun",
+   "archivo": "amun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "amun"
+   ]
+  },
+  {
+   "id": "P52",
+   "mz": "txipan",
+   "archivo": "txipan.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "txipan"
+   ]
+  },
+  {
+   "id": "P53",
+   "mz": "mülen",
+   "archivo": "mulen.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "mulen"
+   ]
+  },
+  {
+   "id": "P54",
+   "mz": "küzawün",
+   "archivo": "kuzawun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kuzawun"
+   ]
+  },
+  {
+   "id": "P55",
+   "mz": "putun",
+   "archivo": "putun.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "putun"
+   ]
+  },
+  {
+   "id": "P56",
+   "mz": "tañi ruka",
+   "archivo": "tani-ruka.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tani-ruka"
+   ]
+  },
+  {
+   "id": "P57",
+   "mz": "tami ruka",
+   "archivo": "tami-ruka.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tami-ruka"
+   ]
+  },
+  {
+   "id": "P58",
+   "mz": "ñi ruka",
+   "archivo": "ni-ruka.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "ni-ruka"
+   ]
+  },
+  {
+   "id": "P59",
+   "mz": "tañi pu txewa",
+   "archivo": "tani-pu-txewa.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tani-pu-txewa"
+   ]
+  },
+  {
+   "id": "P60",
+   "mz": "tami pu ñarki",
+   "archivo": "tami-pu-narki.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tami-pu-narki"
+   ]
+  },
+  {
+   "id": "P61",
+   "mz": "tañi küme ke txewa",
+   "archivo": "tani-kume-ke-txewa.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tani-kume-ke-txewa"
+   ]
+  },
+  {
+   "id": "P62",
+   "mz": "Tañi ñuke küzawi.",
+   "archivo": "tani-nuke-kuzawi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tani-nuke-kuzawi"
+   ]
+  },
+  {
+   "id": "P63",
+   "mz": "Tami chaw ülkantuy.",
+   "archivo": "tami-chaw-ulkantuy.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "tami-chaw-ulkantuy"
+   ]
+  },
+  {
+   "id": "P64",
+   "mz": "Iñche mülen tami ruka mew.",
+   "archivo": "inche-mulen-tami-ruka-mew.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "inche-mulen-tami-ruka-mew"
+   ]
+  },
+  {
+   "id": "P65",
+   "mz": "Iñche mülen waria mew.",
+   "archivo": "inche-mulen-waria-mew.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "inche-mulen-waria-mew"
+   ]
+  },
+  {
+   "id": "P66",
+   "mz": "iney",
+   "archivo": "iney.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "iney"
+   ]
+  },
+  {
+   "id": "P67",
+   "mz": "chem",
+   "archivo": "chem.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chem"
+   ]
+  },
+  {
+   "id": "P68",
+   "mz": "chew",
+   "archivo": "chew.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chew"
+   ]
+  },
+  {
+   "id": "P69",
+   "mz": "chum",
+   "archivo": "chum.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chum"
+   ]
+  },
+  {
+   "id": "P70",
+   "mz": "chumten",
+   "archivo": "chumten.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumten"
+   ]
+  },
+  {
+   "id": "P71",
+   "mz": "chumgelu",
+   "archivo": "chumgelu.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumgelu"
+   ]
+  },
+  {
+   "id": "P72",
+   "mz": "¿Chem nieymi?",
+   "archivo": "chem-nieymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chem-nieymi"
+   ]
+  },
+  {
+   "id": "P73",
+   "mz": "¿Chew müley tami ruka?",
+   "archivo": "chew-muley-tami-ruka.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chew-muley-tami-ruka"
+   ]
+  },
+  {
+   "id": "P74",
+   "mz": "¿Chumley tami ñuke?",
+   "archivo": "chumley-tami-nuke.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "chumley-tami-nuke"
+   ]
+  },
+  {
+   "id": "P75",
+   "mz": "Kümelkaley tañi ñuke.",
+   "archivo": "kumelkaley-tani-nuke.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kumelkaley-tani-nuke",
+    "g4-preguntas-d4"
+   ]
+  },
+  {
+   "id": "P76",
+   "mz": "nielan",
+   "archivo": "nielan.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "nielan"
+   ]
+  },
+  {
+   "id": "P77",
+   "mz": "nielaymi",
+   "archivo": "nielaymi.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "nielaymi"
+   ]
+  },
+  {
+   "id": "P78",
+   "mz": "nielay",
+   "archivo": "nielay.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "nielay"
+   ]
+  },
+  {
+   "id": "P79",
+   "mz": "pigelan",
+   "archivo": "pigelan.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "pigelan"
+   ]
+  },
+  {
+   "id": "P80",
+   "mz": "küzawlan",
+   "archivo": "kuzawlan.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "kuzawlan"
+   ]
+  },
+  {
+   "id": "P81",
+   "mz": "Iñche ka kümelkalen. ¿Chumley tami ñuke?",
+   "archivo": "inche-ka-kumelkalen-chumley-tami-nuke.mp3",
+   "grupo": "Palabras de la app",
+   "practica": [
+    "g4-preguntas-d3"
+   ]
   }
  ]
 }

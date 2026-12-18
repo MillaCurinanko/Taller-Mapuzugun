@@ -98,6 +98,8 @@
         const clave = t => norm(String(t).replace(/…/g, ' ')) + (/\?/.test(t) ? '?' : '');
         const porTexto = {};
         FRASES.forEach(f => { porTexto[clave(f.mz)] = porTexto[clave(f.mz)] || 'audios/' + f.archivo; });
+        /* Frases con espacio (Iñche ___ pigen) se grabaron con un ejemplo: frases.json dice a qué tareas sirven */
+        FRASES.forEach(f => (f.practica || []).forEach(id => { AUDIOS[id] = AUDIOS[id] || 'audios/' + f.archivo; }));
         UNIDADES.forEach(u => [...u.items, ...(u.dialogo ? u.dialogo.lineas : [])].forEach(i => {
           if (!AUDIOS[i.id] && porTexto[clave(i.mz)]) AUDIOS[i.id] = porTexto[clave(i.mz)];
         }));
@@ -113,10 +115,11 @@
     const hechos = UNIDADES.reduce((n, u) => n + u.items.filter(i => AUDIOS[i.id]).length + (u.dialogo ? u.dialogo.lineas.filter(l => AUDIOS[l.id]).length : 0), 0);
     $('#guion-resumen').textContent = `${hechos} de ${total} audios grabados. ${FUERA.length} formas de las guías quedan fuera de la práctica.`;
     /* Para revisar la grabación: cada línea del guion de la guía con su audio */
-    const revisa = FRASES.length ? '<section class="bloque" id="revisar-audios"><h2>Audios grabados de la Guía 1<small>Escucha cada uno y avisa si alguno no calza con su frase</small></h2>' +
+    const grupos = [...new Set(FRASES.map(f => f.grupo || 'Guía 1'))];
+    const revisa = grupos.map((gr, k) => `<section class="bloque"${k ? '' : ' id="revisar-audios"'}><h2>Audios grabados: ${esc(gr)}<small>Escucha cada uno y avisa si alguno no calza con su frase</small></h2>` +
       '<ol class="rev-audios">' +
-      FRASES.map(f => `<li><p><code>${esc(f.id)}</code> <span class="mz">${esc(f.mz)}</span></p><audio controls preload="none" src="audios/${esc(f.archivo)}"></audio></li>`).join('') +
-      '</ol></section>' : '';
+      FRASES.filter(f => (f.grupo || 'Guía 1') === gr).map(f => `<li><p><code>${esc(f.id)}</code> <span class="mz">${esc(f.mz)}</span></p><audio controls preload="none" src="audios/${esc(f.archivo)}"></audio></li>`).join('') +
+      '</ol></section>').join('');
     g.innerHTML = revisa + UNIDADES.map(u =>
       `<section class="bloque"><h2>${esc(u.titulo)}<small>${esc(u.donde)}</small></h2><div class="tabla-ancha"><table class="tabla guion-tabla"><thead><tr><th>Di</th><th>Significa</th><th>Archivo</th><th>Audio</th></tr></thead><tbody>` +
       u.items.map(i => fila(i.id, i.mz.replace(/___/g, '(pausa)'), i.es, audio(i.id))).join('') +
