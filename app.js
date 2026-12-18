@@ -845,8 +845,74 @@ function initEtiquetas() {
   });
 }
 
+/* ---------- Audios grabados: botón «escuchar» junto a cada frase que tiene voz ---------- */
+/* audios/frases.json dice qué frase dice cada archivo. Pregunta y afirmación se distinguen.
+   Sirve para el texto fijo (.mz), para lo que aparece al usar un ejercicio y para los mensajes de Rayen. */
+const claveAudio = t => norm(String(t).replace(/…/g, ' ').replace(/!/g, '.')) + (/\?/.test(t) ? '?' : '');
+function initAudios() {
+  const main = $('main');
+  if (!main) return;
+  fetch('audios/frases.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !Array.isArray(d.frases)) return;
+    const mapa = {};
+    d.frases.forEach(f => { mapa[claveAudio(f.mz)] = mapa[claveAudio(f.mz)] || 'audios/' + f.archivo; });
+    const voz = new Audio();
+    const textoDe = el => { const c = el.cloneNode(true); $$('small, .oir', c).forEach(x => x.remove()); return c.textContent.trim(); };
+    const toca = b => {
+      $$('.oir.suena').forEach(x => x.classList.remove('suena'));
+      voz.src = b.dataset.src; voz.currentTime = 0;
+      b.classList.add('suena');
+      voz.onended = voz.onerror = () => b.classList.remove('suena');
+      voz.play().catch(() => b.classList.remove('suena'));
+    };
+    const boton = (src, texto) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'oir solo-web'; b.dataset.src = src;
+      b.setAttribute('aria-label', 'Escuchar: ' + texto);
+      b.title = 'Escuchar (voz de Cristian)';
+      b.addEventListener('click', () => toca(b));
+      return b;
+    };
+    /* Solo texto a la vista: nada dentro de botones, opciones, tarjetas que se dan vuelta o la versión impresa */
+    const prohibido = el => el.closest('button, select, label, a, .solo-print, .carta, .opc');
+    const mz = el => {
+      if (el.dataset.oirListo || prohibido(el) || el.children.length) return;
+      const src = mapa[claveAudio(el.textContent)];
+      el.dataset.oirListo = '1';
+      if (src) el.after(boton(src, el.textContent.trim()));
+    };
+    const mensaje = el => {
+      if (el.dataset.oirListo) return;
+      el.dataset.oirListo = '1';
+      const t = textoDe(el), src = mapa[claveAudio(t)];
+      if (src) { const b = boton(src, t); const h = $('small', el); h ? el.insertBefore(b, h) : el.append(b); }
+    };
+    /* Texto que cambia al elegir (por ejemplo, el saludo grande): un botón que sigue al texto */
+    const vivo = el => {
+      const b = boton('', '');
+      el.after(b);
+      const pon = () => {
+        const t = textoDe(el), src = mapa[claveAudio(t)];
+        b.hidden = !src;
+        if (src) { b.dataset.src = src; b.setAttribute('aria-label', 'Escuchar: ' + t); }
+      };
+      pon();
+      new MutationObserver(pon).observe(el, { childList: true, characterData: true, subtree: true });
+    };
+    $$('.mz', main).forEach(mz);
+    $$('[data-oir]', main).forEach(vivo);
+    $$('.msg.ella', main).forEach(mensaje);
+    new MutationObserver(cambios => cambios.forEach(c => c.addedNodes.forEach(n => {
+      if (n.nodeType !== 1 || n.classList.contains('oir')) return;
+      if (n.matches('.msg.ella')) mensaje(n);
+      if (n.matches('.mz')) mz(n);
+      $$('.mz', n).forEach(mz);
+    }))).observe(main, { childList: true, subtree: true });
+  }).catch(() => {});
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  initGeneradores(); initGrafemario(); initChat(); initTraductor();
+  initAudios(); initGeneradores(); initGrafemario(); initChat(); initTraductor();
   initEjercicios(); initTeclado(); initVarios(); initChalin(); initEstados();
   initPresentacion(); initChecklist(); initEscena(); initConjugador(); initSemaforo(); initConjuga(); initPigei(); initRakin();
   initPosesivos(); initPuKe(); initOrdenar(); initQuiz(); initPanel(); initEtiquetas();

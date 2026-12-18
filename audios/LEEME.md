@@ -12,3 +12,14 @@ el nombre exacto que debe tener su archivo y cuáles faltan.
    y funcionen sin conexión.
 
 Mientras un audio no exista, el sitio muestra «audio pendiente» y pide leer la frase en voz alta.
+
+## Audios de las guías
+
+`frases.json` dice qué frase dice cada archivo (con el código del guion de grabación de la guía, por ejemplo `C05`).
+Las guías ponen un botón para escuchar junto a cada frase que tenga audio, y la práctica usa la misma grabación
+cuando una tarea dice la misma frase. Una pregunta y una afirmación con las mismas palabras son audios distintos
+(`kumelkaleymi.mp3` es la pregunta; `kumelkaleymi-afirma.mp3`, la afirmación).
+
+Guía 1: grabada por Cristian el 18 de diciembre de 2026, cortada por pausas desde un solo archivo
+(los cortes por código y el informe quedan en la carpeta del proyecto, `audios-guias/guia-1/cortes/`).
+En `guion.html` está la lista «Audios grabados de la Guía 1» para escuchar cada uno y revisar que calce con su frase.

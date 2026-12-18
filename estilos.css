@@ -665,6 +665,13 @@ figcaption,.credito-img{font-family:var(--sans);font-size:.85rem;color:var(--gri
 .pasos-practica .fig{font-size:1.4rem;line-height:1.2;color:var(--c,var(--kallfu))}
 .pasos-practica b{font-family:var(--sans);color:var(--kallfu)}
 .pendiente{font-family:var(--sans);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:.4rem;background:#FFF7DA;color:var(--tinta);border:1px dashed #B58900;border-radius:999px;padding:.2rem .8rem}
+/* Botón «escuchar» junto a una frase grabada (guías) */
+.oir{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:2rem;height:2rem;margin:0 .15rem 0 .35rem;padding:0;border-radius:50%;border:2px solid var(--kallfu);background:var(--blanco);color:var(--kallfu);cursor:pointer;flex:none}
+.oir::before{content:"";width:0;height:0;border-style:solid;border-width:.42rem 0 .42rem .68rem;border-color:transparent transparent transparent currentColor;margin-left:.15rem}
+.oir:hover,.oir:focus-visible{background:var(--kallfu);color:#fff}
+.oir.suena{background:var(--kallfu);color:#fff}
+.oir.suena::before{border-width:0;width:.62rem;height:.62rem;margin:0;background:currentColor;border-radius:2px}
+@media print{.oir{display:none}}
 .audio-pendiente{display:flex;align-items:center;gap:.7rem;font-family:var(--sans);background:var(--papel);border:1px dashed var(--gris);border-radius:12px;padding:.6rem .9rem;color:var(--gris);max-width:26rem}
 .audio-pendiente::before{content:"";flex:none;width:38px;height:38px;border-radius:50%;background:var(--linea) linear-gradient(var(--gris),var(--gris)) center/3px 16px no-repeat}
 
@@ -1129,3 +1136,12 @@ details>summary{list-style:none;gap:.5rem}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--rojo);transition:transform .2s}
 details[open]>summary::before{transform:rotate(90deg)}
+/* Botón «escuchar» en los mensajes de Rayen y junto al saludo grande */
+.msg .oir{width:1.7rem;height:1.7rem;margin:.1rem 0 0 .4rem}
+.saludo-grande + .oir{width:2.6rem;height:2.6rem;margin:.4rem 0 0}
+/* guion.html: lista para revisar los audios grabados */
+.rev-audios{list-style:none;padding:0;margin:0;display:grid;gap:.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.rev-audios li{border-bottom:1px solid var(--linea);padding:.5rem 0}
+.rev-audios p{margin:0 0 .3rem}
+.rev-audios code{font-size:.85rem;background:var(--papel);padding:.05rem .35rem;border-radius:6px;margin-right:.3rem}
+.rev-audios audio{display:block;width:100%;max-width:100%;height:2.4rem}

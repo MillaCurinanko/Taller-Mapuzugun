@@ -1,0 +1,317 @@
+{
+ "guia": "Guía 1",
+ "grabado": "2026-12-18",
+ "voz": "Cristian Milla",
+ "frases": [
+  {
+   "id": "A01",
+   "mz": "ülkantun",
+   "archivo": "ulkantun.mp3"
+  },
+  {
+   "id": "A02",
+   "mz": "kümelkalen",
+   "archivo": "kumelkalen.mp3"
+  },
+  {
+   "id": "A03",
+   "mz": "lamgen",
+   "archivo": "lamgen.mp3"
+  },
+  {
+   "id": "A04",
+   "mz": "pigen",
+   "archivo": "pigen.mp3"
+  },
+  {
+   "id": "A05",
+   "mz": "txemolen",
+   "archivo": "txemolen.mp3"
+  },
+  {
+   "id": "A06",
+   "mz": "txipantu",
+   "archivo": "txipantu.mp3"
+  },
+  {
+   "id": "A07",
+   "mz": "zugun",
+   "archivo": "zugun.mp3"
+  },
+  {
+   "id": "A08",
+   "mz": "mapuzugun",
+   "archivo": "mapuzugun.mp3"
+  },
+  {
+   "id": "B01",
+   "mz": "Mari mari kom pu che.",
+   "archivo": "mari-mari-kom-pu-che.mp3"
+  },
+  {
+   "id": "B02",
+   "mz": "Mari mari peñi.",
+   "archivo": "mari-mari-peni.mp3"
+  },
+  {
+   "id": "B03",
+   "mz": "Mari mari lamgen.",
+   "archivo": "mari-mari-lamgen.mp3"
+  },
+  {
+   "id": "B04",
+   "mz": "Mari mari ñaña.",
+   "archivo": "mari-mari-nana.mp3"
+  },
+  {
+   "id": "B05",
+   "mz": "Mari mari chacha.",
+   "archivo": "mari-mari-chacha.mp3"
+  },
+  {
+   "id": "B06",
+   "mz": "Mari mari papay.",
+   "archivo": "mari-mari-papay.mp3"
+  },
+  {
+   "id": "B07",
+   "mz": "Mari mari chachay.",
+   "archivo": "mari-mari-chachay.mp3"
+  },
+  {
+   "id": "C01",
+   "mz": "¿Chumleymi?",
+   "archivo": "chumleymi.mp3"
+  },
+  {
+   "id": "C02",
+   "mz": "¿Chumleymi am?",
+   "archivo": "chumleymi-am.mp3"
+  },
+  {
+   "id": "C03",
+   "mz": "¿Kümelkaleymi?",
+   "archivo": "kumelkaleymi.mp3"
+  },
+  {
+   "id": "C04",
+   "mz": "¿Txemoleymi?",
+   "archivo": "txemoleymi.mp3"
+  },
+  {
+   "id": "C05",
+   "mz": "Kümelkalen.",
+   "archivo": "kumelkalen.mp3"
+  },
+  {
+   "id": "C06",
+   "mz": "Txemolen.",
+   "archivo": "txemolen.mp3"
+  },
+  {
+   "id": "C07",
+   "mz": "Ürkülen.",
+   "archivo": "urkulen.mp3"
+  },
+  {
+   "id": "C08",
+   "mz": "Kutxankülen.",
+   "archivo": "kutxankulen.mp3"
+  },
+  {
+   "id": "C09",
+   "mz": "Mañumkülen.",
+   "archivo": "manumkulen.mp3"
+  },
+  {
+   "id": "C10",
+   "mz": "¿Chumlefuymi am?",
+   "archivo": "chumlefuymi-am.mp3"
+  },
+  {
+   "id": "C11",
+   "mz": "Kümelkalefun, welu…",
+   "archivo": "kumelkalefun-welu.mp3"
+  },
+  {
+   "id": "C12",
+   "mz": "¿Eymi kay?",
+   "archivo": "eymi-kay.mp3"
+  },
+  {
+   "id": "C13",
+   "mz": "Iñche ka kümelkalen.",
+   "archivo": "inche-ka-kumelkalen.mp3"
+  },
+  {
+   "id": "C14",
+   "mz": "Iñche kümelkalen.",
+   "archivo": "inche-kumelkalen.mp3"
+  },
+  {
+   "id": "D01",
+   "mz": "Kümelkalelan.",
+   "archivo": "kumelkalelan.mp3"
+  },
+  {
+   "id": "D02",
+   "mz": "Txemolelan.",
+   "archivo": "txemolelan.mp3"
+  },
+  {
+   "id": "D03",
+   "mz": "Ürkülelan.",
+   "archivo": "urkulelan.mp3"
+  },
+  {
+   "id": "D04",
+   "mz": "Kutxankülelan.",
+   "archivo": "kutxankulelan.mp3"
+  },
+  {
+   "id": "D05",
+   "mz": "Iñche newe kümelkalelan.",
+   "archivo": "inche-newe-kumelkalelan.mp3"
+  },
+  {
+   "id": "D06",
+   "mz": "Iñche newe kümelkalelan ñi fentxen küzawkülen.",
+   "archivo": "inche-newe-kumelkalelan-ni-fentxen-kuzawkulen.mp3"
+  },
+  {
+   "id": "E01",
+   "mz": "Mañum.",
+   "archivo": "manum.mp3"
+  },
+  {
+   "id": "E02",
+   "mz": "Mañumün.",
+   "archivo": "manumun.mp3"
+  },
+  {
+   "id": "E03",
+   "mz": "Mañumkülen.",
+   "archivo": "manumkulen.mp3"
+  },
+  {
+   "id": "E04",
+   "mz": "Chaltu may.",
+   "archivo": "chaltu-may.mp3"
+  },
+  {
+   "id": "E05",
+   "mz": "Feley.",
+   "archivo": "feley.mp3"
+  },
+  {
+   "id": "E06",
+   "mz": "Pewkayal.",
+   "archivo": "pewkayal.mp3"
+  },
+  {
+   "id": "E07",
+   "mz": "Pewkayael.",
+   "archivo": "pewkayael.mp3"
+  },
+  {
+   "id": "E08",
+   "mz": "Pewkallael.",
+   "archivo": "pewkallael.mp3"
+  },
+  {
+   "id": "E09",
+   "mz": "Pewayu.",
+   "archivo": "pewayu.mp3"
+  },
+  {
+   "id": "E10",
+   "mz": "Feley, pewkayal. Mañum.",
+   "archivo": "feley-pewkayal-manum.mp3"
+  },
+  {
+   "id": "E11",
+   "mz": "Kuyfi ñi penofiel.",
+   "archivo": "kuyfi-ni-penofiel.mp3"
+  },
+  {
+   "id": "F01",
+   "mz": "Mari mari lamgen. ¿Chumleymi?",
+   "archivo": "mari-mari-lamgen-chumleymi.mp3"
+  },
+  {
+   "id": "F02",
+   "mz": "Kümelkalen. ¿Eymi kay?",
+   "archivo": "kumelkalen-eymi-kay.mp3"
+  },
+  {
+   "id": "F03",
+   "mz": "Iñche ka kümelkalen.",
+   "archivo": "inche-ka-kumelkalen.mp3"
+  },
+  {
+   "id": "F04",
+   "mz": "Feley. Pewkayal, lamgen.",
+   "archivo": "feley-pewkayal-lamgen.mp3"
+  },
+  {
+   "id": "F05",
+   "mz": "Mari mari peñi. ¿Chumleymi?",
+   "archivo": "mari-mari-peni-chumleymi.mp3"
+  },
+  {
+   "id": "F06",
+   "mz": "Kutxankülen. ¿Eymi kay?",
+   "archivo": "kutxankulen-eymi-kay.mp3"
+  },
+  {
+   "id": "F07",
+   "mz": "Iñche kümelkalen.",
+   "archivo": "inche-kumelkalen.mp3"
+  },
+  {
+   "id": "F08",
+   "mz": "Feley. Pewayu, peñi.",
+   "archivo": "feley-pewayu-peni.mp3"
+  },
+  {
+   "id": "G01",
+   "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+   "archivo": "chumgechi-pigey-tufa-mapuzugun-mew.mp3"
+  },
+  {
+   "id": "G02",
+   "mz": "¿Kelluafen?",
+   "archivo": "kelluafen.mp3"
+  },
+  {
+   "id": "H01",
+   "mz": "Kümelkaleymi.",
+   "archivo": "kumelkaleymi-afirma.mp3"
+  },
+  {
+   "id": "H02",
+   "mz": "Kümelkalelaymi.",
+   "archivo": "kumelkalelaymi.mp3"
+  },
+  {
+   "id": "H03",
+   "mz": "Kümelkaley.",
+   "archivo": "kumelkaley.mp3"
+  },
+  {
+   "id": "H04",
+   "mz": "Kümelkalelay.",
+   "archivo": "kumelkalelay.mp3"
+  },
+  {
+   "id": "H05",
+   "mz": "Kutxanküleymi.",
+   "archivo": "kutxankuleymi.mp3"
+  },
+  {
+   "id": "H06",
+   "mz": "Kutxanküley.",
+   "archivo": "kutxankuley.mp3"
+  }
+ ]
+}
