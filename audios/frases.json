@@ -1673,6 +1673,198 @@
    "mz": "nemül",
    "archivo": "nemul.mp3",
    "grupo": "Vocabulario por tema"
+  },
+  {
+   "id": "G10",
+   "mz": "zuguymün",
+   "archivo": "zuguymun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G11",
+   "mz": "feyegün",
+   "archivo": "feyegun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G12",
+   "mz": "zuguygün",
+   "archivo": "zuguygun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G13",
+   "mz": "wiñoltun",
+   "archivo": "winoltun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G14",
+   "mz": "llitun",
+   "archivo": "llitun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G15",
+   "mz": "afün",
+   "archivo": "afun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G16",
+   "mz": "pepikan",
+   "archivo": "pepikan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G17",
+   "mz": "illkun",
+   "archivo": "illkun.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G18",
+   "mz": "azümimi",
+   "archivo": "azumimi.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G19",
+   "mz": "küpay",
+   "archivo": "kupay.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G20",
+   "mz": "allkütuymi",
+   "archivo": "allkutuymi.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G21",
+   "mz": "küzawi",
+   "archivo": "kuzawi.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G22",
+   "mz": "amuymi",
+   "archivo": "amuymi.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G23",
+   "mz": "pichiche",
+   "archivo": "pichiche.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G24",
+   "mz": "pichi ke che",
+   "archivo": "pichi-ke-che.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G25",
+   "mz": "Iñche kimeltun mapuzugun mew.",
+   "archivo": "inche-kimeltun-mapuzugun-mew.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G26",
+   "mz": "tañi pu lamgen",
+   "archivo": "tani-pu-lamgen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G27",
+   "mz": "¿Chumley tami chaw?",
+   "archivo": "chumley-tami-chaw.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G28",
+   "mz": "¿Chumten txipantu niey?",
+   "archivo": "chumten-txipantu-niey.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G29",
+   "mz": "¿Chumten txipantu niey tami ñuke?",
+   "archivo": "chumten-txipantu-niey-tami-nuke.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G30",
+   "mz": "¿Chumgelu?",
+   "archivo": "chumgelu-pregunta.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G31",
+   "mz": "newenkülen",
+   "archivo": "newenkulen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G32",
+   "mz": "newenkülelan",
+   "archivo": "newenkulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G33",
+   "mz": "kümezuamkülen",
+   "archivo": "kumezuamkulen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G34",
+   "mz": "kümezuamkülelan",
+   "archivo": "kumezuamkulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G35",
+   "mz": "tunkülen",
+   "archivo": "tunkulen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G36",
+   "mz": "tunkülelan",
+   "archivo": "tunkulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G37",
+   "mz": "küzawkülen",
+   "archivo": "kuzawkulen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G38",
+   "mz": "küzawkülelan",
+   "archivo": "kuzawkulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G39",
+   "mz": "zugulen",
+   "archivo": "zugulen.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G40",
+   "mz": "zugulelan",
+   "archivo": "zugulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "G41",
+   "mz": "mañumkülelan",
+   "archivo": "manumkulelan.mp3",
+   "grupo": "Frases de las guías 2 a 4"
   }
  ]
 }

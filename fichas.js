@@ -141,7 +141,7 @@
   const PISTA = {
     est: 'El estado es <b>-le-</b> tras vocal y <b>-küle-</b> tras consonante, y va después de la raíz.',
     neg: 'La negación <b>-la-</b> va justo antes de la persona.',
-    pers: 'Mira quién hace la acción: ● -n, ■ -ymi, ▲ -y. Tras consonante: -ün, -imi, -i. La persona va al final.',
+    pers: 'Mira quién hace la acción: ● -n, ■ -ymi, ▲ -y. Tras consonante, iñche suma ü y la y se escribe i (küzawimi): es la misma terminación. La persona va al final.',
     raiz: 'La raíz va primero.'
   };
   function revisa() {

@@ -69,7 +69,7 @@ const esDe = (v, p) => v.esF ? v.esF[p] : null;
    Cada ítem: { id, t: texto, s: subtítulo, o: [correcta, distractor, distractor], p: pista, e: explicación, n: 'b' | 'a' }
    Ítems sin pronombre: se lee la terminación, no el pronombre. */
 const F = (p, n = 0) => `<span class="fig p-${P3C[p]}" aria-hidden="true">${FIG[P3[p]].repeat(n + 1)}</span>`;
-const PISTA_PERS = 'Mira la terminación: ● -n (iñche), ■ -ymi (eymi), ▲ -y (fey). Tras consonante: -ün, -imi, -i.';
+const PISTA_PERS = 'Mira la terminación: ● -n (iñche), ■ -ymi (eymi), ▲ -y (fey). Tras consonante, iñche suma ü y la y se escribe i: es la misma terminación.';
 
 const BANCO_G4 = {
   presentarse: [
@@ -86,7 +86,7 @@ const BANCO_G4 = {
     { id: 'pr11', n: 'b', t: '«¿Eymi kay?» «Iñche ka kümelkalen.»', s: '¿Qué significa la respuesta?', o: ['Yo también estoy bien', 'Tú también estás bien', 'Yo no estoy bien'], p: 'Ka = también.', e: 'Iñche ka kümelkale-n: yo también estoy bien. Kümelkalelan sería «no estoy bien».' },
     { id: 'pr12', n: 'b', t: 'Tienes un perro.', s: '¿Cómo lo dices?', o: ['Kiñe txewa nien', 'Kiñe txewa nieymi', 'Kiñe txewa niey'], p: 'Hablas de ti ●.', e: 'Nie-n: tengo. Un objeto con cantidad suele ir antes del verbo: kiñe txewa nien.' },
     { id: 'pr13', n: 'b', t: 'No tienes gato.', s: '¿Cómo lo dices?', o: ['Nielan ñarki', 'Nielay ñarki', 'Nien ñarki'], p: '-la- niega. ¿Quién no tiene?', e: 'Nie-la-n: no tengo. Nielay sería «no tiene» (fey ▲).' },
-    { id: 'pr14', n: 'b', t: '«¿Chew müleymi?»', s: '¿Qué te preguntan?', o: ['¿Dónde estás (vives)?', '¿Cómo estás?', '¿De dónde eres?'], p: 'Chew = dónde. Müle- = estar.', e: 'Chew müle-ymi: dónde estás tú ■. Chum = cómo.' },
+    { id: 'pr14', n: 'b', t: '«¿Chew müleymi?»', s: '¿Qué te preguntan?', o: ['¿Dónde estás?', '¿Cómo estás?', '¿De dónde eres?'], p: 'Chew = dónde. Müle- = estar.', e: 'Chew müle-ymi: dónde estás tú ■. Chum = cómo.' },
     { id: 'pr15', n: 'a', t: 'Presentas a tus dos hermanos, Ana y Luis.', s: '«Ellos dos se llaman Ana y Luis.»', o: ['Ana ka Luis pigeygu', 'Ana ka Luis pigeymu', 'Ana ka Luis pigeyu'], p: 'Ellos dos = feyegu ▲▲: -ygu.', e: 'Pige-ygu: 3ª persona dual. -yu es nosotros dos y -ymu ustedes dos.' },
     { id: 'pr16', n: 'a', t: '«¿Iney pigeymu?»', s: '¿A quién(es) le preguntan?', o: ['A dos personas (eymu)', 'A una persona (eymi)', 'A más de dos (eymün)'], p: 'La m es de 2ª persona; la u marca dual.', e: '-y-m-u: indicativo + 2ª persona + dual. A más de dos sería pigeymün.' },
     { id: 'pr17', n: 'a', t: 'Nos presentamos en grupo (más de dos).', s: '«Nosotros estamos en Santiago.»', o: ['Iñchiñ müleiñ Santiago mew', 'Iñchiw müleyu Santiago mew', 'Eymün müleymün Santiago mew'], p: 'Iñchiñ ●●● = nosotros (más de dos).', e: 'Müle-iñ: 1ª plural. También se oye müleyiñ. Iñchiw / -yu es «nosotros dos».' },
@@ -102,7 +102,7 @@ const BANCO_G4 = {
     { id: 'pq02', n: 'b', t: 'Le preguntas a tu amiga cómo está su madre.', s: '', o: ['¿Chumley tami ñuke?', '¿Chumleymi tami ñuke?', '¿Chumley tañi ñuke?'], p: 'La madre no está en la conversación: fey ▲. Y es de tu amiga: tami.', e: 'Chum-le-y: cómo está (fey). Tami ñuke: tu madre.' },
     { id: 'pq03', n: 'b', t: '«¿Chumley tami chaw?»', s: 'Tu padre está bien.', o: ['Kümelkaley tañi chaw', 'Kümelkalen tañi chaw', 'Kümelkaley tami chaw'], p: 'Tu padre es fey ▲, y es tuyo: tañi.', e: 'Kümelka-le-y: está bien (fey). Respondes con tañi porque es tu padre.' },
     { id: 'pq04', n: 'b', t: '«¿Chumley tami lamgen?»', s: 'Tu hermana está con cansancio.', o: ['Ürküley', 'Ürkülen', 'Ürküleymi'], p: 'Hablas de ella: ▲.', e: 'Ür-küle-y: está con cansancio. Ür termina en consonante, por eso lleva -küle-.' },
-    { id: 'pq05', n: 'b', t: 'Estoy trabajando.', s: 'küzaw- (trabajar) + estado', o: ['Küzawkülen', 'Küzawlen', 'Küzawkülan'], p: 'Raíz en vocal → -le-; raíz en consonante → -küle-.', e: 'Küzaw termina en consonante: küzaw-küle-n. Con raíz en vocal sería zugu-le-n.' },
+    { id: 'pq05', n: 'b', t: 'Estoy con energía.', s: 'newen (fuerza, energía) + estado', o: ['Newenkülen', 'Newenlen', 'Newenkülan'], p: 'Tras vocal → -le-; tras consonante → -küle-.', e: 'Newen termina en consonante: newen-küle-n. Tras vocal sería kümelka-le-n.' },
     { id: 'pq06', n: 'b', t: '«¿Chew müley tami ruka?»', s: '¿Qué preguntan?', o: ['¿Dónde está tu casa?', '¿Cómo está tu casa?', '¿Quién está en tu casa?'], p: 'Chew = dónde.', e: 'Chew = dónde. Müle-y: está (fey). Tami ruka: tu casa.' },
     { id: 'pq07', n: 'b', t: '«¿Chumten txipantu niey tami ñuke?»', s: '¿Qué preguntan?', o: ['¿Cuántos años tiene tu madre?', '¿Cuántos años tienes?', '¿Cómo se llama tu madre?'], p: 'Chumten = cuánto. Nie-y: tiene (fey).', e: 'Chumten txipantu = cuántos años. Nie-y: tiene ella.' },
     { id: 'pq08', n: 'b', t: '«Kümelkalelay tañi ñarki»', s: '¿Qué significa?', o: ['Mi gato no está bien', 'Mi gato está bien', 'Tu gato no está bien'], p: '-la- = no. Tañi = mi.', e: 'Kümelka-le-la-y: no está bien (fey). Tañi ñarki: mi gato.' },
@@ -157,7 +157,7 @@ function itemPersonaBasico() {
   return { id: `gen:pb:${v.mz}:${p}${neg ? 'n' : ''}`, n: 'b', t: `${chipP(p)} ${neg ? '<b>no</b> + ' : '+ '}<span class="mz">${v.raiz}-</span> <span class="es">(${v.es})</span>`,
     s: es ? (neg ? 'Con negación' : `«${es[0].toUpperCase() + es.slice(1)}»`) : '¿Qué forma corresponde?', o: [o[p], ...o.filter((_, k) => k !== p)],
     p: (neg ? 'La negación -la- va antes de la persona. ' : '') + PISTA_PERS,
-    e: `${neg ? v.raiz + '-la-' : v.raiz + '-'}${o[p].slice((v.raiz + (neg ? 'la' : '')).length)}: ${['-n / -ün es iñche ●', '-ymi / -imi es eymi ■', '-y / -i es fey ▲'][p]}${v.final === 'consonante' && !neg ? '. La raíz termina en consonante.' : '.'}` };
+    e: `${neg ? v.raiz + '-la-' : v.raiz + '-'}${o[p].slice((v.raiz + (neg ? 'la' : '')).length)}: ${['-n es iñche ●', '-ymi es eymi ■', '-y es fey ▲'][p]}${v.final === 'consonante' && !neg ? '. La raíz termina en consonante: se une con ü y la y se escribe i.' : '.'}` };
 }
 function itemQuienBasico() {
   const v = azar(verbosBasico(), 1)[0], p = Math.floor(Math.random() * 3);
@@ -400,7 +400,7 @@ function initTablaConj() {
         `<td><b class="mz"><span class="raiz">${v.raiz}</span>${neg ? '<span class="neg-m">la</span>' : ''}${fut ? `<span class="fut-m">${marcaF}</span>` : ''}<span class="suf p-${P3C[k]}">${suf}</span></b></td>` +
         `<td class="es">${es || 'traducción: revisa con un hablante'}</td></tr>`;
     }).join('');
-    const partes = [`Raíz <b class="mz">${v.raiz}-</b>${v.cons ? ' termina en consonante: -ün, -imi, -i.' : ' termina en vocal: -n, -ymi, -y.'}`];
+    const partes = [`Raíz <b class="mz">${v.raiz}-</b>${v.cons ? ' termina en consonante: iñche suma ü para unir y la y se escribe i (misma terminación).' : ' termina en vocal: -n, -ymi, -y.'}`];
     if (neg) partes.push('<b class="neg-m">-la-</b> niega la acción y va entre la raíz y la persona.');
     if (fut) partes.push(`<b class="fut-m">${marcaF}</b> marca el futuro${marcaF === 'ya' ? ' (-ya- porque lo anterior termina en a)' : ''}.`);
     if (neg && fut) partes.push('Juntos: raíz + -la- + -ya- + persona.');
@@ -433,8 +433,9 @@ function initTablaConj() {
 const ESTADOS4 = [
   ['kümelka', 'le', 'bien'], ['txemo', 'le', 'bien de salud'], ['ürkü', 'le', 'con cansancio'], ['kutxan', 'küle', 'con enfermedad'],
   ['mañum', 'küle', 'con gratitud'], ['newen', 'küle', 'con energía (newen)'], ['kümezuam', 'küle', 'de buen ánimo'],
-  ['tun', 'küle', 'tranquila/o, en paz'], ['küzaw', 'küle', 'trabajando'], ['zugu', 'le', 'hablando']
+  ['tun', 'küle', 'tranquila/o, en paz']
 ];
+/* Con verbos, -le- no es «estoy …ando»: zugulen = quedé hablando; para «estoy hablando», zugumeken (Cristian, 18 dic) */
 const ESTAR = ['estoy', 'estás', 'está'];
 function initEstados4() {
   const lista = $('#es-lista'); if (!lista) return;
@@ -460,10 +461,10 @@ function initEstados4() {
 const MEM = [
   ['¿Chumleymi?', '¿Cómo estás?'], ['¿Eymi kay?', '¿Y tú?'], ['Iñche ka kümelkalen', 'Yo también estoy bien'],
   ['¿Chumley tami ñuke?', '¿Cómo está tu madre?'], ['¿Kümelkaleymi?', '¿Estás bien?'], ['¿Iney pigeymi?', '¿Cómo te llamas?'],
-  ['¿Chew müleymi?', '¿Dónde estás (vives)?'], ['¿Chew tuwimi?', '¿De dónde eres?'], ['¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
+  ['¿Chew mületuymi?', '¿Dónde vives? (dónde te quedas)'], ['¿Chew tuwimi?', '¿De dónde eres?'], ['¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
   ['kümelkalen', 'estoy bien'], ['kümelkalelan', 'no estoy bien'], ['txemolen', 'estoy bien de salud'], ['ürkülen', 'estoy con cansancio'],
   ['kutxankülen', 'estoy con enfermedad'], ['mañumkülen', 'estoy con gratitud'], ['newenkülen', 'estoy con energía'],
-  ['kümezuamkülen', 'estoy de buen ánimo'], ['tunkülen', 'estoy tranquila/o'], ['küzawkülen', 'estoy trabajando'],
+  ['kümezuamkülen', 'estoy de buen ánimo'], ['tunkülen', 'estoy tranquila/o'], ['küzawmeken', 'estoy trabajando (ahora)'],
   ['Mañum', 'Gracias'], ['Feley', 'De acuerdo, así es'], ['Pewkayal', 'Hasta luego']
 ];
 const MEM_INICIAL = [0, 1, 2, 3, 9, 10, 11, 12, 13, 14];
