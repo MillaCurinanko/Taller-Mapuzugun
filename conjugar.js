@@ -59,7 +59,7 @@
   function regla(v) {
     const r = [];
     if (!neg && !fut) {
-      if (v.final === 'consonante') r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en consonante: las terminaciones son -ün, -imi, -i.`);
+      if (v.final === 'consonante') r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en consonante: iñche suma ü para unir (-ün) y la y se escribe i (-imi, -i). Es la misma terminación.`);
       else if (v.final === 'ü') r.push(`El lema en -ün engaña: la raíz es <b class="mz">${v.raiz}-</b>, termina en ü y lleva las terminaciones de vocal: -n, -ymi, -y.`);
       else if (v.final === 'i') r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en i: eymi lleva -mi y fey queda sin terminación (Ø).`);
       else r.push(`La raíz <b class="mz">${v.raiz}-</b> termina en vocal: las terminaciones son -n, -ymi, -y.`);

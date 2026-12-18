@@ -94,8 +94,8 @@
   "id": "R14",
   "ambito": "Verbo",
   "regla": "-le- / -küle- frente a -meke-",
-  "contenido": "-le-/-küle-: la persona quedó en un estado (küzawkülen «quedé trabajando», weñagkülen). -meke-: está haciendo (küzawmekey «está trabajando»)",
-  "fuente": "Hablantes (Cristian)"
+  "contenido": "-le- / -küle- es estativo. Con palabras que dicen cómo está la persona (küme es adjetivo: kümelkalen «estoy bien») es «estar». Con un verbo dice cómo quedó la acción: zugulen «quedé hablando», küzawkülen «quedé trabajando»; no es «estoy hablando». La acción en curso va con -meke- (meke = hacer): zugumeken «estoy hablando», küzawmeken «estoy trabajando», mañumeken «estoy agradeciendo», pimeken «estoy diciendo». Se usa poco, porque no se habla tanto de lo que uno está haciendo.",
+  "fuente": "Hablantes (Cristian; chat 18 dic. 2026)"
  },
  {
   "id": "R15",
@@ -220,7 +220,7 @@
   "id": "R32",
   "ambito": "Verbo",
   "regla": "-küle- para lo que está siendo",
-  "contenido": "Cuando el trabajo (o cualquier cosa) está siendo, va con -le- / -küle-: Rume küzawkülen «estoy con mucho trabajo». Rume küzawün se entiende más como pasado, pero también está bien",
+  "contenido": "Cuando el trabajo (o cualquier cosa) está siendo, va con -le- / -küle-: Rume küzawkülen «estoy con mucho trabajo». Rume küzawün se entiende más como pasado, pero también está bien Precisión del 18 dic. 2026: con verbos, -le- / -küle- es estativo (küzawkülen «quedé trabajando, quedé con trabajo»); para la acción en este momento: küzawmeken.",
   "fuente": "Hablantes (Cristian, chat 8 dic. 2026)"
  },
  {

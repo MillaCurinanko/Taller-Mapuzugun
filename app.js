@@ -481,7 +481,7 @@ function glosar(texto) {
   t.split(' ').forEach(w => {
     if (!w || (w === 'mari' && t.includes('mari mari'))) return;
     if (GLOSA[w]) out.push([w, GLOSA[w], w === 'iñche' ? 'inche' : w === 'eymi' ? 'eymi' : w === 'fey' ? 'fey' : 'kallfu']);
-    else if (w.length > 4 && /[yi]mi$/.test(w)) out.push([w, 'termina en -ymi (o -imi tras consonante): la acción la hace eymi (tú)', 'eymi']);
+    else if (w.length > 4 && /[yi]mi$/.test(w)) out.push([w, 'termina en -ymi (tras consonante se escribe con i): la acción la hace eymi (tú)', 'eymi']);
     else if (w.length > 3 && w.endsWith('n')) out.push([w, '¿termina en -n? podría ser iñche (yo)', 'iñche']);
   });
   return out.filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);

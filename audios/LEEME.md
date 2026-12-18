@@ -32,3 +32,6 @@ dice a qué tareas sirve cada una. El buscador de Estudio también pone el botó
 Vocabulario por tema (V01 a V99): grabado por Cristian el 18 de diciembre de 2026 en dos tandas
 (cortes e informe en `audios-guias/vocabulario/cortes/`). Son palabras sueltas validadas del banco de datos:
 suenan en el buscador de Estudio y en las guías donde aparece la misma palabra.
+
+Frases de las guías 2 a 4 (G10 a G41): grabadas por Cristian el 18 de diciembre de 2026 (tanda 5). G01 a G09 quedan fuera
+(decisión de Cristian: al principio de esa tanda hay tomas repetidas). `chumgelu-pregunta.mp3` es «¿Chumgelu?»; `chumgelu.mp3`, la palabra suelta.
