@@ -136,8 +136,10 @@
         `<li><button type="button" class="oir" data-a="${esc(x.a)}" aria-label="Escuchar: ${esc(x.mz)}"></button> <b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span></li>`).join('')}</ul>` +
         '<p class="pr-nota">Estos vuelven al comienzo de tu próxima ronda de este tema.</p>' : '') +
       '<p class="pr-nota">Cada ronda suma una corrida a tu telar en Práctica.</p>' +
+      (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p><div class="meta-hueco"></div>` : '') +
       '<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="es-otra">Ka kiñe<small>Otra ronda</small></button>' +
       '<button type="button" class="btn sec grande" id="es-temas-btn">Otro tema</button></div></div>';
+    if (window.Telar) Telar.avisa($('.meta-hueco', juego), false);
     $$('.es-repaso .oir', juego).forEach(b => b.addEventListener('click', () => {
       $$('.oir.suena', juego).forEach(o => o.classList.remove('suena'));
       voz.pause(); voz.src = 'audios/' + b.dataset.a; voz.playbackRate = 1; b.classList.add('suena');

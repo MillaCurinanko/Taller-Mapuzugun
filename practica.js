@@ -1,12 +1,13 @@
 /* Kimeltun mapuzugun · PRÁCTICA
    Sesiones de 5 a 7 minutos, una tarea por pantalla y respuesta inmediata.
-   - Solo entra lo que está en las guías 1 a 4 (practica-datos.js) y pasa la revisión contra
+   - Sigue el orden de las guías imprimibles de Básico 1 (practica-datos.js) y solo entra lo que pasa la revisión contra
      datos/*.json: cada palabra debe estar en el banco de datos, o ser la forma regular de un
      verbo validado y sin dudas abiertas.
    - Oír antes de leer, recordar antes de ver, repaso espaciado (cajas de Leitner en este navegador).
    - Los audios son voces reales (audios/lista.json). Sin archivo se muestra «audio pendiente».
      Nunca se usa voz sintética y nunca se califica la pronunciación: te grabas y comparas.
-   - Sin cuentas ni servidor: todo queda en localStorage. Sin rachas ni castigos. */
+   - Sin cuentas ni servidor: todo queda en localStorage.
+   - Metas dentro de la web (telar.js): días seguidos y actividades terminadas, sin castigos si se corta la racha. */
 (function () {
   'use strict';
   const $ = (s, c = document) => c.querySelector(s);
@@ -30,7 +31,7 @@
     .replace(/(^|[^a-zñü])inch(?=e|iñ|iw)/g, '$1iñch').replace(/kütxan/g, 'kutxan').replace(/txipantü/g, 'txipantu').replace(/wenüy/g, 'wenhüy');
 
   /* ---------- Estado guardado en este navegador ---------- */
-  const leeE = () => { try { return Object.assign({ items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (e) { return { items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }; } };
+  const leeE = () => { try { return Object.assign({ items: {}, sesiones: 0, mudo: false, vibra: true, armadas: [] }, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (e) { return { items: {}, sesiones: 0, mudo: false, vibra: true, armadas: [] }; } };
   /* La voz del personaje reacciona (¡Kümey! / Welulay), salvo en el modo sin sonido */
   const reacciona = bien => { if (!E.mudo && window.Personaje) Personaje.di(bien ? 'bien' : 'mal'); };
   let E = leeE();
@@ -63,7 +64,7 @@
   function prepara() {
     FUERA = [];
     UNIDADES = BANCO.map(u => {
-      const items = u.items.map(([id, mz, es]) => ({ id, mz, es, u: u.id })).filter(i => {
+      const items = u.items.map(([id, mz, es, g]) => ({ id, mz, es, g, u: u.id })).filter(i => {
         const f = faltan(i.mz);
         if (f.length) FUERA.push({ u, mz: i.mz, es: i.es, id: i.id, f });
         return !f.length;
@@ -104,6 +105,12 @@
         FRASES.forEach(f => (f.practica || []).forEach(id => { AUDIOS[id] = AUDIOS[id] || 'audios/' + f.archivo; }));
         UNIDADES.forEach(u => [...u.items, ...(u.dialogo ? u.dialogo.lineas : [])].forEach(i => {
           if (!AUDIOS[i.id] && porTexto[clave(i.mz)]) AUDIOS[i.id] = porTexto[clave(i.mz)];
+        }));
+        /* Una línea de diálogo dice lo mismo que una frase de la práctica (Iñche ___ pigen): usa su audio */
+        const porItem = {};
+        todos().forEach(i => { if (AUDIOS[i.id]) porItem[clave(i.mz)] = AUDIOS[i.id]; });
+        UNIDADES.forEach(u => (u.dialogo ? u.dialogo.lineas : []).forEach(l => {
+          if (!AUDIOS[l.id] && porItem[clave(l.mz)]) AUDIOS[l.id] = porItem[clave(l.mz)];
         }));
       });
   }
@@ -157,10 +164,9 @@
     const paraDecir = (nuevos.length ? nuevos : repaso).filter(i => E.mudo ? !i.mz.includes('___') : true);
     const D = baraja(paraDecir).slice(0, 2).map(i => ({ t: E.mudo ? 'escribe' : 'di', i }));
     const G = u.dialogo ? [{ t: 'dialogo', u }] : [];
-    const P = u.dupla ? [{ t: 'dupla', u, ej: (nuevos.length ? nuevos : repaso).slice(0, 3) }] : [];
-    /* Se alternan los tipos: oír, armar, decir, recordar, repasar, diálogo y dupla */
+    /* Se alternan los tipos: oír, armar, decir, recordar, repasar y diálogo */
     let seq = [...A.slice(0, 3), ...M.slice(0, 1), ...A.slice(3), ...D.slice(0, 1), ...B.slice(0, 3), ...R.slice(0, 2), ...G,
-      ...B.slice(3), ...M.slice(1), ...R.slice(2), ...D.slice(1), ...P];
+      ...B.slice(3), ...M.slice(1), ...R.slice(2), ...D.slice(1)];
     while (seq.length > MAX_TAREAS) {
       const k = seq.map(x => x.t).lastIndexOf('elige');
       const j = k >= 0 ? k : seq.map(x => x.t).lastIndexOf('arma');
@@ -188,11 +194,15 @@
   const cab = (tipo, pide, u) => `<p class="pr-tipo">${tipo}</p><h2 class="pr-pide" tabindex="-1">${pide}</h2>` + (u ? `<p class="pr-donde">Está en <a href="${u.href}">${esc(u.donde)}</a></p>` : '');
   const sig = (texto) => `<div class="pr-acciones"><button type="button" class="btn grande" id="pr-sig">${texto || 'Siguiente'}</button></div>`;
   const alSig = () => { const b = $('#pr-sig'); if (b) { b.addEventListener('click', avanza); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+  /* Alternativas: nunca dos que digan lo mismo (mismo texto o mismo grupo de sinónimos, como mañum y mañumün) */
   const opciones = (i, campo) => {
     const u = unidadDe(i);
-    let otros = baraja(u.items.filter(x => x.id !== i.id && x[campo] !== i[campo]));
-    if (otros.length < 2) otros = otros.concat(baraja(todos().filter(x => x.u !== i.u)));
-    return baraja([i, ...otros.slice(0, 2)]);
+    const choca = (a, b) => a.id === b.id || norm(a[campo]) === norm(b[campo]) || norm(a.es) === norm(b.es) || (a.g && a.g === b.g);
+    const elegidos = [];
+    [...baraja(u.items), ...baraja(todos().filter(x => x.u !== i.u))].forEach(x => {
+      if (elegidos.length < 2 && !choca(x, i) && elegidos.every(y => !choca(x, y))) elegidos.push(x);
+    });
+    return baraja([i, ...elegidos]);
   };
 
   const PINTA = {
@@ -332,13 +342,6 @@
         };
         paso();
       }));
-    },
-    /* Dupla: con otra persona, sin pantalla de por medio */
-    dupla(t) {
-      tarea.innerHTML = cab('En dupla', 'Busca a alguien y practiquen dos minutos', t.u) + `<p class="pr-consigna">${esc(t.u.dupla)}</p>` +
-        (t.ej.length ? `<ul class="pr-lista">${t.ej.map(i => `<li><b class="mz" lang="arn">${esc(i.mz)}</b> <span class="es">${esc(i.es)}</span></li>`).join('')}</ul>` : '') +
-        '<p class="pr-nota">Si hoy no tienes con quién, haz las dos voces en voz alta. También vale.</p>' + sig('Hecho');
-      alSig();
     }
   };
 
@@ -419,18 +422,12 @@
     const corridas = window.Telar ? Telar.agrega({ t: 'sesion', n, u: u.id }) : 0;
     $('#pr-barra-llena').style.width = '100%';
     $('#pr-cuenta').textContent = 'Sesión terminada';
-    const ofrece = u.mision && !E.mision;
     tarea.innerHTML = '<p class="pr-tipo">Sesión terminada</p><h2 class="pr-pide" tabindex="-1">¡Kümey! Tejiste una corrida nueva</h2>' +
       `<p>${n} tareas${nuevos.length ? ` · ${nuevos.length} ${nuevos.length === 1 ? 'elemento nuevo' : 'elementos nuevos'}` : ''}${repaso.length ? ` · ${repaso.length} de repaso` : ''}.</p>` +
       '<div class="telar-mini" id="pr-telar-fin"></div>' + `<p class="es">Llevas ${corridas} ${corridas === 1 ? 'corrida tejida' : 'corridas tejidas'}. Lo tejido no se pierde: vuelve cuando puedas.</p>` +
-      (ofrece ? `<div class="pr-mision"><p class="pr-tipo">Misión fuera de la pantalla</p><p class="pr-consigna">${esc(u.mision)}</p>` +
-        '<div class="pr-dos"><button type="button" class="btn sec" id="pr-m-no">Hoy no</button><button type="button" class="btn" id="pr-m-si">Me la llevo</button></div></div>' : '') +
+      (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p>` : '') + '<div id="pr-meta-fin"></div>' +
       '<div class="pr-acciones"><button type="button" class="btn grande" id="pr-fin">Volver a Práctica</button></div>';
-    if (window.Telar) Telar.pinta($('#pr-telar-fin'), { ultimas: 4, minimo: 4 });
-    if (ofrece) {
-      $('#pr-m-si').addEventListener('click', () => { E.mision = { u: u.id, t: u.mision, f: HOY }; guarda(); $('.pr-mision', tarea).innerHTML = '<p class="pr-res ok">Misión guardada. La próxima vez que entres te pregunto cómo te fue.</p>'; });
-      $('#pr-m-no').addEventListener('click', () => $('.pr-mision', tarea).remove());
-    }
+    if (window.Telar) { Telar.pinta($('#pr-telar-fin'), { ultimas: 4, minimo: 4 }); Telar.avisa($('#pr-meta-fin')); }
     $('#pr-fin').addEventListener('click', sale);
     vibra();
     $('.pr-pide', tarea).focus({ preventScroll: true });
@@ -444,6 +441,19 @@
       : 'La urdimbre está lista. Tu primera corrida aparece al terminar tu primera sesión.';
     $('#telar-descarga').hidden = !n;
   }
+  /* Metas dentro de la web: racha de días seguidos, metas cumplidas y avance por guía */
+  function metas() {
+    const m = $('#pr-metas');
+    if (!m) return;
+    const st = E.items;
+    const avance = [1, 2].map(n => {
+      const its = UNIDADES.filter(u => u.guia === n).flatMap(u => u.items), vistos = its.filter(i => st[i.id]).length;
+      return its.length ? `<li><span>Guía ${n}: ${vistos} de ${its.length} frases vistas</span><span class="pr-avance" aria-hidden="true"><span style="width:${Math.round(vistos / its.length * 100)}%"></span></span></li>` : '';
+    }).join('');
+    m.innerHTML = (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha() || 'Tu primera sesión empieza tu racha de días seguidos.')}</b></p>` : '') +
+      `<ul class="pr-avances">${avance}</ul><div id="pr-metas-lista"></div>`;
+    if (window.Telar) Telar.pintaMetas($('#pr-metas-lista'));
+  }
   function inicio() {
     E = leeE();
     const p = plan(), n = arma(p).length, min = Math.max(5, Math.min(7, Math.round(n * 22 / 60)));
@@ -456,16 +466,7 @@
     $('#pr-empezar').innerHTML = (E.sesiones ? 'Sesión de hoy' : 'Mi primera sesión') + `<small>Unos ${min} minutos: oír, recordar, armar y decir</small>`;
     $('#pr-mudo').checked = !!E.mudo; $('#pr-vibra').checked = E.vibra !== false;
     $('#pr-fuera').innerHTML = FUERA.length ? `${FUERA.length} formas de las guías todavía no están validadas en el banco de datos y quedan fuera de la práctica. <a href="guion.html">Ver cuáles</a>.` : '';
-    const m = $('#pr-mision');
-    if (E.mision) {
-      m.hidden = false;
-      m.innerHTML = `<p class="pr-tipo">Tu misión fuera de la pantalla</p><p class="pr-consigna">${esc(E.mision.t)}</p>` +
-        '<div class="pr-dos"><button type="button" class="btn sec" id="pr-mi-no">Todavía no</button><button type="button" class="btn" id="pr-mi-si">Sí, la hice</button></div>' +
-        '<p><button type="button" class="btn enlace" id="pr-mi-deja">Dejar esta misión</button></p>';
-      $('#pr-mi-si').addEventListener('click', () => { E.mision = null; guarda(); if (window.Telar) Telar.agrega({ t: 'mision' }); vibra(); m.innerHTML = '<p class="pr-res ok">¡Kümey! Usar el mapuzugun fuera de la pantalla también teje: sumaste una corrida a tu telar.</p>'; telar(); });
-      $('#pr-mi-no').addEventListener('click', () => { m.innerHTML = '<p class="pr-nota">Sin apuro. La misión te espera.</p>'; });
-      $('#pr-mi-deja').addEventListener('click', () => { E.mision = null; guarda(); m.hidden = true; });
-    } else m.hidden = true;
+    metas();
     telar();
   }
 

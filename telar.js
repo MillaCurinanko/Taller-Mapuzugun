@@ -1,6 +1,8 @@
 /* Kimeltun mapuzugun · Tu telar
    Cada sesión de práctica completada agrega una corrida al telar. Se guarda solo en este
-   navegador (localStorage). No hay rachas ni castigos: lo tejido no se pierde.
+   navegador (localStorage). Lo tejido no se pierde.
+   Metas dentro de la web: días seguidos de práctica (racha) y actividades terminadas. Si la racha
+   se corta no se castiga: queda la mejor racha y la siguiente empieza de nuevo.
    Las corridas se arman únicamente con los motivos que ya tenía el sitio (rombo y cruz
    escalonada de la franja ñimin) y con listas lisas. No se dibujó ningún símbolo nuevo. */
 window.Telar = (function () {
@@ -19,12 +21,74 @@ window.Telar = (function () {
   const lee = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const guarda = f => { try { localStorage.setItem(CLAVE, JSON.stringify(f)); } catch (e) {} };
 
-  /* Agrega una corrida. dato: { s: número de sesión, n: tareas, t: 'sesion' | 'mision' … } */
+  /* Fecha local (no UTC): una práctica a las 22:00 en Chile cuenta para ese día */
+  const dia = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const num = f => Math.round(Date.parse(f + 'T12:00:00Z') / 864e5);
+
+  /* Agrega una corrida. dato: { n: tareas, t: 'sesion' | 'escucha' … } */
   function agrega(dato) {
     const f = lee();
-    f.push(Object.assign({ f: new Date().toISOString().slice(0, 10) }, dato || {}));
+    f.push(Object.assign({ f: dia() }, dato || {}));
     guarda(f);
     return f.length;
+  }
+
+  /* Racha: días seguidos con al menos una actividad terminada.
+     actual cuenta hasta hoy, o hasta ayer si hoy todavía no hay práctica (hoy = false). */
+  function racha() {
+    const dias = [...new Set(lee().map(x => x.f).filter(Boolean))].map(num).sort((a, b) => a - b);
+    let mejor = 0, corrida = 0, prev = null;
+    dias.forEach(d => { corrida = prev !== null && d === prev + 1 ? corrida + 1 : 1; mejor = Math.max(mejor, corrida); prev = d; });
+    const h = num(dia()), ult = dias[dias.length - 1];
+    const actual = ult === h || ult === h - 1 ? corrida : 0;
+    return { actual, mejor, hoy: ult === h, dias: dias.length };
+  }
+
+  /* Metas dentro de la web. Una meta cumplida queda cumplida aunque la racha se corte. */
+  const METAS = [
+    { id: 'a1', t: 'Primera actividad terminada', ok: (r, n) => n >= 1 },
+    { id: 'r2', t: '2 días seguidos', ok: r => r.mejor >= 2 },
+    { id: 'r3', t: '3 días seguidos', ok: r => r.mejor >= 3 },
+    { id: 'r5', t: '5 días seguidos', ok: r => r.mejor >= 5 },
+    { id: 'r7', t: '7 días seguidos', ok: r => r.mejor >= 7 },
+    { id: 'a10', t: '10 actividades terminadas', ok: (r, n) => n >= 10 },
+    { id: 'r14', t: '14 días seguidos', ok: r => r.mejor >= 14 },
+    { id: 'a30', t: '30 actividades terminadas', ok: (r, n) => n >= 30 }
+  ];
+  const AVISADAS = 'km-metas';
+  function metas() {
+    const r = racha(), n = lee().length;
+    return METAS.map(m => ({ id: m.id, t: m.t, ok: !!m.ok(r, n) }));
+  }
+  /* Metas cumplidas que todavía no se anunciaron; quedan marcadas como anunciadas */
+  function nuevas() {
+    let vistas = [];
+    try { vistas = JSON.parse(localStorage.getItem(AVISADAS)) || []; } catch (e) {}
+    const hoy = metas().filter(m => m.ok && !vistas.includes(m.id));
+    if (hoy.length) { try { localStorage.setItem(AVISADAS, JSON.stringify([...vistas, ...hoy.map(m => m.id)])); } catch (e) {} }
+    return hoy;
+  }
+  /* Frase corta sobre la racha, sin reproches */
+  function textoRacha() {
+    const r = racha();
+    if (!r.dias) return '';
+    if (r.actual >= 2) return r.hoy ? `Llevas ${r.actual} días seguidos practicando.` : `Llevas ${r.actual} días seguidos. Practica hoy y suma el día ${r.actual + 1}.`;
+    if (r.actual === 1) return r.hoy ? 'Hoy practicaste. Vuelve mañana y llevas 2 días seguidos.' : 'Ayer practicaste. Si practicas hoy, llevas 2 días seguidos.';
+    return r.mejor >= 2 ? `Tu mejor racha: ${r.mejor} días seguidos. Hoy puedes empezar otra.` : 'Hoy puedes empezar una racha de días seguidos.';
+  }
+  /* Aviso de meta cumplida, para el final de una sesión o ronda */
+  function avisa(el, voz = true) {
+    const m = nuevas();
+    if (!el || !m.length) return m;
+    el.insertAdjacentHTML('beforeend', `<div class="meta-nueva" role="status"><p class="pr-tipo">Meta cumplida</p>` +
+      m.map(x => `<p class="meta-nueva-t"><span aria-hidden="true">◆</span> ${x.t}</p>`).join('') + '</div>');
+    if (voz && window.Personaje) try { Personaje.di('muy-bien'); } catch (e) {}
+    return m;
+  }
+  /* Lista de metas con su estado */
+  function pintaMetas(el) {
+    if (!el) return;
+    el.innerHTML = `<ul class="metas">${metas().map(m => `<li class="${m.ok ? 'hecha' : ''}"><span class="meta-rombo" aria-hidden="true">${m.ok ? '◆' : '◇'}</span>${m.t}<span class="solo-lector">${m.ok ? ': cumplida' : ': pendiente'}</span></li>`).join('')}</ul>`;
   }
 
   let serie = 0;
@@ -104,5 +168,5 @@ window.Telar = (function () {
     });
   }
 
-  return { filas: lee, agrega, svg, pinta, descarga };
+  return { filas: lee, agrega, svg, pinta, descarga, racha, metas, nuevas, avisa, textoRacha, pintaMetas };
 })();

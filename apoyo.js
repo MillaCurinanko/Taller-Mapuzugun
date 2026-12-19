@@ -253,8 +253,10 @@
       `<p class="frase mz" lang="arn">${fr[0]}</p><p class="es">${fr[1]}</p>` +
       (repaso ? `<h3>Para repasar</h3><ul class="es-repaso">${repaso}</ul>` : '') +
       '<p class="pr-nota">Cada ronda suma una corrida a tu telar en Práctica.</p>' +
+      (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p><div class="meta-hueco"></div>` : '') +
       '<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="ap-otra">Ka kiñe<small>Otra ronda</small></button>' +
       '<button type="button" class="btn sec grande" id="ap-volver">Volver a la guía</button></div></div>';
+    if (window.Telar) Telar.avisa($('.meta-hueco', juego()), false);
     activaOir(juego());
     $('#ap-otra').addEventListener('click', () => { if (window.Personaje) Personaje.di('ka-kine'); empieza(modo); });
     $('#ap-volver').addEventListener('click', sale);
