@@ -453,7 +453,7 @@
     $('#pr-resumen').innerHTML = (p.libre ? 'Hoy no hay repasos pendientes: puedes hacer un repaso libre. ' : '') + `<b>${partes.join(' y ')}</b> · ${n} tareas · unos ${min} minutos.`;
     $('#pr-unidad').innerHTML = `${p.nuevos.length ? 'Tema de hoy' : 'Repaso de'}: <b>${esc(p.u.titulo)}</b>. Está explicado en <a href="${p.u.href}">${esc(p.u.donde)}</a>.`;
     $('#pr-empezar').disabled = !n;
-    $('#pr-empezar').textContent = E.sesiones ? `Empezar la sesión (${min} min)` : `Empezar mi primera sesión (${min} min)`;
+    $('#pr-empezar').innerHTML = (E.sesiones ? 'Sesión de hoy' : 'Mi primera sesión') + `<small>Unos ${min} minutos: oír, recordar, armar y decir</small>`;
     $('#pr-mudo').checked = !!E.mudo; $('#pr-vibra').checked = E.vibra !== false;
     $('#pr-fuera').innerHTML = FUERA.length ? `${FUERA.length} formas de las guías todavía no están validadas en el banco de datos y quedan fuera de la práctica. <a href="guion.html">Ver cuáles</a>.` : '';
     const m = $('#pr-mision');

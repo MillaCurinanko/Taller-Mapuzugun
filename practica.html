@@ -28,8 +28,11 @@
     <h2 id="t-hoy">La sesión de hoy</h2>
     <p id="pr-resumen" role="status">Preparando tu sesión…</p>
     <p class="pr-donde" id="pr-unidad"></p>
-    <p><button type="button" class="btn rojo grande" id="pr-empezar" disabled>Empezar la sesión</button></p>
-    <p><a class="btn sec" href="escucha.html">Solo escuchar: entrena el oído</a></p>
+    <div class="pr-tres" role="group" aria-label="Qué quieres hacer hoy">
+      <button type="button" class="btn rojo grande" id="pr-empezar" disabled>Sesión de hoy<small>5 a 7 minutos: oír, recordar, armar y decir</small></button>
+      <a class="btn grande" href="escucha.html">Solo escuchar<small>10 audios: elige lo que escuchaste</small></a>
+      <a class="btn sec grande" href="#pr-mas">Juegos de las guías<small>Chat con Rayen, semáforo, awkantun, memorice</small></a>
+    </div>
     <div class="pr-ajustes">
       <label class="interruptor"><input type="checkbox" id="pr-mudo"> Modo sin sonido</label>
       <label class="interruptor"><input type="checkbox" id="pr-vibra" checked> Vibración al acertar</label>
@@ -67,7 +70,6 @@
   <section class="bloque" id="pr-mas" aria-labelledby="t-mas">
     <h2 id="t-mas">Más juegos de las guías</h2>
     <ul class="pasos-practica">
-      <li style="--c:var(--kallfu)"><span class="fig" aria-hidden="true">♪</span><span><b><a href="escucha.html">Solo escuchar</a></b><br>Oye un audio y elige lo que escuchaste: saludos, verbos, posesivos, palabras y sonidos.</span></li>
       <li style="--c:var(--inche)"><span class="fig" aria-hidden="true">●</span><span><b><a href="guia-1.html#mensajes">Un chalin por mensajes</a></b><br>Conversa con Rayen: saluda, di cómo estás y preséntate.</span></li>
       <li style="--c:var(--eymi)"><span class="fig" aria-hidden="true">■</span><span><b><a href="guia-2.html#juegos">Semáforo: ¿iñche, eymi o fey?</a></b><br>Mira la terminación y elige quién hace la acción.</span></li>
       <li style="--c:var(--fey)"><span class="fig" aria-hidden="true">▲</span><span><b><a href="guia-3.html#awkantun">Awkantun en dupla: tañi, tami, ñi</a></b><br>Diez preguntas para responder de a dos desde un celular.</span></li>

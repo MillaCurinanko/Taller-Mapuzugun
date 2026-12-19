@@ -1176,3 +1176,28 @@ details[open]>summary::before{transform:rotate(90deg)}
 /* Pie: interruptor de la voz del personaje */
 .pie-voz .btn{min-height:40px;font-size:.92rem;padding:.3rem .9rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 .pie-voz .btn[aria-pressed=false]{opacity:.75}
+
+/* ---------- Inicio en 3 pasos y una sola tarjeta de avance ---------- */
+.pasos3{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.6rem}
+@media (min-width:860px){.pasos3{grid-template-columns:repeat(3,1fr)}}
+.pasos3 a{display:flex;align-items:flex-start;gap:.8rem;height:100%;box-sizing:border-box;padding:.85rem 1rem;border-radius:var(--r);background:#fff;border:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
+.pasos3 a:hover,.pasos3 a:focus-visible{box-shadow:0 8px 22px rgba(10,45,143,.14)}
+.pasos3 .num{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--kallfu);color:#fff;font-family:var(--sans);font-weight:800;font-size:1.3rem;box-shadow:0 0 0 3px var(--ocre,#C8963E)}
+.pasos3 b{display:block;font-family:var(--sans);font-size:1.18rem;color:var(--kallfu);line-height:1.2}
+.pasos3 small{display:block;font-size:.98rem;color:var(--gris);margin-top:.15rem}
+.tarjeta-inicio.una{display:grid;gap:0;padding:0;margin:1rem 0;overflow:hidden}
+@media (min-width:640px){.tarjeta-inicio.una{grid-template-columns:3fr 2fr}}
+.tarjeta-inicio.una:hover{transform:none}
+.tarjeta-inicio.una>a{display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.2rem;text-decoration:none;color:var(--tinta)}
+.tarjeta-inicio.una>a:hover,.tarjeta-inicio.una>a:focus-visible{background:rgba(255,255,255,.55)}
+.tarjeta-inicio.una .ti-telar{border-top:1px solid var(--linea)}
+@media (min-width:640px){.tarjeta-inicio.una .ti-telar{border-top:0;border-left:1px solid var(--linea)}}
+.tarjeta-inicio.una .ti-telar b{font-size:1.1rem}
+
+/* Práctica: tres botones para elegir */
+.pr-tres{display:grid;gap:.6rem;margin:.6rem 0 .4rem}
+@media (min-width:860px){.pr-tres{grid-template-columns:repeat(3,1fr)}}
+.pr-tres .btn.grande{max-width:none;width:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.15rem;margin:0;text-decoration:none;box-sizing:border-box}
+.pr-tres .btn small{display:block;font-size:.9rem;font-weight:600;opacity:.9;line-height:1.25}
+.bloque.pr-inicio .pr-tres a.btn.grande{background:transparent;border-color:rgba(255,255,255,.75);color:#fff;box-shadow:none}
+.bloque.pr-inicio .pr-tres a.btn.grande:hover,.bloque.pr-inicio .pr-tres a.btn.grande:focus-visible{background:rgba(255,255,255,.12)}
