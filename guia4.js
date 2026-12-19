@@ -274,7 +274,7 @@ function initAwkantun() {
       resp.push({ id: q.id, t: textoPlano(q.t + (q.s ? ' · ' + q.s : '')).slice(0, 140), elegida: elegidas[0], correcta: q.o[0], ok: bien, intento: intentos });
       $$('.q-opciones button', cuerpo).forEach(x => { x.disabled = true; if (x.dataset.k === '0') x.classList.add('ok'); });
       if (!bien) b.classList.add('mal');
-      const tit = bien ? (intentos === 1 ? '¡Müna kümey!' : 'Kümey, con pista') : 'Müna weza';
+      const tit = bien ? (intentos === 1 ? '¡Münha kümey!' : 'Kümey, con pista') : 'Münha weza';
       $('#q-fb').innerHTML = `<div class="q-fb ${bien ? 'bien' : 'no'}"><h4>${tit}</h4><p>${bien ? '' : `La respuesta era <b>${q.o[0]}</b>. `}${q.e}</p>` +
         `<button class="btn" type="button" id="q-sig">${i < 9 ? 'Siguiente →' : 'Ver resultado'}</button></div>`;
       $('#q-sig').focus();
@@ -286,8 +286,8 @@ function initAwkantun() {
     const pts = resp.filter(r => r.ok && r.intento === 1).length, conPista = resp.filter(r => r.ok && r.intento === 2).length;
     let img, anim, frase, es;
     const cred = '<p class="credito-img">Ilustración: Fiestóforo</p>';
-    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Müna kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
-    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tufachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
+    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
+    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
     else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 al primer intento${conPista ? ` · ${conPista} más con pista` : ''} · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
@@ -503,7 +503,7 @@ function initMemorice() {
       if (a.k === c.k && a.mz !== c.mz) {
         abiertas.forEach(x => x.classList.add('par')); abiertas = []; pares++;
         $('#mem-marca').innerHTML = `<b class="mz">${MEM[a.k][0]}</b> = ${MEM[a.k][1]}. Dilo en voz alta.`;
-        if (pares === elegidas.length) $('#mem-marca').innerHTML = `¡Müna kümey! Terminaste en ${intentos} intentos (${rakin(intentos)}). Ahora prueba la ronda rápida, sin mirar las cartas.`;
+        if (pares === elegidas.length) $('#mem-marca').innerHTML = `¡Münha kümey! Terminaste en ${intentos} intentos (${rakin(intentos)}). Ahora prueba la ronda rápida, sin mirar las cartas.`;
       } else {
         bloqueo = true;
         setTimeout(() => { abiertas.forEach(x => x.classList.remove('vuelta')); abiertas = []; bloqueo = false; }, 1100);
@@ -516,7 +516,7 @@ function initMemorice() {
     let i = 0, ok = 0;
     const muestra = () => {
       if (i >= orden.length) {
-        juego.innerHTML = `<div class="mem-ronda"><p class="frase-grande">${ok} de ${orden.length}</p><p>${ok >= 8 ? '¡Müna kümey! Ya las tienes.' : 'Feley. Juega otra vez el memorice y vuelve a la ronda.'}</p></div>`;
+        juego.innerHTML = `<div class="mem-ronda"><p class="frase-grande">${ok} de ${orden.length}</p><p>${ok >= 8 ? '¡Münha kümey! Ya las tienes.' : 'Feley. Juega otra vez el memorice y vuelve a la ronda.'}</p></div>`;
         return;
       }
       const k = orden[i], haciaMz = i % 2 === 0;

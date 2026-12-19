@@ -20,8 +20,9 @@ Las guías ponen un botón para escuchar junto a cada frase que tenga audio, y l
 cuando una tarea dice la misma frase. Una pregunta y una afirmación con las mismas palabras son audios distintos
 (`kumelkaleymi.mp3` es la pregunta; `kumelkaleymi-afirma.mp3`, la afirmación).
 
-Guía 1: grabada por Cristian el 18 de diciembre de 2026, cortada por pausas desde un solo archivo
-(los cortes por código y el informe quedan en la carpeta del proyecto, `audios-guias/guia-1/cortes/`).
+Guía 1: grabada por Cristian el 18 de diciembre de 2026 y grabada de nuevo esa misma noche, con mejores tonos
+(dos archivos). Los cortes por código y el informe de la grabación nueva están en `audios-guias/guia-1/cortes-v2/`;
+los de la primera, en `audios-guias/guia-1/cortes/`. Tomas repetidas en la nueva: B01, B03 y C11 (vale la segunda).
 En `guion.html` está la lista «Audios grabados de la Guía 1» para escuchar cada uno y revisar que calce con su frase.
 
 Palabras de la app (P01 a P81): grabadas por Cristian el 18 de diciembre de 2026 en dos tandas y cortadas por pausas

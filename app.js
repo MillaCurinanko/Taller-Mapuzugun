@@ -660,7 +660,7 @@ function initOrdenar() {
   $('#ord-revisar').addEventListener('click', () => {
     const f = $$('#ord-frase .palabra').map(b => b.textContent).join(' '), bien = f === ORDENAR[i % ORDENAR.length][0];
     $('#ord-frase').className = 'orden-frase ' + (bien ? 'ok' : 'mal');
-    $('#ord-fb').textContent = bien ? '¡Müna kümey!' : 'Müna weza. Recuerda: el verbo va antes y mew queda al final.';
+    $('#ord-fb').textContent = bien ? '¡Münha kümey!' : 'Münha weza. Recuerda: el verbo va antes y mew queda al final.';
     $('#ord-fb').className = 'fb ' + (bien ? 'bien' : 'no');
   });
   $('#ord-reintentar').addEventListener('click', nueva);
@@ -717,7 +717,7 @@ function initQuiz() {
       resp.push({ id: q[0], elegida: b.dataset.o, correcta: q[3][0], ok: bien });
       $$('.q-opciones button', cuerpo).forEach(x => { x.disabled = true; if (x.dataset.o === q[3][0]) x.classList.add('ok'); });
       if (!bien) b.classList.add('mal');
-      $('#q-fb').innerHTML = `<div class="q-fb ${bien ? 'bien' : 'no'}"><h4>${bien ? '¡Müna kümey!' : 'Müna weza'}</h4><p>${bien ? '' : `La respuesta era <b>${q[3][0]}</b>. `}${q[4]}</p>` +
+      $('#q-fb').innerHTML = `<div class="q-fb ${bien ? 'bien' : 'no'}"><h4>${bien ? '¡Münha kümey!' : 'Münha weza'}</h4><p>${bien ? '' : `La respuesta era <b>${q[3][0]}</b>. `}${q[4]}</p>` +
         `<button class="btn" type="button" id="q-sig">${i < 9 ? 'Siguiente →' : 'Ver resultado'}</button></div>`;
       $('#q-sig').focus();
       $('#q-sig').addEventListener('click', () => { i++; i < 10 ? muestra() : final(); });
@@ -728,8 +728,8 @@ function initQuiz() {
     const pts = resp.filter(r => r.ok).length;
     let img, anim, frase, es;
     const cred = '<p class="credito-img">Ilustración: Fiestóforo</p>';
-    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Müna kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
-    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tufachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
+    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
+    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
     else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
