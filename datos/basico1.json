@@ -51,11 +51,6 @@
      "p": "VIII",
      "t": "Awkantun en dupla y chaliwün",
      "s": "Sesión 4"
-    },
-    {
-     "p": "IX",
-     "t": "Misiones de cada semana",
-     "s": "Fuera de clase"
     }
    ],
    "items": [
@@ -643,11 +638,6 @@
      "p": "VIII",
      "t": "Awkantun en dupla e hito 2",
      "s": "Sesión 8"
-    },
-    {
-     "p": "IX",
-     "t": "Misiones de cada semana",
-     "s": "Fuera de clase"
     }
    ],
    "items": [
@@ -670,8 +660,8 @@
      "p": "I"
     },
     {
-     "mz": "Fey Sayen pigey. Iñche ta Gürü pigen.",
-     "es": "Ella se llama Sayen. Yo me llamo Gürü.",
+     "mz": "Fey Sayen pigey. Iñche ta Txewa pigen.",
+     "es": "Ella se llama Sayen. Yo me llamo Txewa.",
      "p": "I"
     },
     {
@@ -1146,11 +1136,11 @@
      "x": "Iney es «quién» y pigeymi, «te dicen»: en español decimos «¿cómo te llamas?»."
     },
     {
-     "p": "Presentas a Gürü, que está a tu lado. ¿Qué dices?",
+     "p": "Presentas a Txewa, que está a tu lado. ¿Qué dices?",
      "o": [
-      "Fey Gürü pigey.",
-      "Iñche Gürü pigen.",
-      "Gürü pigeymi."
+      "Fey Txewa pigey.",
+      "Iñche Txewa pigen.",
+      "Txewa pigeymi."
      ],
      "x": "Para presentar a quien está al lado: Fey ___ pigey. La -y es de fey ▲."
     },
@@ -1209,7 +1199,7 @@
      "x": "Tami es «tu»: la casa de la persona a quien le hablas."
     },
     {
-     "p": "Gürü habla de su madre: «___ ñuke Ayelen pigey.»",
+     "p": "Txewa habla de su madre: «___ ñuke Ayelen pigey.»",
      "o": [
       "Tañi",
       "Tami",

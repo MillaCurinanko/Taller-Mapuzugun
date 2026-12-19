@@ -43,7 +43,7 @@ def it(mz, es, parte, d=False, nota=None):
 G1_PARTES = [('I', 'Cómo suena el mapuzugun', 'Sesión 1'), ('II', 'Mari mari: a quién saludo', 'Sesión 2'),
              ('III', '¿Chumleymi?', 'Sesión 3'), ('IV', '¿Eymi kay? Iñche ka', 'Sesión 3'), ('V', 'Decir que no', 'Sesión 4'),
              ('VI', 'Agradecer y despedirse', 'Sesión 4'), ('VII', 'Cómo se arma la palabra', 'Sesiones 3 y 4'),
-             ('VIII', 'Awkantun en dupla y chaliwün', 'Sesión 4'), ('IX', 'Misiones de cada semana', 'Fuera de clase')]
+             ('VIII', 'Awkantun en dupla y chaliwün', 'Sesión 4')]
 G1 = [
  it('ülkantun', 'cantar', 'I'), it('kümelkalen', 'estoy bien', 'I'), it('lamgen', 'hermana, hermano (según quien habla)', 'I'),
  it('pigen', 'me llamo', 'I'), it('txemolen', 'estoy bien de salud', 'I'), it('txipantu', 'año', 'I'), it('zugun', 'hablar', 'I'),
@@ -105,13 +105,12 @@ G1_TEST = [
 # ---------------- Guía 2 · Iney am ta iñche ----------------
 G2_PARTES = [('I', '¿Iney pigeymi?', 'Sesión 5'), ('II', 'Kiñe a mari', 'Sesión 5'), ('III', '¿Chumten txipantu nieymi?', 'Sesión 6'),
              ('IV', 'Tuwün: de dónde viene mi gente', 'Sesión 6'), ('V', 'Dónde vivo hoy', 'Sesión 7'), ('VI', 'Mis mayores', 'Sesión 7'),
-             ('VII', 'Tañi, tami y la persona del verbo', 'Sesiones 6 y 7'), ('VIII', 'Awkantun en dupla e hito 2', 'Sesión 8'),
-             ('IX', 'Misiones de cada semana', 'Fuera de clase')]
+             ('VII', 'Tañi, tami y la persona del verbo', 'Sesiones 6 y 7'), ('VIII', 'Awkantun en dupla e hito 2', 'Sesión 8')]
 NUMS = [('kiñe', '1'), ('epu', '2'), ('küla', '3'), ('meli', '4'), ('kechu', '5'), ('kayu', '6'), ('reqle', '7'), ('pura', '8'), ('aylla', '9'), ('mari', '10')]
 G2 = [
  it('¿Iney pigeymi?', '¿Cómo te llamas?', 'I'), it('Iñche Sayen pigen.', 'Me llamo Sayen', 'I'),
  it('Mari mari kom pu che. Iñche ta Sayen pigen.', 'Hola a todo el grupo. Me llamo Sayen.', 'I'),
- it('Fey Sayen pigey. Iñche ta Gürü pigen.', 'Ella se llama Sayen. Yo me llamo Gürü.', 'I'),
+ it('Fey Sayen pigey. Iñche ta Txewa pigen.', 'Ella se llama Sayen. Yo me llamo Txewa.', 'I'),
  it('¿Iney pigey?', '¿Cómo se llama?', 'I'), it('pigen', 'me llamo', 'I'), it('pigeymi', 'te llamas', 'I'), it('pigey', 'se llama', 'I'),
  it('iney', 'quién', 'I'), it('üy', 'nombre', 'I'),
 ] + [it(m, e, 'II') for m, e in NUMS] + [
@@ -152,14 +151,14 @@ G2_ARMAR = [
 ]
 G2_TEST = [
  {'p': '¿Cómo preguntas el nombre a otra persona?', 'o': ['¿Iney pigeymi?', '¿Chew tuwimi?', '¿Chumten txipantu nieymi?'], 'x': 'Iney es «quién» y pigeymi, «te dicen»: en español decimos «¿cómo te llamas?».'},
- {'p': 'Presentas a Gürü, que está a tu lado. ¿Qué dices?', 'o': ['Fey Gürü pigey.', 'Iñche Gürü pigen.', 'Gürü pigeymi.'], 'x': 'Para presentar a quien está al lado: Fey ___ pigey. La -y es de fey ▲.'},
+ {'p': 'Presentas a Txewa, que está a tu lado. ¿Qué dices?', 'o': ['Fey Txewa pigey.', 'Iñche Txewa pigen.', 'Txewa pigeymi.'], 'x': 'Para presentar a quien está al lado: Fey ___ pigey. La -y es de fey ▲.'},
  {'p': '¿Cuánto es «epu mari meli»?', 'o': ['24', '42', '12'], 'x': 'Lo que va antes de mari multiplica (epu mari = 20) y lo que va después suma (+ meli = 24).'},
  {'p': '¿Cómo se dice 12?', 'o': ['mari epu', 'epu mari', 'epu meli'], 'x': 'Mari epu = 10 + 2. Epu mari = 2 × 10 = 20.'},
  {'p': '¿Qué es el tuwün?', 'o': ['El lugar de donde viene tu gente o donde naciste', 'El lugar donde vives hoy', 'Tu edad'], 'x': 'El tuwün puede ser distinto del lugar donde vives hoy, y puede ser una waria.'},
  {'p': 'Alguien no sabe su tuwün. ¿Qué puede decir?', 'o': ['Kimlan.', 'Kümelkalen.', 'Feley.'], 'x': 'Kimlan es «no sé», y es una respuesta válida. También se puede usar el tuwün de un personaje.'},
  {'p': '¿Dónde va el lugar con mew en la frase?', 'o': ['Al final', 'Al principio', 'Antes del verbo'], 'x': 'El tiempo abre la frase y el lugar con mew va al final: fachantü · mülen · Santiago waria mew.'},
  {'p': 'Txewa le pregunta a Kuche: «¿Chew müley ___ ruka?»', 'o': ['tami', 'tañi', 'fey'], 'x': 'Tami es «tu»: la casa de la persona a quien le hablas.'},
- {'p': 'Gürü habla de su madre: «___ ñuke Ayelen pigey.»', 'o': ['Tañi', 'Tami', 'Iney'], 'x': 'Tañi es «mi»: lo propio de quien habla.'},
+ {'p': 'Txewa habla de su madre: «___ ñuke Ayelen pigey.»', 'o': ['Tañi', 'Tami', 'Iney'], 'x': 'Tañi es «mi»: lo propio de quien habla.'},
  {'p': '¿Qué terminación lleva eymi en pige-?', 'o': ['-ymi: pigeymi', '-n: pigen', '-y: pigey'], 'x': 'Una sola terminación por persona: -n iñche ●, -ymi eymi ■, -y fey ▲.'},
  {'p': '¿Cómo se nombra el küpan?', 'o': ['Presentando a los mayores con su nombre y su tuwün', 'Diciendo «tañi küpan» y el apellido', 'Diciendo la edad'], 'x': 'No se dice «tañi küpan» y un apellido: el küpan se muestra presentando a los mayores.'},
  {'p': '¿Cuándo va welu en la presentación?', 'o': ['Cuando hoy vives en un lugar distinto de tu tuwün', 'Siempre, al final', 'Cuando dices tu nombre'], 'x': 'Welu es «pero»: une dos ideas distintas, como el tuwün y el lugar donde vives hoy.'},
