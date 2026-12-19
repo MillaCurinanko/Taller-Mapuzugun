@@ -38,21 +38,43 @@
 </section>
 
 <main>
-  <div class="inicio-dos" role="group" aria-label="Tu avance">
-    <a class="tarjeta-inicio" id="sigue" href="guia-1.html">
+  <section class="bloque pasos-inicio" aria-labelledby="t-pasos">
+    <h2 id="t-pasos">Empieza en 3 pasos<small>Primero oyes, después estudias y cada día practicas un poco.</small></h2>
+    <ol class="pasos3">
+      <li><a href="#video-mari-mari"><span class="num" aria-hidden="true">1</span><span><b>Mira «¡Mari mari!»</b><small>Un video de 2 min 40 s con tu primera conversación, en la ciudad o en el campo.</small></span></a></li>
+      <li><a href="guia-1.html" id="paso-guia"><span class="num" aria-hidden="true">2</span><span><b>Estudia la Guía 1</b><small>El saludo, cómo estás y tu presentación.</small></span></a></li>
+      <li><a href="practica.html"><span class="num" aria-hidden="true">3</span><span><b>Practica 5 minutos</b><small>Una sesión corta con audio cada día, o solo escucha.</small></span></a></li>
+    </ol>
+  </section>
+
+  <div class="tarjeta-inicio una" role="group" aria-label="Tu avance">
+    <a class="ti-sigue" id="sigue" href="guia-1.html">
       <span class="etq">Sigue donde quedaste</span>
       <b id="sigue-titulo">Guía 1: chalin ka üy</b>
       <span id="sigue-seccion">Empieza por el saludo y tu presentación.</span>
       <span class="sigue-barra" aria-hidden="true"><i id="sigue-barra" style="width:0%"></i></span>
       <span class="ir" id="sigue-ir">Comenzar ›</span>
     </a>
-    <a class="tarjeta-inicio telar" href="practica.html#telar">
+    <a class="ti-telar" href="practica.html#telar">
       <span class="etq">Tu telar</span>
       <span class="telar-mini" id="telar-mini"></span>
-      <span id="telar-texto">Cada sesión de práctica que termines teje una corrida.</span>
+      <span id="telar-texto">Cada sesión de práctica teje una corrida.</span>
       <span class="ir">Ver mi telar ›</span>
     </a>
   </div>
+
+  <section class="bloque" id="video-mari-mari" aria-labelledby="t-mm">
+    <h2 id="t-mm">1. ¡Mari mari! Mi primera conversación<small>Un video corto (2 min 40 s) con Pichi y Nico: el saludo, tu nombre y tañi ñuke</small></h2>
+  <div class="video-elige" data-base="videos/mari-mari" data-titulo="¡Mari mari! Mi primera conversación">
+    <div class="selector" role="group" aria-label="Elige dónde ocurre la conversación">
+      <button type="button" data-v="urbano" aria-pressed="true">En la ciudad</button>
+      <button type="button" data-v="rural" aria-pressed="false">En el campo</button>
+    </div>
+    <video controls playsinline preload="none" poster="videos/mari-mari-urbano.webp" src="videos/mari-mari-urbano.mp4" aria-label="¡Mari mari! Mi primera conversación, versión en la ciudad"></video>
+  </div>
+  <p class="nota">La misma conversación en dos lugares: elige la que prefieras. Necesita conexión a internet (pesa entre 6 y 9 MB).</p>
+  <p class="credito">Video: Wiñokintun mapuzugun mew.</p>
+  </section>
 
   <div class="faja" aria-hidden="true"></div>
 
@@ -94,7 +116,7 @@
   <section class="bloque">
     <h2>Cómo usar las guías</h2>
     <p>Cada guía tiene explicaciones, actividades que se revisan solas y un botón para guardarla en PDF. Si tu teclado no tiene <b class="mz">ü</b> o <b class="mz">ñ</b>, al escribir aparecen dos botones en la esquina inferior derecha.</p>
-    <p>Lee todo en voz alta. Y cada semana, practica con alguien que hable: es la parte más importante.</p>
+    <p>Lee todo en voz alta. Y cada semana, usa lo que aprendiste fuera de la pantalla: con tu dupla, con alguien de tu casa o grabándote. Es la parte más importante.</p>
   </section>
 
   <p class="origen">Este sitio nació del taller <b class="mz">«Iney am ta iñche mapuzugun mew»</b>, proyecto de 2026 con la SESOPO de la FECH. <a href="iney.html">Iney ta iñche (Quién soy)</a></p>

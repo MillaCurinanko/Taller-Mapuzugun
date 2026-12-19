@@ -1,6 +1,6 @@
 {
  "guia": "Guía 1",
- "grabado": "2026-12-18",
+ "grabado": "2026-12-19",
  "voz": "Cristian Milla",
  "frases": [
   {
@@ -4025,6 +4025,1139 @@
    "mz": "illkulay",
    "archivo": "illkulay.mp3",
    "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "N01",
+   "mz": "tañi",
+   "archivo": "tani.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N02",
+   "mz": "ñi",
+   "archivo": "ni.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N03",
+   "mz": "tami",
+   "archivo": "tami.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N04",
+   "mz": "mi",
+   "archivo": "mi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N05",
+   "mz": "tayu",
+   "archivo": "tayu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N06",
+   "mz": "tamu",
+   "archivo": "tamu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N07",
+   "mz": "taiñ",
+   "archivo": "tain.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N08",
+   "mz": "tamün",
+   "archivo": "tamun.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N09",
+   "mz": "iñche",
+   "archivo": "inche.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N10",
+   "mz": "eymi",
+   "archivo": "eymi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N11",
+   "mz": "fey",
+   "archivo": "fey.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N12",
+   "mz": "iñchiw",
+   "archivo": "inchiw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N13",
+   "mz": "eymu",
+   "archivo": "eymu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N14",
+   "mz": "feyegu",
+   "archivo": "feyegu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N15",
+   "mz": "iñchiñ",
+   "archivo": "inchin.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N16",
+   "mz": "eymün",
+   "archivo": "eymun.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N17",
+   "mz": "tañi ruka",
+   "archivo": "tani-ruka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N18",
+   "mz": "tami ruka",
+   "archivo": "tami-ruka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N19",
+   "mz": "fey ñi ruka",
+   "archivo": "fey-ni-ruka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N20",
+   "mz": "tañi ñuke",
+   "archivo": "tani-nuke.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N21",
+   "mz": "tami ñuke",
+   "archivo": "tami-nuke.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N22",
+   "mz": "fey ñi ñuke",
+   "archivo": "fey-ni-nuke.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N23",
+   "mz": "tañi chaw",
+   "archivo": "tani-chaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N24",
+   "mz": "tami chaw",
+   "archivo": "tami-chaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N25",
+   "mz": "fey ñi chaw",
+   "archivo": "fey-ni-chaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N26",
+   "mz": "tañi lamgen",
+   "archivo": "tani-lamgen.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N27",
+   "mz": "tami lamgen",
+   "archivo": "tami-lamgen.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N28",
+   "mz": "fey ñi lamgen",
+   "archivo": "fey-ni-lamgen.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N29",
+   "mz": "tañi küzaw",
+   "archivo": "tani-kuzaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N30",
+   "mz": "tami küzaw",
+   "archivo": "tami-kuzaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N31",
+   "mz": "fey ñi küzaw",
+   "archivo": "fey-ni-kuzaw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N32",
+   "mz": "tañi wenhüy",
+   "archivo": "tani-wenhuy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N33",
+   "mz": "tami wenhüy",
+   "archivo": "tami-wenhuy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N34",
+   "mz": "fey ñi wenhüy",
+   "archivo": "fey-ni-wenhuy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N35",
+   "mz": "tañi üy",
+   "archivo": "tani-uy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N36",
+   "mz": "tami üy",
+   "archivo": "tami-uy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N37",
+   "mz": "fey ñi üy",
+   "archivo": "fey-ni-uy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N38",
+   "mz": "tañi rakizuam",
+   "archivo": "tani-rakizuam.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N39",
+   "mz": "tami rakizuam",
+   "archivo": "tami-rakizuam.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N40",
+   "mz": "fey ñi rakizuam",
+   "archivo": "fey-ni-rakizuam.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N41",
+   "mz": "tayu ruka",
+   "archivo": "tayu-ruka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N42",
+   "mz": "taiñ lof",
+   "archivo": "tain-lof.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N43",
+   "mz": "taiñ mapu",
+   "archivo": "tain-mapu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N44",
+   "mz": "taiñ zugun",
+   "archivo": "tain-zugun.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N45",
+   "mz": "taiñ kimün",
+   "archivo": "tain-kimun.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N46",
+   "mz": "tamün ruka",
+   "archivo": "tamun-ruka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N47",
+   "mz": "tañi pu lamgen",
+   "archivo": "tani-pu-lamgen.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N48",
+   "mz": "tami pu wenhüy",
+   "archivo": "tami-pu-wenhuy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N49",
+   "mz": "chuchi",
+   "archivo": "chuchi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N50",
+   "mz": "chumgechi",
+   "archivo": "chumgechi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N51",
+   "mz": "chumael",
+   "archivo": "chumael.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N52",
+   "mz": "tunten",
+   "archivo": "tunten.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N53",
+   "mz": "chumül",
+   "archivo": "chumul.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N54",
+   "mz": "¿Iney am?",
+   "archivo": "iney-am.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N55",
+   "mz": "¿Chem am ta tüfa?",
+   "archivo": "chem-am-ta-tufa.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N56",
+   "mz": "ka",
+   "archivo": "ka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N57",
+   "mz": "welu",
+   "archivo": "welu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N58",
+   "mz": "kam",
+   "archivo": "kam.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N59",
+   "mz": "feymew",
+   "archivo": "feymew.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N60",
+   "mz": "may",
+   "archivo": "may.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N61",
+   "mz": "müten",
+   "archivo": "muten.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N62",
+   "mz": "rume",
+   "archivo": "rume.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N63",
+   "mz": "zoy",
+   "archivo": "zoy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N64",
+   "mz": "petu",
+   "archivo": "petu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N65",
+   "mz": "zew",
+   "archivo": "zew.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N66",
+   "mz": "wüla",
+   "archivo": "wula.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N67",
+   "mz": "rumel",
+   "archivo": "rumel.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N68",
+   "mz": "turpu",
+   "archivo": "turpu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N69",
+   "mz": "matu",
+   "archivo": "matu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N70",
+   "mz": "ñochi",
+   "archivo": "nochi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N71",
+   "mz": "faw",
+   "archivo": "faw.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N72",
+   "mz": "tüfa",
+   "archivo": "tufa.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N73",
+   "mz": "tüfachi",
+   "archivo": "tufachi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N74",
+   "mz": "tüfey",
+   "archivo": "tufey.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N75",
+   "mz": "tüye",
+   "archivo": "tuye.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N76",
+   "mz": "feychi",
+   "archivo": "feychi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N77",
+   "mz": "tati",
+   "archivo": "tati.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N78",
+   "mz": "chi",
+   "archivo": "chi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N79",
+   "mz": "mew",
+   "archivo": "mew.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N80",
+   "mz": "püle",
+   "archivo": "pule.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N81",
+   "mz": "wenu",
+   "archivo": "wenu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N82",
+   "mz": "minche",
+   "archivo": "minche.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N83",
+   "mz": "ponwi",
+   "archivo": "ponwi.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N84",
+   "mz": "wekun",
+   "archivo": "wekun.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N85",
+   "mz": "inaltu",
+   "archivo": "inaltu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N86",
+   "mz": "kañpüle",
+   "archivo": "kanpule.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N87",
+   "mz": "kom",
+   "archivo": "kom.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N88",
+   "mz": "fill",
+   "archivo": "fill.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N89",
+   "mz": "fentxen",
+   "archivo": "fentxen.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N90",
+   "mz": "pichin",
+   "archivo": "pichin.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N91",
+   "mz": "wera",
+   "archivo": "wera.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N92",
+   "mz": "kagelu",
+   "archivo": "kagelu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N93",
+   "mz": "kakelu",
+   "archivo": "kakelu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N94",
+   "mz": "pataka",
+   "archivo": "pataka.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N95",
+   "mz": "üy",
+   "archivo": "uy.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N96",
+   "mz": "rüpü",
+   "archivo": "rupu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N97",
+   "mz": "kura",
+   "archivo": "kura.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N98",
+   "mz": "ül",
+   "archivo": "ul.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N99",
+   "mz": "zugü",
+   "archivo": "zugu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N100",
+   "mz": "kawiñ",
+   "archivo": "kawin.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N101",
+   "mz": "kulliñ",
+   "archivo": "kullin.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N102",
+   "mz": "narki",
+   "archivo": "narki-n.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N103",
+   "mz": "txomü",
+   "archivo": "txomu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N104",
+   "mz": "walüg",
+   "archivo": "walug.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N105",
+   "mz": "pukem",
+   "archivo": "pukem.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N106",
+   "mz": "are",
+   "archivo": "are.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N107",
+   "mz": "wütxe",
+   "archivo": "wutxe.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N108",
+   "mz": "kochü",
+   "archivo": "kochu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N109",
+   "mz": "we",
+   "archivo": "we.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N110",
+   "mz": "gütantü",
+   "archivo": "gutantu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N111",
+   "mz": "ültu",
+   "archivo": "ultu.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N112",
+   "mz": "pütokowe",
+   "archivo": "putokowe.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N113",
+   "mz": "karu",
+   "archivo": "karu-jarro.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "N114",
+   "mz": "age",
+   "archivo": "age.mp3",
+   "grupo": "Posesivos y palabras de todos los días"
+  },
+  {
+   "id": "S01",
+   "mz": "ül",
+   "archivo": "ul.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S02",
+   "mz": "müpü",
+   "archivo": "mupu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S03",
+   "mz": "kewün",
+   "archivo": "kewun.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S04",
+   "mz": "txür",
+   "archivo": "txur.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S05",
+   "mz": "zugü",
+   "archivo": "zugu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S06",
+   "mz": "txipantü",
+   "archivo": "txipantv.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S07",
+   "mz": "gülliw",
+   "archivo": "gulliw.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S08",
+   "mz": "gülam",
+   "archivo": "gulam.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S09",
+   "mz": "gezüñ",
+   "archivo": "gezun.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S10",
+   "mz": "gillañ",
+   "archivo": "gillany.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S11",
+   "mz": "raq",
+   "archivo": "raq.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S12",
+   "mz": "koyaq",
+   "archivo": "koyaq.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S13",
+   "mz": "txapi",
+   "archivo": "txapi.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S14",
+   "mz": "txaru",
+   "archivo": "txaru.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S15",
+   "mz": "txokiñ",
+   "archivo": "txokin.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S16",
+   "mz": "pütxa",
+   "archivo": "putxa.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S17",
+   "mz": "kutxan",
+   "archivo": "kutxan.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S18",
+   "mz": "chag",
+   "archivo": "chag.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S19",
+   "mz": "chagüll",
+   "archivo": "chagull.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S20",
+   "mz": "chaway",
+   "archivo": "chaway.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S21",
+   "mz": "kochü",
+   "archivo": "kochu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S22",
+   "mz": "zañe",
+   "archivo": "zane.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S23",
+   "mz": "zegül",
+   "archivo": "zegul.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S24",
+   "mz": "zuam",
+   "archivo": "zuam.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S25",
+   "mz": "kuzi",
+   "archivo": "kuzi.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S26",
+   "mz": "llüfke",
+   "archivo": "llufke.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S27",
+   "mz": "külleñu",
+   "archivo": "kullenu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S28",
+   "mz": "kollella",
+   "archivo": "kollella.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S29",
+   "mz": "llushu",
+   "archivo": "llushu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S30",
+   "mz": "peshkiñ",
+   "archivo": "peshkin.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S31",
+   "mz": "lhan",
+   "archivo": "lhan.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S32",
+   "mz": "alhün",
+   "archivo": "alhun.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S33",
+   "mz": "welhelün",
+   "archivo": "welhelun.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S34",
+   "mz": "lhüfün",
+   "archivo": "lhufun.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S35",
+   "mz": "konha",
+   "archivo": "konha.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S36",
+   "mz": "nhome",
+   "archivo": "nhome.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S37",
+   "mz": "münha",
+   "archivo": "munha.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S38",
+   "mz": "relmu",
+   "archivo": "relmu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S39",
+   "mz": "ruku",
+   "archivo": "ruku.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S40",
+   "mz": "karu",
+   "archivo": "karu-jarro-r.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S41",
+   "mz": "wera",
+   "archivo": "wera.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S42",
+   "mz": "rügawe",
+   "archivo": "rugawe.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S43",
+   "mz": "ñom",
+   "archivo": "nom.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S44",
+   "mz": "füre",
+   "archivo": "fure.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S45",
+   "mz": "filu",
+   "archivo": "filu.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S46",
+   "mz": "willi",
+   "archivo": "willi.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S47",
+   "mz": "wili",
+   "archivo": "wili.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "S48",
+   "mz": "furi",
+   "archivo": "furi.mp3",
+   "grupo": "Sonidos del mapuzugun"
+  },
+  {
+   "id": "R01",
+   "mz": "¡Kümey!",
+   "archivo": "personaje-kumey.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R02",
+   "mz": "¡Münha kümey!",
+   "archivo": "personaje-munha-kumey.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R03",
+   "mz": "Münha kümey amuley tami mapuzugun.",
+   "archivo": "personaje-munha-kumey-amuley-tami-mapuzugun.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R04",
+   "mz": "¡Kümey! Pewkayal.",
+   "archivo": "personaje-kumey-pewkayal.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R05",
+   "mz": "Welulay.",
+   "archivo": "personaje-welulay.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R06",
+   "mz": "¡Münha weza!",
+   "archivo": "personaje-munha-weza.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R07",
+   "mz": "Ka kiñe.",
+   "archivo": "personaje-ka-kine.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R08",
+   "mz": "Fotxü anay.",
+   "archivo": "personaje-fotxu-anay.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R09",
+   "mz": "Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!",
+   "archivo": "personaje-munha-kumey-amuley-tami-mapuzugun-kine-afafan-tati.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R10",
+   "mz": "Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.",
+   "archivo": "personaje-feley-kume-txipay-petu-muley-mi-pepikawal-tufachi-zugu-mew.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R11",
+   "mz": "Fotxü anay. Ka kiñe.",
+   "archivo": "personaje-fotxu-anay-ka-kine.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R12",
+   "mz": "Pellelu take tankun",
+   "archivo": "personaje-pellelu-take-tankun.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R13",
+   "mz": "Fey mütem",
+   "archivo": "personaje-fey-mutem.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R14",
+   "mz": "kiñe",
+   "archivo": "personaje-kine.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R15",
+   "mz": "epu",
+   "archivo": "personaje-epu.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R16",
+   "mz": "küla",
+   "archivo": "personaje-kula.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R17",
+   "mz": "meli",
+   "archivo": "personaje-meli.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R18",
+   "mz": "kechu",
+   "archivo": "personaje-kechu.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R19",
+   "mz": "kayu",
+   "archivo": "personaje-kayu.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R20",
+   "mz": "regle",
+   "archivo": "personaje-regle.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R21",
+   "mz": "pura",
+   "archivo": "personaje-pura.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R22",
+   "mz": "aylla",
+   "archivo": "personaje-aylla.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
+  },
+  {
+   "id": "R23",
+   "mz": "mari",
+   "archivo": "personaje-mari.mp3",
+   "grupo": "Respuestas del personaje",
+   "voz": "personaje"
   }
  ]
 }

@@ -5386,5 +5386,65 @@
   "validacion": "Validada",
   "origen": "hablantes",
   "verificar": null
+ },
+ {
+  "id": "EXP-0514",
+  "mz": "Welulay.",
+  "es": "No es así; quedó al revés",
+  "situacion": "Corregir una respuesta (juegos y awkantun)",
+  "registro": "Familiar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0515",
+  "mz": "Fotxü anay.",
+  "es": "¡Pucha!",
+  "situacion": "Cuando algo no sale (en broma)",
+  "registro": "Familiar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0516",
+  "mz": "¡Kiñe afafan tati!",
+  "es": "¡Un afafan!",
+  "situacion": "Celebrar un muy buen resultado",
+  "registro": "Familiar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0517",
+  "mz": "Petu müley mi pepikawal tüfachi zugü mew.",
+  "es": "Aún te falta prepararte en este tema",
+  "situacion": "Resultado intermedio del awkantun",
+  "registro": "Estándar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
+ },
+ {
+  "id": "EXP-0518",
+  "mz": "Pellelu take tankun",
+  "es": "Revisar las respuestas",
+  "situacion": "Botón del awkantun",
+  "registro": "Estándar",
+  "ejemplo": null,
+  "ejemplo_es": null,
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
  }
 ]

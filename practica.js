@@ -31,6 +31,8 @@
 
   /* ---------- Estado guardado en este navegador ---------- */
   const leeE = () => { try { return Object.assign({ items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch (e) { return { items: {}, sesiones: 0, mision: null, mudo: false, vibra: true, armadas: [] }; } };
+  /* La voz del personaje reacciona (¡Kümey! / Welulay), salvo en el modo sin sonido */
+  const reacciona = bien => { if (!E.mudo && window.Personaje) Personaje.di(bien ? 'bien' : 'mal'); };
   let E = leeE();
   const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} };
   const vibra = () => { if (E.vibra && navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} } };
@@ -97,7 +99,7 @@
         FRASES = frases && Array.isArray(frases.frases) ? frases.frases : [];
         const clave = t => norm(String(t).replace(/…/g, ' ')) + (/\?/.test(t) ? '?' : '');
         const porTexto = {};
-        FRASES.forEach(f => { porTexto[clave(f.mz)] = porTexto[clave(f.mz)] || 'audios/' + f.archivo; });
+        FRASES.filter(f => !f.voz).forEach(f => { porTexto[clave(f.mz)] = porTexto[clave(f.mz)] || 'audios/' + f.archivo; });
         /* Frases con espacio (Iñche ___ pigen) se grabaron con un ejemplo: frases.json dice a qué tareas sirven */
         FRASES.forEach(f => (f.practica || []).forEach(id => { AUDIOS[id] = AUDIOS[id] || 'audios/' + f.archivo; }));
         UNIDADES.forEach(u => [...u.items, ...(u.dialogo ? u.dialogo.lineas : [])].forEach(i => {
@@ -263,11 +265,12 @@
         if (bien || ++intentos >= 2) {
           lista = true;
           if (bien) { vibra(); if (!E.armadas.includes(t.u.id + ':' + a.mz)) { E.armadas.push(t.u.id + ':' + a.mz); guarda(); } }
+          reacciona(bien);
           fb.innerHTML = `<p class="pr-res ${bien ? 'ok' : 'casi'}">${bien ? '¡Kümey!' : 'Se arma así:'} <b class="mz" lang="arn">${esc(a.mz)}</b> = ${esc(a.es)}</p>` +
             (a.t === 'fichas' ? `<p class="pr-partes">${sol.map(f => `${esc(f.v)} (${f.t === 'pers' ? PRON[f.p] : ETQ[f.t]})`).join(' + ')}</p>` : '');
           $('.pr-acciones', tarea).outerHTML = sig();
           alSig();
-        } else fb.innerHTML = '<p class="pr-res casi">Welulay. Revisa el orden y las fichas, y prueba otra vez.</p>';
+        } else { reacciona(false); fb.innerHTML = '<p class="pr-res casi">Welulay. Revisa el orden y las fichas, y prueba otra vez.</p>'; }
       });
     },
     /* Decir en voz alta, grabarse y comparar. Nadie califica la pronunciación */
@@ -292,10 +295,11 @@
         const bien = norm($('#pr-texto').value) === norm(i.mz);
         if (bien || ++intentos >= 2) {
           if (bien) vibra();
+          reacciona(bien);
           $('.pr-fb', tarea).innerHTML = `<p class="pr-res ${bien ? 'ok' : 'casi'}">${bien ? '¡Kümey!' : 'Se escribe así:'} <b class="mz" lang="arn">${esc(i.mz)}</b></p>`;
           $('#pr-texto').readOnly = true;
           $('.pr-acciones', tarea).outerHTML = sig(); alSig();
-        } else $('.pr-fb', tarea).innerHTML = '<p class="pr-res casi">Welulay. Mira las letras ü y ñ, y prueba otra vez.</p>';
+        } else { reacciona(false); $('.pr-fb', tarea).innerHTML = '<p class="pr-res casi">Welulay. Mira las letras ü y ñ, y prueba otra vez.</p>'; }
       });
       $('#pr-texto').focus({ preventScroll: true });
     },
@@ -346,7 +350,7 @@
       const bien = b.dataset.id === i.id;
       $$('.pr-op', tarea).forEach(x => { x.disabled = true; if (x.dataset.id === i.id) x.classList.add('ok'); });
       if (!bien) b.classList.add('mal'); else vibra();
-      alResponder(bien);
+      alResponder(bien); reacciona(bien);
       $('.pr-fb', tarea).innerHTML = `<p class="pr-res ${bien ? 'ok' : 'casi'}">${bien ? '¡Kümey!' : 'Welulay.'} ${explica}</p>` + sig();
       alSig();
     }));
@@ -419,7 +423,7 @@
     tarea.innerHTML = '<p class="pr-tipo">Sesión terminada</p><h2 class="pr-pide" tabindex="-1">¡Kümey! Tejiste una corrida nueva</h2>' +
       `<p>${n} tareas${nuevos.length ? ` · ${nuevos.length} ${nuevos.length === 1 ? 'elemento nuevo' : 'elementos nuevos'}` : ''}${repaso.length ? ` · ${repaso.length} de repaso` : ''}.</p>` +
       '<div class="telar-mini" id="pr-telar-fin"></div>' + `<p class="es">Llevas ${corridas} ${corridas === 1 ? 'corrida tejida' : 'corridas tejidas'}. Lo tejido no se pierde: vuelve cuando puedas.</p>` +
-      (ofrece ? `<div class="pr-mision"><p class="pr-tipo">Misión con una persona real</p><p class="pr-consigna">${esc(u.mision)}</p>` +
+      (ofrece ? `<div class="pr-mision"><p class="pr-tipo">Misión fuera de la pantalla</p><p class="pr-consigna">${esc(u.mision)}</p>` +
         '<div class="pr-dos"><button type="button" class="btn sec" id="pr-m-no">Hoy no</button><button type="button" class="btn" id="pr-m-si">Me la llevo</button></div></div>' : '') +
       '<div class="pr-acciones"><button type="button" class="btn grande" id="pr-fin">Volver a Práctica</button></div>';
     if (window.Telar) Telar.pinta($('#pr-telar-fin'), { ultimas: 4, minimo: 4 });
@@ -449,16 +453,16 @@
     $('#pr-resumen').innerHTML = (p.libre ? 'Hoy no hay repasos pendientes: puedes hacer un repaso libre. ' : '') + `<b>${partes.join(' y ')}</b> · ${n} tareas · unos ${min} minutos.`;
     $('#pr-unidad').innerHTML = `${p.nuevos.length ? 'Tema de hoy' : 'Repaso de'}: <b>${esc(p.u.titulo)}</b>. Está explicado en <a href="${p.u.href}">${esc(p.u.donde)}</a>.`;
     $('#pr-empezar').disabled = !n;
-    $('#pr-empezar').textContent = E.sesiones ? `Empezar la sesión (${min} min)` : `Empezar mi primera sesión (${min} min)`;
+    $('#pr-empezar').innerHTML = (E.sesiones ? 'Sesión de hoy' : 'Mi primera sesión') + `<small>Unos ${min} minutos: oír, recordar, armar y decir</small>`;
     $('#pr-mudo').checked = !!E.mudo; $('#pr-vibra').checked = E.vibra !== false;
     $('#pr-fuera').innerHTML = FUERA.length ? `${FUERA.length} formas de las guías todavía no están validadas en el banco de datos y quedan fuera de la práctica. <a href="guion.html">Ver cuáles</a>.` : '';
     const m = $('#pr-mision');
     if (E.mision) {
       m.hidden = false;
-      m.innerHTML = `<p class="pr-tipo">Tu misión con una persona real</p><p class="pr-consigna">${esc(E.mision.t)}</p>` +
+      m.innerHTML = `<p class="pr-tipo">Tu misión fuera de la pantalla</p><p class="pr-consigna">${esc(E.mision.t)}</p>` +
         '<div class="pr-dos"><button type="button" class="btn sec" id="pr-mi-no">Todavía no</button><button type="button" class="btn" id="pr-mi-si">Sí, la hice</button></div>' +
         '<p><button type="button" class="btn enlace" id="pr-mi-deja">Dejar esta misión</button></p>';
-      $('#pr-mi-si').addEventListener('click', () => { E.mision = null; guarda(); if (window.Telar) Telar.agrega({ t: 'mision' }); vibra(); m.innerHTML = '<p class="pr-res ok">¡Kümey! Hablar con una persona real también teje: sumaste una corrida a tu telar.</p>'; telar(); });
+      $('#pr-mi-si').addEventListener('click', () => { E.mision = null; guarda(); if (window.Telar) Telar.agrega({ t: 'mision' }); vibra(); m.innerHTML = '<p class="pr-res ok">¡Kümey! Usar el mapuzugun fuera de la pantalla también teje: sumaste una corrida a tu telar.</p>'; telar(); });
       $('#pr-mi-no').addEventListener('click', () => { m.innerHTML = '<p class="pr-nota">Sin apuro. La misión te espera.</p>'; });
       $('#pr-mi-deja').addEventListener('click', () => { E.mision = null; guarda(); m.hidden = true; });
     } else m.hidden = true;

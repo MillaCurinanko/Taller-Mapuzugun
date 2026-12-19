@@ -16,7 +16,7 @@
   ];
   const aqui = location.pathname.split('/').pop() || 'index.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
-    : /^(practica|guion)/.test(aqui) ? 'practica.html'
+    : /^(practica|guion|escucha)/.test(aqui) ? 'practica.html'
     : /^iney/.test(aqui) ? 'iney.html' : 'estudio.html';
 
   /* Lo que se guarda queda solo en este navegador (localStorage): sin cuentas ni servidor */
@@ -49,6 +49,7 @@
       '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
       '<p class="pie-correos">' + CORREOS.map(c => `<a data-correo>${c}</a>`).join('') + '</p>' +
       '<p class="pie-creditos">Ilustraciones: Fiestóforo · Tipografía Alegreya · Las guías son gratuitas</p>' +
+      '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz del personaje: encendida</button></p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +
     '</footer>';
 
@@ -135,10 +136,70 @@
     if (!enApp && esApple) document.querySelectorAll('[data-instalar-ios]').forEach(x => { x.hidden = false; });
   }
 
+  /* ---------- Voz del personaje: reacciona a las respuestas ----------
+     Grabación real (audios/personaje-*.mp3, guion «Respuestas del personaje»). Suena solo después de que
+     la persona responde o toca un botón. Se puede silenciar desde el pie de página (km-voz-personaje). */
+  const VOZ_P = {
+    bien: 'kumey', 'muy-bien': 'munha-kumey', mal: 'welulay', weza: 'munha-weza', 'ka-kine': 'ka-kine', pucha: 'fotxu-anay',
+    pellelu: 'pellelu-take-tankun', 'fey-mutem': 'fey-mutem', despedida: 'kumey-pewkayal',
+    'final-alto': 'munha-kumey-amuley-tami-mapuzugun-kine-afafan-tati',
+    'final-medio': 'feley-kume-txipay-petu-muley-mi-pepikawal-tufachi-zugu-mew',
+    'final-bajo': 'fotxu-anay'
+  };
+  const NUM_P = ['', 'kine', 'epu', 'kula', 'meli', 'kechu', 'kayu', 'regle', 'pura', 'aylla', 'mari'];
+  const callado = () => { try { return localStorage.getItem('km-voz-personaje') === 'no'; } catch (e) { return false; } };
+  let vozP = null;
+  function tocaP(lista) {
+    if (callado() || !lista.length) return;
+    vozP = vozP || new Audio();
+    let i = 0;
+    const sig = () => { if (i < lista.length && !callado()) { vozP.src = 'audios/personaje-' + lista[i++] + '.mp3'; vozP.play().catch(() => {}); } };
+    vozP.onended = sig; sig();
+  }
+  window.Personaje = {
+    di: clave => tocaP(VOZ_P[clave] ? [VOZ_P[clave]] : []),
+    /* Al final del awkantun: el número y la frase según el puntaje */
+    puntaje: pts => tocaP([NUM_P[pts], VOZ_P[pts >= 9 ? 'final-alto' : pts >= 5 ? 'final-medio' : 'final-bajo']].filter(Boolean))
+  };
+  function initVozPersonaje() {
+    const p = document.getElementById('pie-voz'); if (!p) return;
+    const b = p.querySelector('button');
+    const pinta = () => { const no = callado(); b.setAttribute('aria-pressed', String(!no)); b.textContent = no ? 'Voz del personaje: apagada' : 'Voz del personaje: encendida'; };
+    b.addEventListener('click', () => {
+      try { localStorage.setItem('km-voz-personaje', callado() ? 'si' : 'no'); } catch (e) {}
+      pinta(); if (callado()) { if (vozP) vozP.pause(); } else Personaje.di('bien');
+    });
+    pinta();
+  }
+
+  /* ---------- Videos con dos versiones (ciudad o campo) ----------
+     <div class="video-elige" data-base="videos/mari-mari"> con botones data-v="urbano|rural" y un <video>.
+     El video no se guarda para usar sin conexión: pesa varios MB y se pide solo al darle play. */
+  function initVideos() {
+    document.querySelectorAll('.video-elige').forEach(caja => {
+      const v = caja.querySelector('video'), base = caja.dataset.base;
+      caja.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        caja.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        v.pause(); v.poster = `${base}-${b.dataset.v}.webp`; v.src = `${base}-${b.dataset.v}.mp4`;
+        v.setAttribute('aria-label', `${caja.dataset.titulo || 'Video'}, versión ${b.textContent.trim().toLowerCase()}`);
+        try { localStorage.setItem('km-video-lugar', b.dataset.v); } catch (e) {}
+      }));
+      /* Recuerda la versión elegida la última vez */
+      let antes = null; try { antes = localStorage.getItem('km-video-lugar'); } catch (e) {}
+      const b = antes && caja.querySelector(`[data-v="${antes}"]`);
+      if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+      v.addEventListener('error', () => {
+        if (caja.querySelector('.video-sin-red')) return;
+        caja.insertAdjacentHTML('beforeend', '<p class="nota video-sin-red">El video necesita conexión a internet.</p>');
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const main = document.querySelector('main'); if (main && !main.id) main.id = 'contenido';
     document.body.insertAdjacentHTML('beforeend', pie);
     document.querySelectorAll('a[data-correo]').forEach(a => { a.href = 'mailto:' + a.textContent.trim(); });
-    initMarcos(); initIndice(); initPWA();
+    initMarcos(); initIndice(); initPWA(); initVozPersonaje(); initVideos();
   });
 })();
