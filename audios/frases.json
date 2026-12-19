@@ -1865,6 +1865,2166 @@
    "mz": "mañumkülelan",
    "archivo": "manumkulelan.mp3",
    "grupo": "Frases de las guías 2 a 4"
+  },
+  {
+   "id": "K01-1",
+   "mz": "zugun",
+   "archivo": "zugun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K01-2",
+   "mz": "zuguymi",
+   "archivo": "zuguymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K01-3",
+   "mz": "zuguy",
+   "archivo": "zuguy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K01-4",
+   "mz": "zugulan",
+   "archivo": "zugulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K01-5",
+   "mz": "zugulaymi",
+   "archivo": "zugulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K01-6",
+   "mz": "zugulay",
+   "archivo": "zugulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-1",
+   "mz": "allkütun",
+   "archivo": "allkutun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-2",
+   "mz": "allkütuymi",
+   "archivo": "allkutuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-3",
+   "mz": "allkütuy",
+   "archivo": "allkutuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-4",
+   "mz": "allkütulan",
+   "archivo": "allkutulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-5",
+   "mz": "allkütulaymi",
+   "archivo": "allkutulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K02-6",
+   "mz": "allkütulay",
+   "archivo": "allkutulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-1",
+   "mz": "azümün",
+   "archivo": "azumun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-2",
+   "mz": "azümimi",
+   "archivo": "azumimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-3",
+   "mz": "azümi",
+   "archivo": "azumi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-4",
+   "mz": "azümlan",
+   "archivo": "azumlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-5",
+   "mz": "azümlaymi",
+   "archivo": "azumlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K03-6",
+   "mz": "azümlay",
+   "archivo": "azumlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-1",
+   "mz": "küpan",
+   "archivo": "kupan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-2",
+   "mz": "küpaymi",
+   "archivo": "kupaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-3",
+   "mz": "küpay",
+   "archivo": "kupay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-4",
+   "mz": "küpalan",
+   "archivo": "kupalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-5",
+   "mz": "küpalaymi",
+   "archivo": "kupalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K04-6",
+   "mz": "küpalay",
+   "archivo": "kupalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-1",
+   "mz": "amun",
+   "archivo": "amun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-2",
+   "mz": "amuymi",
+   "archivo": "amuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-3",
+   "mz": "amuy",
+   "archivo": "amuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-4",
+   "mz": "amulan",
+   "archivo": "amulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-5",
+   "mz": "amulaymi",
+   "archivo": "amulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K05-6",
+   "mz": "amulay",
+   "archivo": "amulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-1",
+   "mz": "txipan",
+   "archivo": "txipan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-2",
+   "mz": "txipaymi",
+   "archivo": "txipaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-3",
+   "mz": "txipay",
+   "archivo": "txipay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-4",
+   "mz": "txipalan",
+   "archivo": "txipalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-5",
+   "mz": "txipalaymi",
+   "archivo": "txipalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K06-6",
+   "mz": "txipalay",
+   "archivo": "txipalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-1",
+   "mz": "mülen",
+   "archivo": "mulen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-2",
+   "mz": "müleymi",
+   "archivo": "muleymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-3",
+   "mz": "müley",
+   "archivo": "muley.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-4",
+   "mz": "mülelan",
+   "archivo": "mulelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-5",
+   "mz": "mülelaymi",
+   "archivo": "mulelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K07-6",
+   "mz": "mülelay",
+   "archivo": "mulelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-1",
+   "mz": "küzawün",
+   "archivo": "kuzawun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-2",
+   "mz": "küzawimi",
+   "archivo": "kuzawimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-3",
+   "mz": "küzawi",
+   "archivo": "kuzawi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-4",
+   "mz": "küzawlan",
+   "archivo": "kuzawlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-5",
+   "mz": "küzawlaymi",
+   "archivo": "kuzawlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K08-6",
+   "mz": "küzawlay",
+   "archivo": "kuzawlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-1",
+   "mz": "ülkantun",
+   "archivo": "ulkantun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-2",
+   "mz": "ülkantuymi",
+   "archivo": "ulkantuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-3",
+   "mz": "ülkantuy",
+   "archivo": "ulkantuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-4",
+   "mz": "ülkantulan",
+   "archivo": "ulkantulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-5",
+   "mz": "ülkantulaymi",
+   "archivo": "ulkantulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K09-6",
+   "mz": "ülkantulay",
+   "archivo": "ulkantulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-1",
+   "mz": "putun",
+   "archivo": "putun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-2",
+   "mz": "putuymi",
+   "archivo": "putuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-3",
+   "mz": "putuy",
+   "archivo": "putuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-4",
+   "mz": "putulan",
+   "archivo": "putulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-5",
+   "mz": "putulaymi",
+   "archivo": "putulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K10-6",
+   "mz": "putulay",
+   "archivo": "putulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-1",
+   "mz": "nien",
+   "archivo": "nien.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-2",
+   "mz": "nieymi",
+   "archivo": "nieymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-3",
+   "mz": "niey",
+   "archivo": "niey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-4",
+   "mz": "nielan",
+   "archivo": "nielan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-5",
+   "mz": "nielaymi",
+   "archivo": "nielaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K11-6",
+   "mz": "nielay",
+   "archivo": "nielay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-1",
+   "mz": "pigen",
+   "archivo": "pigen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-2",
+   "mz": "pigeymi",
+   "archivo": "pigeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-3",
+   "mz": "pigey",
+   "archivo": "pigey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-4",
+   "mz": "pigelan",
+   "archivo": "pigelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-5",
+   "mz": "pigelaymi",
+   "archivo": "pigelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K12-6",
+   "mz": "pigelay",
+   "archivo": "pigelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-1",
+   "mz": "kimün",
+   "archivo": "kimun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-2",
+   "mz": "kimimi",
+   "archivo": "kimimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-3",
+   "mz": "kimi",
+   "archivo": "kimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-4",
+   "mz": "kimlan",
+   "archivo": "kimlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-5",
+   "mz": "kimlaymi",
+   "archivo": "kimlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K13-6",
+   "mz": "kimlay",
+   "archivo": "kimlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-1",
+   "mz": "pen",
+   "archivo": "pen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-2",
+   "mz": "peymi",
+   "archivo": "peymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-3",
+   "mz": "pey",
+   "archivo": "pey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-4",
+   "mz": "pelan",
+   "archivo": "pelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-5",
+   "mz": "pelaymi",
+   "archivo": "pelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K14-6",
+   "mz": "pelay",
+   "archivo": "pelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-1",
+   "mz": "pin",
+   "archivo": "pin.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-2",
+   "mz": "pimi",
+   "archivo": "pimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-3",
+   "mz": "pi",
+   "archivo": "pi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-4",
+   "mz": "pilan",
+   "archivo": "pilan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-5",
+   "mz": "pilaymi",
+   "archivo": "pilaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K15-6",
+   "mz": "pilay",
+   "archivo": "pilay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-1",
+   "mz": "in",
+   "archivo": "in.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-2",
+   "mz": "imi",
+   "archivo": "imi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-3",
+   "mz": "i",
+   "archivo": "i.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-4",
+   "mz": "ilan",
+   "archivo": "ilan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-5",
+   "mz": "ilaymi",
+   "archivo": "ilaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K16-6",
+   "mz": "ilay",
+   "archivo": "ilay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-1",
+   "mz": "rakizuamün",
+   "archivo": "rakizuamun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-2",
+   "mz": "rakizuamimi",
+   "archivo": "rakizuamimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-3",
+   "mz": "rakizuami",
+   "archivo": "rakizuami.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-4",
+   "mz": "rakizuamlan",
+   "archivo": "rakizuamlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-5",
+   "mz": "rakizuamlaymi",
+   "archivo": "rakizuamlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K17-6",
+   "mz": "rakizuamlay",
+   "archivo": "rakizuamlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-1",
+   "mz": "zuamün",
+   "archivo": "zuamun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-2",
+   "mz": "zuamimi",
+   "archivo": "zuamimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-3",
+   "mz": "zuami",
+   "archivo": "zuami.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-4",
+   "mz": "zuamlan",
+   "archivo": "zuamlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-5",
+   "mz": "zuamlaymi",
+   "archivo": "zuamlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K18-6",
+   "mz": "zuamlay",
+   "archivo": "zuamlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-1",
+   "mz": "upen",
+   "archivo": "upen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-2",
+   "mz": "upeymi",
+   "archivo": "upeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-3",
+   "mz": "upey",
+   "archivo": "upey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-4",
+   "mz": "upelan",
+   "archivo": "upelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-5",
+   "mz": "upelaymi",
+   "archivo": "upelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K19-6",
+   "mz": "upelay",
+   "archivo": "upelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-1",
+   "mz": "ayün",
+   "archivo": "ayun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-2",
+   "mz": "ayüymi",
+   "archivo": "ayuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-3",
+   "mz": "ayüy",
+   "archivo": "ayuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-4",
+   "mz": "ayülan",
+   "archivo": "ayulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-5",
+   "mz": "ayülaymi",
+   "archivo": "ayulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K20-6",
+   "mz": "ayülay",
+   "archivo": "ayulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-1",
+   "mz": "akun",
+   "archivo": "akun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-2",
+   "mz": "akuymi",
+   "archivo": "akuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-3",
+   "mz": "akuy",
+   "archivo": "akuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-4",
+   "mz": "akulan",
+   "archivo": "akulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-5",
+   "mz": "akulaymi",
+   "archivo": "akulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K21-6",
+   "mz": "akulay",
+   "archivo": "akulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-1",
+   "mz": "puwün",
+   "archivo": "puwun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-2",
+   "mz": "puwimi",
+   "archivo": "puwimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-3",
+   "mz": "puwi",
+   "archivo": "puwi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-4",
+   "mz": "puwlan",
+   "archivo": "puwlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-5",
+   "mz": "puwlaymi",
+   "archivo": "puwlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K22-6",
+   "mz": "puwlay",
+   "archivo": "puwlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-1",
+   "mz": "konün",
+   "archivo": "konun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-2",
+   "mz": "konimi",
+   "archivo": "konimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-3",
+   "mz": "koni",
+   "archivo": "koni.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-4",
+   "mz": "konlan",
+   "archivo": "konlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-5",
+   "mz": "konlaymi",
+   "archivo": "konlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K23-6",
+   "mz": "konlay",
+   "archivo": "konlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-1",
+   "mz": "wiñon",
+   "archivo": "winon.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-2",
+   "mz": "wiñoymi",
+   "archivo": "winoymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-3",
+   "mz": "wiñoy",
+   "archivo": "winoy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-4",
+   "mz": "wiñolan",
+   "archivo": "winolan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-5",
+   "mz": "wiñolaymi",
+   "archivo": "winolaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K24-6",
+   "mz": "wiñolay",
+   "archivo": "winolay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-1",
+   "mz": "amutun",
+   "archivo": "amutun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-2",
+   "mz": "amutuymi",
+   "archivo": "amutuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-3",
+   "mz": "amutuy",
+   "archivo": "amutuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-4",
+   "mz": "amutulan",
+   "archivo": "amutulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-5",
+   "mz": "amutulaymi",
+   "archivo": "amutulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K25-6",
+   "mz": "amutulay",
+   "archivo": "amutulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-1",
+   "mz": "txekan",
+   "archivo": "txekan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-2",
+   "mz": "txekaymi",
+   "archivo": "txekaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-3",
+   "mz": "txekay",
+   "archivo": "txekay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-4",
+   "mz": "txekalan",
+   "archivo": "txekalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-5",
+   "mz": "txekalaymi",
+   "archivo": "txekalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K26-6",
+   "mz": "txekalay",
+   "archivo": "txekalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-1",
+   "mz": "miawün",
+   "archivo": "miawun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-2",
+   "mz": "miawimi",
+   "archivo": "miawimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-3",
+   "mz": "miawi",
+   "archivo": "miawi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-4",
+   "mz": "miawlan",
+   "archivo": "miawlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-5",
+   "mz": "miawlaymi",
+   "archivo": "miawlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K27-6",
+   "mz": "miawlay",
+   "archivo": "miawlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-1",
+   "mz": "lefün",
+   "archivo": "lefun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-2",
+   "mz": "lefimi",
+   "archivo": "lefimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-3",
+   "mz": "lefi",
+   "archivo": "lefi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-4",
+   "mz": "leflan",
+   "archivo": "leflan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-5",
+   "mz": "leflaymi",
+   "archivo": "leflaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K28-6",
+   "mz": "leflay",
+   "archivo": "leflay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-1",
+   "mz": "witxan",
+   "archivo": "witxan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-2",
+   "mz": "witxaymi",
+   "archivo": "witxaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-3",
+   "mz": "witxay",
+   "archivo": "witxay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-4",
+   "mz": "witxalan",
+   "archivo": "witxalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-5",
+   "mz": "witxalaymi",
+   "archivo": "witxalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K29-6",
+   "mz": "witxalay",
+   "archivo": "witxalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-1",
+   "mz": "wagkutun",
+   "archivo": "wagkutun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-2",
+   "mz": "wagkutuymi",
+   "archivo": "wagkutuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-3",
+   "mz": "wagkutuy",
+   "archivo": "wagkutuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-4",
+   "mz": "wagkutulan",
+   "archivo": "wagkutulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-5",
+   "mz": "wagkutulaymi",
+   "archivo": "wagkutulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K30-6",
+   "mz": "wagkutulay",
+   "archivo": "wagkutulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-1",
+   "mz": "nepen",
+   "archivo": "nepen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-2",
+   "mz": "nepeymi",
+   "archivo": "nepeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-3",
+   "mz": "nepey",
+   "archivo": "nepey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-4",
+   "mz": "nepelan",
+   "archivo": "nepelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-5",
+   "mz": "nepelaymi",
+   "archivo": "nepelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K31-6",
+   "mz": "nepelay",
+   "archivo": "nepelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-1",
+   "mz": "umawtun",
+   "archivo": "umawtun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-2",
+   "mz": "umawtuymi",
+   "archivo": "umawtuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-3",
+   "mz": "umawtuy",
+   "archivo": "umawtuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-4",
+   "mz": "umawtulan",
+   "archivo": "umawtulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-5",
+   "mz": "umawtulaymi",
+   "archivo": "umawtulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K32-6",
+   "mz": "umawtulay",
+   "archivo": "umawtulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-1",
+   "mz": "kuzun",
+   "archivo": "kuzun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-2",
+   "mz": "kuzuymi",
+   "archivo": "kuzuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-3",
+   "mz": "kuzuy",
+   "archivo": "kuzuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-4",
+   "mz": "kuzulan",
+   "archivo": "kuzulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-5",
+   "mz": "kuzulaymi",
+   "archivo": "kuzulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K33-6",
+   "mz": "kuzulay",
+   "archivo": "kuzulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-1",
+   "mz": "müñetun",
+   "archivo": "munetun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-2",
+   "mz": "müñetuymi",
+   "archivo": "munetuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-3",
+   "mz": "müñetuy",
+   "archivo": "munetuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-4",
+   "mz": "müñetulan",
+   "archivo": "munetulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-5",
+   "mz": "müñetulaymi",
+   "archivo": "munetulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K34-6",
+   "mz": "müñetulay",
+   "archivo": "munetulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-1",
+   "mz": "matetun",
+   "archivo": "matetun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-2",
+   "mz": "matetuymi",
+   "archivo": "matetuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-3",
+   "mz": "matetuy",
+   "archivo": "matetuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-4",
+   "mz": "matetulan",
+   "archivo": "matetulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-5",
+   "mz": "matetulaymi",
+   "archivo": "matetulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K35-6",
+   "mz": "matetulay",
+   "archivo": "matetulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-1",
+   "mz": "kofken",
+   "archivo": "kofken.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-2",
+   "mz": "kofkeymi",
+   "archivo": "kofkeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-3",
+   "mz": "kofkey",
+   "archivo": "kofkey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-4",
+   "mz": "kofkelan",
+   "archivo": "kofkelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-5",
+   "mz": "kofkelaymi",
+   "archivo": "kofkelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K36-6",
+   "mz": "kofkelay",
+   "archivo": "kofkelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-1",
+   "mz": "ürkün",
+   "archivo": "urkun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-2",
+   "mz": "ürküymi",
+   "archivo": "urkuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-3",
+   "mz": "ürküy",
+   "archivo": "urkuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-4",
+   "mz": "ürkülan",
+   "archivo": "urkulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-5",
+   "mz": "ürkülaymi",
+   "archivo": "urkulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K37-6",
+   "mz": "ürkülay",
+   "archivo": "urkulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-1",
+   "mz": "ürkütun",
+   "archivo": "urkutun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-2",
+   "mz": "ürkütuymi",
+   "archivo": "urkutuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-3",
+   "mz": "ürkütuy",
+   "archivo": "urkutuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-4",
+   "mz": "ürkütulan",
+   "archivo": "urkutulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-5",
+   "mz": "ürkütulaymi",
+   "archivo": "urkutulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K38-6",
+   "mz": "ürkütulay",
+   "archivo": "urkutulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-1",
+   "mz": "awkantun",
+   "archivo": "awkantun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-2",
+   "mz": "awkantuymi",
+   "archivo": "awkantuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-3",
+   "mz": "awkantuy",
+   "archivo": "awkantuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-4",
+   "mz": "awkantulan",
+   "archivo": "awkantulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-5",
+   "mz": "awkantulaymi",
+   "archivo": "awkantulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K39-6",
+   "mz": "awkantulay",
+   "archivo": "awkantulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-1",
+   "mz": "purun",
+   "archivo": "purun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-2",
+   "mz": "puruymi",
+   "archivo": "puruymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-3",
+   "mz": "puruy",
+   "archivo": "puruy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-4",
+   "mz": "purulan",
+   "archivo": "purulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-5",
+   "mz": "purulaymi",
+   "archivo": "purulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K40-6",
+   "mz": "purulay",
+   "archivo": "purulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-1",
+   "mz": "chalin",
+   "archivo": "chalin.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-2",
+   "mz": "chalimi",
+   "archivo": "chalimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-3",
+   "mz": "chali",
+   "archivo": "chali.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-4",
+   "mz": "chalilan",
+   "archivo": "chalilan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-5",
+   "mz": "chalilaymi",
+   "archivo": "chalilaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K41-6",
+   "mz": "chalilay",
+   "archivo": "chalilay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-1",
+   "mz": "mañumün",
+   "archivo": "manumun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-2",
+   "mz": "mañumimi",
+   "archivo": "manumimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-3",
+   "mz": "mañumi",
+   "archivo": "manumi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-4",
+   "mz": "mañumlan",
+   "archivo": "manumlan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-5",
+   "mz": "mañumlaymi",
+   "archivo": "manumlaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K42-6",
+   "mz": "mañumlay",
+   "archivo": "manumlay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-1",
+   "mz": "kellun",
+   "archivo": "kellun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-2",
+   "mz": "kelluymi",
+   "archivo": "kelluymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-3",
+   "mz": "kelluy",
+   "archivo": "kelluy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-4",
+   "mz": "kellulan",
+   "archivo": "kellulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-5",
+   "mz": "kellulaymi",
+   "archivo": "kellulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K43-6",
+   "mz": "kellulay",
+   "archivo": "kellulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-1",
+   "mz": "elun",
+   "archivo": "elun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-2",
+   "mz": "eluymi",
+   "archivo": "eluymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-3",
+   "mz": "eluy",
+   "archivo": "eluy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-4",
+   "mz": "elulan",
+   "archivo": "elulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-5",
+   "mz": "elulaymi",
+   "archivo": "elulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K44-6",
+   "mz": "elulay",
+   "archivo": "elulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-1",
+   "mz": "wülün",
+   "archivo": "wulun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-2",
+   "mz": "wülimi",
+   "archivo": "wulimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-3",
+   "mz": "wüli",
+   "archivo": "wuli.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-4",
+   "mz": "wüllan",
+   "archivo": "wullan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-5",
+   "mz": "wüllaymi",
+   "archivo": "wullaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K45-6",
+   "mz": "wüllay",
+   "archivo": "wullay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-1",
+   "mz": "ramtun",
+   "archivo": "ramtun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-2",
+   "mz": "ramtuymi",
+   "archivo": "ramtuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-3",
+   "mz": "ramtuy",
+   "archivo": "ramtuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-4",
+   "mz": "ramtulan",
+   "archivo": "ramtulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-5",
+   "mz": "ramtulaymi",
+   "archivo": "ramtulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K46-6",
+   "mz": "ramtulay",
+   "archivo": "ramtulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-1",
+   "mz": "llowzugun",
+   "archivo": "llowzugun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-2",
+   "mz": "llowzuguymi",
+   "archivo": "llowzuguymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-3",
+   "mz": "llowzuguy",
+   "archivo": "llowzuguy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-4",
+   "mz": "llowzugulan",
+   "archivo": "llowzugulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-5",
+   "mz": "llowzugulaymi",
+   "archivo": "llowzugulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K47-6",
+   "mz": "llowzugulay",
+   "archivo": "llowzugulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-1",
+   "mz": "poyen",
+   "archivo": "poyen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-2",
+   "mz": "poyeymi",
+   "archivo": "poyeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-3",
+   "mz": "poyey",
+   "archivo": "poyey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-4",
+   "mz": "poyelan",
+   "archivo": "poyelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-5",
+   "mz": "poyelaymi",
+   "archivo": "poyelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K48-6",
+   "mz": "poyelay",
+   "archivo": "poyelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-1",
+   "mz": "ayen",
+   "archivo": "ayen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-2",
+   "mz": "ayeymi",
+   "archivo": "ayeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-3",
+   "mz": "ayey",
+   "archivo": "ayey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-4",
+   "mz": "ayelan",
+   "archivo": "ayelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-5",
+   "mz": "ayelaymi",
+   "archivo": "ayelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K49-6",
+   "mz": "ayelay",
+   "archivo": "ayelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-1",
+   "mz": "güman",
+   "archivo": "guman.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-2",
+   "mz": "gümaymi",
+   "archivo": "gumaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-3",
+   "mz": "gümay",
+   "archivo": "gumay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-4",
+   "mz": "gümalan",
+   "archivo": "gumalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-5",
+   "mz": "gümalaymi",
+   "archivo": "gumalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K50-6",
+   "mz": "gümalay",
+   "archivo": "gumalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-1",
+   "mz": "chillkatun",
+   "archivo": "chillkatun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-2",
+   "mz": "chillkatuymi",
+   "archivo": "chillkatuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-3",
+   "mz": "chillkatuy",
+   "archivo": "chillkatuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-4",
+   "mz": "chillkatulan",
+   "archivo": "chillkatulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-5",
+   "mz": "chillkatulaymi",
+   "archivo": "chillkatulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K51-6",
+   "mz": "chillkatulay",
+   "archivo": "chillkatulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-1",
+   "mz": "wirin",
+   "archivo": "wirin.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-2",
+   "mz": "wirimi",
+   "archivo": "wirimi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-3",
+   "mz": "wiri",
+   "archivo": "wiri.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-4",
+   "mz": "wirilan",
+   "archivo": "wirilan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-5",
+   "mz": "wirilaymi",
+   "archivo": "wirilaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K52-6",
+   "mz": "wirilay",
+   "archivo": "wirilay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-1",
+   "mz": "kimeltun",
+   "archivo": "kimeltun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-2",
+   "mz": "kimeltuymi",
+   "archivo": "kimeltuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-3",
+   "mz": "kimeltuy",
+   "archivo": "kimeltuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-4",
+   "mz": "kimeltulan",
+   "archivo": "kimeltulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-5",
+   "mz": "kimeltulaymi",
+   "archivo": "kimeltulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K53-6",
+   "mz": "kimeltulay",
+   "archivo": "kimeltulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-1",
+   "mz": "kintun",
+   "archivo": "kintun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-2",
+   "mz": "kintuymi",
+   "archivo": "kintuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-3",
+   "mz": "kintuy",
+   "archivo": "kintuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-4",
+   "mz": "kintulan",
+   "archivo": "kintulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-5",
+   "mz": "kintulaymi",
+   "archivo": "kintulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K54-6",
+   "mz": "kintulay",
+   "archivo": "kintulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-1",
+   "mz": "petun",
+   "archivo": "petun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-2",
+   "mz": "petuymi",
+   "archivo": "petuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-3",
+   "mz": "petuy",
+   "archivo": "petuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-4",
+   "mz": "petulan",
+   "archivo": "petulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-5",
+   "mz": "petulaymi",
+   "archivo": "petulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K55-6",
+   "mz": "petulay",
+   "archivo": "petulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-1",
+   "mz": "gillan",
+   "archivo": "gillan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-2",
+   "mz": "gillaymi",
+   "archivo": "gillaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-3",
+   "mz": "gillay",
+   "archivo": "gillay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-4",
+   "mz": "gillalan",
+   "archivo": "gillalan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-5",
+   "mz": "gillalaymi",
+   "archivo": "gillalaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K56-6",
+   "mz": "gillalay",
+   "archivo": "gillalay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-1",
+   "mz": "fenzen",
+   "archivo": "fenzen.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-2",
+   "mz": "fenzeymi",
+   "archivo": "fenzeymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-3",
+   "mz": "fenzey",
+   "archivo": "fenzey.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-4",
+   "mz": "fenzelan",
+   "archivo": "fenzelan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-5",
+   "mz": "fenzelaymi",
+   "archivo": "fenzelaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K57-6",
+   "mz": "fenzelay",
+   "archivo": "fenzelay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-1",
+   "mz": "nentun",
+   "archivo": "nentun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-2",
+   "mz": "nentuymi",
+   "archivo": "nentuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-3",
+   "mz": "nentuy",
+   "archivo": "nentuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-4",
+   "mz": "nentulan",
+   "archivo": "nentulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-5",
+   "mz": "nentulaymi",
+   "archivo": "nentulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K58-6",
+   "mz": "nentulay",
+   "archivo": "nentulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-1",
+   "mz": "tukun",
+   "archivo": "tukun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-2",
+   "mz": "tukuymi",
+   "archivo": "tukuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-3",
+   "mz": "tukuy",
+   "archivo": "tukuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-4",
+   "mz": "tukulan",
+   "archivo": "tukulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-5",
+   "mz": "tukulaymi",
+   "archivo": "tukulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K59-6",
+   "mz": "tukulay",
+   "archivo": "tukulay.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-1",
+   "mz": "illkun",
+   "archivo": "illkun.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-2",
+   "mz": "illkuymi",
+   "archivo": "illkuymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-3",
+   "mz": "illkuy",
+   "archivo": "illkuy.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-4",
+   "mz": "illkulan",
+   "archivo": "illkulan.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-5",
+   "mz": "illkulaymi",
+   "archivo": "illkulaymi.mp3",
+   "grupo": "Verbos conjugados"
+  },
+  {
+   "id": "K60-6",
+   "mz": "illkulay",
+   "archivo": "illkulay.mp3",
+   "grupo": "Verbos conjugados"
   }
  ]
 }

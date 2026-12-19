@@ -1,8 +1,12 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-c14';
+const VERSION = 'km-2026-12-c15';
 const CACHE = 'kimeltun-' + VERSION;
+/* Los audios van en una caja aparte que no se borra con cada VERSION: así el celular solo baja los nuevos.
+   Si se reemplaza una grabación que ya estaba (mismo nombre de archivo), cambia también AUDIOS. */
+const AUDIOS = 'kimeltun-audios-2026-12-19';
+const esAudio = u => /\/audios\/[^/]+\.mp3$/.test(new URL(u, self.location.href).pathname);
 
 const BASE = [
   './', 'index.html', 'estudio.html', 'practica.html', 'iney.html',
@@ -26,6 +30,16 @@ async function guardaTodo(cache, lista) {
   await Promise.all(lista.map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
 }
 
+/* Audios: son cientos, así que se piden de a 12 y solo los que todavía no están en la caja de audios */
+async function guardaAudios(lista) {
+  const caja = await caches.open(AUDIOS);
+  for (let i = 0; i < lista.length; i += 12) {
+    await Promise.all(lista.slice(i, i + 12).map(async u => {
+      try { if (!(await caja.match(u))) await caja.add(new Request(u, { cache: 'reload' })); } catch (err) { /* sigue con los demás */ }
+    }));
+  }
+}
+
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -33,7 +47,7 @@ self.addEventListener('install', e => {
     /* Audios: audios/lista.json enumera los archivos grabados por Cristian */
     try {
       const r = await fetch('audios/lista.json', { cache: 'reload' });
-      if (r.ok) { const lista = await r.json(); if (Array.isArray(lista)) await guardaTodo(cache, lista.map(a => 'audios/' + a)); }
+      if (r.ok) { const lista = await r.json(); if (Array.isArray(lista)) await guardaAudios(lista.map(a => 'audios/' + a)); }
     } catch (err) { /* sin audios todavía */ }
     await self.skipWaiting();
   })());
@@ -42,7 +56,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const claves = await caches.keys();
-    await Promise.all(claves.filter(k => k.startsWith('kimeltun-') && k !== CACHE).map(k => caches.delete(k)));
+    await Promise.all(claves.filter(k => k.startsWith('kimeltun-') && k !== CACHE && k !== AUDIOS).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -70,7 +84,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;            // YouTube, registro de resultados: directo a la red
 
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
+    const cache = await caches.open(esAudio(req.url) ? AUDIOS : CACHE);
     const esPagina = req.mode === 'navigate';
     const guardada = await cache.match(req, { ignoreSearch: true });
 
