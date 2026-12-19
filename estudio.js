@@ -154,7 +154,7 @@
   Promise.all([...NOMBRES.map(n => fetch(`datos/${n}.json`).then(r => r.json())), frases])
     .then(listas => {
       const fr = listas.pop();
-      if (fr && Array.isArray(fr.frases)) fr.frases.forEach(f => { const k = claveVoz(f.mz); VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
+      if (fr && Array.isArray(fr.frases)) fr.frases.filter(f => !f.voz).forEach(f => { const k = claveVoz(f.mz); VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
       TODO = listas.flatMap((l, k) => l.map(v => prepara(v, CLAVES[k])));
       const par = new URLSearchParams(location.search);
       if (par.get('q')) caja.value = par.get('q');

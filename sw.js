@@ -1,7 +1,7 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-c15';
+const VERSION = 'km-2026-12-c16';
 const CACHE = 'kimeltun-' + VERSION;
 /* Los audios van en una caja aparte que no se borra con cada VERSION: así el celular solo baja los nuevos.
    Si se reemplaza una grabación que ya estaba (mismo nombre de archivo), cambia también AUDIOS. */
@@ -11,7 +11,7 @@ const esAudio = u => /\/audios\/[^/]+\.mp3$/.test(new URL(u, self.location.href)
 const BASE = [
   './', 'index.html', 'estudio.html', 'practica.html', 'iney.html',
   'guia-1.html', 'guia-2.html', 'guia-3.html', 'guia-4.html', 'clases.html', 'resultados.html',
-  'conjugar.html', 'fichas.html', 'guion.html', 'estudio.js', 'conjugar.js', 'fichas.js', 'practica-datos.js', 'practica.js',
+  'conjugar.html', 'fichas.html', 'guion.html', 'escucha.html', 'escucha.js', 'estudio.js', 'conjugar.js', 'fichas.js', 'practica-datos.js', 'practica.js',
   'estilos.css', 'marco.js', 'app.js', 'guia4.js', 'inicio.js', 'telar.js', 'config.js',
   'manifest.json',
   'fuentes/alegreya-latin-400-normal.woff2', 'fuentes/alegreya-latin-400-italic.woff2', 'fuentes/alegreya-latin-700-normal.woff2',
@@ -22,7 +22,8 @@ const BASE = [
   'img/marca/simbolo.svg', 'img/marca/estrella.svg', 'img/marca/ramas.svg', 'img/marca/texto-una-linea.svg', 'img/marca/texto-dos-lineas.svg', 'img/marca/logo-horizontal-blanco.svg',
   'img/iney/cristian-conversatorio.webp', 'img/iney/cristian-mesa.webp',
   'iconos/icono-192.png', 'iconos/icono-512.png', 'iconos/apple-touch-icon.png',
-  'audios/lista.json', 'audios/frases.json'
+  'audios/lista.json', 'audios/frases.json', 'audios/escucha.json',
+  'videos/mari-mari-urbano.webp', 'videos/mari-mari-rural.webp'
 ];
 
 /* Guarda cada archivo por separado: si uno falta, los demás igual quedan guardados */
@@ -82,6 +83,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;            // YouTube, registro de resultados: directo a la red
+  if (/\/videos\/[^/]+\.mp4$/.test(url.pathname)) return; // videos: pesan varios MB, se ven solo con conexión
 
   e.respondWith((async () => {
     const cache = await caches.open(esAudio(req.url) ? AUDIOS : CACHE);

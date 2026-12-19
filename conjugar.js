@@ -137,7 +137,7 @@
   });
   fetch('audios/frases.json').then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !Array.isArray(d.frases)) return;
-    d.frases.forEach(f => { const k = claveV(f.mz); if (!k.includes(' ')) VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
+    d.frases.filter(f => !f.voz).forEach(f => { const k = claveV(f.mz); if (!k.includes(' ')) VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
     pinta();
   }).catch(() => {});
   listaVerbos(); pinta();

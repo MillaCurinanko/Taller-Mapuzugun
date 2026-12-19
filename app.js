@@ -76,6 +76,7 @@ function initEjercicios() {
       let t = `${ok} de ${campos.length} correctas.`;
       if (casi) t += ` ${casi} casi: revisa la ü, la ñ o la y.`;
       if (ok === campos.length) t = `¡Kümey! ${campos.length} de ${campos.length}.`;
+      window.Personaje && Personaje.di(ok === campos.length ? 'bien' : 'mal');
       fb.textContent = t;
       fb.className = 'fb ' + (ok === campos.length ? 'bien' : 'no');
     });
@@ -100,6 +101,7 @@ function initEjercicios() {
       b.classList.add(bien ? 'ok' : 'mal');
       if (fb && fb.classList.contains('fb')) {
         fb.textContent = bien ? (g.dataset.fb || '¡Kümey!') : 'Welulay: prueba otra opción.';
+        window.Personaje && Personaje.di(bien ? 'bien' : 'mal');
         fb.className = 'fb ' + (bien ? 'bien' : 'no');
       }
     });
@@ -350,6 +352,7 @@ function initSemaforo() {
     const { v, p } = actual, bien = k === p;
     if (bien) { puntos++; racha++; } else racha = 0;
     $('#sem-palabra').innerHTML = formaHTML(v, p);
+    window.Personaje && Personaje.di(bien ? 'bien' : 'mal');
     $('#sem-fb').innerHTML = (bien ? '¡Kümey! ' : 'Welulay. ') +
       `<span class="chip p-${PID[p]}">${PERS[p]}</span> ${forma(v, p)} = ${esPersona(v, p)}. Termina en <b>-${sufijo(v, p)}</b>.`;
     $('#sem-fb').className = 'fb ' + (bien ? 'bien' : 'no');
@@ -661,6 +664,7 @@ function initOrdenar() {
     const f = $$('#ord-frase .palabra').map(b => b.textContent).join(' '), bien = f === ORDENAR[i % ORDENAR.length][0];
     $('#ord-frase').className = 'orden-frase ' + (bien ? 'ok' : 'mal');
     $('#ord-fb').textContent = bien ? '¡Münha kümey!' : 'Münha weza. Recuerda: el verbo va antes y mew queda al final.';
+    window.Personaje && Personaje.di(bien ? 'muy-bien' : 'weza');
     $('#ord-fb').className = 'fb ' + (bien ? 'bien' : 'no');
   });
   $('#ord-reintentar').addEventListener('click', nueva);
@@ -717,6 +721,7 @@ function initQuiz() {
       resp.push({ id: q[0], elegida: b.dataset.o, correcta: q[3][0], ok: bien });
       $$('.q-opciones button', cuerpo).forEach(x => { x.disabled = true; if (x.dataset.o === q[3][0]) x.classList.add('ok'); });
       if (!bien) b.classList.add('mal');
+      window.Personaje && Personaje.di(bien ? 'muy-bien' : 'weza');
       $('#q-fb').innerHTML = `<div class="q-fb ${bien ? 'bien' : 'no'}"><h4>${bien ? '¡Münha kümey!' : 'Münha weza'}</h4><p>${bien ? '' : `La respuesta era <b>${q[3][0]}</b>. `}${q[4]}</p>` +
         `<button class="btn" type="button" id="q-sig">${i < 9 ? 'Siguiente →' : 'Ver resultado'}</button></div>`;
       $('#q-sig').focus();
@@ -736,6 +741,7 @@ function initQuiz() {
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;
     botonesFinal();
+    window.Personaje && Personaje.puntaje(pts);
     registra(pts);
   };
   const revision = () => {
@@ -747,9 +753,9 @@ function initQuiz() {
     botonesFinal(); cuerpo.scrollTop = 0; caja.scrollTop = 0;
   };
   const botonesFinal = () => {
-    $('#q-rev')?.addEventListener('click', revision);
-    $('#q-otra')?.addEventListener('click', empieza);
-    $('#q-fin')?.addEventListener('click', cierra);
+    $('#q-rev')?.addEventListener('click', () => { window.Personaje && Personaje.di('pellelu'); revision(); });
+    $('#q-otra')?.addEventListener('click', () => { window.Personaje && Personaje.di('ka-kine'); empieza(); });
+    $('#q-fin')?.addEventListener('click', () => { window.Personaje && Personaje.di('fey-mutem'); cierra(); });
   };
   const registra = pts => {
     const url = window.REGISTRO_URL, reg = $('#q-reg');
@@ -855,7 +861,7 @@ function initAudios() {
   fetch('audios/frases.json').then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !Array.isArray(d.frases)) return;
     const mapa = {};
-    d.frases.forEach(f => { mapa[claveAudio(f.mz)] = mapa[claveAudio(f.mz)] || 'audios/' + f.archivo; });
+    d.frases.filter(f => !f.voz).forEach(f => { mapa[claveAudio(f.mz)] = mapa[claveAudio(f.mz)] || 'audios/' + f.archivo; });
     const voz = new Audio();
     const textoDe = el => { const c = el.cloneNode(true); $$('small, .oir', c).forEach(x => x.remove()); return c.textContent.trim(); };
     const toca = b => {

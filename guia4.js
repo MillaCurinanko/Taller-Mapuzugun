@@ -275,6 +275,7 @@ function initAwkantun() {
       $$('.q-opciones button', cuerpo).forEach(x => { x.disabled = true; if (x.dataset.k === '0') x.classList.add('ok'); });
       if (!bien) b.classList.add('mal');
       const tit = bien ? (intentos === 1 ? '¡Münha kümey!' : 'Kümey, con pista') : 'Münha weza';
+      window.Personaje && Personaje.di(bien ? (intentos === 1 ? 'muy-bien' : 'bien') : 'weza');
       $('#q-fb').innerHTML = `<div class="q-fb ${bien ? 'bien' : 'no'}"><h4>${tit}</h4><p>${bien ? '' : `La respuesta era <b>${q.o[0]}</b>. `}${q.e}</p>` +
         `<button class="btn" type="button" id="q-sig">${i < 9 ? 'Siguiente →' : 'Ver resultado'}</button></div>`;
       $('#q-sig').focus();
@@ -293,7 +294,7 @@ function initAwkantun() {
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 al primer intento${conPista ? ` · ${conPista} más con pista` : ''} · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;
-    botones(); registra(pts, conPista);
+    botones(); window.Personaje && Personaje.puntaje(pts); registra(pts, conPista);
   };
   const revision = () => {
     cuerpo.innerHTML = `<div class="revision"><h2>Pellelu take tankun</h2><ol>${resp.map((r, k) => { const q = preg[k];
@@ -303,7 +304,11 @@ function initAwkantun() {
       `<div class="acciones"><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div></div>`;
     botones(); cuerpo.scrollTop = 0; caja.scrollTop = 0;
   };
-  const botones = () => { $('#q-rev')?.addEventListener('click', revision); $('#q-otra')?.addEventListener('click', empieza); $('#q-fin')?.addEventListener('click', cierra); };
+  const botones = () => {
+    $('#q-rev')?.addEventListener('click', () => { window.Personaje && Personaje.di('pellelu'); revision(); });
+    $('#q-otra')?.addEventListener('click', () => { window.Personaje && Personaje.di('ka-kine'); empieza(); });
+    $('#q-fin')?.addEventListener('click', () => { window.Personaje && Personaje.di('fey-mutem'); cierra(); });
+  };
   const registra = (pts, conPista) => {
     const url = window.REGISTRO_URL, reg = $('#q-reg');
     if (!url) { reg.textContent = 'Registro en línea no configurado.'; return; }
@@ -529,6 +534,7 @@ function initMemorice() {
         $$('.opc button', juego).forEach(x => { x.disabled = true; if (+x.dataset.k === k) x.classList.add('ok'); });
         if (!bien) b.classList.add('mal');
         $('#mem-fb').innerHTML = `${bien ? '¡Kümey!' : 'Welulay.'} <b class="mz">${MEM[k][0]}</b> = ${MEM[k][1]}.`;
+        window.Personaje && Personaje.di(bien ? 'bien' : 'mal');
         $('#mem-fb').className = 'fb ' + (bien ? 'bien' : 'no');
         setTimeout(() => { i++; muestra(); }, bien ? 1300 : 2600);
       });

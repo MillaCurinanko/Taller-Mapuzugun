@@ -25,7 +25,7 @@ window.PRACTICA_BANCO = [
       { t: 'palabras', mz: 'Mari mari kom pu che', es: 'Hola a todas las personas' }
     ],
     dupla: 'Una persona dice a quién saluda (al grupo, a una mujer mayor, a un hombre cercano) y la otra responde con el saludo. Después cambien.',
-    mision: 'Saluda con mari mari a alguien de tu familia o comunidad que hable mapuzugun. Fíjate qué palabra usa para saludarte a ti.'
+    mision: 'Saluda con mari mari a una persona esta semana: tu dupla del taller, alguien de tu casa o una amistad. Si no sabe mapuzugun, enséñale a responder. Elige el saludo según quién es (peñi, lamgen, ñaña…).'
   },
   {
     id: 'g1-mensajes', donde: 'Guía 1 · III. Un chalin por mensajes', href: 'guia-1.html#mensajes',
@@ -54,7 +54,7 @@ window.PRACTICA_BANCO = [
       ]
     },
     dupla: 'Hagan el chalin completo: saludo, ¿chumleymi?, respuesta y ¿eymi kay? Después cambien de rol.',
-    mision: 'Saluda con mari mari a alguien de tu familia o comunidad que hable mapuzugun y pregúntale ¿chumleymi? Anota cómo responde y si usa otras formas de estar.'
+    mision: 'Saluda con mari mari y pregunta ¿chumleymi? a tu dupla, a tu kimelfe o a alguien a quien le enseñes la respuesta. Si hoy no tienes con quién, grábate diciendo la pregunta y la respuesta, y escúchate mañana.'
   },
   {
     id: 'g1-estar', donde: 'Guía 1 · IV. Algunas formas de estar', href: 'guia-1.html#estar',
@@ -78,7 +78,7 @@ window.PRACTICA_BANCO = [
       { t: 'fichas', p: 'txemo|le:e|la:n|n:0', es: 'no estoy bien de salud' }
     ],
     dupla: 'Una persona pregunta ¿chumleymi? y la otra responde con una forma de estar distinta cada vez. Tres vueltas y cambian.',
-    mision: 'Pregúntale ¿chumleymi? a alguien que hable mapuzugun. Escucha qué forma de estar usa y anótala, aunque no esté en la guía.'
+    mision: 'Pregúntale ¿chumleymi? a tu dupla o a tu kimelfe y anota la forma de estar que te responde. Si conoces a alguien que habla mapuzugun y quieres, pregúntale también: puede usar formas que no están en la guía.'
   },
   {
     id: 'g1-ramtun', donde: 'Guía 1 · V. Preguntas para usar en clase', href: 'guia-1.html#ramtun',
@@ -134,7 +134,7 @@ window.PRACTICA_BANCO = [
       ]
     },
     dupla: 'Una persona hace las cuatro preguntas y la otra responde con sus propios datos. Después cambien.',
-    mision: 'Preséntate ante alguien de tu familia o comunidad: nombre, edad, tuwün y dónde vives hoy. Pregúntale también cómo se dice tu tuwün.'
+    mision: 'Preséntate en voz alta: nombre, edad y dónde vives hoy. Hazlo ante tu dupla, alguien de tu casa o grabándote. El tuwün es opcional: dilo si lo conoces y quieres compartirlo.'
   },
   {
     id: 'g1-rakin', donde: 'Guía 1 · VII. Rakin', href: 'guia-1.html#rakin',
@@ -150,7 +150,7 @@ window.PRACTICA_BANCO = [
       { t: 'palabras', mz: 'küla mari reqle', es: '37 (3 × 10 + 7)' }
     ],
     dupla: 'Una persona muestra un número con los dedos y la otra lo dice en mapuzugun. Diez números y cambian.',
-    mision: 'Cuenta en voz alta del 1 al 10 delante de alguien. Si esa persona habla mapuzugun, pídele que te diga su edad.'
+    mision: 'Cuenta en voz alta del 1 al 10 delante de alguien, o grábate y escúchate. Si quieres, enséñale los números a esa persona y pregúntale ¿chumten txipantu nieymi?'
   },
   {
     id: 'g2-personas', donde: 'Guía 2 · I a III. Iñche, eymi, fey', href: 'guia-2.html#personas',
@@ -175,7 +175,7 @@ window.PRACTICA_BANCO = [
       { t: 'fichas', p: 'pige|y:2', es: 'se llama' }
     ],
     dupla: 'Una persona dice un verbo terminado en -n, -ymi o -y, y la otra responde quién hizo la acción: iñche, eymi o fey.',
-    mision: 'Pregúntale a alguien de tu familia o comunidad ¿iney pigey tami ñuke? y ¿chumley tami ñuke? Escucha cómo responde y anota las formas que usa.'
+    mision: 'Pregúntale a tu dupla ¿iney pigey tami ñuke? y ¿chumley tami ñuke?, y responde tú también. Puedes hablar de tu ñuke, de tu chaw o de otra persona de la guía (chuchu, lamgen…).'
   },
   {
     id: 'g2-verbos', donde: 'Guía 2 · IV. Los verbos del Kimeltun 3', href: 'guia-2.html#verbos',
@@ -202,7 +202,7 @@ window.PRACTICA_BANCO = [
       { t: 'fichas', p: 'txipa|n:0', es: 'salí' }
     ],
     dupla: 'Una persona dice un verbo con iñche (küpan) y la otra lo pasa a eymi (küpaymi) y a fey (küpay). Cinco verbos y cambian.',
-    mision: 'Cuéntale a alguien tres cosas de tu semana con estos verbos, una con iñche, una con eymi y una con fey.'
+    mision: 'Cuéntale a alguien tres cosas de tu semana con estos verbos, una con iñche, una con eymi y una con fey. También vale grabarlas y escucharlas.'
   },
   {
     id: 'g3-posesivos', donde: 'Guía 3 · Tañi, tami, ñi', href: 'guia-3.html#posesivos',
@@ -226,7 +226,7 @@ window.PRACTICA_BANCO = [
       { t: 'palabras', mz: 'tañi küme ke txewa', es: 'mis perros buenos' }
     ],
     dupla: 'Una persona muestra algo suyo y dice tañi ___. La otra lo señala y responde tami ___. Después hablen de alguien que no está: ñi ___.',
-    mision: 'Pregúntale a alguien de tu familia o comunidad ¿iney pigey tami ñuke? Fíjate si dice tañi o ñi, y tami o mi.'
+    mision: 'Pregúntale a tu dupla ¿iney pigey tami ñuke? y fíjate si responde con tañi o ñi, y tami o mi. Si no tienes dupla, escribe las dos respuestas tú y léelas en voz alta.'
   },
   {
     id: 'g4-preguntas', donde: 'Guía 4 · III y IV. Preguntas', href: 'guia-4.html#preguntas',
@@ -254,7 +254,7 @@ window.PRACTICA_BANCO = [
       ]
     },
     dupla: 'Una persona pregunta con iney, chew o chumten, y la otra responde con sus propios datos. Tres preguntas y cambian.',
-    mision: 'Pregúntale a alguien ¿chumley tami ñuke? y ¿chumten txipantu nieymi? Fíjate cómo responde y anótalo para el próximo kimeltun.'
+    mision: 'Pregúntale ¿chumley tami ñuke? y ¿chumten txipantu nieymi? a tu dupla, a tu kimelfe o a alguien a quien le enseñes a responder. Anota lo que te dice para el próximo kimeltun.'
   },
   {
     id: 'g4-negacion', donde: 'Guía 4 · V. Negación -la-', href: 'guia-4.html#negacion',
@@ -277,6 +277,6 @@ window.PRACTICA_BANCO = [
       { t: 'fichas', p: 'kümelka|le:e|la:n|y:2', es: 'no está bien' }
     ],
     dupla: 'Una persona dice una forma (nien, pigen, kümelkalen) y la otra la niega con -la-. Cinco formas y cambian.',
-    mision: 'Preséntate con tu tarjeta ante alguien de tu familia o comunidad. Fíjate si usa otra forma de estar que no esté en la guía.'
+    mision: 'Preséntate con tu tarjeta ante una persona (tu dupla, alguien de tu casa, una amistad) o grábate y escúchate. Si esa persona sabe mapuzugun, fíjate si usa otras formas de estar.'
   }
 ];

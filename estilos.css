@@ -1145,3 +1145,34 @@ details[open]>summary::before{transform:rotate(90deg)}
 .rev-audios p{margin:0 0 .3rem}
 .rev-audios code{font-size:.85rem;background:var(--papel);padding:.05rem .35rem;border-radius:6px;margin-right:.3rem}
 .rev-audios audio{display:block;width:100%;max-width:100%;height:2.4rem}
+
+/* ---------- Solo escuchar (escucha.html) ---------- */
+.es-temas{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));margin:.6rem 0 1rem}
+.es-tema{display:flex;flex-direction:column;gap:.25rem;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--linea);border-left:8px solid var(--c,var(--kallfu));border-radius:var(--r);padding:.9rem 1rem;min-height:84px;color:var(--tinta);font:inherit}
+.es-tema:hover,.es-tema:focus-visible{box-shadow:0 8px 22px rgba(10,45,143,.14)}
+.es-tema b{font-family:var(--sans);font-size:1.2rem;color:var(--kallfu)}
+.es-tema span{font-size:.98rem;color:var(--gris)}
+.es-tema small{font-family:var(--sans);font-weight:700;color:var(--rojo)}
+.es-botones{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.8rem 0 .4rem}
+.es-oir{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-weight:800;font-size:1.25rem;min-height:72px;padding:.5rem 1.4rem .5rem .6rem;border-radius:999px;border:0;background:var(--kallfu);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(10,45,143,.25)}
+.es-oir span{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.es-oir span::before{content:"";border-style:solid;border-width:.7rem 0 .7rem 1.1rem;border-color:transparent transparent transparent var(--kallfu);margin-left:.25rem}
+.es-oir.suena span::before{border-width:0;width:1rem;height:1rem;margin:0;background:var(--kallfu);border-radius:3px}
+.es-oir:focus-visible{outline:3px solid var(--amarillo,#F2C200);outline-offset:3px}
+.es-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem 0}
+.es-pers{display:flex;flex-direction:column;align-items:flex-start;border-left:8px solid var(--c)}
+.es-pers .fig{color:var(--c);font-size:1.1rem}
+.es-pers small{font-weight:700;color:var(--gris);font-size:.92rem}
+.es-final .puntaje{font-family:var(--sans);font-weight:800;font-size:clamp(3rem,14vw,5.5rem);color:var(--kallfu);line-height:1;margin:.4rem 0}
+.es-final .puntaje small{display:block;font-size:.28em;color:var(--gris)}
+.es-final .frase{font-size:1.25rem;font-weight:800;margin:.4rem 0 .1rem}
+.es-repaso{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.35rem}
+.es-repaso li{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+
+/* ---------- Videos con dos versiones: ciudad o campo ---------- */
+.video-elige video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;box-shadow:0 10px 30px rgba(10,45,143,.18)}
+.video-elige .selector{margin:.2rem 0 .7rem}
+
+/* Pie: interruptor de la voz del personaje */
+.pie-voz .btn{min-height:40px;font-size:.92rem;padding:.3rem .9rem;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.pie-voz .btn[aria-pressed=false]{opacity:.75}

@@ -152,11 +152,13 @@
     if (malas.length) {
       pinta(malas);
       fb.className = 'fs-fb no';
+      window.Personaje && Personaje.di('mal');
       fb.innerHTML = `<p><b>Welulay.</b> Revisa ${malas.length === 1 ? 'la ficha marcada' : 'las fichas marcadas'}. ${PISTA[meta[malas[0]].t]}</p>`;
       return;
     }
     resuelta = true; pinta();
     fb.className = 'fs-fb bien';
+    window.Personaje && Personaje.di('bien');
     fb.innerHTML = `<p class="fs-palabra"><b>¡Kümey!</b> <span class="mz">${meta.map(f => f.v).join('')}</span></p>` +
       `<p>${meta.map(f => `<b class="mz">${f.v}</b> (${f.t === 'pers' ? PRON[f.p] : ETQ[f.t]})`).join(' + ')}. Dila en voz alta.</p>`;
     $('#fs-revisar').textContent = 'Siguiente palabra ›';
