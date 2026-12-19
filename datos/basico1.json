@@ -1,0 +1,1629 @@
+{
+ "nota": "Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.",
+ "guias": [
+  {
+   "n": 1,
+   "titulo": "Chalin",
+   "sub": "Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.",
+   "modulo": "Módulos 1 y 2",
+   "sesiones": "Sesiones 1 a 4",
+   "pdf": {
+    "color": "guias/basico-1/guia-1-chalin-color.pdf",
+    "byn": "guias/basico-1/guia-1-chalin-byn.pdf"
+   },
+   "partes": [
+    {
+     "p": "I",
+     "t": "Cómo suena el mapuzugun",
+     "s": "Sesión 1"
+    },
+    {
+     "p": "II",
+     "t": "Mari mari: a quién saludo",
+     "s": "Sesión 2"
+    },
+    {
+     "p": "III",
+     "t": "¿Chumleymi?",
+     "s": "Sesión 3"
+    },
+    {
+     "p": "IV",
+     "t": "¿Eymi kay? Iñche ka",
+     "s": "Sesión 3"
+    },
+    {
+     "p": "V",
+     "t": "Decir que no",
+     "s": "Sesión 4"
+    },
+    {
+     "p": "VI",
+     "t": "Agradecer y despedirse",
+     "s": "Sesión 4"
+    },
+    {
+     "p": "VII",
+     "t": "Cómo se arma la palabra",
+     "s": "Sesiones 3 y 4"
+    },
+    {
+     "p": "VIII",
+     "t": "Awkantun en dupla y chaliwün",
+     "s": "Sesión 4"
+    },
+    {
+     "p": "IX",
+     "t": "Misiones de cada semana",
+     "s": "Fuera de clase"
+    }
+   ],
+   "items": [
+    {
+     "mz": "ülkantun",
+     "es": "cantar",
+     "p": "I",
+     "a": "ulkantun.mp3"
+    },
+    {
+     "mz": "kümelkalen",
+     "es": "estoy bien",
+     "p": "I",
+     "a": "kumelkalen.mp3",
+     "g": "estoy-bien"
+    },
+    {
+     "mz": "lamgen",
+     "es": "hermana, hermano (según quien habla)",
+     "p": "I",
+     "a": "lamgen.mp3"
+    },
+    {
+     "mz": "pigen",
+     "es": "me llamo",
+     "p": "I",
+     "a": "pigen.mp3",
+     "g": "mi-nombre"
+    },
+    {
+     "mz": "txemolen",
+     "es": "estoy bien de salud",
+     "p": "I",
+     "a": "txemolen.mp3",
+     "g": "estoy-bien"
+    },
+    {
+     "mz": "txipantu",
+     "es": "año",
+     "p": "I",
+     "a": "txipantu.mp3"
+    },
+    {
+     "mz": "zugun",
+     "es": "hablar",
+     "p": "I",
+     "a": "zugun.mp3"
+    },
+    {
+     "mz": "mapuzugun",
+     "es": "la lengua mapuche",
+     "p": "I",
+     "a": "mapuzugun.mp3"
+    },
+    {
+     "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+     "es": "¿Cómo se dice esto en mapuzugun?",
+     "p": "I",
+     "a": "chumgechi-pigey-tufa-mapuzugun-mew.mp3"
+    },
+    {
+     "mz": "¿Kelluafen?",
+     "es": "¿Me ayudas?",
+     "p": "I",
+     "a": "kelluafen.mp3"
+    },
+    {
+     "mz": "Mari mari kom pu che.",
+     "es": "Hola a todas las personas del grupo",
+     "p": "II",
+     "a": "mari-mari-kom-pu-che.mp3"
+    },
+    {
+     "mz": "Mari mari peñi.",
+     "es": "Hola, entre hombres",
+     "p": "II",
+     "a": "mari-mari-peni.mp3"
+    },
+    {
+     "mz": "Mari mari lamgen.",
+     "es": "Hola, entre mujeres o entre mujer y hombre",
+     "p": "II",
+     "a": "mari-mari-lamgen.mp3"
+    },
+    {
+     "mz": "Mari mari ñaña.",
+     "es": "Hola, a una mujer, con cariño",
+     "p": "II",
+     "a": "mari-mari-nana.mp3"
+    },
+    {
+     "mz": "Mari mari chacha.",
+     "es": "Hola, a un hombre, con cariño",
+     "p": "II",
+     "a": "mari-mari-chacha.mp3"
+    },
+    {
+     "mz": "Mari mari papay.",
+     "es": "Hola, a una mujer mayor, con respeto",
+     "p": "II",
+     "a": "mari-mari-papay.mp3"
+    },
+    {
+     "mz": "Mari mari chachay.",
+     "es": "Hola, a un hombre mayor",
+     "p": "II",
+     "a": "mari-mari-chachay.mp3"
+    },
+    {
+     "mz": "¿Chumleymi?",
+     "es": "¿Cómo estás?",
+     "p": "III",
+     "a": "chumleymi.mp3",
+     "g": "como-estas"
+    },
+    {
+     "mz": "¿Chumleymi am?",
+     "es": "¿Cómo estás? (am refuerza la pregunta)",
+     "p": "III",
+     "a": "chumleymi-am.mp3",
+     "g": "como-estas"
+    },
+    {
+     "mz": "¿Kümelkaleymi?",
+     "es": "¿Estás bien?",
+     "p": "III",
+     "a": "kumelkaleymi.mp3"
+    },
+    {
+     "mz": "¿Txemoleymi?",
+     "es": "¿Estás bien de salud?",
+     "p": "III",
+     "a": "txemoleymi.mp3"
+    },
+    {
+     "mz": "Ürkülen.",
+     "es": "Estoy con cansancio",
+     "p": "III",
+     "a": "urkulen.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Kutxankülen.",
+     "es": "Estoy con enfermedad",
+     "p": "III",
+     "a": "kutxankulen.mp3"
+    },
+    {
+     "mz": "Mañumkülen.",
+     "es": "Estoy con gratitud",
+     "p": "III",
+     "a": "manumkulen.mp3",
+     "g": "gracias"
+    },
+    {
+     "mz": "¿Chumlefuymi am?",
+     "es": "¿Cómo has estado?",
+     "p": "III",
+     "a": "chumlefuymi-am.mp3",
+     "nota": "Para oír, no para memorizar todavía",
+     "g": "como-estas"
+    },
+    {
+     "mz": "Kümelkalefun, welu…",
+     "es": "Estuve bien, pero…",
+     "p": "III",
+     "a": "kumelkalefun-welu.mp3",
+     "nota": "Para oír, no para memorizar todavía"
+    },
+    {
+     "mz": "¿Eymi kay?",
+     "es": "¿Y tú?",
+     "p": "IV",
+     "a": "eymi-kay.mp3"
+    },
+    {
+     "mz": "Iñche ka kümelkalen.",
+     "es": "Yo también estoy bien",
+     "p": "IV",
+     "a": "inche-ka-kumelkalen.mp3",
+     "g": "estoy-bien"
+    },
+    {
+     "mz": "Iñche kümelkalen.",
+     "es": "Yo estoy bien",
+     "p": "IV",
+     "a": "inche-kumelkalen.mp3",
+     "g": "estoy-bien"
+    },
+    {
+     "mz": "Mari mari lamgen. ¿Chumleymi?",
+     "es": "Hola, lamgen. ¿Cómo estás?",
+     "p": "IV",
+     "a": "mari-mari-lamgen-chumleymi.mp3"
+    },
+    {
+     "mz": "Kümelkalen. ¿Eymi kay?",
+     "es": "Estoy bien. ¿Y tú?",
+     "p": "IV",
+     "a": "kumelkalen-eymi-kay.mp3"
+    },
+    {
+     "mz": "Feley. Pewkayal, lamgen.",
+     "es": "De acuerdo. Hasta luego, lamgen.",
+     "p": "IV",
+     "a": "feley-pewkayal-lamgen.mp3"
+    },
+    {
+     "mz": "Mari mari peñi. ¿Chumleymi?",
+     "es": "Hola, peñi. ¿Cómo estás?",
+     "p": "IV",
+     "a": "mari-mari-peni-chumleymi.mp3"
+    },
+    {
+     "mz": "Kutxankülen. ¿Eymi kay?",
+     "es": "Estoy con enfermedad. ¿Y tú?",
+     "p": "IV",
+     "a": "kutxankulen-eymi-kay.mp3"
+    },
+    {
+     "mz": "Feley. Pewayu, peñi.",
+     "es": "De acuerdo. Nos vemos, peñi.",
+     "p": "IV",
+     "a": "feley-pewayu-peni.mp3"
+    },
+    {
+     "mz": "Kümelkalelan.",
+     "es": "No estoy bien",
+     "p": "V",
+     "a": "kumelkalelan.mp3",
+     "g": "no-bien"
+    },
+    {
+     "mz": "Txemolelan.",
+     "es": "No estoy bien de salud",
+     "p": "V",
+     "a": "txemolelan.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Ürkülelan.",
+     "es": "No estoy con cansancio",
+     "p": "V",
+     "a": "urkulelan.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Kutxankülelan.",
+     "es": "No estoy con enfermedad",
+     "p": "V",
+     "a": "kutxankulelan.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Iñche newe kümelkalelan.",
+     "es": "Estoy relativamente bien (no tan bien)",
+     "p": "V",
+     "a": "inche-newe-kumelkalelan.mp3",
+     "g": "no-bien"
+    },
+    {
+     "mz": "Iñche newe kümelkalelan ñi fentxen küzawkülen.",
+     "es": "Estoy relativamente bien porque quedé con mucho trabajo",
+     "p": "V",
+     "a": "inche-newe-kumelkalelan-ni-fentxen-kuzawkulen.mp3",
+     "nota": "Para oír y copiar entera"
+    },
+    {
+     "mz": "Mañum.",
+     "es": "Gracias",
+     "p": "VI",
+     "a": "manum.mp3",
+     "g": "gracias"
+    },
+    {
+     "mz": "Mañumün.",
+     "es": "Agradecí (más formal)",
+     "p": "VI",
+     "a": "manumun.mp3",
+     "g": "gracias"
+    },
+    {
+     "mz": "Chaltu may.",
+     "es": "Gracias, dicho de otra manera",
+     "p": "VI",
+     "a": "chaltu-may.mp3",
+     "g": "gracias"
+    },
+    {
+     "mz": "Feley.",
+     "es": "De acuerdo, está bien, así es",
+     "p": "VI",
+     "a": "feley.mp3"
+    },
+    {
+     "mz": "Pewkayal.",
+     "es": "Hasta luego, nos veremos",
+     "p": "VI",
+     "a": "pewkayal.mp3",
+     "g": "despedida"
+    },
+    {
+     "mz": "Pewkayael.",
+     "es": "Hasta luego (otra forma de pewkayal)",
+     "p": "VI",
+     "a": "pewkayael.mp3",
+     "g": "despedida"
+    },
+    {
+     "mz": "Pewkallael.",
+     "es": "Hasta luego (otra forma de pewkayal)",
+     "p": "VI",
+     "a": "pewkallael.mp3",
+     "g": "despedida"
+    },
+    {
+     "mz": "Pewayu.",
+     "es": "Nos vemos (entre dos personas)",
+     "p": "VI",
+     "a": "pewayu.mp3",
+     "g": "despedida"
+    },
+    {
+     "mz": "Feley, pewkayal. Mañum.",
+     "es": "De acuerdo, hasta luego. Gracias.",
+     "p": "VI",
+     "a": "feley-pewkayal-manum.mp3"
+    },
+    {
+     "mz": "Kuyfi ñi penofiel.",
+     "es": "Tiempo sin verle",
+     "p": "VI",
+     "a": "kuyfi-ni-penofiel.mp3"
+    },
+    {
+     "mz": "Kümelkalelaymi.",
+     "es": "No estás bien",
+     "p": "VII",
+     "a": "kumelkalelaymi.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Kümelkaley.",
+     "es": "Está bien",
+     "p": "VII",
+     "a": "kumelkaley.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Kümelkalelay.",
+     "es": "No está bien",
+     "p": "VII",
+     "a": "kumelkalelay.mp3",
+     "d": 1
+    },
+    {
+     "mz": "Kutxanküleymi.",
+     "es": "Estás con enfermedad",
+     "p": "VII",
+     "a": "kutxankuleymi.mp3"
+    },
+    {
+     "mz": "Kutxanküley.",
+     "es": "Está con enfermedad",
+     "p": "VII",
+     "a": "kutxankuley.mp3"
+    }
+   ],
+   "armar": [
+    {
+     "es": "Estoy bien",
+     "f": "kümelka|le:e|n:0"
+    },
+    {
+     "es": "No estoy bien",
+     "f": "kümelka|le:e|la:n|n:0"
+    },
+    {
+     "es": "¿Estás bien?",
+     "f": "kümelka|le:e|ymi:1"
+    },
+    {
+     "es": "Estoy bien de salud",
+     "f": "txemo|le:e|n:0"
+    },
+    {
+     "es": "Estoy con enfermedad",
+     "f": "kutxan|küle:e|n:0"
+    },
+    {
+     "es": "Estoy con gratitud",
+     "f": "mañum|küle:e|n:0"
+    },
+    {
+     "es": "¿Estás con enfermedad?",
+     "f": "kutxan|küle:e|ymi:1"
+    },
+    {
+     "es": "(Fey) está con enfermedad",
+     "f": "kutxan|küle:e|y:2"
+    },
+    {
+     "es": "Hola a todas las personas del grupo",
+     "orden": "Mari mari kom pu che"
+    },
+    {
+     "es": "Yo también estoy bien",
+     "orden": "Iñche ka kümelkalen"
+    },
+    {
+     "es": "De acuerdo, hasta luego. Gracias.",
+     "orden": "Feley, pewkayal. Mañum."
+    },
+    {
+     "es": "¿Cómo se dice esto en mapuzugun?",
+     "orden": "¿Chumgechi pigey tüfa mapuzugun mew?"
+    }
+   ],
+   "test": [
+    {
+     "p": "¿A quién saludas con «Mari mari papay»?",
+     "o": [
+      "A una mujer mayor, con respeto",
+      "A todo el grupo",
+      "Entre hombres",
+      "A un hombre, con cariño"
+     ],
+     "x": "Papay es el trato de respeto a una mujer mayor (parte II)."
+    },
+    {
+     "p": "Un hombre saluda a otro hombre. ¿Qué dice?",
+     "o": [
+      "Mari mari peñi",
+      "Mari mari ñaña",
+      "Mari mari papay"
+     ],
+     "x": "Peñi es el trato entre hombres. Lamgen va entre mujeres, o entre una mujer y un hombre."
+    },
+    {
+     "p": "Una mujer saluda a un hombre. ¿Qué dice?",
+     "o": [
+      "Mari mari lamgen",
+      "Mari mari peñi",
+      "Mari mari papay"
+     ],
+     "x": "Lamgen va entre mujeres, o entre una mujer y un hombre."
+    },
+    {
+     "p": "¿Qué es «mari»?",
+     "o": [
+      "Diez",
+      "Hola",
+      "Bien"
+     ],
+     "x": "Mari es diez: al decir mari mari nos damos las dos manos, diez y diez."
+    },
+    {
+     "p": "Te dicen «Kutxankülen. ¿Eymi kay?» y tú estás bien. ¿Qué respondes?",
+     "o": [
+      "Iñche kümelkalen.",
+      "Iñche ka kümelkalen.",
+      "Kutxankülen."
+     ],
+     "x": "Sin ka: iñche ka va solo cuando estás igual que la persona que habló antes (regla validada por hablantes)."
+    },
+    {
+     "p": "Te dicen «Kümelkalen» y tú también estás bien. ¿Qué respondes?",
+     "o": [
+      "Iñche ka kümelkalen.",
+      "Iñche kümelkalen.",
+      "Kümelkalelan."
+     ],
+     "x": "Estás igual que la otra persona, así que va ka: «yo también»."
+    },
+    {
+     "p": "¿Qué dice la -n final de kümelkalen?",
+     "o": [
+      "Que quien está así es iñche",
+      "Que quien está así es eymi",
+      "Que es una pregunta"
+     ],
+     "x": "La persona va al final: -n es iñche ●, -ymi es eymi ■, -y es fey ▲."
+    },
+    {
+     "p": "¿Qué agrega -la- en kümelkalelan?",
+     "o": [
+      "Dice que no",
+      "Dice que es eymi",
+      "Dice que es una pregunta"
+     ],
+     "x": "-la- niega lo que dice la palabra: kümelkalelan es «no estoy bien»."
+    },
+    {
+     "p": "¿Dónde va -la-?",
+     "o": [
+      "Justo antes de la persona: kümelka·le·la·n",
+      "Al principio de la palabra",
+      "Después de la persona"
+     ],
+     "x": "Raíz, estado, negación y persona, siempre en ese orden."
+    },
+    {
+     "p": "¿Por qué kutxankülen lleva -küle- y no -le-?",
+     "o": [
+      "Porque la raíz termina en consonante",
+      "Porque dice que no",
+      "Porque es eymi"
+     ],
+     "x": "Si la raíz termina en vocal lleva -le- (txemo·le·n); si termina en consonante, -küle- (kutxan·küle·n)."
+    },
+    {
+     "p": "¿Qué significa «Pewayu»?",
+     "o": [
+      "Nos vemos (entre dos personas)",
+      "Gracias",
+      "¿Y tú?"
+     ],
+     "x": "Pewayu es «nos vemos» entre dos personas. Pewkayal es «hasta luego»."
+    },
+    {
+     "p": "¿Cuál de estas se usa para agradecer?",
+     "o": [
+      "Mañum",
+      "Feley",
+      "Pewkayal"
+     ],
+     "x": "Mañum es «gracias». Feley es «de acuerdo» y pewkayal, «hasta luego»."
+    }
+   ],
+   "web": [
+    {
+     "href": "guia-1.html",
+     "t": "Explicación web de la Guía 1",
+     "s": "Grafemario, chat de Rayen y presentación en ocho partes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "titulo": "Iney am ta iñche",
+   "sub": "Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.",
+   "modulo": "Módulo 3",
+   "sesiones": "Sesiones 5 a 8",
+   "pdf": {
+    "color": "guias/basico-1/guia-2-iney-am-ta-inche-color.pdf",
+    "byn": "guias/basico-1/guia-2-iney-am-ta-inche-byn.pdf"
+   },
+   "partes": [
+    {
+     "p": "I",
+     "t": "¿Iney pigeymi?",
+     "s": "Sesión 5"
+    },
+    {
+     "p": "II",
+     "t": "Kiñe a mari",
+     "s": "Sesión 5"
+    },
+    {
+     "p": "III",
+     "t": "¿Chumten txipantu nieymi?",
+     "s": "Sesión 6"
+    },
+    {
+     "p": "IV",
+     "t": "Tuwün: de dónde viene mi gente",
+     "s": "Sesión 6"
+    },
+    {
+     "p": "V",
+     "t": "Dónde vivo hoy",
+     "s": "Sesión 7"
+    },
+    {
+     "p": "VI",
+     "t": "Mis mayores",
+     "s": "Sesión 7"
+    },
+    {
+     "p": "VII",
+     "t": "Tañi, tami y la persona del verbo",
+     "s": "Sesiones 6 y 7"
+    },
+    {
+     "p": "VIII",
+     "t": "Awkantun en dupla e hito 2",
+     "s": "Sesión 8"
+    },
+    {
+     "p": "IX",
+     "t": "Misiones de cada semana",
+     "s": "Fuera de clase"
+    }
+   ],
+   "items": [
+    {
+     "mz": "¿Iney pigeymi?",
+     "es": "¿Cómo te llamas?",
+     "p": "I",
+     "a": "iney-pigeymi.mp3"
+    },
+    {
+     "mz": "Iñche Sayen pigen.",
+     "es": "Me llamo Sayen",
+     "p": "I",
+     "a": "inche-pigen.mp3",
+     "g": "mi-nombre"
+    },
+    {
+     "mz": "Mari mari kom pu che. Iñche ta Sayen pigen.",
+     "es": "Hola a todo el grupo. Me llamo Sayen.",
+     "p": "I"
+    },
+    {
+     "mz": "Fey Sayen pigey. Iñche ta Gürü pigen.",
+     "es": "Ella se llama Sayen. Yo me llamo Gürü.",
+     "p": "I"
+    },
+    {
+     "mz": "¿Iney pigey?",
+     "es": "¿Cómo se llama?",
+     "p": "I",
+     "a": "iney-pigey.mp3"
+    },
+    {
+     "mz": "pigen",
+     "es": "me llamo",
+     "p": "I",
+     "a": "pigen.mp3",
+     "g": "mi-nombre"
+    },
+    {
+     "mz": "pigeymi",
+     "es": "te llamas",
+     "p": "I",
+     "a": "pigeymi.mp3"
+    },
+    {
+     "mz": "pigey",
+     "es": "se llama",
+     "p": "I",
+     "a": "pigey.mp3"
+    },
+    {
+     "mz": "iney",
+     "es": "quién",
+     "p": "I",
+     "a": "iney.mp3"
+    },
+    {
+     "mz": "üy",
+     "es": "nombre",
+     "p": "I",
+     "a": "uy-b.mp3"
+    },
+    {
+     "mz": "kiñe",
+     "es": "1",
+     "p": "II",
+     "a": "kine.mp3"
+    },
+    {
+     "mz": "epu",
+     "es": "2",
+     "p": "II",
+     "a": "epu.mp3"
+    },
+    {
+     "mz": "küla",
+     "es": "3",
+     "p": "II",
+     "a": "kula.mp3"
+    },
+    {
+     "mz": "meli",
+     "es": "4",
+     "p": "II",
+     "a": "meli.mp3"
+    },
+    {
+     "mz": "kechu",
+     "es": "5",
+     "p": "II",
+     "a": "kechu.mp3"
+    },
+    {
+     "mz": "kayu",
+     "es": "6",
+     "p": "II",
+     "a": "kayu.mp3"
+    },
+    {
+     "mz": "reqle",
+     "es": "7",
+     "p": "II",
+     "a": "reqle.mp3"
+    },
+    {
+     "mz": "pura",
+     "es": "8",
+     "p": "II",
+     "a": "pura.mp3"
+    },
+    {
+     "mz": "aylla",
+     "es": "9",
+     "p": "II",
+     "a": "aylla.mp3"
+    },
+    {
+     "mz": "mari",
+     "es": "10",
+     "p": "II",
+     "a": "mari.mp3"
+    },
+    {
+     "mz": "Kiñe, epu, küla, meli, kechu… ¡Kechu!",
+     "es": "Uno, dos, tres, cuatro, cinco… ¡Cinco!",
+     "p": "II"
+    },
+    {
+     "mz": "mari epu",
+     "es": "12",
+     "p": "II"
+    },
+    {
+     "mz": "mari meli",
+     "es": "14",
+     "p": "II"
+    },
+    {
+     "mz": "mari reqle",
+     "es": "17",
+     "p": "II"
+    },
+    {
+     "mz": "epu mari",
+     "es": "20",
+     "p": "II"
+    },
+    {
+     "mz": "epu mari meli",
+     "es": "24",
+     "p": "II"
+    },
+    {
+     "mz": "küla mari",
+     "es": "30",
+     "p": "II",
+     "d": 1
+    },
+    {
+     "mz": "pataka",
+     "es": "cien",
+     "p": "II",
+     "a": "pataka-b.mp3"
+    },
+    {
+     "mz": "¿Chumten txipantu nieymi?",
+     "es": "¿Cuántos años tienes?",
+     "p": "III",
+     "a": "chumten-txipantu-nieymi.mp3"
+    },
+    {
+     "mz": "chumten",
+     "es": "cuánto",
+     "p": "III",
+     "a": "chumten.mp3"
+    },
+    {
+     "mz": "txipantu",
+     "es": "año",
+     "p": "III",
+     "a": "txipantu.mp3"
+    },
+    {
+     "mz": "Iñche epu mari meli txipantu nien.",
+     "es": "Tengo 24 años",
+     "p": "III"
+    },
+    {
+     "mz": "Nien epu mari meli txipantu.",
+     "es": "Tengo 24 años (también se oye así)",
+     "p": "III"
+    },
+    {
+     "mz": "Iñche epu mari küla txipantu nien.",
+     "es": "Tengo 23 años",
+     "p": "III",
+     "a": "txipantu-nien.mp3",
+     "d": 1
+    },
+    {
+     "mz": "nien",
+     "es": "tengo",
+     "p": "III",
+     "a": "nien.mp3"
+    },
+    {
+     "mz": "nieymi",
+     "es": "tienes",
+     "p": "III",
+     "a": "nieymi.mp3"
+    },
+    {
+     "mz": "niey",
+     "es": "tiene",
+     "p": "III",
+     "a": "niey.mp3"
+    },
+    {
+     "mz": "¿Chew tuwimi?",
+     "es": "¿De dónde vienes?",
+     "p": "IV",
+     "a": "chew-tuwimi.mp3"
+    },
+    {
+     "mz": "Tañi tuwün Eltume mapu mew.",
+     "es": "Mi tuwün es Eltume",
+     "p": "IV",
+     "a": "tani-tuwun-mew.mp3"
+    },
+    {
+     "mz": "Tañi tuwün Santiago waria mew. ¿Eymi kay?",
+     "es": "Mi tuwün es la ciudad de Santiago. ¿Y tú?",
+     "p": "IV"
+    },
+    {
+     "mz": "Kimlan.",
+     "es": "No sé (es una respuesta válida)",
+     "p": "IV",
+     "a": "kimlan.mp3"
+    },
+    {
+     "mz": "chew",
+     "es": "dónde",
+     "p": "IV",
+     "a": "chew.mp3"
+    },
+    {
+     "mz": "mapu",
+     "es": "tierra, territorio",
+     "p": "IV",
+     "a": "mapu.mp3"
+    },
+    {
+     "mz": "waria",
+     "es": "ciudad, pueblo",
+     "p": "IV",
+     "a": "waria.mp3"
+    },
+    {
+     "mz": "püle",
+     "es": "por, hacia",
+     "p": "IV",
+     "a": "pule.mp3"
+    },
+    {
+     "mz": "faw",
+     "es": "aquí",
+     "p": "IV",
+     "a": "faw.mp3"
+    },
+    {
+     "mz": "Faw püle.",
+     "es": "Por acá (para que alguien pase)",
+     "p": "IV"
+    },
+    {
+     "mz": "Allew püle.",
+     "es": "Por allá",
+     "p": "IV"
+    },
+    {
+     "mz": "¿Chew mületuymi?",
+     "es": "¿Dónde vives?",
+     "p": "V",
+     "a": "chew-muletuymi.mp3",
+     "g": "donde-vive"
+    },
+    {
+     "mz": "¿Chew müleymi?",
+     "es": "¿Dónde estás?",
+     "p": "V",
+     "a": "chew-muleymi.mp3",
+     "g": "donde-vive"
+    },
+    {
+     "mz": "¿Chew müley tami ruka?",
+     "es": "¿Dónde queda tu casa?",
+     "p": "V",
+     "a": "chew-muley-tami-ruka.mp3"
+    },
+    {
+     "mz": "Mülen Santiago waria mew.",
+     "es": "Vivo en Santiago",
+     "p": "V",
+     "a": "mulen-mew.mp3"
+    },
+    {
+     "mz": "Iñche mülen Santiago waria mew.",
+     "es": "Yo vivo en Santiago",
+     "p": "V"
+    },
+    {
+     "mz": "Iñche mülen waria mew.",
+     "es": "Vivo en la ciudad",
+     "p": "V",
+     "a": "inche-mulen-waria-mew.mp3"
+    },
+    {
+     "mz": "Tañi ruka müley Santiago waria mew.",
+     "es": "Mi casa queda en Santiago",
+     "p": "V",
+     "d": 1
+    },
+    {
+     "mz": "Tañi tuwün Eltume mapu mew, welu fachantü mülen Santiago waria mew.",
+     "es": "Mi tuwün es Eltume, pero hoy vivo en Santiago",
+     "p": "V",
+     "d": 1
+    },
+    {
+     "mz": "fachantü",
+     "es": "hoy",
+     "p": "V",
+     "a": "fachantu.mp3"
+    },
+    {
+     "mz": "welu",
+     "es": "pero",
+     "p": "V",
+     "a": "welu.mp3"
+    },
+    {
+     "mz": "ñuke",
+     "es": "madre",
+     "p": "VI",
+     "a": "nuke.mp3"
+    },
+    {
+     "mz": "chaw",
+     "es": "padre",
+     "p": "VI",
+     "a": "chaw.mp3"
+    },
+    {
+     "mz": "¿Iney pigey tami ñuke?",
+     "es": "¿Cómo se llama tu madre?",
+     "p": "VI",
+     "a": "iney-pigey-tami-nuke.mp3"
+    },
+    {
+     "mz": "Tañi ñuke Ayelen pigey, fey tañi tuwün Lilpülli mapu mew, fey mülerkey tañi küpan.",
+     "es": "Mi madre se llama Ayelen, su tuwün es Lilpülli, ahí está mi linaje.",
+     "p": "VI"
+    },
+    {
+     "mz": "Fey müten.",
+     "es": "Eso es todo",
+     "p": "VI",
+     "g": "fin"
+    },
+    {
+     "mz": "Fey mütem. Mañum.",
+     "es": "Eso es todo. Gracias.",
+     "p": "VI",
+     "a": "fey-mutem-manum.mp3",
+     "g": "fin"
+    },
+    {
+     "mz": "tañi ruka",
+     "es": "mi casa",
+     "p": "VII",
+     "a": "tani-ruka.mp3"
+    },
+    {
+     "mz": "tami ruka",
+     "es": "tu casa",
+     "p": "VII",
+     "a": "tami-ruka.mp3"
+    },
+    {
+     "mz": "ñi ruka",
+     "es": "su casa",
+     "p": "VII",
+     "a": "ni-ruka.mp3"
+    },
+    {
+     "mz": "tañi küzaw",
+     "es": "mi trabajo",
+     "p": "VII",
+     "a": "tani-kuzaw-b.mp3"
+    },
+    {
+     "mz": "chillka",
+     "es": "libro, carta, papel escrito",
+     "p": "VII",
+     "a": "chillka.mp3"
+    },
+    {
+     "mz": "mate",
+     "es": "mate",
+     "p": "VII",
+     "a": "mate.mp3"
+    },
+    {
+     "mz": "iñche",
+     "es": "yo ●",
+     "p": "VII",
+     "a": "inche.mp3"
+    },
+    {
+     "mz": "eymi",
+     "es": "tú ■",
+     "p": "VII",
+     "a": "eymi.mp3"
+    },
+    {
+     "mz": "fey",
+     "es": "esa persona (él, ella) ▲",
+     "p": "VII",
+     "a": "fey.mp3"
+    }
+   ],
+   "armar": [
+    {
+     "es": "Me llamo…",
+     "f": "pige|n:0"
+    },
+    {
+     "es": "¿Cómo te llamas? (…te llamas)",
+     "f": "pige|ymi:1"
+    },
+    {
+     "es": "Se llama…",
+     "f": "pige|y:2"
+    },
+    {
+     "es": "Tengo (años)",
+     "f": "nie|n:0"
+    },
+    {
+     "es": "¿Cuántos (años) tienes?",
+     "f": "nie|ymi:1"
+    },
+    {
+     "es": "Tiene (años)",
+     "f": "nie|y:2"
+    },
+    {
+     "es": "Vivo en…",
+     "f": "müle|n:0"
+    },
+    {
+     "es": "¿Dónde queda tu casa? (…queda)",
+     "f": "müle|y:2"
+    },
+    {
+     "es": "Mi tuwün es Eltume",
+     "orden": "Tañi tuwün Eltume mapu mew"
+    },
+    {
+     "es": "Vivo en Santiago",
+     "orden": "Mülen Santiago waria mew"
+    },
+    {
+     "es": "Tengo 24 años",
+     "orden": "Iñche epu mari meli txipantu nien"
+    },
+    {
+     "es": "¿Dónde queda tu casa?",
+     "orden": "¿Chew müley tami ruka?"
+    },
+    {
+     "es": "¿Cuántos años tienes?",
+     "orden": "¿Chumten txipantu nieymi?"
+    }
+   ],
+   "test": [
+    {
+     "p": "¿Cómo preguntas el nombre a otra persona?",
+     "o": [
+      "¿Iney pigeymi?",
+      "¿Chew tuwimi?",
+      "¿Chumten txipantu nieymi?"
+     ],
+     "x": "Iney es «quién» y pigeymi, «te dicen»: en español decimos «¿cómo te llamas?»."
+    },
+    {
+     "p": "Presentas a Gürü, que está a tu lado. ¿Qué dices?",
+     "o": [
+      "Fey Gürü pigey.",
+      "Iñche Gürü pigen.",
+      "Gürü pigeymi."
+     ],
+     "x": "Para presentar a quien está al lado: Fey ___ pigey. La -y es de fey ▲."
+    },
+    {
+     "p": "¿Cuánto es «epu mari meli»?",
+     "o": [
+      "24",
+      "42",
+      "12"
+     ],
+     "x": "Lo que va antes de mari multiplica (epu mari = 20) y lo que va después suma (+ meli = 24)."
+    },
+    {
+     "p": "¿Cómo se dice 12?",
+     "o": [
+      "mari epu",
+      "epu mari",
+      "epu meli"
+     ],
+     "x": "Mari epu = 10 + 2. Epu mari = 2 × 10 = 20."
+    },
+    {
+     "p": "¿Qué es el tuwün?",
+     "o": [
+      "El lugar de donde viene tu gente o donde naciste",
+      "El lugar donde vives hoy",
+      "Tu edad"
+     ],
+     "x": "El tuwün puede ser distinto del lugar donde vives hoy, y puede ser una waria."
+    },
+    {
+     "p": "Alguien no sabe su tuwün. ¿Qué puede decir?",
+     "o": [
+      "Kimlan.",
+      "Kümelkalen.",
+      "Feley."
+     ],
+     "x": "Kimlan es «no sé», y es una respuesta válida. También se puede usar el tuwün de un personaje."
+    },
+    {
+     "p": "¿Dónde va el lugar con mew en la frase?",
+     "o": [
+      "Al final",
+      "Al principio",
+      "Antes del verbo"
+     ],
+     "x": "El tiempo abre la frase y el lugar con mew va al final: fachantü · mülen · Santiago waria mew."
+    },
+    {
+     "p": "Txewa le pregunta a Kuche: «¿Chew müley ___ ruka?»",
+     "o": [
+      "tami",
+      "tañi",
+      "fey"
+     ],
+     "x": "Tami es «tu»: la casa de la persona a quien le hablas."
+    },
+    {
+     "p": "Gürü habla de su madre: «___ ñuke Ayelen pigey.»",
+     "o": [
+      "Tañi",
+      "Tami",
+      "Iney"
+     ],
+     "x": "Tañi es «mi»: lo propio de quien habla."
+    },
+    {
+     "p": "¿Qué terminación lleva eymi en pige-?",
+     "o": [
+      "-ymi: pigeymi",
+      "-n: pigen",
+      "-y: pigey"
+     ],
+     "x": "Una sola terminación por persona: -n iñche ●, -ymi eymi ■, -y fey ▲."
+    },
+    {
+     "p": "¿Cómo se nombra el küpan?",
+     "o": [
+      "Presentando a los mayores con su nombre y su tuwün",
+      "Diciendo «tañi küpan» y el apellido",
+      "Diciendo la edad"
+     ],
+     "x": "No se dice «tañi küpan» y un apellido: el küpan se muestra presentando a los mayores."
+    },
+    {
+     "p": "¿Cuándo va welu en la presentación?",
+     "o": [
+      "Cuando hoy vives en un lugar distinto de tu tuwün",
+      "Siempre, al final",
+      "Cuando dices tu nombre"
+     ],
+     "x": "Welu es «pero»: une dos ideas distintas, como el tuwün y el lugar donde vives hoy."
+    }
+   ],
+   "web": [
+    {
+     "href": "guia-2.html",
+     "t": "Iñche, eymi, fey",
+     "s": "La persona del verbo, con juegos de conjugación"
+    },
+    {
+     "href": "guia-3.html",
+     "t": "Tañi, tami, ñi",
+     "s": "Posesivos, pu y ke, y el orden de la frase"
+    },
+    {
+     "href": "conjugar.html",
+     "t": "Tabla de conjugación",
+     "s": "Cada verbo en iñche, eymi y fey, con audio"
+    }
+   ]
+  }
+ ],
+ "proximas": [
+  {
+   "n": 3,
+   "titulo": "Tañi pu che",
+   "sub": "Mi gente: la familia, los posesivos y presentar a otras personas.",
+   "modulo": "Módulo 4",
+   "sesiones": "Sesiones 9 a 12"
+  },
+  {
+   "n": 4,
+   "titulo": "Witxan: la visita",
+   "sub": "Recibir y visitar, ofrecer y despedirse. Cierre con mizawün.",
+   "modulo": "Módulo 5",
+   "sesiones": "Sesiones 13 a 15"
+  }
+ ],
+ "vocabulario": [
+  {
+   "tema": "Presentarme",
+   "items": [
+    {
+     "mz": "üy",
+     "es": "nombre",
+     "a": "uy-b.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "pigen",
+     "es": "me llamo",
+     "a": "pigen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "pigeymi",
+     "es": "te llamas",
+     "a": "pigeymi.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "pigey",
+     "es": "se llama",
+     "a": "pigey.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "txipantu",
+     "es": "año",
+     "a": "txipantu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "mapu",
+     "es": "tierra, territorio",
+     "a": "mapu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "waria",
+     "es": "ciudad, pueblo",
+     "a": "waria.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "ruka",
+     "es": "casa",
+     "a": "ruka.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "mülen",
+     "es": "estar, vivir",
+     "a": "mulen.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "fachantü",
+     "es": "hoy",
+     "a": "fachantu.mp3",
+     "guia": 2
+    }
+   ]
+  },
+  {
+   "tema": "Personas y familia",
+   "items": [
+    {
+     "mz": "che",
+     "es": "persona, gente",
+     "a": "che.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "kom pu che",
+     "es": "toda la gente",
+     "a": "kom-pu-che.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "ñuke",
+     "es": "madre",
+     "a": "nuke.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "chaw",
+     "es": "padre",
+     "a": "chaw.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "lamgen",
+     "es": "hermana, hermano (según quien habla)",
+     "a": "lamgen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "peñi",
+     "es": "hermano (entre hombres)",
+     "a": "peni.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "ñaña",
+     "es": "hermana; trato cariñoso a una mujer",
+     "a": "nana.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "papay",
+     "es": "mujer mayor (trato de respeto)",
+     "a": "papay.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "chachay",
+     "es": "hombre mayor",
+     "a": "chachay.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "kuze",
+     "es": "mujer mayor",
+     "a": "kuze.mp3"
+    },
+    {
+     "mz": "ülcha",
+     "es": "mujer joven",
+     "a": "ulcha.mp3"
+    },
+    {
+     "mz": "weche",
+     "es": "joven",
+     "a": "weche.mp3"
+    },
+    {
+     "mz": "zomo",
+     "es": "mujer",
+     "a": "zomo.mp3"
+    },
+    {
+     "mz": "wentxu",
+     "es": "hombre",
+     "a": "wentxu.mp3"
+    },
+    {
+     "mz": "wenhüy",
+     "es": "amigo, amiga",
+     "a": "wenhuy.mp3"
+    },
+    {
+     "mz": "kimelfe",
+     "es": "quien enseña",
+     "a": "kimelfe.mp3"
+    }
+   ]
+  },
+  {
+   "tema": "Cómo estoy",
+   "items": [
+    {
+     "mz": "kümelkalen",
+     "es": "estoy bien",
+     "a": "kumelkalen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "txemolen",
+     "es": "estoy bien de salud",
+     "a": "txemolen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "kutxankülen",
+     "es": "estoy con enfermedad",
+     "a": "kutxankulen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "mañumkülen",
+     "es": "estoy con gratitud",
+     "a": "manumkulen.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "kümelkalelan",
+     "es": "no estoy bien",
+     "a": "kumelkalelan.mp3",
+     "guia": 1
+    }
+   ]
+  },
+  {
+   "tema": "Números",
+   "items": [
+    {
+     "mz": "kiñe",
+     "es": "1",
+     "a": "kine.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "epu",
+     "es": "2",
+     "a": "epu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "küla",
+     "es": "3",
+     "a": "kula.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "meli",
+     "es": "4",
+     "a": "meli.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "kechu",
+     "es": "5",
+     "a": "kechu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "kayu",
+     "es": "6",
+     "a": "kayu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "reqle",
+     "es": "7",
+     "a": "reqle.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "pura",
+     "es": "8",
+     "a": "pura.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "aylla",
+     "es": "9",
+     "a": "aylla.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "mari",
+     "es": "10",
+     "a": "mari.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "pataka",
+     "es": "cien",
+     "a": "pataka-b.mp3",
+     "guia": 2
+    }
+   ]
+  },
+  {
+   "tema": "Para preguntar",
+   "items": [
+    {
+     "mz": "iney",
+     "es": "quién",
+     "a": "iney.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "chem",
+     "es": "qué",
+     "a": "chem.mp3"
+    },
+    {
+     "mz": "chew",
+     "es": "dónde",
+     "a": "chew.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "chumten",
+     "es": "cuánto",
+     "a": "chumten.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "chumgelu",
+     "es": "por qué",
+     "a": "chumgelu.mp3"
+    }
+   ]
+  },
+  {
+   "tema": "Palabras que unen",
+   "items": [
+    {
+     "mz": "ka",
+     "es": "y, también, otra vez",
+     "a": "ka.mp3",
+     "guia": 1
+    },
+    {
+     "mz": "welu",
+     "es": "pero",
+     "a": "welu.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "feymew",
+     "es": "entonces, por eso",
+     "a": "feymew.mp3"
+    },
+    {
+     "mz": "mew",
+     "es": "en, a, con (lugar y tiempo)",
+     "a": "mew.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "püle",
+     "es": "por, hacia",
+     "a": "pule.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "faw",
+     "es": "aquí",
+     "a": "faw.mp3",
+     "guia": 2
+    },
+    {
+     "mz": "müten",
+     "es": "solo, no más",
+     "a": "muten.mp3",
+     "guia": 2
+    }
+   ]
+  }
+ ]
+}
