@@ -9,7 +9,9 @@ el nombre exacto que debe tener su archivo y cuáles faltan.
    (mono, 64 a 96 kbps es suficiente). Ejemplo: `mari-mari-kom-pu-che.mp3`.
 2. Agrega el nombre del archivo a `lista.json`, por ejemplo: `["mari-mari-kom-pu-che.mp3"]`.
 3. Sube el número de `VERSION` en `sw.js` para que los celulares descarguen los audios nuevos
-   y funcionen sin conexión.
+   y funcionen sin conexión. Los audios se guardan en una caja aparte (`AUDIOS` en `sw.js`) que no se borra
+   con cada versión: el celular solo baja los que le faltan. Si reemplazas una grabación que ya estaba
+   (mismo nombre de archivo), cambia también `AUDIOS` para que se bajen todos otra vez.
 
 Mientras un audio no exista, el sitio muestra «audio pendiente» y pide leer la frase en voz alta.
 
@@ -36,3 +38,8 @@ suenan en el buscador de Estudio y en las guías donde aparece la misma palabra.
 
 Frases de las guías 2 a 4 (G10 a G41): grabadas por Cristian el 18 de diciembre de 2026 (tanda 5). G01 a G09 quedan fuera
 (decisión de Cristian: al principio de esa tanda hay tomas repetidas). `chumgelu-pregunta.mp3` es «¿Chumgelu?»; `chumgelu.mp3`, la palabra suelta.
+
+Verbos conjugados (K01 a K60): grabados por Cristian el 18 de diciembre de 2026 en cuatro archivos: 60 verbos,
+cada uno con iñche, eymi y fey, afirmativo y con -la- (360 formas; cortes e informe en `audios-guias/verbos/cortes/`).
+Retomas: K01 (vale la primera toma, la única completa), K02 y K09 (vale la segunda). Las 27 formas que ya tenían
+audio conservan el anterior. El conjugador (`conjugar.html`) pone ▶ junto a cada forma grabada.

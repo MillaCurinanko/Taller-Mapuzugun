@@ -36,6 +36,10 @@
   ]);
 
   let VERBOS = [...GUIAS], verbo = GUIAS[0], p = 0, n = 0, neg = false, fut = false;
+  /* Voz real (audios/frases.json): las formas grabadas por Cristian tienen botón ▶ */
+  let VOZ = {};
+  const claveV = t => String(t).toLowerCase().normalize('NFC').replace(/[^a-zñü ]/g, ' ').trim().replace(/\s+/g, ' ');
+  const voz = new Audio();
 
   /* Devuelve las fichas de la forma, o null si el banco de datos no alcanza para armarla */
   function arma(v, o) {
@@ -87,7 +91,7 @@
       const marcas = [neg && 'negación', fut && 'futuro'].filter(Boolean).join(' y ');
       esc.innerHTML =
         `<div class="fichas-fila" aria-hidden="true">${f.fichas.map(fichaHTML).join('')}</div>` +
-        `<p class="cj-palabra" lang="arn"><span class="mz">${f.palabra}</span></p>` +
+        `<p class="cj-palabra" lang="arn"><span class="mz">${f.palabra}</span>${VOZ[claveV(f.palabra)] ? `<button type="button" class="oir" data-src="${VOZ[claveV(f.palabra)]}" aria-label="Escuchar: ${f.palabra}" title="Escuchar (voz de Cristian)"></button>` : ''}</p>` +
         `<p class="cj-es"><span class="chip p-${PID[p]}"><span class="fig">${FIG[p].repeat(n + 1)}</span> ${PRON[n][p]}</span> ${PRON_ES[n][p]} · «${v.es}»${marcas ? ' · ' + marcas : ''}</p>` +
         (enGuia ? '<p class="sello-linea"><span class="sello val">Forma de las guías</span></p>'
           : '<p class="aviso-resp"><b>Verificar con hablante.</b> Esta forma se armó por regla (raíz + sufijos); no está escrita en las guías.</p>') +
@@ -125,6 +129,17 @@
   $('#cj-neg').addEventListener('change', e => { neg = e.target.checked; pinta(); });
   $('#cj-fut').addEventListener('change', e => { fut = e.target.checked; pinta(); });
 
+  $('#cj-escena').addEventListener('click', e => {
+    const b = e.target.closest('.oir'); if (!b) return;
+    voz.src = b.dataset.src; voz.currentTime = 0; b.classList.add('suena');
+    voz.onended = voz.onerror = () => b.classList.remove('suena');
+    voz.play().catch(() => b.classList.remove('suena'));
+  });
+  fetch('audios/frases.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !Array.isArray(d.frases)) return;
+    d.frases.forEach(f => { const k = claveV(f.mz); if (!k.includes(' ')) VOZ[k] = VOZ[k] || 'audios/' + f.archivo; });
+    pinta();
+  }).catch(() => {});
   listaVerbos(); pinta();
   fetch('datos/verbos.json').then(r => r.json()).then(datos => {
     const vistos = new Set(GUIAS.map(v => v.mz));
