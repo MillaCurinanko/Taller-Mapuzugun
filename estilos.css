@@ -1269,3 +1269,35 @@ a.b1-guia-ir:hover b,a.b1-guia-ir:focus-visible b{text-decoration:underline}
 .meta-nueva .pr-tipo{margin:0 0 .2rem}
 .meta-nueva-t{margin:.1rem 0;font-weight:700;font-size:1.1rem}
 .meta-nueva-t span{color:var(--ocre)}
+
+/* ========== RUTA POR SESIÓN Y PISTAS DE ESCUCHA (apoyo de cada guía) ========== */
+.ap-sesiones{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.ap-ses{display:flex;gap:.8rem;align-items:flex-start;width:100%;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--linea);border-left:8px solid var(--kallfu);border-radius:var(--r);padding:.8rem 1rem;font:inherit;color:var(--tinta);min-height:64px}
+.ap-ses .num{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--kallfu);color:#fff;font-family:var(--sans);font-weight:800}
+.ap-ses b{display:block;font-family:var(--sans);font-size:1.1rem}
+.ap-ses small{display:block;color:#4A4F60;line-height:1.3}
+.ap-ses.sigue{border-color:var(--ocre);border-left-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre) inset}
+.ap-ses.hecha .num{background:var(--ocre)}
+.ap-ses-res{margin-top:.25rem;font-weight:700;color:var(--tinta)!important}
+.ap-pasos{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:.8rem 0 0;counter-reset:paso}
+.ap-pasos li{counter-increment:paso;font-family:var(--sans);font-size:.9rem;padding:.3rem .6rem;border-radius:99px;background:#EEE9DA;color:#4A4F60}
+.ap-pasos li::before{content:counter(paso) ". "}
+.ap-pasos li.hecho{background:#FFF7DA;color:var(--tinta)}
+.ap-pasos li.ahora{background:var(--kallfu);color:#fff;font-weight:700}
+.ap-modelo{list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.5rem}
+.ap-modelo li{display:flex;gap:.7rem;align-items:center;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:.5rem .7rem}
+.ap-modelo li>span{display:grid;gap:.1rem}
+.ap-modelo .mz{font-size:1.15rem;transition:opacity .3s}
+.ap-modelo .mz.oculta{opacity:0}
+.ap-decir{font-size:1.45rem;font-weight:700;margin:.8rem 0}
+.ap-mivoz{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.ap-mivoz audio{max-width:100%}
+.ap-otra-vez,.ap-rep{display:inline-block;margin:0 .4rem .4rem 0;font-family:var(--sans);font-size:.85rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;background:#FFF7DA;border:1px solid var(--ocre)}
+.ap-vuelve{display:block;margin-top:.3rem;color:#4A4F60}
+.ap-pista{border-top:1px solid var(--linea);padding:.8rem 0}
+.ap-pista:first-child{border-top:0;padding-top:0}
+.ap-pista h3{margin:.2rem 0}
+.ap-pista-n{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr))}
+.ap-pista-n li{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:.45rem .6rem;font-family:var(--sans);font-weight:700}
+.ap-pista-r summary{cursor:pointer;font-family:var(--sans);font-weight:700;color:var(--kallfu)}
+.otro-material{margin-top:.8rem}

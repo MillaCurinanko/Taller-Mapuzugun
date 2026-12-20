@@ -61,7 +61,7 @@ G1 = [
  it('Kümelkalefun, welu…', 'Estuve bien, pero…', 'III', nota='Para oír, no para memorizar todavía'),
  it('¿Eymi kay?', '¿Y tú?', 'IV'), it('Iñche ka kümelkalen.', 'Yo también estoy bien', 'IV'), it('Iñche kümelkalen.', 'Yo estoy bien', 'IV'),
  it('Mari mari lamgen. ¿Chumleymi?', 'Hola, lamgen. ¿Cómo estás?', 'IV'), it('Kümelkalen. ¿Eymi kay?', 'Estoy bien. ¿Y tú?', 'IV'),
- it('Feley. Pewkayal, lamgen.', 'De acuerdo. Hasta luego, lamgen.', 'IV'), it('Mari mari peñi. ¿Chumleymi?', 'Hola, peñi. ¿Cómo estás?', 'IV'),
+ it('Feley. Pewkayal, lamgen.', 'De acuerdo. Hasta luego, lamgen.', 'IV'), it('Mari mari chachay. ¿Chumleymi?', 'Hola, chachay. ¿Cómo estás?', 'IV'),
  it('Kutxankülen. ¿Eymi kay?', 'Estoy con enfermedad. ¿Y tú?', 'IV'), it('Feley. Pewayu, peñi.', 'De acuerdo. Nos vemos, peñi.', 'IV'),
  it('Kümelkalelan.', 'No estoy bien', 'V'), it('Txemolelan.', 'No estoy bien de salud', 'V', d=True),
  it('Ürkülelan.', 'No estoy con cansancio', 'V', d=True), it('Kutxankülelan.', 'No estoy con enfermedad', 'V', d=True),
@@ -115,8 +115,8 @@ G2 = [
  it('iney', 'quién', 'I'), it('üy', 'nombre', 'I'),
 ] + [it(m, e, 'II') for m, e in NUMS] + [
  it('Kiñe, epu, küla, meli, kechu… ¡Kechu!', 'Uno, dos, tres, cuatro, cinco… ¡Cinco!', 'II'),
- it('mari epu', '12', 'II'), it('mari meli', '14', 'II'), it('mari reqle', '17', 'II'), it('epu mari', '20', 'II'),
- it('epu mari meli', '24', 'II'), it('küla mari', '30', 'II', d=True), it('pataka', 'cien', 'II'),
+ it('mari epu', '12', 'III'), it('mari meli', '14', 'III'), it('mari reqle', '17', 'III'), it('epu mari', '20', 'III'),
+ it('epu mari meli', '24', 'III'), it('küla mari', '30', 'III', d=True), it('pataka', 'cien', 'III'),
  it('¿Chumten txipantu nieymi?', '¿Cuántos años tienes?', 'III'), it('chumten', 'cuánto', 'III'), it('txipantu', 'año', 'III'),
  it('Iñche epu mari meli txipantu nien.', 'Tengo 24 años', 'III'), it('Nien epu mari meli txipantu.', 'Tengo 24 años (también se oye así)', 'III'),
  it('Iñche epu mari küla txipantu nien.', 'Tengo 23 años', 'III', d=True),
@@ -164,6 +164,32 @@ G2_TEST = [
  {'p': '¿Cuándo va welu en la presentación?', 'o': ['Cuando hoy vives en un lugar distinto de tu tuwün', 'Siempre, al final', 'Cuando dices tu nombre'], 'x': 'Welu es «pero»: une dos ideas distintas, como el tuwün y el lugar donde vives hoy.'},
 ]
 
+# Parte de la guía de cada ficha y de cada pregunta del test, en el mismo orden (para la ruta por sesión)
+for lista, partes in ((G1_ARMAR, ['III', 'V', 'III', 'III', 'III', 'III', 'VII', 'VII', 'II', 'IV', 'VI', 'I']),
+                      (G1_TEST, ['II', 'II', 'II', 'II', 'IV', 'IV', 'VII', 'V', 'V', 'VII', 'VI', 'VI']),
+                      (G2_ARMAR, ['I', 'I', 'I', 'III', 'III', 'III', 'V', 'V', 'IV', 'V', 'III', 'V', 'III']),
+                      (G2_TEST, ['I', 'I', 'III', 'III', 'IV', 'IV', 'V', 'VII', 'VI', 'VII', 'VI', 'V'])):
+    assert len(lista) == len(partes), (len(lista), len(partes))
+    for x, p in zip(lista, partes): x['pt'] = p
+
+# Pistas de escucha: las mismas actividades y el mismo orden que la guía imprimible
+def pista(mz, r):
+    x = {'r': r}
+    a = AUDIO.get(norm(mz))
+    if a and a in hay: x['a'] = a
+    return x
+G1_PISTAS = [
+ {'p': 'I', 't': 'Escucha y marca', 'd': 'Vas a oír ocho palabras. Marca qué sonido oíste en cada una: ü, g, tx o z.',
+  'n': [pista(m, f'{m} · {r}') for m, r in [('kümelkalen', 'ü'), ('lamgen', 'g'), ('txemolen', 'tx'), ('zugun', 'z'), ('ülkantun', 'ü'), ('pigen', 'g'), ('txipantu', 'tx'), ('mapuzugun', 'z')]]},
+]
+G2_PISTAS = [
+ {'p': 'II', 't': 'Escucha y escribe el número', 'd': 'Vas a oír ocho números. Escribe la cifra.',
+  'n': [pista(m, f'{m} · {r}') for m, r in [('küla', '3'), ('reqle', '7'), ('meli', '4'), ('aylla', '9'), ('kechu', '5'), ('pura', '8'), ('epu', '2'), ('kayu', '6')]]},
+ {'p': 'III', 't': 'Escucha a Kuche y a Fücha y anota', 'd': 'Anota la edad en cifras y el tuwün de cada persona.',
+  'n': [pista('Mari mari kom pu che. Iñche ta Kuche pigen. Iñche kayu mari pura txipantu nien. Tañi tuwün Lilpülli mapu mew, welu fachantü mülen Temuko waria mew.', 'Kuche · 68 años · Lilpülli mapu'),
+        pista('Mari mari kom pu che. Iñche ta Fücha pigen. Iñche reqle mari meli txipantu nien. Tañi tuwün Kurüko waria mew.', 'Fücha · 74 años · Kurüko waria')]},
+]
+
 # ---------------- Vocabulario base (todo grabado; cada palabra dice en qué guía se ve) ----------------
 VOC = [
  ('Presentarme', [('üy', 'nombre', 2), ('pigen', 'me llamo', 1), ('pigeymi', 'te llamas', 2), ('pigey', 'se llama', 2), ('txipantu', 'año', 2),
@@ -190,7 +216,7 @@ for tema, ws in VOC:
         xs.append(x)
     vocab.append({'tema': tema, 'items': xs})
 
-def guia(n, titulo, sub, modulo, sesiones, pdf, partes, items, armar, test, web):
+def guia(n, titulo, sub, modulo, sesiones, pdf, partes, items, armar, test, web, pistas):
     vis = set(); its = []
     for x in items:
         k = norm(x['mz'])
@@ -198,19 +224,19 @@ def guia(n, titulo, sub, modulo, sesiones, pdf, partes, items, armar, test, web)
         vis.add(k); its.append(x)
     return {'n': n, 'titulo': titulo, 'sub': sub, 'modulo': modulo, 'sesiones': sesiones,
             'pdf': {'color': f'guias/basico-1/{pdf}-color.pdf', 'byn': f'guias/basico-1/{pdf}-byn.pdf'},
-            'partes': [{'p': p, 't': t, 's': s} for p, t, s in partes], 'items': its, 'armar': armar, 'test': test, 'web': web}
+            'partes': [{'p': p, 't': t, 's': s} for p, t, s in partes], 'items': its, 'armar': armar, 'test': test, 'web': web, 'pistas': pistas}
 
 out = {
  'nota': 'Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.',
  'guias': [
   guia(1, 'Chalin', 'Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.', 'Módulos 1 y 2', 'Sesiones 1 a 4',
        'guia-1-chalin', G1_PARTES, G1, G1_ARMAR, G1_TEST,
-       [{'href': 'guia-1.html', 't': 'Explicación web de la Guía 1', 's': 'Grafemario, chat de Rayen y presentación en ocho partes'}]),
+       [{'href': 'guia-1.html', 't': 'Explicación web anterior de la Guía 1', 's': 'Grafemario, chat de Rayen y presentación en ocho partes'}], G1_PISTAS),
   guia(2, 'Iney am ta iñche', 'Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.', 'Módulo 3', 'Sesiones 5 a 8',
        'guia-2-iney-am-ta-inche', G2_PARTES, G2, G2_ARMAR, G2_TEST,
        [{'href': 'guia-2.html', 't': 'Iñche, eymi, fey', 's': 'La persona del verbo, con juegos de conjugación'},
         {'href': 'guia-3.html', 't': 'Tañi, tami, ñi', 's': 'Posesivos, pu y ke, y el orden de la frase'},
-        {'href': 'conjugar.html', 't': 'Tabla de conjugación', 's': 'Cada verbo en iñche, eymi y fey, con audio'}]),
+        {'href': 'conjugar.html', 't': 'Tabla de conjugación', 's': 'Cada verbo en iñche, eymi y fey, con audio'}], G2_PISTAS),
  ],
  'proximas': [
   {'n': 3, 'titulo': 'Tañi pu che', 'sub': 'Mi gente: la familia, los posesivos y presentar a otras personas.', 'modulo': 'Módulo 4', 'sesiones': 'Sesiones 9 a 12'},
