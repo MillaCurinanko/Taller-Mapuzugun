@@ -142,7 +142,7 @@
   const VOZ_P = {
     bien: 'kumey', 'muy-bien': 'munha-kumey', mal: 'welulay', weza: 'munha-weza', 'ka-kine': 'ka-kine', pucha: 'fotxu-anay',
     pellelu: 'pellelu-take-tankun', 'fey-mutem': 'fey-mutem', despedida: 'kumey-pewkayal',
-    'final-alto': 'munha-kumey-amuley-tami-mapuzugun-kine-afafan-tati',
+    'final-alto': 'munha-kumey-amuley-tami-mapuzugun-kine-afafan-tati-b',
     'final-medio': 'feley-kume-txipay-petu-muley-mi-pepikawal-tufachi-zugu-mew',
     'final-bajo': 'fotxu-anay'
   };
@@ -156,10 +156,13 @@
     const sig = () => { if (i < lista.length && !callado()) { vozP.src = 'audios/personaje-' + lista[i++] + '.mp3'; vozP.play().catch(() => {}); } };
     vozP.onended = sig; sig();
   }
+  /* Nivel de una ronda, el mismo para la frase escrita y la voz: 9 de 10 o más, 5 de 10 o más, menos */
+  const nivelP = (pts, total) => { const r = pts * 10 / Math.max(1, total || 10); return r >= 9 ? 'alto' : r >= 5 ? 'medio' : 'bajo'; };
   window.Personaje = {
     di: clave => tocaP(VOZ_P[clave] ? [VOZ_P[clave]] : []),
-    /* Al final del awkantun: el número y la frase según el puntaje */
-    puntaje: pts => tocaP([NUM_P[pts], VOZ_P[pts >= 9 ? 'final-alto' : pts >= 5 ? 'final-medio' : 'final-bajo']].filter(Boolean))
+    nivel: nivelP,
+    /* Al final de una ronda: el número que se ve en pantalla y la frase de su nivel */
+    puntaje: (pts, total) => tocaP([NUM_P[pts], VOZ_P['final-' + nivelP(pts, total)]].filter(Boolean))
   };
   function initVozPersonaje() {
     const p = document.getElementById('pie-voz'); if (!p) return;
