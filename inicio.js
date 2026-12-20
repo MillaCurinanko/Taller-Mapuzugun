@@ -22,7 +22,7 @@
   /* Tu telar en miniatura: las últimas corridas */
   if (window.Telar) {
     const n = Telar.pinta($('#telar-mini'), { ultimas: 4, minimo: 4 });
-    if (n) $('#telar-texto').textContent = n === 1 ? 'Llevas 1 corrida tejida.' : `Llevas ${n} corridas tejidas.`;
+    if (n) $('#telar-texto').textContent = (n === 1 ? 'Llevas 1 corrida tejida.' : `Llevas ${n} corridas tejidas.`) + ' ' + Telar.textoRacha();
   }
 
   /* Video de YouTube: solo se carga cuando la persona lo toca */
