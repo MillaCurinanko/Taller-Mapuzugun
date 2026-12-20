@@ -5,7 +5,7 @@
 (function () {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const NUM = ['0', 'kiñe', 'epu', 'küla', 'meli', 'kechu', 'kayu', 'regle', 'pura', 'aylla', 'mari'];
+  const NUM = ['0', 'kiñe', 'epu', 'küla', 'meli', 'kechu', 'kayu', 'reqle', 'pura', 'aylla', 'mari'];
   const PERS = { 'iñche': ['●', 'p-inche', 'yo'], eymi: ['■', 'p-eymi', 'tú'], fey: ['▲', 'p-fey', 'otra persona'] };
   const POR_RONDA = 10, CLAVE = 'km-escucha';
   const lee = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { return {}; } };
@@ -52,11 +52,13 @@
   function opciones(x) {
     if (tema.tipo === 'persona') return null;
     const campo = tema.tipo === 'escrita' ? 'mz' : 'es';
-    let otros = tema.items.filter(y => y !== x && !parecidos(y[campo], x[campo]));
+    // mismo grupo de sinónimos (g) = no sirve de alternativa: habría dos respuestas correctas
+    const choca = (a, b) => (a.g && a.g === b.g) || parecidos(a[campo], b[campo]) || (campo === 'mz' && parecidos(a.es, b.es));
+    let otros = tema.items.filter(y => y !== x && y.a !== x.a && !choca(y, x));
     if (tema.tipo === 'escrita') { const mismo = otros.filter(y => y.s === x.s); if (mismo.length >= 3) otros = mismo; }
     const elegidos = [];
     for (const y of mezcla(otros)) {
-      if (elegidos.every(z => !parecidos(z[campo], y[campo]))) elegidos.push(y);
+      if (elegidos.every(z => !choca(z, y))) elegidos.push(y);
       if (elegidos.length === 3) break;
     }
     return mezcla([x].concat(elegidos));
