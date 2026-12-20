@@ -117,7 +117,6 @@ window.PRACTICA_BANCO = [
       ['pewayu', 'Pewayu', 'Nos vemos (entre dos personas)', 'despedida'],
       ['feley-pewkayal-manum', 'Feley, pewkayal. Mañum.', 'De acuerdo, hasta luego. Gracias.'],
       ['kuyfi-ni-penofiel', 'Kuyfi ñi penofiel', 'Tiempo sin verle'],
-      ['mari-mari-peni-chumleymi', 'Mari mari peñi. ¿Chumleymi?', 'Hola, peñi. ¿Cómo estás?'],
       ['kutxankulen-eymi-kay', 'Kutxankülen. ¿Eymi kay?', 'Estoy con enfermedad. ¿Y tú?'],
       ['feley-pewayu-peni', 'Feley. Pewayu, peñi.', 'De acuerdo. Nos vemos, peñi.']
     ],
@@ -162,18 +161,12 @@ window.PRACTICA_BANCO = [
     pide: '¿Qué número es?',
     items: [
       ['kine', 'kiñe', '1'], ['epu', 'epu', '2'], ['kula', 'küla', '3'], ['meli', 'meli', '4'], ['kechu', 'kechu', '5'],
-      ['kayu', 'kayu', '6'], ['reqle', 'reqle', '7'], ['pura', 'pura', '8'], ['aylla', 'aylla', '9'], ['mari', 'mari', '10'],
-      ['pataka-b', 'pataka', 'cien']
+      ['kayu', 'kayu', '6'], ['reqle', 'reqle', '7'], ['pura', 'pura', '8'], ['aylla', 'aylla', '9'], ['mari', 'mari', '10']
     ],
-    armar: [
-      { t: 'palabras', mz: 'mari epu', es: '12 (10 + 2)' },
-      { t: 'palabras', mz: 'mari reqle', es: '17 (10 + 7)' },
-      { t: 'palabras', mz: 'epu mari', es: '20 (2 × 10)' },
-      { t: 'palabras', mz: 'epu mari meli', es: '24 (2 × 10 + 4)' }
-    ]
+    armar: []
   },
   {
-    id: 'b1g2-edad', guia: 2, donde: 'Guía 2 · III. ¿Chumten txipantu nieymi?', href: 'b1-guia-2.html',
+    id: 'b1g2-edad', guia: 2, donde: 'Guía 2 · III. ¿Chumten txipantu nieymi? (y las decenas)', href: 'b1-guia-2.html',
     titulo: '¿Chumten txipantu nieymi? Decir tu edad',
     items: [
       ['chumten-txipantu-nieymi', '¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
@@ -181,9 +174,14 @@ window.PRACTICA_BANCO = [
       ['chumten', 'chumten', 'cuánto'],
       ['nien', 'nien', 'tengo'],
       ['nieymi', 'nieymi', 'tienes'],
-      ['niey', 'niey', 'tiene']
+      ['niey', 'niey', 'tiene'],
+      ['pataka-b', 'pataka', 'cien']
     ],
     armar: [
+      { t: 'palabras', mz: 'mari epu', es: '12 (10 + 2)' },
+      { t: 'palabras', mz: 'mari reqle', es: '17 (10 + 7)' },
+      { t: 'palabras', mz: 'epu mari', es: '20 (2 × 10)' },
+      { t: 'palabras', mz: 'epu mari meli', es: '24 (2 × 10 + 4)' },
       { t: 'fichas', p: 'nie|n:0', es: 'tengo' },
       { t: 'fichas', p: 'nie|ymi:1', es: 'tienes' },
       { t: 'fichas', p: 'nie|y:2', es: 'tiene' },
