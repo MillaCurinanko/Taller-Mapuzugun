@@ -4,20 +4,35 @@
   const $ = s => document.querySelector(s);
   const lee = (k, d) => (window.KM ? KM.lee(k, d) : d);
 
-  /* Sigue donde quedaste (lo anota marco.js mientras lees una guía) */
-  const s = lee('km-sigue', null);
-  if (s && s.href) {
-    $('#sigue').href = s.href;
-    $('#sigue-titulo').textContent = s.guia;
-    $('#sigue-seccion').textContent = s.seccion;
-    $('#sigue-barra').style.width = (s.pct || 0) + '%';
-    $('#sigue-ir').textContent = 'Continuar ›';
+  /* Progreso de sesiones del plan Básico 1; el material antiguo no altera esta ruta. */
+  const mem = lee('km-b1', {});
+  const guias = [{n:1,t:'Chalin',ses:[1,2,3,4]}, {n:2,t:'Iney am ta iñche',ses:[5,6,7,8]}];
+  const sesiones = ['Cómo suena el mapuzugun','Saludos','Cómo estás','Negar, agradecer y despedirte','Nombres y números','Edad y tuwün','Dónde vivo y mis mayores','Presentación completa'];
+  let hechas = 0, proxima = null;
+  guias.forEach(g => g.ses.forEach(n => {
+    const h = mem['g'+g.n]?.ses?.[n];
+    if (Array.isArray(h)) hechas++;
+    else if (!proxima) proxima = {g,n};
+  }));
+  if (proxima) {
+    const {g,n} = proxima;
+    $('#sigue').href = 'b1-guia-'+g.n+'.html#t-ruta';
+    $('#sigue-titulo').textContent = 'Guía '+g.n+' · '+g.t;
+    $('#sigue-seccion').textContent = 'Sesión '+n+' · '+sesiones[n-1]+'.';
+    $('#sigue-ir').textContent = hechas ? 'Continuar ›' : 'Comenzar ›';
+  } else {
+    $('#sigue').href = 'basico.html';
+    $('#sigue-titulo').textContent = '¡Completaste las 8 sesiones disponibles!';
+    $('#sigue-seccion').textContent = 'Guías 3 y 4 en preparación. Repasa lo aprendido.';
+    $('#sigue-ir').textContent = 'Ver ruta ›';
   }
-  const av = lee('km-avance', {});
-  document.querySelectorAll('[data-avance]').forEach(e => {
-    const p = av[e.dataset.avance];
-    if (p) e.textContent = p >= 97 ? 'Leída' : p + ' %';
-  });
+  $('#sigue-barra').querySelector('i').style.width = hechas/8*100+'%';
+  $('#sigue-barra').setAttribute('aria-hidden','false');
+  $('#sigue-barra').setAttribute('role','progressbar');
+  $('#sigue-barra').setAttribute('aria-label','Sesiones disponibles completadas');
+  $('#sigue-barra').setAttribute('aria-valuemax','8');
+  $('#sigue-barra').setAttribute('aria-valuenow',String(hechas));
+  $('#sigue-barra').setAttribute('aria-valuemin','0');
 
   /* Tu telar en miniatura: las últimas corridas */
   if (window.Telar) {

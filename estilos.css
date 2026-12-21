@@ -1347,3 +1347,32 @@ a.b1-guia-ir:hover b,a.b1-guia-ir:focus-visible b{text-decoration:underline}
 .iney-portada::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url("img/fondos/araucarias.webp") left bottom/auto 70% no-repeat;transform:scaleX(-1);opacity:.85;display:none}
 .iney-portada .intro-pag h1::after{margin-left:auto;margin-right:auto}
 @media (min-width:900px){.iney-portada::before{display:block}}
+
+/* Ruta Básico 1 y perfil: lectura tranquila, una acción principal por sección. */
+.video-elige .selector button span{display:block;font-weight:800}
+.video-elige .selector button small{display:block;font-size:.78em;font-weight:400;margin-top:.12rem}
+.recurso{border:1px solid var(--linea);border-radius:12px;background:var(--papel);padding:.85rem 1rem;margin:.65rem 0}
+.recurso>summary{cursor:pointer;color:var(--kallfu);font-family:var(--sans);font-size:1.15rem;font-weight:800;line-height:1.3}
+.recurso[open]>summary{margin-bottom:.75rem}
+.objetivo-guia{max-width:66ch;margin:.8rem 0 1.2rem}
+.cierre-guia{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--kallfu);padding:1rem 1.2rem;border-radius:12px}
+.iney-portada{background:var(--papel);padding:clamp(1rem,3vw,2.3rem);border:1px solid var(--linea)}
+.iney-portada::before{display:none!important}
+.iney-perfil{display:grid;gap:1.5rem;align-items:center}
+.iney-perfil .intro-pag{text-align:left;margin:0}
+.iney-perfil .intro-pag h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1}
+.iney-perfil .intro-pag h1::after{margin-left:0}
+.iney-perfil .intro-pag p{margin:.7rem 0;max-width:45ch}
+.iney-perfil .iney-nombre{font-family:var(--sans);font-size:clamp(1.3rem,3vw,1.65rem);font-weight:800;color:var(--kallfu)}
+.iney-perfil>img{width:100%;max-width:270px;max-height:340px;object-fit:cover;border-radius:12px;justify-self:center}
+.iney-presentacion{max-width:72ch;padding:1.25rem 1.4rem;border-left:4px solid var(--kallfu);background:var(--papel);border-radius:8px}
+.iney-presentacion .mz{font-size:clamp(1.15rem,3vw,1.35rem);line-height:1.6;margin:0 0 .8rem}
+.iney-presentacion .mz:last-child{margin-bottom:0}
+.iney-glosario{padding-left:1.3rem}
+.iney-glosario li{margin:.45rem 0}
+.iney .carrusel{max-width:560px}
+.iney .carrusel-marco{border:1px solid var(--linea);outline:0;box-shadow:none;aspect-ratio:4/3}
+.iney .lamina,.iney .lamina img{transition:none;transform:none}
+.iney .lamina.activa img{transform:none}
+.iney .lamina::before{display:none}
+@media(min-width:680px){.iney-perfil{grid-template-columns:minmax(0,1fr) minmax(190px,34%)}}

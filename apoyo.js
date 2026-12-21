@@ -104,7 +104,7 @@
       const h = hechas[s.n];
       return `<li><button type="button" class="ap-ses${s.n === sigue ? ' sigue' : ''}${h ? ' hecha' : ''}" data-s="${s.n}">` +
         `<span class="num" aria-hidden="true">${h ? '✓' : s.n}</span><span><b>Sesión ${s.n}</b><small>${s.titulos.map(esc).join(' · ')}</small>` +
-        (h ? `<small class="ap-ses-res">Hecha: ${h[0]} de ${h[1]}. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Te toca esta</small>' : '') + '</span></button></li>';
+        (h ? `<small class="ap-ses-res">Completada: ${h[0]} de ${h[1]} respuestas. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Tu próxima sesión · Empezar</small>' : '') + '</span></button></li>';
     }).join('') + '</ol>';
     $$('#ap-ruta .ap-ses').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
   }
@@ -140,7 +140,7 @@
           (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ul></details>';
     }).join('');
     $('#ap-dic-nota').innerHTML = '<span class="diamante">◇</span> Forma armada por regla, sin fuente escrita en el banco: <b>verificar con hablante</b>. No entra en los ejercicios.' +
-      (sin ? ` · ${sin} frases todavía no tienen audio: están en el guion de grabación de esta guía.` : '');
+      (sin ? ` · ${sin} frases todavía no tienen audio; puedes leerlas, pero no se incluyen en las rondas de escucha.` : '');
     activaOir($('#ap-dic'));
   }
 

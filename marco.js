@@ -12,7 +12,7 @@
     ['index.html', 'Inicio', 'waglen', '0 0 549 554'],
     ['estudio.html', 'Estudio', 'cruz', '0 0 235 244'],
     ['practica.html', 'Práctica', 'rombo', '0 0 311 336'],
-    ['iney.html', 'Iney ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
+    ['iney.html', 'Iney am ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
   ];
   const aqui = location.pathname.split('/').pop() || 'index.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
@@ -185,7 +185,7 @@
         if (b.getAttribute('aria-pressed') === 'true') return;
         caja.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
         v.pause(); v.poster = `${base}-${b.dataset.v}.webp`; v.src = `${base}-${b.dataset.v}.mp4`;
-        v.setAttribute('aria-label', `${caja.dataset.titulo || 'Video'}, versión ${b.textContent.trim().toLowerCase()}`);
+        v.setAttribute('aria-label', `${caja.dataset.titulo || 'Video'}, versión ${b.dataset.lugar || b.textContent.trim().replace(/\s+/g, ' ')}`);
         try { localStorage.setItem('km-video-lugar', b.dataset.v); } catch (e) {}
       }));
       /* Recuerda la versión elegida la última vez */

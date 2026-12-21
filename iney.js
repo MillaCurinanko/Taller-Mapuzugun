@@ -6,7 +6,7 @@
     const laminas = [...c.querySelectorAll('.lamina')];
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pausa = c.querySelector('[data-c="pausa"]');
-    let i = 0, reloj = null, detenido = quieto;
+    let i = 0, reloj = null, detenido = true;
     const carga = n => { const img = laminas[n % laminas.length].querySelector('img'); if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
     /* Cada foto lleva detrás su propia copia borrosa, para que las verticales no queden con bordes vacíos */
     laminas.forEach(l => { const img = l.querySelector('img'); l.style.setProperty('--f', `url("${img.src || img.dataset.src}")`); });
@@ -18,7 +18,7 @@
     const anda = () => { clearInterval(reloj); if (!detenido) reloj = setInterval(() => ve(i + 1), 5500); };
     const marcaPausa = () => {
       pausa.textContent = detenido ? '▶' : '❚❚';
-      pausa.setAttribute('aria-label', detenido ? 'Seguir pasando las fotos' : 'Detener las fotos');
+      pausa.setAttribute('aria-label', detenido ? 'Iniciar presentación de fotos' : 'Detener las fotos');
     };
     c.addEventListener('click', e => {
       const b = e.target.closest('[data-c]'); if (!b) return;
@@ -39,28 +39,4 @@
     ve(0); marcaPausa(); anda();
   }
 
-  /* ---------- Presentación ---------- */
-  const lista = document.getElementById('chalin');
-  const todo = document.getElementById('ver-todo');
-  const def = document.getElementById('pal-def');
-  if (!lista) return;
-  const frases = [...lista.querySelectorAll('li')];
-  frases.forEach(li => {
-    li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-expanded', 'false');
-    const abre = () => { const si = li.classList.toggle('abierta'); li.setAttribute('aria-expanded', si); };
-    li.addEventListener('click', e => { if (!e.target.closest('.pal, .pal-def')) abre(); });
-    li.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === li) { e.preventDefault(); abre(); } });
-  });
-  todo.addEventListener('click', () => {
-    const si = todo.getAttribute('aria-pressed') !== 'true';
-    todo.setAttribute('aria-pressed', si); todo.textContent = si ? 'Ocultar el español' : 'Ver todo en español';
-    frases.forEach(li => { li.classList.toggle('abierta', si); li.setAttribute('aria-expanded', si); });
-  });
-  lista.addEventListener('click', e => {
-    const p = e.target.closest('.pal'); if (!p) return;
-    lista.querySelectorAll('.pal.marcada').forEach(o => o !== p && o.classList.remove('marcada'));
-    const si = p.classList.toggle('marcada');
-    def.hidden = !si; def.textContent = si ? p.dataset.def : '';
-    if (si) p.closest('li').appendChild(def); else lista.after(def);
-  });
 })();
