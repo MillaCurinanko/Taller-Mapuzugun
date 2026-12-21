@@ -13,50 +13,51 @@
 <link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="encuentro.css">
 </head>
-<body>
+<body class="perfil">
 <script src="marco.js"></script>
-
-<main class="iney">
-  <!-- Portada: araucarias de Cristian (img/fondos) y fotos suyas que van pasando -->
-  <section class="iney-portada" aria-labelledby="t-iney">
-    <div class="iney-perfil">
-      <div class="intro-pag"><h1 id="t-iney" lang="arn">Iney am ta iñche<small lang="es">Quién soy</small></h1>
-        <p class="iney-nombre">Cristián Milla Curiñanco</p>
-        <p>Mapuche, trabajador social y aprendiz de mapuzugun.</p>
-        <p>Comparto este espacio para aprender y enseñar nuestra lengua.</p>
-        <a class="btn sec" href="#t-chalin">Leer mi presentación</a>
+<main>
+  <section class="semblanza" aria-labelledby="t-iney">
+    <div>
+      <p class="sobrelinea">Quién soy</p>
+      <h1 id="t-iney" lang="arn">Iney am ta iñche</h1>
+      <p class="nombre">Cristián Milla Curiñanco</p>
+      <p class="bajada">Soy mapuche, trabajador social y aprendiz de mapuzugun. Mis mayores hablan nuestra lengua. Yo empecé a aprenderla en 2014, cuando estaba en la universidad.</p>
+      <a href="#t-camino">Mi camino con el mapuzugun</a>
+    </div>
+    <img src="img/iney/cristian-conversatorio.webp" width="400" height="500" alt="Cristián con makuñ, hablando en un conversatorio.">
+  </section>
+  <section class="presentacion" aria-labelledby="t-chalin">
+    <div>
+      <p class="sobrelinea" lang="arn">Mari mari</p>
+      <h2 id="t-chalin">Mi presentación</h2>
+      <button id="traduccion" class="btn sec" aria-controls="chalin" aria-expanded="true" hidden>Ocultar español</button>
+    </div>
+    <div>
+      <div class="frases" lang="arn" id="chalin">
+        <p>Mari mari kom pu che!<small lang="es">¡Hola a toda la gente!</small></p>
+        <p>Iñche ta Cristián Milla Curiñanco pigen.<small lang="es">Me llamo Cristián Milla Curiñanco.</small></p>
+        <p>Tañi tuwün Eltume mapu ñi ñuke püle, ka tañi chawem püle Guiñimo mapu.<small lang="es">Mi tuwün es Eltume por parte de mi madre, y Guiñimo por parte de mi padre, que ya no está.</small></p>
+        <p>Pewmagen küme yowaymün tüfachi kimeltun, femgechi zoy kimmapuzugualu che.<small lang="es">Espero que reciban bien este kimeltun (espacio de enseñanza); así, más personas sabrán mapuzugun.</small></p>
+        <p>Afkilpe taiñ mapuche kimün, taiñ mapuche rakizuam; petu mogeleyiñ!<small lang="es">Que no se acabe nuestro saber mapuche, nuestro rakizuam (pensamiento) mapuche: ¡aún vivimos!</small></p>
       </div>
-      <img src="img/iney/cristian-conversatorio.webp" width="400" height="500" alt="Cristián con makuñ, hablando en un conversatorio">
+      <details><summary>Palabras de mi presentación</summary><ul class="iney-glosario"><li>tuwün: de dónde viene la familia (tuwün, venir de, ser originario de)</li><li>ñuke: madre</li><li>püle: por el lado de</li><li>chawem: padre que ya no está (chaw, padre, y em, que ya partió)</li><li>kimeltun: enseñanza, espacio para enseñar y aprender</li><li>zoy: más</li><li>afkilpe: que no se acabe (afün, acabar)</li><li>kimün: saber, conocimiento</li><li>rakizuam: pensamiento</li><li>petu: todavía, aún</li></ul></details>
     </div>
   </section>
-
-  <!-- Presentación de Cristian, adaptada al Azümchefe. Cada frase muestra su traducción al tocarla. -->
-  <section class="bloque" aria-labelledby="t-chalin">
-    <div class="faja corta" aria-hidden="true"></div>
-    <h2 id="t-chalin">Mari mari<small>Mi presentación en mapuzugun. Puedes abrir la versión en español.</small></h2>
-    <div class="iney-presentacion" id="chalin" lang="arn">
-      <p class="mz">Mari mari kom pu che!</p>
-      <p class="mz">Iñche ta Cristián Milla Curiñanco pigen.</p>
-      <p class="mz">Tañi tuwün Eltume mapu ñi ñuke püle, ka tañi chawem püle Guiñimo mapu.</p>
-      <p class="mz">Pewmagen küme yowaymün tüfachi kimeltun, femgechi zoy kimmapuzugualu che.</p>
-      <p class="mz">Afkilpe taiñ mapuche kimün, taiñ mapuche rakizuam; petu mogeleyiñ!</p>
-    </div>
-    <details class="recurso iney-trad"><summary>Leer en español</summary><p>¡Hola a toda la gente!</p><p>Me llamo Cristián Milla Curiñanco.</p><p>Mi tuwün es Eltume por parte de mi madre, y Guiñimo por parte de mi padre, que ya no está.</p><p>Espero que reciban bien este kimeltun (espacio de enseñanza); así, más personas sabrán mapuzugun.</p><p>Que no se acabe nuestro saber mapuche, nuestro rakizuam (pensamiento) mapuche: ¡aún vivimos!</p></details>
-    <details class="recurso"><summary>Vocabulario de la presentación</summary><ul class="iney-glosario"><li>tuwün: de dónde viene la familia (tuwün, venir de, ser originario de)</li><li>ñuke: madre</li><li>püle: por el lado de</li><li>chawem: padre que ya no está (chaw, padre, y em, que ya partió)</li><li>kimeltun: enseñanza, espacio para enseñar y aprender</li><li>zoy: más</li><li>afkilpe: que no se acabe (afün, acabar)</li><li>kimün: saber, conocimiento</li><li>rakizuam: pensamiento</li><li>petu: todavía, aún</li></ul></details>
+  <section class="relato" aria-labelledby="t-camino">
+    <img src="img/iney/radio-calle.webp" alt="Cristián en una transmisión de radio al aire libre." loading="lazy" width="800" height="800">
+    <article>
+      <h2 id="t-camino">Mi camino con la lengua</h2>
+      <p>En mi familia, al principio, no me enseñaron mapuzugun. Esa experiencia es parte de una historia que compartimos con muchas familias mapuche, marcada por la negación de nuestra lengua.</p>
+      <p>Sigo aprendiendo de personas que aprecio y admiro. Como aprendí el mapuzugun de adulto, en los talleres comparto lo que voy aprendiendo y lo contrasto con hablantes. En nuestra lengua emerge el <i lang="arn">kimün</i>, el saber mapuche.</p>
+      <p>En 2026, del taller <i lang="arn">Iney am ta iñche mapuzugun mew</i> con la SESOPO de la FECH, nació este espacio.</p>
+    </article>
   </section>
-
-  <section class="bloque" aria-labelledby="t-camino">
-    <h2 id="t-camino">Mi camino con la lengua</h2>
-    <figure class="iney-foto2"><img src="img/iney/cristian-mesa.webp" width="480" height="600" loading="lazy" decoding="async" alt="Cristian sentado en una mesa de panel, escuchando"></figure>
-    <p>Soy mapuche y aprendiz de mapuzugun. Tengo el privilegio de que mis mayores sean hablantes, pero en mi familia al principio no me lo enseñaron, por la historia común de nuestro pueblo, marcada por la negación de nuestra lengua.</p>
-    <p>Empecé a aprenderlo en 2014, durante mi formación universitaria, y sigo aprendiendo de gente que aprecio y admiro mucho.</p>
-    <p>No soy hablante nativo: comparto lo que voy aprendiendo y lo contrasto con hablantes, porque en nuestra lengua emerge el kimün mapuche (la sabiduría mapuche).</p>
-  </section>
-
-  <section class="bloque" aria-labelledby="t-hecho">
-    <h2 id="t-hecho">Trayectoria en la enseñanza</h2>
-    <ul class="iney-lista">
+  <section class="historia" aria-labelledby="t-hecho">
+    <div>
+      <h2 id="t-hecho">Talleres y materiales</h2>
+      <ul class="cronologia">
       <li><b>2014 a 2016.</b> Tres proyectos de talleres de lengua y cultura mapuche en Santiago, con fondos de CONADI.</li>
       <li><b>2019.</b> Taller de mapuzugun básico en la Universidad Alberto Hurtado.</li>
       <li><b>2020.</b> Taller para la Asociación Indígena Ñuke Mapu de Hualañé, Región del Maule. De ese trabajo salió el libro <i>Caja de Herramientas Ixofijmogen en el Valle del Río Mataquito</i> (2022), del que soy coautor.</li>
@@ -64,41 +65,25 @@
       <li><b>2023.</b> Taller de lengua y cultura mapuche en la Universidad Academia de Humanismo Cristiano.</li>
       <li><b>2026.</b> Taller «Iney am ta iñche mapuzugun mew» con la SESOPO de la FECH. De ese taller nació este sitio.</li>
     </ul>
-  </section>
-
-  <section class="bloque" aria-labelledby="t-formacion">
-    <h2 id="t-formacion">Formación</h2>
-    <p>Trabajador social y magíster en Trabajo Social (Pontificia Universidad Católica de Chile).</p>
-    <p>Estudiante del doctorado en Psicología, Universidad de Chile.</p>
-  </section>
-
-  <section class="bloque iney-contacto" aria-labelledby="t-contacto">
-    <h2 id="t-contacto">Contacto</h2>
-    <p>Para cualquier información, duda o si quieres contactarte conmigo, escríbeme a mi correo:</p>
-    <p class="contacto-correo"><a data-correo>cristian.milla89@gmail.com</a></p>
-  </section>
-  <section class="bloque"><details class="recurso"><summary>Fotos de mi camino</summary>
-    <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos de Cristian y de los lugares que le importan">
-      <div class="carrusel-marco">
-        <figure class="lamina activa"><img src="img/iney/cristian-conversatorio.webp" width="400" height="500" alt="Cristian con makuñ, hablando al micrófono en un conversatorio"></figure>
-        <figure class="lamina"><img data-src="img/iney/cristian-familia.webp" width="800" height="814" alt="Cristian con makuñ y trarilonko, abrazado con una mujer con vestimenta mapuche, frente a una casa"></figure>
-        <figure class="lamina"><img data-src="img/iney/rio.webp" width="800" height="800" alt="Río con piedras en la orilla y árboles al fondo, al atardecer"></figure>
-        <figure class="lamina"><img data-src="img/iney/feria-libros.webp" width="800" height="600" alt="Mesa con libros y materiales de mapuzugun bajo un toldo azul, en una plaza"></figure>
-        <figure class="lamina"><img data-src="img/iney/salto-agua.webp" width="600" height="800" alt="Salto de agua entre árboles y helechos"></figure>
-        <figure class="lamina"><img data-src="img/iney/radio-calle.webp" width="800" height="800" alt="Cristian sentado frente a micrófonos, en una transmisión al aire libre"></figure>
-        <figure class="lamina"><img data-src="img/iney/afkilpe.webp" width="600" height="800" alt="Rayado en un muro: «Afkilpe taiñ mapuche kimvn»"></figure>
-        <figure class="lamina"><img data-src="img/iney/wenufoye-plaza.webp" width="600" height="800" alt="Dos personas frente a un micrófono en una plaza, bajo una wenufoye (bandera mapuche)"></figure>
-        <figure class="lamina"><img data-src="img/iney/pasto-piedras.webp" width="800" height="601" alt="Pasto y piedras a la orilla de un río"></figure>
-        <figure class="lamina"><img data-src="img/iney/petu-weychaleyin.webp" width="600" height="800" alt="Rayado azul: «Petu weychaleyiñ», con una estrella de ocho puntas"></figure>
-        <figure class="lamina"><img data-src="img/iney/piwkentukufige.webp" width="600" height="800" alt="Rayado rojo en una cortina metálica: «Piwkentukufige tufachi weichan»"></figure>
-      </div>
-      <div class="carrusel-controles">
-        <button type="button" class="c-btn" data-c="ant" aria-label="Foto anterior">‹</button>
-        <button type="button" class="c-btn c-pausa" data-c="pausa" aria-label="Iniciar presentación de fotos">▶</button>
-        <button type="button" class="c-btn" data-c="sig" aria-label="Foto siguiente">›</button>
-      </div>
     </div>
-  </details></section>
+    <aside>
+      <h2 id="t-formacion">Formación</h2>
+      <p>Trabajador social y magíster en Trabajo Social por la Pontificia Universidad Católica de Chile. Estudiante del Doctorado en Psicología de la Universidad de Chile.</p>
+      <a class="btn" href="estudio.html">Conocer las guías</a>
+    </aside>
+  </section>
+  <details><summary>Fotos de mi camino</summary><div class="fotos">
+    <a href="img/iney/cristian-familia.webp"><img loading="lazy" src="img/iney/cristian-familia.webp" width="800" height="814" alt="Cristian con makuñ y trarilonko, abrazado con una mujer con vestimenta mapuche, frente a una casa"></a>
+    <a href="img/iney/rio.webp"><img loading="lazy" src="img/iney/rio.webp" width="800" height="800" alt="Río con piedras en la orilla y árboles al fondo, al atardecer"></a>
+    <a href="img/iney/feria-libros.webp"><img loading="lazy" src="img/iney/feria-libros.webp" width="800" height="600" alt="Mesa con libros y materiales de mapuzugun bajo un toldo azul, en una plaza"></a>
+    <a href="img/iney/salto-agua.webp"><img loading="lazy" src="img/iney/salto-agua.webp" width="600" height="800" alt="Salto de agua entre árboles y helechos"></a>
+    <a href="img/iney/afkilpe.webp"><img loading="lazy" src="img/iney/afkilpe.webp" width="600" height="800" alt="Rayado en un muro: «Afkilpe taiñ mapuche kimvn»"></a>
+    <a href="img/iney/wenufoye-plaza.webp"><img loading="lazy" src="img/iney/wenufoye-plaza.webp" width="600" height="800" alt="Dos personas frente a un micrófono en una plaza, bajo una wenufoye (bandera mapuche)"></a>
+    <a href="img/iney/pasto-piedras.webp"><img loading="lazy" src="img/iney/pasto-piedras.webp" width="800" height="601" alt="Pasto y piedras a la orilla de un río"></a>
+    <a href="img/iney/petu-weychaleyin.webp"><img loading="lazy" src="img/iney/petu-weychaleyin.webp" width="600" height="800" alt="Rayado azul: «Petu weychaleyiñ», con una estrella de ocho puntas"></a>
+    <a href="img/iney/piwkentukufige.webp"><img loading="lazy" src="img/iney/piwkentukufige.webp" width="600" height="800" alt="Rayado rojo en una cortina metálica: «Piwkentukufige tufachi weichan»"></a>
+    <a href="img/iney/cristian-mesa.webp"><img loading="lazy" src="img/iney/cristian-mesa.webp" width="480" height="600" alt="Cristián en una mesa de conversación."></a>
+  </div></details>
 </main>
 <script src="iney.js"></script>
 </body>

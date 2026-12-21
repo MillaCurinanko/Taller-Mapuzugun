@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion por personaje · Mapuzugun Básico 1</title>
+<style>
+*{box-sizing:border-box}body{font:1.04rem/1.5 system-ui,sans-serif;background:#faf8f0;color:#202a44;margin:0}main{max-width:900px;margin:auto;padding:1.5rem 1rem 5rem}h1,h2,a{color:#213272}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.05;margin:.45em 0}.filtros{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;padding:.9rem 0;border-block:1px solid #ccd0da}button,select{display:block;max-width:100%;color:#213272;border:1px solid #909bb5;background:white;font:inherit;padding:.57rem .65rem;border-radius:.4rem;cursor:pointer}button{color:white;background:#213272}label{font-weight:600;font-size:1rem;max-width:100%}article{padding:1.12rem 0;border-bottom:1px solid #ccd0da;break-inside:avoid}article b{display:block;font:700 clamp(1.4rem,3.5vw,2rem)/1.25 Georgia,serif;margin:.48rem 0;overflow-wrap:anywhere}input{width:1.2rem;height:1.2rem;vertical-align:middle;accent-color:#213272}small{display:block;font-size:.96rem;color:#4d5770}section{margin-top:1.8rem;background:#fff;padding:1.2rem 1.4rem;border-radius:.6rem;border-top:5px solid #213272}h2{margin:0}article:has(:checked) b{color:#5d6779}code{overflow-wrap:anywhere;color:#913324;font-size:1rem}#estado{color:#85322b;font-weight:600}#avance{display:block;accent-color:#216441;width:100%;height:.8rem}details{margin:1.2rem 0}summary{cursor:pointer;color:#213272;font-weight:bold}a{font-weight:700}
+@media print{body,main{margin:0;padding:0;background:white}nav,details,.filtros,progress,#estado{display:none}section{padding:0;border:none;break-before:page}section:first-child{break-before:auto}article b{font-size:16pt}article{padding:.55rem 0}}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">Wiñokintun mapuzugun mew</a></nav>
+<h1>Guion por personaje</h1>
+<p>Empieza por las siete frases que faltan en el cuaderno. Graba una sola voz por tanda. Lee únicamente el texto en negrita y deja dos segundos entre frases. Guarda cada corte con el nombre indicado.</p>
+<details><summary>Cómo preparar las demás grabaciones</summary>
+<p>Después, elige «Otras tomas prioritarias» para completar las guías. En «Voces con modelo» ya hay una grabación de referencia que puedes usar mientras preparas las voces. Revisa los textos marcados para confirmar antes de grabarlos.</p>
+<p>Conserva tus originales. Prueba primero con una frase por personaje y escucha si se distinguen bien la ü, la g, la tx y la z. Si un efecto altera la pronunciación, usa la toma original.</p>
+<p>Los papeles son una propuesta para ensayar. En la rueda de nombres, graba por separado a Sayen, Txewa, Kuche y Fücha. El orden del diálogo se recupera con los códigos A01 a A07.</p>
+</details>
+<div class="filtros"><label>Voz<select id="voz"><option value="">Todas por separado</option></select></label>
+<label>Tanda<select id="grupo"><option value="escena">Siete tomas del cuaderno</option><option value="prioridad">Otras tomas prioritarias</option><option value="personaje">Voces con modelo</option><option value="validar">Revisar antes de grabar</option><option value="opcional">Opcionales y reutilizables</option><option value="todo">Guion completo</option></select></label>
+<button id="imprimir">Imprimir selección</button></div>
+<p role="status" id="estado">Cargando el guion…</p><progress id="avance" max="1" value="0"></progress>
+<div id="lista"></div>
+<p>Las marcas de grabación se guardan solo en este navegador cuando es posible. Esta página no usa el micrófono ni envía archivos.</p>
+</main>
+<script>
+(async()=>{
+ const $=id=>document.getElementById(id);
+ const d=window.GUION_LOCAL || await (await fetch('docs/guion-grabacion-b1.json')).json();
+ const titulos={prioridad:'Prioritaria',personaje:'Voz con modelo',validar:'Confirmar antes de grabar',opcional:'Opcional',reutilizable:'Reutilizar'};
+ const crear=(contenedor,nombre,txt)=>{const el=document.createElement(nombre);el.textContent=txt;contenedor.append(el);return el};
+ const marcas=new Set();
+ try{for(const t of d.lineas) if(localStorage.getItem('km-toma-'+t.id)==='1')marcas.add(t.id)}catch{}
+ for(const voz of Object.keys(d.voces))$('voz').add(new Option(voz,voz));
+ function pintar(){
+   const grupo=$('grupo').value;
+   const toma=t=>t.pendiente?'escena':t.estado==='reutilizable'?'opcional':t.estado;
+   const lista=d.lineas.filter(t=>(!$('voz').value||t.voz===$('voz').value)&&(grupo==='todo'||toma(t)===grupo));
+   const orden=[...$('grupo').options].map(o=>o.value);
+   lista.sort((a,b)=>orden.indexOf(toma(a))-orden.indexOf(toma(b)));
+   $('lista').replaceChildren();
+   function estado(){
+     const hechas=lista.filter(t=>marcas.has(t.id)).length;
+     $('estado').textContent=lista.length?hechas+' de '+lista.length+' tomas marcadas en esta selección.':'Esta voz no tiene frases en la tanda elegida.';
+     $('avance').hidden=!lista.length;$('avance').max=lista.length||1;$('avance').value=hechas;
+     $('imprimir').disabled=!lista.length;
+   }
+   estado();
+   for(const [voz,consejo] of Object.entries(d.voces)){
+     const filas=lista.filter(t=>t.voz===voz);
+     if (!filas.length) continue;
+     const bloque=crear($('lista'),'section','');
+     crear(bloque,'h2',voz+' · '+filas.length);
+     crear(bloque,'p',consejo);
+     for (const t of filas){
+       const a=crear(bloque,'article','');
+       const l=crear(a,'label',' '+t.id+' · '+(t.pendiente?'Cuaderno sin audio':titulos[t.estado]));
+       const c=document.createElement('input');c.type='checkbox';c.checked=marcas.has(t.id);l.prepend(c);
+       c.onchange=()=>{if(c.checked)marcas.add(t.id);else marcas.delete(t.id);estado();try{localStorage.setItem('km-toma-'+t.id,c.checked?'1':'0')}catch{}};
+       crear(a,'small',t.escena+(t.sesiones?' · Sesión '+t.sesiones.join(', '):''));
+       crear(a,'b',t.mz).lang='arn';
+       crear(a,'code',t.archivo);
+       if(t.nota)crear(a,'small',t.nota);
+     }
+   }
+ }
+ $('voz').onchange=$('grupo').onchange=pintar;
+ $('imprimir').onclick=()=>window.print();
+ pintar();
+})().catch(()=>document.getElementById('estado').textContent='No se pudo abrir el guion. Vuelve a cargar la página.');
+</script></body></html>

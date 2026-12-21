@@ -39,16 +39,14 @@
     '<div class="nimin" aria-hidden="true"></div>';
   document.currentScript.insertAdjacentHTML('afterend', cab);
 
-  /* Pie: los dos correos de Cristian. El enlace para escribir se arma al cargar. */
-  const CORREOS = ['cristian.milla@ug.uchile.cl', 'cristian.milla89@gmail.com'];
+  /* Pie del taller */
   const pie =
     '<div class="nimin abajo" aria-hidden="true"></div>' +
     '<footer class="pie">' +
       '<img class="pie-logo" src="img/marca/logo-horizontal-blanco.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1634" height="616" loading="lazy" decoding="async">' +
-      '<p class="pie-nombre">Kimelfe: <b>Cristian Milla Curiñanco</b></p>' +
+      '<p class="pie-nombre">Kimelfe y creador de los personajes · <b>Cristián Milla Curiñanco</b></p>' +
       '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
-      '<p class="pie-correos">' + CORREOS.map(c => `<a data-correo>${c}</a>`).join('') + '</p>' +
-      '<p class="pie-creditos">Ilustraciones: Fiestóforo · Tipografía Alegreya · Las guías son gratuitas</p>' +
+      '<p class="pie-creditos">Tipografía Alegreya · Las guías son gratuitas</p>' +
       '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz del personaje: encendida</button></p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +
     '</footer>';
@@ -202,7 +200,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     const main = document.querySelector('main'); if (main && !main.id) main.id = 'contenido';
     document.body.insertAdjacentHTML('beforeend', pie);
-    document.querySelectorAll('a[data-correo]').forEach(a => { a.href = 'mailto:' + a.textContent.trim(); });
     initMarcos(); initIndice(); initPWA(); initVozPersonaje(); initVideos();
   });
 })();

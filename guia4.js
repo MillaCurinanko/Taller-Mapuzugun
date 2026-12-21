@@ -285,12 +285,11 @@ function initAwkantun() {
   const final = () => {
     barra();
     const pts = resp.filter(r => r.ok && r.intento === 1).length, conPista = resp.filter(r => r.ok && r.intento === 2).length;
-    let img, anim, frase, es;
-    const cred = '<p class="credito-img">Ilustración: Fiestóforo</p>';
-    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
-    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
-    else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
-    cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
+    let frase, es;
+    if (pts >= 9) { frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
+    else if (pts >= 5) { frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
+    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
+    cuerpo.innerHTML = `<div class="resultado">` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 al primer intento${conPista ? ` · ${conPista} más con pista` : ''} · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-20",
-  "nota": "Tandas de grabación. No son audios publicados: confirmar las líneas marcadas validar y revisar cada texto/audio antes de integrarlo.",
+  "version": "2026-12-21",
+  "nota": "Conserva las tomas originales. Graba una voz por tanda. Los papeles son una propuesta de ensayo. Revisa la pronunciación antes de asociar cada MP3.",
   "lineas": [
     {
       "id": "G1-D01-TX",
@@ -9,7 +9,12 @@
       "escena": "G1 IV · Chalin 1",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d01-tx.mp3"
+      "archivo": "g1-d01-tx.mp3",
+      "sesiones": [
+        3
+      ],
+      "modelo": "mari-mari-lamgen-chumleymi.mp3",
+      "clave": "mari mari lamgen chumleymi"
     },
     {
       "id": "G1-D02-SA",
@@ -18,7 +23,13 @@
       "escena": "G1 IV · Chalin 1",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d02-sa.mp3"
+      "archivo": "g1-d02-sa.mp3",
+      "sesiones": [
+        3,
+        15
+      ],
+      "modelo": "kumelkalen-eymi-kay.mp3",
+      "clave": "kümelkalen eymi kay"
     },
     {
       "id": "G1-D03-TX",
@@ -27,7 +38,12 @@
       "escena": "G1 IV · Chalin 1",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d03-tx.mp3"
+      "archivo": "g1-d03-tx.mp3",
+      "sesiones": [
+        3
+      ],
+      "modelo": "inche-ka-kumelkalen.mp3",
+      "clave": "iñche ka kümelkalen"
     },
     {
       "id": "G1-D04-SA",
@@ -36,7 +52,12 @@
       "escena": "G1 IV · Chalin 1",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d04-sa.mp3"
+      "archivo": "g1-d04-sa.mp3",
+      "sesiones": [
+        3
+      ],
+      "modelo": "feley-pewkayal-lamgen.mp3",
+      "clave": "feley pewkayal lamgen"
     },
     {
       "id": "G1-D05-TX",
@@ -45,7 +66,8 @@
       "escena": "G1 IV · Chalin 2",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g1-d05-tx.mp3"
+      "archivo": "g1-d05-tx.mp3",
+      "clave": "mari mari chachay chumleymi"
     },
     {
       "id": "G1-D06-FU",
@@ -54,7 +76,8 @@
       "escena": "G1 IV · Chalin 2",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d06-fu.mp3"
+      "archivo": "g1-d06-fu.mp3",
+      "clave": "kutxankülen eymi kay"
     },
     {
       "id": "G1-D07-TX",
@@ -63,7 +86,12 @@
       "escena": "G1 IV · Chalin 2",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d07-tx.mp3"
+      "archivo": "g1-d07-tx.mp3",
+      "sesiones": [
+        4
+      ],
+      "modelo": "inche-kumelkalen.mp3",
+      "clave": "iñche kümelkalen"
     },
     {
       "id": "G1-D08-FU",
@@ -72,7 +100,12 @@
       "escena": "G1 IV · Chalin 2",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g1-d08-fu.mp3"
+      "archivo": "g1-d08-fu.mp3",
+      "sesiones": [
+        4
+      ],
+      "modelo": "feley-pewayu-peni.mp3",
+      "clave": "feley pewayu peñi"
     },
     {
       "id": "A01-N",
@@ -81,7 +114,8 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "reutilizable",
       "nota": "Ya existe iney-pigeymi.mp3; grabar solo si necesitas una toma nueva.",
-      "archivo": "a01-n.mp3"
+      "archivo": "a01-n.mp3",
+      "clave": "iney pigeymi"
     },
     {
       "id": "A02-SA",
@@ -90,7 +124,12 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "a02-sa.mp3"
+      "archivo": "a02-sa.mp3",
+      "sesiones": [
+        5
+      ],
+      "pendiente": true,
+      "clave": "mari mari kom pu che iñche ta sayen pigen"
     },
     {
       "id": "A03-TX",
@@ -99,7 +138,12 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "a03-tx.mp3"
+      "archivo": "a03-tx.mp3",
+      "sesiones": [
+        5
+      ],
+      "pendiente": true,
+      "clave": "fey sayen pigey iñche ta txewa pigen"
     },
     {
       "id": "A04-KU",
@@ -108,7 +152,8 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "a04-ku.mp3"
+      "archivo": "a04-ku.mp3",
+      "clave": "iney pigeymi chachay"
     },
     {
       "id": "A05-FU",
@@ -117,7 +162,8 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "a05-fu.mp3"
+      "archivo": "a05-fu.mp3",
+      "clave": "iñche ta fücha pigen eymi kay iney pigeymi papay"
     },
     {
       "id": "A06-KU",
@@ -126,7 +172,8 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "a06-ku.mp3"
+      "archivo": "a06-ku.mp3",
+      "clave": "iñche ta kuche pigen"
     },
     {
       "id": "A07-SA",
@@ -135,7 +182,8 @@
       "escena": "G2 I · Mi nombre / guion A",
       "estado": "prioridad",
       "nota": "Modelo completo del guion compartido por Cristián.",
-      "archivo": "a07-sa.mp3"
+      "archivo": "a07-sa.mp3",
+      "clave": "mari mari kom pu che iñche ta sayen pigen tañi tuwün eltume mapu mew feymew iñche ta küme ñarki gen tati"
     },
     {
       "id": "G2-B01-TX",
@@ -144,7 +192,8 @@
       "escena": "G2 II · Contar tazas",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-b01-tx.mp3"
+      "archivo": "g2-b01-tx.mp3",
+      "clave": "kiñe epu küla meli kechu kechu"
     },
     {
       "id": "G2-C01-KU",
@@ -153,7 +202,8 @@
       "escena": "G2 III · Edad de Kuche",
       "estado": "validar",
       "nota": "El numeral de 68 está marcado ◇ en el PDF.",
-      "archivo": "g2-c01-ku.mp3"
+      "archivo": "g2-c01-ku.mp3",
+      "clave": "iñche kayu mari pura txipantu nien"
     },
     {
       "id": "G2-C02-SA",
@@ -162,7 +212,8 @@
       "escena": "G2 III · Edad de Sayen",
       "estado": "validar",
       "nota": "Forma ◇ en el banco; ya hay txipantu-nien.mp3, no sustituir sin revisión.",
-      "archivo": "g2-c02-sa.mp3"
+      "archivo": "g2-c02-sa.mp3",
+      "clave": "iñche epu mari küla txipantu nien"
     },
     {
       "id": "G2-C03-TX",
@@ -171,7 +222,8 @@
       "escena": "G2 VI · Modelo de Txewa",
       "estado": "validar",
       "nota": "El 25 está marcado ◇ en el modelo completo.",
-      "archivo": "g2-c03-tx.mp3"
+      "archivo": "g2-c03-tx.mp3",
+      "clave": "iñche epu mari kechu txipantu nien"
     },
     {
       "id": "G2-C04-FU",
@@ -180,25 +232,28 @@
       "escena": "G2 III · Edad de Fücha",
       "estado": "validar",
       "nota": "Primera persona armada con la regla del PDF a partir de 74 y su ejemplo en tercera persona. Confirmar.",
-      "archivo": "g2-c04-fu.mp3"
+      "archivo": "g2-c04-fu.mp3",
+      "clave": "iñche reqle mari meli txipantu nien"
     },
     {
       "id": "G2-C05-KU",
       "voz": "Kuche",
-      "mz": "Iñche kayu mari pura txipantu nien. Tañi tuwün Lilpülli mapu mew.",
+      "mz": "Mari mari kom pu che. Iñche ta Kuche pigen. Iñche kayu mari pura txipantu nien. Tañi tuwün Lilpülli mapu mew, welu fachantü mülen Temuko waria mew.",
       "escena": "G2 III · Pista 1",
       "estado": "validar",
-      "nota": "Texto ensamblado de los datos de la guía; confirmar numeral antes de grabar.",
-      "archivo": "g2-c05-ku.mp3"
+      "nota": "Pista completa de la guía 2. Confirma el numeral y el relato antes de grabar.",
+      "archivo": "g2-c05-ku.mp3",
+      "clave": "mari mari kom pu che iñche ta kuche pigen iñche kayu mari pura txipantu nien tañi tuwün lilpülli mapu mew welu fachantü mülen temuko waria mew"
     },
     {
       "id": "G2-C06-FU",
       "voz": "Fücha",
-      "mz": "Iñche reqle mari meli txipantu nien. Tañi tuwün Kurüko waria mew.",
+      "mz": "Mari mari kom pu che. Iñche ta Fücha pigen. Iñche reqle mari meli txipantu nien. Tañi tuwün Kurüko waria mew.",
       "escena": "G2 III · Pista 2",
       "estado": "validar",
-      "nota": "Texto ensamblado de las respuestas de la pista; confirmar forma antes de grabar.",
-      "archivo": "g2-c06-fu.mp3"
+      "nota": "Pista completa de la guía 2. Confirma el numeral y el relato antes de grabar.",
+      "archivo": "g2-c06-fu.mp3",
+      "clave": "mari mari kom pu che iñche ta fücha pigen iñche reqle mari meli txipantu nien tañi tuwün kurüko waria mew"
     },
     {
       "id": "G2-D01-SA",
@@ -207,7 +262,8 @@
       "escena": "G2 IV · Sayen y Txewa",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-d01-sa.mp3"
+      "archivo": "g2-d01-sa.mp3",
+      "clave": "mari mari peñi chew tuwimi"
     },
     {
       "id": "G2-D02-TX",
@@ -216,7 +272,8 @@
       "escena": "G2 IV · Sayen y Txewa",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-d02-tx.mp3"
+      "archivo": "g2-d02-tx.mp3",
+      "clave": "tañi tuwün santiago waria mew eymi kay"
     },
     {
       "id": "G2-D03-SA",
@@ -225,7 +282,14 @@
       "escena": "G2 IV · Sayen y Txewa",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-d03-sa.mp3"
+      "archivo": "g2-d03-sa.mp3",
+      "sesiones": [
+        6,
+        7,
+        8
+      ],
+      "modelo": "tani-tuwun-mew.mp3",
+      "clave": "tañi tuwün eltume mapu mew"
     },
     {
       "id": "G2-E01-TX",
@@ -234,7 +298,8 @@
       "escena": "G2 V · Txewa visita a Kuche",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-e01-tx.mp3"
+      "archivo": "g2-e01-tx.mp3",
+      "clave": "mari mari papay chew mületuymi"
     },
     {
       "id": "G2-E02-KU",
@@ -243,7 +308,8 @@
       "escena": "G2 V · Txewa visita a Kuche",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-e02-ku.mp3"
+      "archivo": "g2-e02-ku.mp3",
+      "clave": "mülen temuko waria mew welu tañi tuwün lilpülli mapu mew eymi kay"
     },
     {
       "id": "G2-E03-TX",
@@ -252,7 +318,8 @@
       "escena": "G2 V · Txewa visita a Kuche",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-e03-tx.mp3"
+      "archivo": "g2-e03-tx.mp3",
+      "clave": "iñche mülen santiago waria mew"
     },
     {
       "id": "G2-F01-TX",
@@ -261,7 +328,8 @@
       "escena": "G2 VI · Modelo completo",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-f01-tx.mp3"
+      "archivo": "g2-f01-tx.mp3",
+      "clave": "mari mari kom pu che iñche ta txewa pigen"
     },
     {
       "id": "G2-F02-TX",
@@ -270,7 +338,8 @@
       "escena": "G2 VI · Modelo completo",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-f02-tx.mp3"
+      "archivo": "g2-f02-tx.mp3",
+      "clave": "tañi tuwün santiago waria mew"
     },
     {
       "id": "G2-F03-TX",
@@ -279,7 +348,8 @@
       "escena": "G2 VI · Modelo completo",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-f03-tx.mp3"
+      "archivo": "g2-f03-tx.mp3",
+      "clave": "mülen santiago waria mew"
     },
     {
       "id": "G2-F04-TX",
@@ -288,7 +358,8 @@
       "escena": "G2 VI · Modelo completo",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-f04-tx.mp3"
+      "archivo": "g2-f04-tx.mp3",
+      "clave": "tañi ñuke ayelen pigey fey tañi tuwün lilpülli mapu mew fey mülerkey tañi küpan"
     },
     {
       "id": "G2-F05-TX",
@@ -297,7 +368,8 @@
       "escena": "G2 VI · Modelo completo",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-f05-tx.mp3"
+      "archivo": "g2-f05-tx.mp3",
+      "clave": "fey müten mañum"
     },
     {
       "id": "G2-F06-TX",
@@ -306,7 +378,8 @@
       "escena": "G2 VI · Cierre",
       "estado": "prioridad",
       "nota": "",
-      "archivo": "g2-f06-tx.mp3"
+      "archivo": "g2-f06-tx.mp3",
+      "clave": "fey müten"
     },
     {
       "id": "G2-G01-SA",
@@ -315,7 +388,8 @@
       "escena": "G2 VII · Posesivos",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-g01-sa.mp3"
+      "archivo": "g2-g01-sa.mp3",
+      "clave": "tañi ruka"
     },
     {
       "id": "G2-G02-TX",
@@ -324,7 +398,8 @@
       "escena": "G2 VII · Posesivos",
       "estado": "personaje",
       "nota": "",
-      "archivo": "g2-g02-tx.mp3"
+      "archivo": "g2-g02-tx.mp3",
+      "clave": "tañi küzaw"
     },
     {
       "id": "G2-G03-TX",
@@ -333,7 +408,8 @@
       "escena": "G2 VII · Posesivos",
       "estado": "personaje",
       "nota": "Asignación de voz propuesta, no necesaria para el audio de vocabulario.",
-      "archivo": "g2-g03-tx.mp3"
+      "archivo": "g2-g03-tx.mp3",
+      "clave": "tami chillka"
     },
     {
       "id": "G2-G04-KU",
@@ -342,7 +418,8 @@
       "escena": "G2 VII · Posesivos",
       "estado": "personaje",
       "nota": "Asignación de voz propuesta.",
-      "archivo": "g2-g04-ku.mp3"
+      "archivo": "g2-g04-ku.mp3",
+      "clave": "tañi mate"
     },
     {
       "id": "G2-N22",
@@ -351,7 +428,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n22.mp3"
+      "archivo": "g2-n22.mp3",
+      "clave": "mari epu"
     },
     {
       "id": "G2-N23",
@@ -360,7 +438,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n23.mp3"
+      "archivo": "g2-n23.mp3",
+      "clave": "mari meli"
     },
     {
       "id": "G2-N24",
@@ -369,7 +448,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n24.mp3"
+      "archivo": "g2-n24.mp3",
+      "clave": "mari reqle"
     },
     {
       "id": "G2-N25",
@@ -378,7 +458,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n25.mp3"
+      "archivo": "g2-n25.mp3",
+      "clave": "epu mari"
     },
     {
       "id": "G2-N26",
@@ -387,7 +468,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n26.mp3"
+      "archivo": "g2-n26.mp3",
+      "clave": "epu mari meli"
     },
     {
       "id": "G2-N27",
@@ -396,16 +478,18 @@
       "escena": "G2 III · modelo",
       "estado": "validar",
       "nota": "◇: forma armada por regla; confirmar con hablante.",
-      "archivo": "g2-n27.mp3"
+      "archivo": "g2-n27.mp3",
+      "clave": "küla mari"
     },
     {
       "id": "G2-N32",
       "voz": "Narrador",
       "mz": "Iñche epu mari meli txipantu nien.",
       "escena": "G2 III · modelo",
-      "estado": "prioridad",
-      "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n32.mp3"
+      "estado": "opcional",
+      "nota": "Usa la misma grabación de Sayen de 24 años si te sirve como modelo.",
+      "archivo": "g2-n32.mp3",
+      "clave": "iñche epu mari meli txipantu nien"
     },
     {
       "id": "G2-N33",
@@ -414,7 +498,8 @@
       "escena": "G2 III · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n33.mp3"
+      "archivo": "g2-n33.mp3",
+      "clave": "nien epu mari meli txipantu"
     },
     {
       "id": "G2-N47",
@@ -423,7 +508,8 @@
       "escena": "G2 IV · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n47.mp3"
+      "archivo": "g2-n47.mp3",
+      "clave": "faw püle"
     },
     {
       "id": "G2-N48",
@@ -432,7 +518,8 @@
       "escena": "G2 IV · modelo",
       "estado": "prioridad",
       "nota": "Frase pendiente de audio según el catálogo web.",
-      "archivo": "g2-n48.mp3"
+      "archivo": "g2-n48.mp3",
+      "clave": "allew püle"
     },
     {
       "id": "G2-N55",
@@ -441,7 +528,8 @@
       "escena": "G2 V · modelo",
       "estado": "validar",
       "nota": "◇: forma armada por regla; confirmar con hablante.",
-      "archivo": "g2-n55.mp3"
+      "archivo": "g2-n55.mp3",
+      "clave": "tañi ruka müley santiago waria mew"
     },
     {
       "id": "G2-N56",
@@ -450,7 +538,8 @@
       "escena": "G2 V · modelo",
       "estado": "validar",
       "nota": "◇: forma armada por regla; confirmar con hablante.",
-      "archivo": "g2-n56.mp3"
+      "archivo": "g2-n56.mp3",
+      "clave": "tañi tuwün eltume mapu mew welu fachantü mülen santiago waria mew"
     },
     {
       "id": "LUGAR-N01",
@@ -459,7 +548,8 @@
       "escena": "Video · alternativas",
       "estado": "personaje",
       "nota": "Etiqueta solicitada; grabación opcional.",
-      "archivo": "lugar-n01.mp3"
+      "archivo": "lugar-n01.mp3",
+      "clave": "waria mew"
     },
     {
       "id": "LUGAR-N02",
@@ -468,7 +558,8 @@
       "escena": "Video · alternativas",
       "estado": "personaje",
       "nota": "Etiqueta solicitada; grabación opcional.",
-      "archivo": "lugar-n02.mp3"
+      "archivo": "lugar-n02.mp3",
+      "clave": "lelfun mew"
     },
     {
       "id": "INEY-N01",
@@ -477,7 +568,8 @@
       "escena": "Perfil · presentación personal",
       "estado": "opcional",
       "nota": "Voz propia sin transformar; texto de la web.",
-      "archivo": "iney-n01.mp3"
+      "archivo": "iney-n01.mp3",
+      "clave": "mari mari kom pu che"
     },
     {
       "id": "INEY-N02",
@@ -486,7 +578,8 @@
       "escena": "Perfil · presentación personal",
       "estado": "opcional",
       "nota": "Voz propia sin transformar; texto de la web.",
-      "archivo": "iney-n02.mp3"
+      "archivo": "iney-n02.mp3",
+      "clave": "iñche ta cristi n milla curiñanco pigen"
     },
     {
       "id": "INEY-N03",
@@ -495,7 +588,8 @@
       "escena": "Perfil · presentación personal",
       "estado": "opcional",
       "nota": "Voz propia sin transformar; texto de la web.",
-      "archivo": "iney-n03.mp3"
+      "archivo": "iney-n03.mp3",
+      "clave": "tañi tuwün eltume mapu ñi ñuke püle ka tañi chawem püle guiñimo mapu"
     },
     {
       "id": "INEY-N04",
@@ -504,7 +598,8 @@
       "escena": "Perfil · presentación personal",
       "estado": "opcional",
       "nota": "Voz propia sin transformar; texto de la web.",
-      "archivo": "iney-n04.mp3"
+      "archivo": "iney-n04.mp3",
+      "clave": "pewmagen küme yowaymün tüfachi kimeltun femgechi zoy kimmapuzugualu che"
     },
     {
       "id": "INEY-N05",
@@ -513,7 +608,637 @@
       "escena": "Perfil · presentación personal",
       "estado": "opcional",
       "nota": "Voz propia sin transformar; texto de la web.",
-      "archivo": "iney-n05.mp3"
+      "archivo": "iney-n05.mp3",
+      "clave": "afkilpe taiñ mapuche kimün taiñ mapuche rakizuam petu mogeleyiñ"
+    },
+    {
+      "id": "S01-01-SA",
+      "voz": "Sayen",
+      "mz": "¿Kelluafen?",
+      "escena": "El oído primero",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s01-01-sa.mp3",
+      "sesiones": [
+        1
+      ],
+      "modelo": "kelluafen.mp3",
+      "clave": "kelluafen"
+    },
+    {
+      "id": "S01-02-TX",
+      "voz": "Txewa",
+      "mz": "Feley.",
+      "escena": "El oído primero",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s01-02-tx.mp3",
+      "sesiones": [
+        1
+      ],
+      "modelo": "feley.mp3",
+      "clave": "feley"
+    },
+    {
+      "id": "S01-03-SA",
+      "voz": "Sayen",
+      "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+      "escena": "El oído primero",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s01-03-sa.mp3",
+      "sesiones": [
+        1
+      ],
+      "modelo": "chumgechi-pigey-tufa-mapuzugun-mew.mp3",
+      "clave": "chumgechi pigey tüfa mapuzugun mew"
+    },
+    {
+      "id": "S01-04-TX",
+      "voz": "Txewa",
+      "mz": "Ruka.",
+      "escena": "El oído primero",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s01-04-tx.mp3",
+      "sesiones": [
+        1
+      ],
+      "modelo": "ruka.mp3",
+      "clave": "ruka"
+    },
+    {
+      "id": "S02-01-SA",
+      "voz": "Sayen",
+      "mz": "Mari mari papay.",
+      "escena": "A quién saludo",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s02-01-sa.mp3",
+      "sesiones": [
+        2,
+        13,
+        15
+      ],
+      "modelo": "mari-mari-papay.mp3",
+      "clave": "mari mari papay"
+    },
+    {
+      "id": "S02-02-KU",
+      "voz": "Kuche",
+      "mz": "Mari mari lamgen.",
+      "escena": "A quién saludo",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s02-02-ku.mp3",
+      "sesiones": [
+        2
+      ],
+      "modelo": "mari-mari-lamgen.mp3",
+      "clave": "mari mari lamgen"
+    },
+    {
+      "id": "S04-01-TX",
+      "voz": "Txewa",
+      "mz": "Mari mari chachay.",
+      "escena": "Un chalin completo",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s04-01-tx.mp3",
+      "sesiones": [
+        4
+      ],
+      "modelo": "mari-mari-chachay.mp3",
+      "clave": "mari mari chachay"
+    },
+    {
+      "id": "S04-02-FU",
+      "voz": "Fücha",
+      "mz": "Mari mari peñi.",
+      "escena": "Un chalin completo",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s04-02-fu.mp3",
+      "sesiones": [
+        4
+      ],
+      "modelo": "mari-mari-peni.mp3",
+      "clave": "mari mari peñi"
+    },
+    {
+      "id": "S04-03-TX",
+      "voz": "Txewa",
+      "mz": "¿Chumleymi?",
+      "escena": "Un chalin completo",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s04-03-tx.mp3",
+      "sesiones": [
+        4,
+        10
+      ],
+      "modelo": "chumleymi.mp3",
+      "clave": "chumleymi"
+    },
+    {
+      "id": "S04-04-FU",
+      "voz": "Fücha",
+      "mz": "Kümelkalelan. ¿Eymi kay?",
+      "escena": "Un chalin completo",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "s04-04-fu.mp3",
+      "sesiones": [
+        4
+      ],
+      "pendiente": true,
+      "clave": "kümelkalelan eymi kay"
+    },
+    {
+      "id": "S06-01-KU",
+      "voz": "Kuche",
+      "mz": "¿Chumten txipantu nieymi?",
+      "escena": "Edad y tuwün",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s06-01-ku.mp3",
+      "sesiones": [
+        6
+      ],
+      "modelo": "chumten-txipantu-nieymi.mp3",
+      "clave": "chumten txipantu nieymi"
+    },
+    {
+      "id": "S06-02-SA",
+      "voz": "Sayen",
+      "mz": "Iñche epu mari meli txipantu nien.",
+      "escena": "Edad y tuwün",
+      "estado": "prioridad",
+      "nota": "Tarjeta de juego de 24 años. En la presentación de Sayen se usa otra edad. Esta toma puede servir también para G2-N32.",
+      "archivo": "s06-02-sa.mp3",
+      "sesiones": [
+        6
+      ],
+      "pendiente": true,
+      "clave": "iñche epu mari meli txipantu nien"
+    },
+    {
+      "id": "S06-03-KU",
+      "voz": "Kuche",
+      "mz": "¿Chew tuwimi?",
+      "escena": "Edad y tuwün",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s06-03-ku.mp3",
+      "sesiones": [
+        6,
+        8
+      ],
+      "modelo": "chew-tuwimi.mp3",
+      "clave": "chew tuwimi"
+    },
+    {
+      "id": "S07-01-TX",
+      "voz": "Txewa",
+      "mz": "¿Chew tuwimi?",
+      "escena": "Origen y lugar de residencia",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s07-01-tx.mp3",
+      "sesiones": [
+        7
+      ],
+      "modelo": "chew-tuwimi.mp3",
+      "clave": "chew tuwimi"
+    },
+    {
+      "id": "S07-03-TX",
+      "voz": "Txewa",
+      "mz": "¿Chew mületuymi?",
+      "escena": "Origen y lugar de residencia",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s07-03-tx.mp3",
+      "sesiones": [
+        7
+      ],
+      "modelo": "chew-muletuymi.mp3",
+      "clave": "chew mületuymi"
+    },
+    {
+      "id": "S07-04-SA",
+      "voz": "Sayen",
+      "mz": "Mülen Santiago waria mew.",
+      "escena": "Origen y lugar de residencia",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s07-04-sa.mp3",
+      "sesiones": [
+        7,
+        8
+      ],
+      "modelo": "mulen-mew.mp3",
+      "clave": "mülen santiago waria mew"
+    },
+    {
+      "id": "S08-01-KU",
+      "voz": "Kuche",
+      "mz": "¿Iney pigeymi?",
+      "escena": "Mi presentación",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s08-01-ku.mp3",
+      "sesiones": [
+        8
+      ],
+      "modelo": "iney-pigeymi.mp3",
+      "clave": "iney pigeymi"
+    },
+    {
+      "id": "S08-02-SA",
+      "voz": "Sayen",
+      "mz": "Iñche Sayen pigen.",
+      "escena": "Mi presentación",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s08-02-sa.mp3",
+      "sesiones": [
+        8
+      ],
+      "modelo": "inche-pigen.mp3",
+      "clave": "iñche sayen pigen"
+    },
+    {
+      "id": "S08-05-KU",
+      "voz": "Kuche",
+      "mz": "¿Chew mületuymi?",
+      "escena": "Mi presentación",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s08-05-ku.mp3",
+      "sesiones": [
+        8
+      ],
+      "modelo": "chew-muletuymi.mp3",
+      "clave": "chew mületuymi"
+    },
+    {
+      "id": "S09-01-SA",
+      "voz": "Sayen",
+      "mz": "Tañi ñuke.",
+      "escena": "Tañi pu che",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s09-01-sa.mp3",
+      "sesiones": [
+        9
+      ],
+      "modelo": "tani-nuke-b.mp3",
+      "clave": "tañi ñuke"
+    },
+    {
+      "id": "S09-02-TX",
+      "voz": "Txewa",
+      "mz": "Tami ñuke.",
+      "escena": "Tañi pu che",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s09-02-tx.mp3",
+      "sesiones": [
+        9
+      ],
+      "modelo": "tami-nuke-b.mp3",
+      "clave": "tami ñuke"
+    },
+    {
+      "id": "S09-03-SA",
+      "voz": "Sayen",
+      "mz": "Tañi chaw.",
+      "escena": "Tañi pu che",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s09-03-sa.mp3",
+      "sesiones": [
+        9
+      ],
+      "modelo": "tani-chaw-b.mp3",
+      "clave": "tañi chaw"
+    },
+    {
+      "id": "S09-04-TX",
+      "voz": "Txewa",
+      "mz": "Tami chaw.",
+      "escena": "Tañi pu che",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s09-04-tx.mp3",
+      "sesiones": [
+        9
+      ],
+      "modelo": "tami-chaw-b.mp3",
+      "clave": "tami chaw"
+    },
+    {
+      "id": "S10-02-SA",
+      "voz": "Sayen",
+      "mz": "Kümelkalen.",
+      "escena": "Preguntar por alguien",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s10-02-sa.mp3",
+      "sesiones": [
+        10
+      ],
+      "modelo": "kumelkalen.mp3",
+      "clave": "kümelkalen"
+    },
+    {
+      "id": "S10-03-TX",
+      "voz": "Txewa",
+      "mz": "¿Chumley tami ñuke?",
+      "escena": "Preguntar por alguien",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s10-03-tx.mp3",
+      "sesiones": [
+        10
+      ],
+      "modelo": "chumley-tami-nuke.mp3",
+      "clave": "chumley tami ñuke"
+    },
+    {
+      "id": "S10-04-SA",
+      "voz": "Sayen",
+      "mz": "Kümelkaley tañi ñuke.",
+      "escena": "Preguntar por alguien",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s10-04-sa.mp3",
+      "sesiones": [
+        10
+      ],
+      "modelo": "kumelkaley-tani-nuke.mp3",
+      "clave": "kümelkaley tañi ñuke"
+    },
+    {
+      "id": "S11-01-KU",
+      "voz": "Kuche",
+      "mz": "Tañi wenhüy.",
+      "escena": "Amistades y vínculos",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s11-01-ku.mp3",
+      "sesiones": [
+        11
+      ],
+      "modelo": "tani-wenhuy-b.mp3",
+      "clave": "tañi wenhüy"
+    },
+    {
+      "id": "S11-02-FU",
+      "voz": "Fücha",
+      "mz": "Tami pu wenhüy.",
+      "escena": "Amistades y vínculos",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s11-02-fu.mp3",
+      "sesiones": [
+        11
+      ],
+      "modelo": "tami-pu-wenhuy.mp3",
+      "clave": "tami pu wenhüy"
+    },
+    {
+      "id": "S11-03-KU",
+      "voz": "Kuche",
+      "mz": "Tañi pu lamgen.",
+      "escena": "Amistades y vínculos",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s11-03-ku.mp3",
+      "sesiones": [
+        11
+      ],
+      "modelo": "tani-pu-lamgen.mp3",
+      "clave": "tañi pu lamgen"
+    },
+    {
+      "id": "S12-01-KU",
+      "voz": "Kuche",
+      "mz": "¿Iney pigey tami ñuke?",
+      "escena": "Presentar a otra persona",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s12-01-ku.mp3",
+      "sesiones": [
+        12
+      ],
+      "modelo": "iney-pigey-tami-nuke.mp3",
+      "clave": "iney pigey tami ñuke"
+    },
+    {
+      "id": "S12-02-TX",
+      "voz": "Txewa",
+      "mz": "Tañi ñuke Ayelen pigey.",
+      "escena": "Presentar a otra persona",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "s12-02-tx.mp3",
+      "sesiones": [
+        12
+      ],
+      "pendiente": true,
+      "clave": "tañi ñuke ayelen pigey"
+    },
+    {
+      "id": "S12-03-KU",
+      "voz": "Kuche",
+      "mz": "¿Chumley tami ñuke?",
+      "escena": "Presentar a otra persona",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s12-03-ku.mp3",
+      "sesiones": [
+        12
+      ],
+      "modelo": "chumley-tami-nuke.mp3",
+      "clave": "chumley tami ñuke"
+    },
+    {
+      "id": "S12-04-TX",
+      "voz": "Txewa",
+      "mz": "Kümelkaley tañi ñuke.",
+      "escena": "Presentar a otra persona",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s12-04-tx.mp3",
+      "sesiones": [
+        12,
+        14
+      ],
+      "modelo": "kumelkaley-tani-nuke.mp3",
+      "clave": "kümelkaley tañi ñuke"
+    },
+    {
+      "id": "G3-V24-N",
+      "voz": "Narrador",
+      "mz": "tañi poyen",
+      "escena": "Vocabulario · Guía 3 · III",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "g3-v24-n.mp3",
+      "clave": "tañi poyen"
+    },
+    {
+      "id": "G3-V25-N",
+      "voz": "Narrador",
+      "mz": "tañi konpay",
+      "escena": "Vocabulario · Guía 3 · III",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "g3-v25-n.mp3",
+      "clave": "tañi konpay"
+    },
+    {
+      "id": "S13-01-KU",
+      "voz": "Kuche",
+      "mz": "Küme akukonpaymi.",
+      "escena": "Witxan",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s13-01-ku.mp3",
+      "sesiones": [
+        13,
+        15
+      ],
+      "modelo": "kume-akukonpaymi.mp3",
+      "clave": "küme akukonpaymi"
+    },
+    {
+      "id": "S13-03-KU",
+      "voz": "Kuche",
+      "mz": "Anüpage.",
+      "escena": "Witxan",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "s13-03-ku.mp3",
+      "sesiones": [
+        13
+      ],
+      "pendiente": true,
+      "clave": "anüpage"
+    },
+    {
+      "id": "S13-04-SA",
+      "voz": "Sayen",
+      "mz": "Rume mañumeyu.",
+      "escena": "Witxan",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s13-04-sa.mp3",
+      "sesiones": [
+        13,
+        15
+      ],
+      "modelo": "rume-manumeyu.mp3",
+      "clave": "rume mañumeyu"
+    },
+    {
+      "id": "S14-01-FU",
+      "voz": "Fücha",
+      "mz": "¿Chumley tami ñuke?",
+      "escena": "Nütxam",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s14-01-fu.mp3",
+      "sesiones": [
+        14
+      ],
+      "modelo": "chumley-tami-nuke.mp3",
+      "clave": "chumley tami ñuke"
+    },
+    {
+      "id": "S14-03-FU",
+      "voz": "Fücha",
+      "mz": "¿Chem piley tami rakizuam?",
+      "escena": "Nütxam",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "s14-03-fu.mp3",
+      "sesiones": [
+        14
+      ],
+      "pendiente": true,
+      "clave": "chem piley tami rakizuam"
+    },
+    {
+      "id": "S15-03-KU",
+      "voz": "Kuche",
+      "mz": "¿Chumleymi?",
+      "escena": "El encuentro de cierre",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s15-03-ku.mp3",
+      "sesiones": [
+        15
+      ],
+      "modelo": "chumleymi.mp3",
+      "clave": "chumleymi"
+    },
+    {
+      "id": "S15-05-KU",
+      "voz": "Kuche",
+      "mz": "Iñche ka kümelkalen.",
+      "escena": "El encuentro de cierre",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s15-05-ku.mp3",
+      "sesiones": [
+        15
+      ],
+      "modelo": "inche-ka-kumelkalen.mp3",
+      "clave": "iñche ka kümelkalen"
+    },
+    {
+      "id": "S15-07-KU",
+      "voz": "Kuche",
+      "mz": "Pewkayal.",
+      "escena": "El encuentro de cierre",
+      "estado": "personaje",
+      "nota": "",
+      "archivo": "s15-07-ku.mp3",
+      "sesiones": [
+        15
+      ],
+      "modelo": "pewkayal.mp3",
+      "clave": "pewkayal"
+    },
+    {
+      "id": "G4-V05-N",
+      "voz": "Narrador",
+      "mz": "Wagkutupage.",
+      "escena": "Vocabulario · Guía 4 · I",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "g4-v05-n.mp3",
+      "clave": "wagkutupage"
+    },
+    {
+      "id": "G4-V15-N",
+      "voz": "Narrador",
+      "mz": "¿Chem piley tami piwke?",
+      "escena": "Vocabulario · Guía 4 · II",
+      "estado": "prioridad",
+      "nota": "",
+      "archivo": "g4-v15-n.mp3",
+      "clave": "chem piley tami piwke"
     }
-  ]
+  ],
+  "voces": {
+    "Sayen": "Cercana y curiosa. Mantén un ritmo vivo y deja espacio para la respuesta.",
+    "Txewa": "Conversacional y directo. Marca la entonación de las preguntas sin exagerarla.",
+    "Kuche": "Cálida, con pausas breves entre ideas. Evita forzar una voz envejecida.",
+    "Fücha": "Serena y pausada. Respeta la duración de las vocales y los finales de frase.",
+    "Narrador": "Tu voz habitual, clara y pareja. Haz una pausa de dos segundos entre ejemplos."
+  }
 }

@@ -81,7 +81,7 @@
   function guia(g, D) {
     G = g; DATOS = D;
     document.title = `Guía ${g.n} · ${g.titulo} · Mapuzugun básico`;
-    $('#ap-titulo').innerHTML = `Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span><small>${esc(g.modulo)} · ${esc(g.sesiones)}. ${esc(g.sub)}</small>`;
+    $('#ap-titulo').innerHTML = `Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small>`;
     $('#ap-pdf').innerHTML = `<a class="btn" href="${esc(g.pdf.color)}" download>Descargar la guía a color</a><a class="btn sec" href="${esc(g.pdf.byn)}" download>Blanco y negro</a>`;
     $('#ap-partes').innerHTML = g.partes.map(p => `<li><b>${p.p}.</b> ${esc(p.t)} <small>${esc(p.s)}</small></li>`).join('');
     pintaRuta();
@@ -99,12 +99,12 @@
   }
   function pintaRuta() {
     const [, m] = memG(), hechas = m.ses || {};
-    const ss = sesiones(), sigue = (ss.find(s => !hechas[s.n]) || ss[0]).n;
+    const ss = sesiones(), sigue = ss.find(s => !hechas[s.n])?.n;
     $('#ap-ruta').innerHTML = '<ol class="ap-sesiones">' + ss.map(s => {
-      const h = hechas[s.n];
+      const h = hechas[s.n], ficha = G.taller.find(t => t.n === s.n);
       return `<li><button type="button" class="ap-ses${s.n === sigue ? ' sigue' : ''}${h ? ' hecha' : ''}" data-s="${s.n}">` +
-        `<span class="num" aria-hidden="true">${h ? '✓' : s.n}</span><span><b>Sesión ${s.n}</b><small>${s.titulos.map(esc).join(' · ')}</small>` +
-        (h ? `<small class="ap-ses-res">Completada: ${h[0]} de ${h[1]} respuestas. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Tu próxima sesión · Empezar</small>' : '') + '</span></button></li>';
+        `<span class="num" aria-hidden="true">${h ? '✓' : s.n}</span><span><b>Sesión ${s.n} · ${esc(ficha.t)}</b><small>${esc(ficha.meta)}</small>` +
+        (h ? `<small class="ap-ses-res">Completada: ${h[0]} de ${h[1]} respuestas. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Tu próxima sesión · Empezar</small>' : '') + `</span></button><a class="a-cuaderno" href="cuaderno.html#sesion-${s.n}">Ensayar la sesión ${s.n}</a></li>`;
     }).join('') + '</ol>';
     $$('#ap-ruta .ap-ses').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
   }
@@ -139,8 +139,11 @@
         xs.map(x => `<li>${oir(x)}<b class="mz" lang="arn">${esc(x.mz)}</b>${x.d ? ' <span class="diamante" title="Armada por regla: verificar con hablante">◇</span>' : ''} <span class="es">${esc(x.es)}</span>` +
           (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ul></details>';
     }).join('');
-    $('#ap-dic-nota').innerHTML = '<span class="diamante">◇</span> Forma armada por regla, sin fuente escrita en el banco: <b>verificar con hablante</b>. No entra en los ejercicios.' +
-      (sin ? ` · ${sin} frases todavía no tienen audio; puedes leerlas, pero no se incluyen en las rondas de escucha.` : '');
+    const avisos = [];
+    if (G.items.some(x => x.d)) avisos.push('◇ indica una forma por confirmar con hablantes. No se usa en los ejercicios.');
+    if (sin) avisos.push('Las entradas sin audio pueden leerse y quedan fuera de los ejercicios de escucha.');
+    $('#ap-dic-nota').hidden = !avisos.length;
+    $('#ap-dic-nota').textContent = avisos.join(' ');
     activaOir($('#ap-dic'));
   }
 
@@ -150,7 +153,7 @@
     const [, mem] = memG(), fall = mem.fall || [];
     const antes = pool.filter(x => fall.includes(clave(x))).slice(0, 3);
     let r = antes.concat(mezcla(pool.filter(x => !antes.includes(x)))).slice(0, n);
-    const G1 = G.n > 1 && DATOS && DATOS.guias.find(g => g.n === 1);
+    const G1 = G.n === 2 && DATOS && DATOS.guias.find(g => g.n === 1);
     if (G1 && ['escucha', 'inversa', 'dictado', 'decir'].includes(m)) {
       const m1 = lee().g1 || {}, f1 = m1.fall || [];
       const p1 = G1.items.filter(x => sirve(x) && (m !== 'dictado' || x.mz.split(' ').length <= 5) && (m !== 'decir' || corta(x)));
@@ -277,46 +280,75 @@
       '<div class="pr-acciones"></div></div>';
     $('#ap-salir').addEventListener('click', sale);
     const muestraTxt = k => $(`.ap-modelo li[data-k="${k}"] .mz`, juego()).classList.remove('oculta');
-    $$('.ap-modelo .oir', juego()).forEach(b => b.addEventListener('click', () => { suena(b.dataset.a, b); muestraTxt(b.closest('li').dataset.k); }));
-    let seguido = false;
-    $('#ap-todo').addEventListener('click', () => {
-      if (seguido) return; seguido = true;
-      const bs = $$('.ap-modelo .oir', juego());
-      const uno = k => {
-        if (k >= bs.length || !juego().contains(bs[0])) { seguido = false; return; }
-        suena(bs[k].dataset.a, bs[k]); muestraTxt(k);
-        const sigue = () => setTimeout(() => uno(k + 1), 500);
-        voz.onended = () => { bs[k].classList.remove('suena'); sigue(); };
-        voz.onerror = () => { bs[k].classList.remove('suena'); sigue(); };
+    const bs = $$('.ap-modelo .oir', juego()), todo = $('#ap-todo');
+    let turno = 0, espera;
+    function parar() {
+      turno++; clearTimeout(espera); voz.pause();
+      voz.onended = voz.onerror = null;
+      bs.forEach(b => b.classList.remove('suena'));
+      todo.textContent = 'Escuchar todo';
+    }
+    function tocar(k, serie, id) {
+      if (!todo.isConnected || id !== turno) return;
+      if (k >= bs.length) return parar();
+      const boton = bs[k];
+      let listo = false;
+      const fin = () => {
+        if (listo || id !== turno || !boton.isConnected) return;
+        listo = true;
+        boton.classList.remove('suena'); muestraTxt(k);
+        if (serie) espera = setTimeout(() => tocar(k + 1, true, id), 450);
       };
-      uno(0);
+      boton.classList.add('suena');
+      voz.src = 'audios/' + boton.dataset.a;
+      voz.playbackRate = 1;
+      voz.onended = voz.onerror = fin;
+      voz.play().catch(fin);
+    }
+    bs.forEach((b, k) => b.addEventListener('click', () => { parar(); tocar(k, false, turno); }));
+    todo.addEventListener('click', () => {
+      const detener = todo.textContent === 'Detener';
+      parar();
+      if (!detener) { todo.textContent = 'Detener'; tocar(0, true, turno); }
     });
+    $('#ap-salir').addEventListener('click', parar);
     $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${paso < pasos.length - 1 ? 'Siguiente paso' : 'Ver resultado'}</button>`;
-    $('#ap-sig').addEventListener('click', () => { voz.pause(); finPaso(); });
+    $('#ap-sig').addEventListener('click', () => { parar(); finPaso(); });
     $('.pr-pide', juego()).focus({ preventScroll: true });
   }
 
   /* Grabarse con MediaRecorder: la grabación vive solo en la memoria de esta pantalla */
   let flujo = null, urlVoz = null;
+  window.addEventListener('pagehide', () => { voz.pause(); sueltaVoz(); });
   function sueltaVoz() { if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; } if (urlVoz) { URL.revokeObjectURL(urlVoz); urlVoz = null; } }
   function grabadora() {
     const caja = $('#ap-mivoz');
     if (!navigator.mediaDevices || !window.MediaRecorder) { caja.innerHTML = '<p class="pr-nota">Este navegador no permite grabar. Dila en voz alta igual.</p>'; return; }
     const empieza = async () => {
-      try { flujo = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      try {
+        $('#ap-grabar').disabled = true;
+        sueltaVoz();
+        const entrada = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!caja.isConnected) { entrada.getTracks().forEach(t => t.stop()); return; }
+        flujo = entrada;
+      }
       catch (e) { caja.innerHTML = '<p class="pr-nota">No se pudo usar el micrófono. Dila en voz alta igual; no pasa nada.</p>'; return; }
-      const trozos = [], rec = new MediaRecorder(flujo);
+      const trozos = [], entrada = flujo;
+      let rec, corte;
+      try { rec = new MediaRecorder(entrada); rec.start(); }
+      catch { sueltaVoz(); caja.textContent = 'No se pudo grabar. Puedes practicar en voz alta.'; return; }
       rec.ondataavailable = e => { if (e.data.size) trozos.push(e.data); };
       rec.onstop = () => {
-        clearTimeout(corte); if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; }
+        clearTimeout(corte); entrada.getTracks().forEach(t => t.stop());
+        if (entrada !== flujo || !caja.isConnected) return;
+        flujo = null;
         urlVoz = URL.createObjectURL(new Blob(trozos, { type: rec.mimeType || 'audio/webm' }));
         caja.innerHTML = `<p class="pr-rotulo">Tu voz</p><audio controls src="${urlVoz}"></audio><button type="button" class="btn sec" id="ap-grabar">● Grabar otra vez</button>`;
         $('#ap-grabar').addEventListener('click', empieza);
       };
-      rec.start();
       caja.innerHTML = '<button type="button" class="btn rojo" id="ap-parar">■ Parar</button><span class="pr-grabando">Grabando…</span>';
       $('#ap-parar').addEventListener('click', () => rec.state !== 'inactive' && rec.stop());
-      const corte = setTimeout(() => rec.state !== 'inactive' && rec.stop(), 10000);
+      corte = setTimeout(() => rec.state !== 'inactive' && rec.stop(), 10000);
     };
     $('#ap-grabar').addEventListener('click', empieza);
   }
@@ -441,6 +473,8 @@
     if (window.Telar) Telar.avisa($('.meta-hueco', juego()), false);
     activaOir(juego());
     const ses = rutaSes, m = modo;
+    if (ses) $('.pr-acciones', juego()).insertAdjacentHTML('beforebegin',
+      `<p><a class="btn" href="cuaderno.html#sesion-${ses.n}">Ensayar esta conversación</a></p>`);
     $('#ap-otra').addEventListener('click', () => { if (window.Personaje) Personaje.di('ka-kine'); ses ? ruta(ses) : empieza(m); });
     $('#ap-volver').addEventListener('click', sale);
     $('.pr-pide', juego()).focus({ preventScroll: true });

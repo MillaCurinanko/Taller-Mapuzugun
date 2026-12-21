@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "g": 1,
+  "t": "El oído primero",
+  "meta": "Distinguir cuatro sonidos y pedir ayuda en mapuzugun.",
+  "escena": [
+   {
+    "quien": "Sayen",
+    "mz": "¿Kelluafen?",
+    "es": "¿Me ayudas?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Feley.",
+    "es": "De acuerdo."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+    "es": "¿Cómo se dice esto en mapuzugun?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Ruka.",
+    "es": "Casa."
+   }
+  ],
+  "pista": "Lee las parejas en voz alta. Fíjate en ü en ülkantun, g en lamgen, tx en txipantu y z en zugun. Elige un sonido y vuelve a escucharlo en la palabra.",
+  "ejercicio": "Copia las letras que faltan. Usa cada opción una vez (g, ü, z, tx). Escribe después las cuatro palabras completas.\n1. ___ipantu     2. lam___en     3. ___ugun     4. ___lkantun",
+  "clave": "1. txipantu    2. lamgen    3. zugun    4. ülkantun. Compara el comienzo de las palabras 1 y 3.",
+  "dupla": "Una persona elige entre ruka y txipantu. La otra pide ayuda para decir la palabra. Cambien los papeles. Si estudias a solas, tapa la respuesta y dila.",
+  "logro": "Puedo reconocer los cuatro sonidos y pedir ayuda."
+ },
+ {
+  "n": 2,
+  "g": 1,
+  "t": "A quién saludo",
+  "meta": "Elegir un saludo según la persona a la que te diriges.",
+  "escena": [
+   {
+    "quien": "Sayen",
+    "mz": "Mari mari papay.",
+    "es": "Hola, papay."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "Mari mari lamgen.",
+    "es": "Hola, lamgen."
+   }
+  ],
+  "pista": "El saludo expresa una relación. En esta escena Sayen se dirige a Kuche con respeto. En el taller usamos papay para una mujer mayor y chachay para un hombre mayor. Para saludar al grupo usamos kom pu che.",
+  "ejercicio": "Sayen va a saludar primero a todo el grupo, luego a Fücha y finalmente a Kuche. Completa cada saludo.\n1. Mari mari ______    2. Mari mari ______    3. Mari mari ______",
+  "clave": "1. kom pu che    2. chachay    3. papay. El destinatario cambia en cada turno.",
+  "dupla": "Escriban en papeles tres situaciones de saludo. Quien toma una tarjeta saluda y su dupla identifica a la persona. En solitario, elige una tarjeta y cambia el saludo.",
+  "logro": "Puedo adaptar mi saludo a la persona o al grupo."
+ },
+ {
+  "n": 3,
+  "g": 1,
+  "t": "¿Chumleymi?",
+  "meta": "Preguntar cómo está otra persona y devolverle la pregunta.",
+  "escena": [
+   {
+    "quien": "Txewa",
+    "mz": "Mari mari lamgen. ¿Chumleymi?",
+    "es": "Hola, lamgen. ¿Cómo estás?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Kümelkalen. ¿Eymi kay?",
+    "es": "Estoy bien. ¿Y tú?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Iñche ka kümelkalen.",
+    "es": "Yo también estoy bien."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Feley. Pewkayal, lamgen.",
+    "es": "De acuerdo. Hasta luego, lamgen."
+   }
+  ],
+  "pista": "¿Eymi kay? devuelve la pregunta. Iñche ka expresa que compartes el estado de la otra persona. Escucha primero su respuesta.",
+  "ejercicio": "Txewa está bien. Escribe su respuesta en cada caso con Iñche y kümelkalen. Decide si corresponde agregar ka.\n1. Sayen dice Kümelkalen.    2. Sayen dice Kutxankülen.",
+  "clave": "1. Iñche ka kümelkalen.    2. Iñche kümelkalen. En el segundo caso sus estados son diferentes.",
+  "dupla": "Cada persona elige en secreto cómo se siente su personaje. Hagan dos conversaciones, una con estados iguales y otra con estados distintos.",
+  "logro": "Puedo decidir cuándo usar ka al responder."
+ },
+ {
+  "n": 4,
+  "g": 1,
+  "t": "Un chalin completo",
+  "meta": "Responder que no estás bien, agradecer y despedirte.",
+  "escena": [
+   {
+    "quien": "Txewa",
+    "mz": "Mari mari chachay.",
+    "es": "Hola, chachay."
+   },
+   {
+    "quien": "Fücha",
+    "mz": "Mari mari peñi.",
+    "es": "Hola, peñi."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "¿Chumleymi?",
+    "es": "¿Cómo estás?"
+   },
+   {
+    "quien": "Fücha",
+    "mz": "Kümelkalelan. ¿Eymi kay?",
+    "es": "No estoy bien. ¿Y tú?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Iñche kümelkalen.",
+    "es": "Yo estoy bien."
+   },
+   {
+    "quien": "Fücha",
+    "mz": "Feley. Pewayu, peñi.",
+    "es": "De acuerdo. Nos vemos, peñi."
+   }
+  ],
+  "pista": "Compara kümelkalen y kümelkalelan. La parte -la- marca la negación y va antes de la terminación -n. Mañum sirve para agradecer y pewkayal para despedirte.",
+  "ejercicio": "Reescribe la primera respuesta para decir que estás bien. Añade un agradecimiento y una despedida. Usa tres expresiones del taller.",
+  "clave": "Una posibilidad es Kümelkalen. Mañum. Pewkayal. También puedes usar otras formas de cierre estudiadas.",
+  "dupla": "Hito 1. Conversen sin leer. Saluden, pregunten y respondan cómo están, devuelvan la pregunta y cierren el encuentro. Repitan con un estado diferente.",
+  "logro": "Puedo sostener un chalin desde el saludo hasta la despedida."
+ },
+ {
+  "n": 5,
+  "g": 2,
+  "t": "La rueda de nombres",
+  "meta": "Decir tu nombre, presentar a alguien y reconocer números hasta diez.",
+  "escena": [
+   {
+    "quien": "Sayen",
+    "mz": "Mari mari kom pu che. Iñche ta Sayen pigen.",
+    "es": "Hola a todo el grupo. Me llamo Sayen."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Fey Sayen pigey. Iñche ta Txewa pigen.",
+    "es": "Ella se llama Sayen. Yo me llamo Txewa."
+   }
+  ],
+  "pista": "pigen habla de mí, pigeymi se dirige a ti y pigey habla de otra persona. Para contar del 1 al 10, di kiñe, epu, küla, meli, kechu, kayu, reqle, pura, aylla, mari.",
+  "ejercicio": "Completa con pigen, pigey o pigeymi. Después escribe las cifras de epu, meli y reqle.\n1. ¿Iney ____?    2. Iñche ta Kuche ____.    3. Fey Kuche ____.",
+  "clave": "1. pigeymi    2. pigen    3. pigey. Las cifras son 2, 4 y 7.",
+  "dupla": "Una persona se presenta con un nombre ficticio. La siguiente presenta a quien habló y agrega su propio nombre. Luego díctense cuatro números sin mostrar la lista.",
+  "logro": "Puedo presentarme y decir cómo se llama otra persona."
+ },
+ {
+  "n": 6,
+  "g": 2,
+  "t": "Edad y tuwün",
+  "meta": "Preguntar por la edad y el origen sin exigir datos personales.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "¿Chumten txipantu nieymi?",
+    "es": "¿Cuántos años tienes?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Iñche epu mari meli txipantu nien.",
+    "es": "Tengo 24 años."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "¿Chew tuwimi?",
+    "es": "¿De dónde vienes?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Tañi tuwün Eltume mapu mew.",
+    "es": "Mi tuwün es Eltume."
+   }
+  ],
+  "pista": "En este ensayo se usa una tarjeta de 24 años. En epu mari, el dos multiplica a diez. En mari epu, el dos se suma a diez. El tuwün puede referirse a un territorio o una ciudad. Si lo desconoces, Kimlan es una respuesta válida.",
+  "ejercicio": "Escribe las cifras y subraya la edad del ejemplo.\n1. mari epu    2. epu mari    3. epu mari meli\n¿Qué pregunta usarías para conocer el tuwün?",
+  "clave": "1. 12    2. 20    3. 24. La pregunta es ¿Chew tuwimi?",
+  "dupla": "Elijan edades ficticias de 12, 20 o 24 años. Entrevisten a su dupla y anoten solo los datos que el personaje quiera compartir. Cambien los papeles.",
+  "logro": "Puedo distinguir una pregunta sobre edad de otra sobre tuwün."
+ },
+ {
+  "n": 7,
+  "g": 2,
+  "t": "Origen y lugar de residencia",
+  "meta": "Distinguir el tuwün del lugar donde vive alguien hoy.",
+  "escena": [
+   {
+    "quien": "Txewa",
+    "mz": "¿Chew tuwimi?",
+    "es": "¿De dónde vienes?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Tañi tuwün Eltume mapu mew.",
+    "es": "Mi tuwün es Eltume."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "¿Chew mületuymi?",
+    "es": "¿Dónde vives?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Mülen Santiago waria mew.",
+    "es": "Vivo en Santiago."
+   }
+  ],
+  "pista": "En el ejemplo, Eltume es el tuwün y Santiago es la residencia actual. Waria mew sitúa en la ciudad y lelfun mew en el campo. Para preguntar por el nombre de la madre, usa ¿Iney pigey tami ñuke?",
+  "ejercicio": "Anota el tuwün y la residencia de Sayen en dos líneas distintas. Escribe debajo la pregunta que permite conocer cada lugar.",
+  "clave": "Tuwün, Eltume mapu. ¿Chew tuwimi? Residencia, Santiago waria. ¿Chew mületuymi?",
+  "dupla": "Elige una ficha ficticia y pregunta por ambos lugares. Si quieren incorporar a un familiar, usen la ficha de Txewa y el nombre Ayelen para su ñuke.",
+  "logro": "Puedo hablar de dos lugares sin confundir su significado."
+ },
+ {
+  "n": 8,
+  "g": 2,
+  "t": "Mi presentación",
+  "meta": "Integrar saludo, nombre, origen y residencia en una presentación.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "¿Iney pigeymi?",
+    "es": "¿Cómo te llamas?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Iñche Sayen pigen.",
+    "es": "Me llamo Sayen."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "¿Chew tuwimi?",
+    "es": "¿De dónde vienes?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Tañi tuwün Eltume mapu mew.",
+    "es": "Mi tuwün es Eltume."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "¿Chew mületuymi?",
+    "es": "¿Dónde vives?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Mülen Santiago waria mew.",
+    "es": "Vivo en Santiago."
+   }
+  ],
+  "pista": "Elige datos reales o de un personaje. Puedes presentar también a una persona mayor. En el ejemplo de Txewa, Tañi ñuke Ayelen pigey presenta a su madre. Para cerrar puedes decir Fey müten. Mañum.",
+  "ejercicio": "Prepara una presentación en cuatro partes. Incluye un saludo, tu nombre, un lugar y un cierre. Escribe solo palabras clave que te ayuden a recordar.",
+  "clave": "Modelo con los datos de Sayen. Mari mari kom pu che. Iñche ta Sayen pigen. Tañi tuwün Eltume mapu mew. Fey müten. Mañum.",
+  "dupla": "Hito 2. Presenta al personaje sin leer. Tu dupla te hace dos preguntas y comprueba si entendió bien los lugares. En solitario, grábate y revisa qué información diste.",
+  "logro": "Puedo presentarme sin leer y responder dos preguntas."
+ },
+ {
+  "n": 9,
+  "g": 3,
+  "t": "Tañi pu che",
+  "meta": "Reconocer a quién se refiere una expresión de parentesco.",
+  "escena": [
+   {
+    "quien": "Sayen",
+    "mz": "Tañi ñuke.",
+    "es": "Mi madre."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Tami ñuke.",
+    "es": "Tu madre."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Tañi chaw.",
+    "es": "Mi padre."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Tami chaw.",
+    "es": "Tu padre."
+   }
+  ],
+  "pista": "Sayen muestra dos fotos y Txewa repite el vínculo desde su lugar. Fíjate en lo que cambia al pasar de tañi a tami. En las tarjetas del taller, chuchu nombra a la abuela materna y lhaku al abuelo paterno.",
+  "ejercicio": "Escribe cómo diría Txewa «tu madre» y «tu padre». Después anota la palabra que corresponde a la madre de tu madre y al padre de tu padre.",
+  "clave": "Tami ñuke y tami chaw. En los vínculos de esta actividad, chuchu y lhaku, respectivamente.",
+  "dupla": "Dibuja dos personajes o inventa sus nombres. Una persona señala un dibujo y dice el vínculo. La otra lo repite cambiando de perspectiva.",
+  "logro": "Puedo cambiar de tañi a tami cuando cambia quién habla."
+ },
+ {
+  "n": 10,
+  "g": 3,
+  "t": "Preguntar por alguien",
+  "meta": "Distinguir una pregunta directa de otra acerca de una tercera persona.",
+  "escena": [
+   {
+    "quien": "Txewa",
+    "mz": "¿Chumleymi?",
+    "es": "¿Cómo estás?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Kümelkalen.",
+    "es": "Estoy bien."
+   },
+   {
+    "quien": "Txewa",
+    "mz": "¿Chumley tami ñuke?",
+    "es": "¿Cómo está tu madre?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Kümelkaley tañi ñuke.",
+    "es": "Mi madre está bien."
+   }
+  ],
+  "pista": "Compara chumleymi y chumley. En la primera pregunta, quien escucha responde sobre sí. En la segunda, habla de su madre. La pregunta usa tami y la respuesta usa tañi.",
+  "ejercicio": "Completa y di las tres frases.\n1. ¿Chumle___? (preguntas a tu dupla)\n2. ¿Chumle___ tami ñuke?    3. Kümelkale___ tañi ñuke.",
+  "clave": "1. ¿Chumleymi?    2. ¿Chumley tami ñuke?    3. Kümelkaley tañi ñuke.",
+  "dupla": "Quien pregunta alterna entre su dupla y la madre de un personaje. Quien responde señala de quién se habla antes de contestar. Luego intercambien roles.",
+  "logro": "Puedo reconocer de quién se habla por la terminación del verbo."
+ },
+ {
+  "n": 11,
+  "g": 3,
+  "t": "Amistades y vínculos",
+  "meta": "Nombrar amistades y reconocer a una o varias personas.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "Tañi wenhüy.",
+    "es": "Mi amiga o amigo."
+   },
+   {
+    "quien": "Fücha",
+    "mz": "Tami pu wenhüy.",
+    "es": "Tus amigas o amigos."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "Tañi pu lamgen.",
+    "es": "Mis lamgen."
+   }
+  ],
+  "pista": "En estas expresiones, pu indica que se habla de varias personas. Aquí se practican también formas del taller para nombrar vínculos de pareja. Tañi konpay alude a una pareja que convive y tañi poyen es una forma cariñosa de nombrarla.",
+  "ejercicio": "Identifica la expresión que habla de una sola amistad y la que habla de varias amistades de tu interlocutor. ¿Qué palabra indica plural en esta última?",
+  "clave": "Tañi wenhüy y tami pu wenhüy. El plural se reconoce por pu.",
+  "dupla": "Prepara tarjetas con uno o varios personajes. Describe una tarjeta sin mostrarla. Tu dupla elige el dibujo que corresponde y explica qué palabra le dio la pista.",
+  "logro": "Puedo distinguir uno o varios vínculos de amistad al escuchar."
+ },
+ {
+  "n": 12,
+  "g": 3,
+  "t": "Presentar a otra persona",
+  "meta": "Contar quién es alguien y responder una pregunta sobre esa persona.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "¿Iney pigey tami ñuke?",
+    "es": "¿Cómo se llama tu madre?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Tañi ñuke Ayelen pigey.",
+    "es": "Mi madre se llama Ayelen."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "¿Chumley tami ñuke?",
+    "es": "¿Cómo está tu madre?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Kümelkaley tañi ñuke.",
+    "es": "Mi madre está bien."
+   }
+  ],
+  "pista": "En tañi ñuke, tañi indica la relación con quien habla. En pigey y kümelkaley, la terminación -y se refiere a la persona presentada. Cada elemento aporta información distinta.",
+  "ejercicio": "Reordena las tarjetas en dos líneas. Respeta el orden del modelo.\n1. Ayelen / pigey / Tañi / ñuke\n2. tañi / Kümelkaley / ñuke",
+  "clave": "1. Tañi ñuke Ayelen pigey.    2. Kümelkaley tañi ñuke.",
+  "dupla": "Hito 3. Muestra un dibujo o una foto que quieras compartir. Presenta a esa persona y responde una pregunta sobre ella. Puedes usar la familia ficticia de Txewa.",
+  "logro": "Puedo presentar a una tercera persona y responder sobre ella."
+ },
+ {
+  "n": 13,
+  "g": 4,
+  "t": "Witxan",
+  "meta": "Recibir a una visita, ofrecerle asiento y agradecer.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "Küme akukonpaymi.",
+    "es": "Te doy la bienvenida."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Mari mari papay.",
+    "es": "Hola, papay."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "Anüpage.",
+    "es": "Pasa a sentarte."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Rume mañumeyu.",
+    "es": "Te agradezco mucho."
+   }
+  ],
+  "pista": "Aprende cada expresión completa. Küme akukonpaymi da la bienvenida a una persona. Anüpage invita a sentarse. También puedes oír Wagkutupage para ofrecer asiento aquí.",
+  "ejercicio": "Elige una expresión para cada momento.\n1. Una persona acaba de llegar.    2. Le ofreces asiento.\n3. Agradeces la invitación con énfasis.",
+  "clave": "1. Küme akukonpaymi.    2. Anüpage o Wagkutupage.    3. Rume mañumeyu.",
+  "dupla": "Usen una silla para representar la visita. Una persona recibe y la otra llega. Al cambiar de rol, prueben la segunda forma de ofrecer asiento.",
+  "logro": "Puedo dar la bienvenida y ofrecer asiento."
+ },
+ {
+  "n": 14,
+  "g": 4,
+  "t": "Nütxam",
+  "meta": "Preguntar por la gente de una visita y abrir una conversación.",
+  "escena": [
+   {
+    "quien": "Fücha",
+    "mz": "¿Chumley tami ñuke?",
+    "es": "¿Cómo está tu madre?"
+   },
+   {
+    "quien": "Txewa",
+    "mz": "Kümelkaley tañi ñuke.",
+    "es": "Mi madre está bien."
+   },
+   {
+    "quien": "Fücha",
+    "mz": "¿Chem piley tami rakizuam?",
+    "es": "¿Qué opinas?"
+   }
+  ],
+  "pista": "En los ejemplos del taller, ¿Chem piley tami rakizuam? invita a compartir el pensamiento y ¿Chem piley tami piwke? pregunta por lo que dice el corazón. Deja tiempo para escuchar la respuesta.",
+  "ejercicio": "Anota qué pregunta harías en dos situaciones.\n1. Quieres conocer una opinión sobre el taller.\n2. Te interesa saber qué siente la otra persona.",
+  "clave": "1. ¿Chem piley tami rakizuam?    2. ¿Chem piley tami piwke? La palabra final orienta la pregunta.",
+  "dupla": "Elijan un tema del taller y hagan una de las dos preguntas. La otra persona responde con los recursos que conoce. Si falta una palabra, puede pedir ayuda con ¿Kelluafen?",
+  "logro": "Puedo elegir una pregunta según lo que quiero conocer."
+ },
+ {
+  "n": 15,
+  "g": 4,
+  "t": "El encuentro de cierre",
+  "meta": "Sostener una visita breve desde la bienvenida hasta la despedida.",
+  "escena": [
+   {
+    "quien": "Kuche",
+    "mz": "Küme akukonpaymi.",
+    "es": "Te doy la bienvenida."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Mari mari papay.",
+    "es": "Hola, papay."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "¿Chumleymi?",
+    "es": "¿Cómo estás?"
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Kümelkalen. ¿Eymi kay?",
+    "es": "Estoy bien. ¿Y tú?"
+   },
+   {
+    "quien": "Kuche",
+    "mz": "Iñche ka kümelkalen.",
+    "es": "Yo también estoy bien."
+   },
+   {
+    "quien": "Sayen",
+    "mz": "Rume mañumeyu.",
+    "es": "Te agradezco mucho."
+   },
+   {
+    "quien": "Kuche",
+    "mz": "Pewkayal.",
+    "es": "Hasta luego."
+   }
+  ],
+  "pista": "En esta conversación ambas personas están bien. Si cambias el estado de una, revisa si corresponde usar ka. Puedes alargar el encuentro preguntando por una amistad, un familiar o una opinión.",
+  "ejercicio": "Diseña una visita con al menos cuatro turnos. Incluye bienvenida, una pregunta, respuesta y despedida. Señala con una estrella dónde podrías ofrecer asiento.",
+  "clave": "Ejemplo breve. Küme akukonpaymi. / Mari mari papay. / ¿Chumleymi? / Kümelkalen. / Pewkayal. Puedes ofrecer asiento al inicio de la visita.",
+  "dupla": "Hito 4. Hagan la visita sin leer. Incorporen una pregunta de la sesión 14, agradezcan y cierren. Cambien los papeles. Al terminar, comenten qué se entendió y qué quieren volver a practicar.",
+  "logro": "Puedo recibir o visitar a alguien y sostener un intercambio breve."
+ }
+]

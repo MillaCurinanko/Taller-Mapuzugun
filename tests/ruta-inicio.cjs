@@ -1,12 +1,25 @@
-const vm=require('vm'),fs=require('fs'),assert=require('assert');
-function run(mem){
- let elements={}; const el=()=>({style:{},setAttribute(k,v){this[k]=v},querySelector(s){return this.i||(this.i=el())}});
- const ctx={window:{KM:{lee:(k,d)=>mem}}, document:{querySelector:s=>elements[s]||(elements[s]=el()),addEventListener(){}}, localStorage:{}, navigator:{}};
- ctx.KM=ctx.window.KM;
- vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'../inicio.js'),'utf8'),ctx);
- return elements;
+const vm = require('node:vm'), fs = require('node:fs'), assert = require('node:assert/strict');
+const read = p => fs.readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
+const html = read('index.html');
+const guias = JSON.parse(read('datos/basico1.json')).guias;
+assert.match(html, /id="sigue-barra"[^>]*>\s*<i /);
+assert(html.indexOf('reclamación lingüística') < html.indexOf('id="t-guias"'));
+assert(!html.includes('grafemario'));
+const ss = guias.flatMap(g=>g.taller);
+assert.deepEqual(ss.map(s=>s.n),Array.from({length:15},(_,i)=>i+1));
+for(let hechas=0;hechas<=15;hechas++){
+ const mem = {}, dom={};
+ for(const s of ss.slice(0,hechas)) (mem['g'+s.g]??={ses:{}}).ses[s.n]=[1,2];
+ const KM={lee:()=>mem};
+ vm.runInNewContext(read('inicio.js'),{KM,window:{KM},document:{querySelector(sel){
+    assert(html.includes('id="'+sel.slice(1)+'"'),sel);
+    return dom[sel]??={setAttribute(k,v){this[k]=v},querySelector(s){assert.equal(sel,'#sigue-barra');assert.equal(s,'i');return this.i={style:{}}}};
+ },addEventListener(){}}});
+ const current=ss[hechas];
+ assert.equal(dom['#avance'].hidden,!hechas);
+ assert.equal(dom['#sigue'].href,current?'b1-guia-'+current.g+'.html#t-ruta':'basico.html');
+ if(current) assert(dom['#sigue-seccion'].textContent.includes(current.t));
+ assert.equal(dom['#sigue-barra'].i.style.width,hechas/15*100+'%');
+ assert.equal(dom['#sigue-barra']['aria-valuemax'],'15');
 }
-let r=run({}); assert(r['#sigue'].href.includes('b1-guia-1'));assert(r['#sigue-seccion'].textContent.includes('Sesión 1'));
-r=run({g1:{ses:{1:[1,1],2:[1,1],3:[1,1],4:[1,1]}}});assert(r['#sigue'].href.includes('b1-guia-2'));assert(r['#sigue-barra'].i.style.width==='50%');
-r=run({g1:{ses:{1:[1,1],2:[1,1],3:[1,1],4:[1,1]}},g2:{ses:{5:[1,1],6:[1,1],7:[1,1],8:[1,1]}}});assert(r['#sigue'].href==='basico.html');assert(r['#sigue-barra'].i.style.width==='100%');
-console.log('PASS home: new student, first guide completed, all available sessions completed');
+console.log('Inicio, continuación y cierre correctos en los 16 estados de Básico 1.');
