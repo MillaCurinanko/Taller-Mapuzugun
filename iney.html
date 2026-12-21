@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iney ta iñche (Quién soy) · Wiñokintun mapuzugun mew</title>
-<meta name="description" content="Iney ta iñche (Quién soy): quién facilita el taller de mapuzugun, con quién aprende, qué ofrece y cómo escribirle.">
+<meta name="description" content="Iney ta iñche (Quién soy): presentación de Cristian Milla Curiñanco, su camino con el mapuzugun y cómo escribirle.">
 <meta name="theme-color" content="#213272">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
@@ -17,24 +17,50 @@
 <body>
 <script src="marco.js"></script>
 
-<!-- ESTRUCTURA VACÍA. Los textos los escribe Cristian: aquí no se inventa nada.
-     Cada bloque marcado «Texto pendiente» se reemplaza por su texto definitivo. -->
-<main>
-  <section class="bloque" aria-labelledby="t-iney">
-    <div class="iney-cab">
-      <div class="iney-foto"><img src="img/iney/cristian-conversatorio.webp" width="400" height="500" alt="Cristian con makuñ, hablando al micrófono en un conversatorio"></div>
-      <div>
-        <div class="faja corta" aria-hidden="true"></div>
-        <div class="intro-pag"><h1 id="t-iney">Iney ta iñche<small>Quién soy · Presentación, como en un chalin</small></h1></div>
-        <div class="vacio" id="presentacion-mz">Texto pendiente: presentación en mapuzugun, con su traducción al español.</div>
-        <p class="audio-pendiente" style="margin-top:.8rem">Audio pendiente</p>
+<main class="iney">
+  <!-- Portada: araucarias de Cristian (img/fondos) y fotos suyas que van pasando -->
+  <section class="iney-portada" aria-labelledby="t-iney">
+    <div class="intro-pag"><h1 id="t-iney">Iney ta iñche<small>Quién soy</small></h1></div>
+    <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos de Cristian y de los lugares que le importan">
+      <div class="carrusel-marco">
+        <figure class="lamina activa"><img src="img/iney/cristian-conversatorio.webp" width="400" height="500" alt="Cristian con makuñ, hablando al micrófono en un conversatorio"></figure>
+        <figure class="lamina"><img data-src="img/iney/cristian-familia.webp" width="800" height="814" alt="Cristian con makuñ y trarilonko, abrazado con una mujer con vestimenta mapuche, frente a una casa"></figure>
+        <figure class="lamina"><img data-src="img/iney/rio.webp" width="800" height="800" alt="Río con piedras en la orilla y árboles al fondo, al atardecer"></figure>
+        <figure class="lamina"><img data-src="img/iney/feria-libros.webp" width="800" height="600" alt="Mesa con libros y materiales de mapuzugun bajo un toldo azul, en una plaza"></figure>
+        <figure class="lamina"><img data-src="img/iney/salto-agua.webp" width="600" height="800" alt="Salto de agua entre árboles y helechos"></figure>
+        <figure class="lamina"><img data-src="img/iney/radio-calle.webp" width="800" height="800" alt="Cristian sentado frente a micrófonos, en una transmisión al aire libre"></figure>
+        <figure class="lamina"><img data-src="img/iney/afkilpe.webp" width="600" height="800" alt="Rayado en un muro: «Afkilpe taiñ mapuche kimvn»"></figure>
+        <figure class="lamina"><img data-src="img/iney/wenufoye-plaza.webp" width="600" height="800" alt="Dos personas frente a un micrófono en una plaza, bajo una wenufoye (bandera mapuche)"></figure>
+        <figure class="lamina"><img data-src="img/iney/pasto-piedras.webp" width="800" height="601" alt="Pasto y piedras a la orilla de un río"></figure>
+        <figure class="lamina"><img data-src="img/iney/petu-weychaleyin.webp" width="600" height="800" alt="Rayado azul: «Petu weychaleyiñ», con una estrella de ocho puntas"></figure>
+        <figure class="lamina"><img data-src="img/iney/piwkentukufige.webp" width="600" height="800" alt="Rayado rojo en una cortina metálica: «Piwkentukufige tufachi weichan»"></figure>
+      </div>
+      <div class="carrusel-controles">
+        <button type="button" class="c-btn" data-c="ant" aria-label="Foto anterior">‹</button>
+        <button type="button" class="c-btn c-pausa" data-c="pausa" aria-label="Detener las fotos">❚❚</button>
+        <button type="button" class="c-btn" data-c="sig" aria-label="Foto siguiente">›</button>
       </div>
     </div>
   </section>
 
-  <section class="bloque" aria-labelledby="t-tuwun">
-    <h2 id="t-tuwun">Tuwün y küpalme</h2>
-    <div class="vacio">Texto pendiente.</div>
+  <!-- Presentación de Cristian, adaptada al Azümchefe. Cada frase muestra su traducción al tocarla. -->
+  <section class="bloque" aria-labelledby="t-chalin">
+    <div class="faja corta" aria-hidden="true"></div>
+    <h2 id="t-chalin">Mari mari<small>Mi presentación. Toca cada frase para ver qué significa, o las palabras marcadas.</small></h2>
+    <button type="button" class="btn-trad" id="ver-todo" aria-pressed="false">Ver todo en español</button>
+    <ol class="chalin" id="chalin">
+      <li><p class="mz">Mari mari kom pu che!</p>
+        <p class="es">¡Hola a toda la gente!</p></li>
+      <li><p class="mz">Iñche ta Cristián Milla Curiñanco pigen.</p>
+        <p class="es">Me llamo Cristián Milla Curiñanco.</p></li>
+      <li><p class="mz">Tañi <button type="button" class="pal" data-def="tuwün: de dónde viene la familia (tuwün, venir de, ser originario de)">tuwün</button> Eltume mapu ñi <button type="button" class="pal" data-def="ñuke: madre">ñuke</button> <button type="button" class="pal" data-def="püle: por el lado de">püle</button>, ka tañi <button type="button" class="pal" data-def="chawem: padre que ya no está (chaw, padre, y em, que ya partió)">chawem</button> püle Guiñimo mapu.</p>
+        <p class="es">Mi tuwün es Eltume por parte de mi madre, y Guiñimo por parte de mi padre, que ya no está.</p></li>
+      <li><p class="mz">Pewmagen küme yowaymün tüfachi <button type="button" class="pal" data-def="kimeltun: enseñanza, espacio para enseñar y aprender">kimeltun</button>, femgechi <button type="button" class="pal" data-def="zoy: más">zoy</button> kimmapuzugualu che.</p>
+        <p class="es">Espero que reciban bien este kimeltun (espacio de enseñanza); así, más personas sabrán mapuzugun.</p></li>
+      <li><p class="mz"><button type="button" class="pal" data-def="afkilpe: que no se acabe (afün, acabar)">Afkilpe</button> taiñ mapuche <button type="button" class="pal" data-def="kimün: saber, conocimiento">kimün</button>, taiñ mapuche <button type="button" class="pal" data-def="rakizuam: pensamiento">rakizuam</button>; <button type="button" class="pal" data-def="petu: todavía, aún">petu</button> mogeleyiñ!</p>
+        <p class="es">Que no se acabe nuestro saber mapuche, nuestro rakizuam (pensamiento) mapuche: ¡aún vivimos!</p></li>
+    </ol>
+    <p class="pal-def" id="pal-def" role="status" aria-live="polite" hidden></p>
   </section>
 
   <section class="bloque" aria-labelledby="t-camino">
@@ -57,27 +83,19 @@
     </ul>
   </section>
 
-  <section class="bloque" aria-labelledby="t-quien">
-    <h2 id="t-quien">Con quién aprendo</h2>
-    <div class="vacio">Texto pendiente.</div>
-  </section>
-
   <section class="bloque" aria-labelledby="t-formacion">
     <h2 id="t-formacion">Formación</h2>
     <p>Trabajador social y magíster en Trabajo Social (Pontificia Universidad Católica de Chile).</p>
     <p>Estudiante del doctorado en Psicología, Universidad de Chile.</p>
   </section>
 
-  <section class="bloque" aria-labelledby="t-ofrezco">
-    <h2 id="t-ofrezco">Qué ofrezco</h2>
-    <div class="vacio">Texto pendiente.</div>
-  </section>
-
-  <section class="bloque" aria-labelledby="t-contacto">
+  <section class="bloque iney-contacto" aria-labelledby="t-contacto">
     <h2 id="t-contacto">Contacto</h2>
-    <p>Escríbeme a:</p>
+    <p>Para cualquier información, duda o si quieres contactarte conmigo, escríbeme a mi correo:</p>
     <p class="contacto-correo"><a data-correo>cristian.milla89@gmail.com</a></p>
   </section>
+  <div class="iney-bosque" aria-hidden="true"></div>
 </main>
+<script src="iney.js"></script>
 </body>
 </html>
