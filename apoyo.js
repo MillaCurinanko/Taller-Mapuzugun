@@ -419,10 +419,11 @@
     guarda(mem);
     const n = Math.max(1, total);
     if (window.Telar) Telar.agrega({ t: 'escucha', n: total || ronda.length });
-    if (window.Personaje && total) Personaje.puntaje(Math.round(pts * 10 / n));
+    if (window.Personaje && total) Personaje.puntaje(pts, n);
+    const r = pts * 10 / n; /* mismo nivel que la voz del personaje (marco.js) */
     const fr = !total ? ['¡Kümey!', 'Dijiste las frases en voz alta. Eso también cuenta.']
-      : pts >= n - 1 ? ['Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!', 'Va muy bien tu mapuzugun. ¡Un afafan!']
-        : pts >= n / 2 ? ['Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.', 'Bien, salió bien. Aún falta prepararse en este tema.']
+      : r >= 9 ? ['Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!', 'Va muy bien tu mapuzugun. ¡Un afafan!']
+        : r >= 5 ? ['Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.', 'Bien, salió bien. Aún falta prepararse en este tema.']
           : ['Fotxü anay', '¡Pucha! Vuelve a la guía y prueba otra ronda: se aprende de a poco.'];
     const repaso = falladas.map(x => x.o ? `<li>${esc(x.p)} <b>${esc(x.o[0])}</b></li>`
       : (x.f || x.orden) ? `<li><b class="mz" lang="arn">${esc(x.orden || fichas(x).ok.join(''))}</b> <span class="es">${esc(x.es)}</span></li>`
