@@ -94,7 +94,7 @@ window.PRACTICA_BANCO = [
   },
   {
     id: 'b1g1-no', guia: 1, donde: 'Unidad 1 · V. Decir que no', href: 'b1-guia-1.html',
-    titulo: 'Decir que no: -la- antes de la persona',
+    titulo: 'Cómo negar en el indicativo con -la-',
     items: [
       ['kumelkalelan', 'Kümelkalelan', 'No estoy bien', 'no-bien'],
       ['inche-newe-kumelkalelan', 'Iñche newe kümelkalelan', 'Estoy relativamente bien (no tan bien)', 'no-bien'],

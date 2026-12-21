@@ -95,8 +95,8 @@ G1_TEST = [
  {'p': 'Te dicen «Kutxankülen. ¿Eymi kay?» y tú estás bien. ¿Qué respondes?', 'o': ['Iñche kümelkalen.', 'Iñche ka kümelkalen.', 'Kutxankülen.'], 'x': 'Sin ka: iñche ka va solo cuando estás igual que la persona que habló antes (regla validada por hablantes).'},
  {'p': 'Te dicen «Kümelkalen» y tú también estás bien. ¿Qué respondes?', 'o': ['Iñche ka kümelkalen.', 'Iñche kümelkalen.', 'Kümelkalelan.'], 'x': 'Estás igual que la otra persona, así que va ka: «yo también».'},
  {'p': '¿Qué dice la -n final de kümelkalen?', 'o': ['Que quien está así es iñche', 'Que quien está así es eymi', 'Que es una pregunta'], 'x': 'La persona va al final: -n es iñche ●, -ymi es eymi ■, -y es fey ▲.'},
- {'p': '¿Qué agrega -la- en kümelkalelan?', 'o': ['Dice que no', 'Dice que es eymi', 'Dice que es una pregunta'], 'x': '-la- niega lo que dice la palabra: kümelkalelan es «no estoy bien».'},
- {'p': '¿Dónde va -la-?', 'o': ['Justo antes de la persona: kümelka·le·la·n', 'Al principio de la palabra', 'Después de la persona'], 'x': 'Raíz, estado, negación y persona, siempre en ese orden.'},
+ {'p': '¿Qué agrega -la- en kümelkalelan?', 'o': ['Dice que no', 'Dice que es eymi', 'Dice que es una pregunta'], 'x': 'En el modo indicativo podemos negar con -la-. Kümelkalelan significa «no estoy bien». Más adelante veremos otras formas de negar.'},
+ {'p': '¿Dónde va -la- en kümelkalelan?', 'o': ['Justo antes de la persona: kümelka·le·la·n', 'Al principio de la palabra', 'Después de la persona'], 'x': 'Aquí se añade -la- entre kümelkale- y la terminación personal -n.'},
  {'p': '¿Por qué kutxankülen lleva -küle- y no -le-?', 'o': ['Porque la raíz termina en consonante', 'Porque dice que no', 'Porque es eymi'], 'x': 'Si la raíz termina en vocal lleva -le- (txemo·le·n); si termina en consonante, -küle- (kutxan·küle·n).'},
  {'p': '¿Qué significa «Pewayu»?', 'o': ['Nos vemos (entre dos personas)', 'Gracias', '¿Y tú?'], 'x': 'Pewayu es «nos vemos» entre dos personas. Pewkayal es «hasta luego».'},
  {'p': '¿Cuál de estas se usa para agradecer?', 'o': ['Mañum', 'Feley', 'Pewkayal'], 'x': 'Mañum es «gracias». Feley es «de acuerdo» y pewkayal, «hasta luego».'},
@@ -307,6 +307,10 @@ aceptados=json.load(open(RAIZ+'audios/escenas.json',encoding='utf-8'))
 for g in out['guias']:
     g['taller']=[s for s in sesiones if s['g']==g['n']]
     for s in g['taller']:
+        for ejemplo in s['ejemplos'] + s.get('verbos', []) + [s['modelo']]:
+            archivo = AUDIO.get(norm(ejemplo['mz']))
+            if archivo in hay:
+                ejemplo['a'] = archivo
         for turno in s['escena']:
             # El catálogo por voz solo admite archivos ya revisados; en su defecto usar el modelo.
             ficha=aceptados.get(turno['quien'],{}).get(norm(turno['mz']))

@@ -42,16 +42,21 @@
 #avance a:hover{text-decoration:underline}
 #avance .telar-mini{max-height:48px;overflow:hidden}
 #sigue-ir{font-weight:700}
-.perfil .semblanza{grid-template-columns:1.5fr 1fr}
-.semblanza img{max-width:390px;aspect-ratio:4/5;justify-self:center;background:#eee;box-shadow:10px 10px 0 #e9dbb2}
-.perfil .semblanza h1{font-size:clamp(2.9rem,5.2vw,4.6rem)}
-.perfil .nombre{font:800 clamp(1.5rem,3vw,2rem)/1.14 var(--sans);color:#993c34;margin:1.4rem 0 .6rem}
-.perfil .bajada{margin-top:.5rem}
-.presentacion{border-block:1px solid var(--borde);padding:2.4rem 0;display:grid;grid-template-columns:1fr 2fr;gap:1.8rem}
-.presentacion .frases{font:700 1.41rem/1.36 var(--sans);color:var(--azul)}
-.presentacion .frases p{margin:0 0 .8rem}
-.presentacion .frases small{display:block;font:400 1.15rem/1.36 var(--serif);margin-top:.28rem;color:#515668}
-.presentacion .frases.sin-es small{display:none}
+.presentacion{border-bottom:1px solid var(--borde);padding:clamp(1.4rem,4vw,3rem) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.perfil .retrato h1{font-size:clamp(2.5rem,4.2vw,3.65rem);margin:0 0 .48em;text-wrap:balance}
+.retrato img{width:94%;max-width:300px;height:auto;border-radius:48% 48% .5rem .5rem;box-shadow:7px 7px #ebdfbc}
+.presentacion .frases{font:800 clamp(1.28rem,2.05vw,1.57rem)/1.22 var(--sans);color:var(--azul)}
+.presentacion .par{margin-bottom:1.22rem}
+.presentacion .par p{font:inherit;margin:0;color:inherit}
+.presentacion .par .tr-es{display:block;font:400 1.16rem/1.4 var(--serif);margin-top:.32rem;color:#414b5f}
+.presentacion .frases.sin-es .tr-es{display:none}
+.presentacion details{margin-top:1rem}
+@media(max-width:800px){
+ .perfil .presentacion{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+ .retrato{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center}
+ .retrato img{grid-column:2;grid-row:1/3;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;max-width:110px;justify-self:end}
+ .perfil .retrato h1{margin:0;font-size:clamp(2rem,7.5vw,2.65rem)}
+}
 .relato{grid-template-columns:1fr 1.65fr}
 .relato>img{border-radius:.3rem;aspect-ratio:1/1.15}
 .historia .cronologia{list-style:none;border-left:2px solid #c7a04d;padding:0 0 0 1.2rem}

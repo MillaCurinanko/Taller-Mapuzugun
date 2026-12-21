@@ -49,7 +49,23 @@ const base = leer('sw.js').split('const BASE = [')[1].split('];')[0];
 for (const [,f] of base.matchAll(/'([^']+)'/g)) existe(f);
 console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'tomas pendientes en el cuaderno. Enlaces y caché verificados.');
 assert.deepEqual(guias.map(g=>g.taller.length),[4,4,4,3]);
-assert.equal(actividades.flat().length,32);
+assert.equal(actividades.flat().length,43);
+for (const s of sesiones) {
+  assert(s.concepto && s.observa && s.ejemplos.length>=3 && s.practica.length>=2);
+  for (const e of [...s.ejemplos,...s.verbos||[]]) {
+    assert(e.mz && e.es);
+    if(e.a) existe('audios/'+e.a);
+  }
+  if(s.comentarios) assert.equal(s.comentarios.length,actividades[s.n-1].length);
+}
+assert.equal(sesiones[2].pronombres.length,3);
+assert.equal(sesiones[2].verbos.length,3);
+assert(sesiones[3].pista.includes('indicativo'));
+assert.equal(actividades[2][2][1],'Iñche ka kümelkalen.');
+assert.equal(actividades[2][3][1],'Iñche kümelkalen.');
+assert.deepEqual(actividades[4].slice(0,3).map(p=>p[1]),['pigeymi','pigen','pigey']);
+assert.doesNotMatch(leer('iney.html'),/Mi camino|t-camino|Soy mapuche, trabajador/);
+assert.equal(leer('iney.html').match(/class="tr-es"/g).length,5);
 const archivos=new Set(JSON.parse(leer('audios/frases.json')).frases.map(f=>f.archivo));
 assert.deepEqual(archivos,new Set(JSON.parse(leer('audios/lista.json'))));
 for(const f of ['estudio.html','practica.html','index.html','iney.html','cuaderno.html',...guias.map(g=>'b1-guia-'+g.n+'.html')]){

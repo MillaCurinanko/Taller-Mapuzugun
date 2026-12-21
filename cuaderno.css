@@ -52,3 +52,29 @@
 #preguntas .bien{color:#236148}
 #preguntas p:empty{display:none}
 @media(max-width:560px){.cuaderno #sesiones{font-size:1rem}.cu-nav a{font-size:1rem}}
+
+.cuaderno h3{font:800 1.4rem/1.15 var(--tipo);color:var(--az);margin:1.2rem 0 .4rem}
+.cu-base{border-block:1px solid var(--b)}
+.cu-base table{border-collapse:collapse;width:100%;text-align:left;font:500 1.08rem/1.4 var(--tipo)}
+.cu-base caption{text-align:left;color:var(--az);font-weight:700;margin-bottom:.5rem}
+.cu-base :is(th,td){padding:.38rem;border-bottom:1px solid var(--b)}
+.cu-base tr>:nth-child(2){color:var(--az);font-weight:800;background:#fef2cb}
+.cu-ejemplos{list-style:none;padding:0;margin:.6rem 0 1rem}
+.cu-ejemplos li{padding:.72rem .8rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:#f8f6ef;border-left:4px solid #ba8429;margin:.35rem 0;overflow-wrap:anywhere}
+.cu-ejemplos strong{display:block;font:800 1.25rem/1.22 var(--tipo);color:var(--az)}
+.cu-ejemplos span{font-size:1.06rem}
+.cu-ejemplos button{flex:none}
+.cu-numeros{display:grid;grid-template-columns:repeat(2,1fr);padding-inline-start:1.7rem;gap:.25rem 1rem}
+.cu-numeros li::marker{color:var(--az);font-weight:700}
+#aviso-ejemplo:empty{margin:0}
+@media(max-width:540px){
+ .cu-ejemplos li{flex-direction:column;align-items:stretch}
+ .cu-base table{font-size:clamp(.78rem,3.7vw,1rem)}
+ .cu-base :is(th,td){padding:.4rem .12rem}
+}
+
+.cu-modelo{display:flex;align-items:start;gap:.85rem;border-top:1px solid var(--b);padding-top:1rem;font-size:1.07rem}
+.cu-modelo img{border-radius:50%}
+.cu-modelo b{display:block;color:#823822;font:700 1.03rem var(--tipo)}
+.cu-modelo strong{display:block;color:var(--az);font:800 1.2rem/1.25 var(--tipo);margin:.2rem 0 .4rem}
+@media(max-width:430px){.cu-modelo img{width:40px;height:40px}}

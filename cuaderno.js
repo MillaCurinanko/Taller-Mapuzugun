@@ -10,6 +10,9 @@
   let sesiones, s, audio, espera, avance = null, generacion = 0;
   function parar(mensaje = '') {
     ++generacion;
+    const b=$('ficha')?.querySelector('[data-ejemplo][aria-pressed="true"]');
+    if (b) { b.setAttribute('aria-pressed','false'); b.textContent='Escuchar'; }
+    if ($('aviso-ejemplo')) $('aviso-ejemplo').textContent='';
     clearTimeout(espera);
     if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; }
     avance = null;
@@ -65,6 +68,55 @@
     }).join('');
     $('estado').textContent = rol ? 'La escena se detendrá cuando te toque hablar.' : s.escena.some(x=>x.a)?'Puedes volver a escuchar cada turno.':'Avanza cuando termines de leer cada frase.';
   }
+  function ejemplos(filas) {
+    return '<ul class="cu-ejemplos">'+filas.map(x=>{
+      const oir=x.a && (!local || local.audios[x.a]);
+      return `<li><div><strong lang="arn">${escape(x.mz)}</strong><span>${escape(x.es)}</span></div>
+        ${oir?`<button type="button" data-ejemplo="${escape(x.a)}" aria-label="Escuchar ${escape(x.mz)}" aria-pressed="false">Escuchar</button>`:''}</li>`;
+    }).join('')+'</ul>';
+  }
+  function introduccion() {
+    if (!s.antes) return '';
+    return `<div class="cu-base"><h3>Antes de conversar · ¿Quién habla?</h3>
+      <p>${escape(s.antes[0])}</p>
+      <table><caption>Pronombres personales</caption>
+        <thead><tr><th>Persona</th><th>Singular</th><th>Dual</th><th>Plural</th></tr></thead>
+        <tbody>${s.pronombres.map(([p,...formas])=>`<tr><th scope="row">${escape(p)}</th>${formas.map(x=>`<td lang="arn">${escape(x)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table><h3>Del infinitivo al indicativo</h3>
+      <p>${escape(s.antes[1])}</p><p>${escape(s.antes[2])}</p>
+      ${ejemplos(s.verbos)}<p>${escape(s.antes[3])}</p></div>`;
+  }
+  function modelo(m) {
+    if (!m) return '';
+    const cara=local?local.fotos[m.quien]:'img/guia/'+fotos[m.quien]+'.jpg';
+    return `<div class="cu-modelo"><img src="${cara}" width="56" height="56" alt=""><div>
+      <b>${escape(m.quien)}</b><strong lang="arn">${escape(m.mz)}</strong>${escape(m.es)}</div></div>`;
+  }
+  function leccion() {
+    if (!s.ejemplos) return '<p>'+escape(s.pista)+'</p>';
+    return `<h3>${escape(s.concepto)}</h3><p>${escape(s.pista)}</p>
+      ${ejemplos(s.escena.some(t=>t.a)?s.ejemplos:s.ejemplos.slice(1))}<p>${escape(s.observa)}</p>${modelo(s.modelo)}
+      ${s.serie?'<h3>Los números del 1 al 10</h3><ol class="cu-numeros" lang="arn">'+s.serie.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ol>':''}`;
+  }
+  function escucharEjemplo(e) {
+    const b=e.target.closest('button[data-ejemplo]');
+    if(!b) return;
+    const activo=b.getAttribute('aria-pressed')==='true';
+    parar();
+    if(activo) return;
+    const src=b.dataset.ejemplo;
+    const clip=audio=new Audio(local?local.audios[src]:'audios/'+src);
+    b.setAttribute('aria-pressed','true');
+    b.textContent='Detener';
+    const fin=fallo=>{
+      if(audio!==clip) return;
+      parar();
+      if(fallo) $('aviso-ejemplo').textContent='No se pudo reproducir el ejemplo. Puedes leerlo y volver a intentarlo.';
+    };
+    clip.onended=()=>fin(false);
+    clip.onerror=()=>fin(true);
+    clip.play().catch(()=>fin(true));
+  }
   function practica(){
     const preguntas=actividades[s.n-1];
     const pane=$('preguntas');
@@ -88,8 +140,10 @@
         const elegido=f.querySelector(':checked'), bien=elegido?.value==='0';
         if(bien) aciertos++;
         const nota=f.querySelector('.pista');
+        const detalle=s.comentarios?.[i];
         nota.textContent=!elegido?'Elige una alternativa para revisar esta pregunta.':
-          bien?'¡Kümey! Prueba decirlo en voz alta.':'En esta escena corresponde «'+preguntas[i][1]+'». Vuelve a escuchar o abre la explicación y prueba otra vez.';
+          (bien?'¡Kümey! ':'Aquí corresponde «'+preguntas[i][1]+'». ')+
+          (detalle || (bien?'Prueba decirlo en voz alta.':'Revisa los ejemplos y vuelve a intentarlo.'));
         nota.classList.toggle('bien',bien);
       });
       $('resultado').textContent=aciertos+' de '+preguntas.length+' respuestas correctas. '+(aciertos===preguntas.length?
@@ -104,27 +158,26 @@
     const roles = [...new Set(s.escena.map(t=>t.quien))];
     const soloLectura=!s.escena.some(t=>t.a);
     const contexto=s.n===2?'Sayen saluda a Kuche, una mujer mayor. Kuche le responde a Sayen.':
-      soloLectura?'Lee por turnos cómo se presentan Sayen y Txewa. Escucha primero cómo preguntar el nombre.':
+      soloLectura?'Escucha la pregunta y lee cómo se presentan Sayen y Txewa.':
       s.escena[0].quien+' inicia la conversación con '+roles.slice(1).join(' y ')+'.';
     const titulo='Unidad '+s.g+' · '+unidades[s.g];
     document.title=s.t+' · Cuaderno interactivo';
     $('ficha').innerHTML=`<p class="cu-nivel">${titulo} · Sesión ${s.n}</p>
       <h2 tabindex="-1" id="objetivo">${escape(s.t)}</h2>
-      <p>${escape(contexto)}</p>
-      ${soloLectura?'<button id="nombre">Escuchar «¿Iney pigeymi?»</button>':''}
+      <p>${escape(s.meta)}</p>
+      ${introduccion()}
+      <h3>La conversación</h3><p>${escape(contexto)}</p>
+      ${soloLectura?ejemplos(s.ejemplos?.slice(0,1) || []):''}
       <div class="cu-controles"><label for="papel">Mi papel</label><select id="papel"><option value="">${soloLectura?'Leer ambos papeles':'Solo escuchar'}</option>
       ${roles.map(x=>'<option>'+escape(x)+'</option>').join('')}</select>
       <label><input id="es" type="checkbox"> Ver español</label></div>
       <div class="cu-controles"><button class="principal" id="serie">Comenzar</button><button id="continuar" hidden>Continuar</button></div>
       <p role="status" id="estado"></p><ol id="lineas" class="cu-lineas"></ol>
-      <details id="explica"><summary>Ver explicación del diálogo</summary><p>${escape(s.pista)}</p></details>
+      <details id="explica" open><summary>Ocultar explicación y ejemplos</summary>${leccion()}</details>
+      <p id="aviso-ejemplo" role="status"></p>
       <h2>Elige una respuesta por pregunta</h2><form id="preguntas"></form>`;
-    $('explica').ontoggle=()=>{ $('explica').querySelector('summary').textContent=$('explica').open?'Ocultar explicación':'Ver explicación del diálogo'; };
-    if(soloLectura) $('nombre').onclick=()=>{
-      parar(); audio=new Audio('audios/iney-pigeymi.mp3');
-      const id=generacion;
-      audio.play().catch(()=>{if(id===generacion) $('estado').textContent='No se pudo escuchar el ejemplo. Inténtalo de nuevo.';});
-    };
+    $('ficha').onclick=escucharEjemplo;
+    $('explica').ontoggle=()=>{ $('explica').querySelector('summary').textContent=$('explica').open?'Ocultar explicación y ejemplos':'Ver explicación y ejemplos'; };
     practica();
     $('papel').onchange = dibujar;
     $('es').onchange = () => document.querySelectorAll('.cu-lineas .sentido').forEach(t=>t.hidden=!$('es').checked);
