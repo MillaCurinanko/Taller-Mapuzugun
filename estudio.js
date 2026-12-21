@@ -163,3 +163,9 @@
     })
     .catch(() => { estado.textContent = 'No se pudo cargar el banco de datos. Revisa tu conexión y vuelve a intentarlo.'; });
 })();
+
+document.querySelectorAll('[data-unidad]').forEach(a=>{
+ const g=window.KM?.lee('km-b1',{})?.['g'+a.dataset.unidad];
+ const n=Object.values(g?.ses || {}).filter(Array.isArray).length;
+ if(n) a.querySelector('.entrar').textContent='Repasar o continuar · '+n+(n===1?' sesión completada':' sesiones completadas')+' →';
+});

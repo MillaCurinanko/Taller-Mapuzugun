@@ -6,11 +6,15 @@ const raiz = path.join(__dirname, '..');
 const leer = p => fs.readFileSync(path.join(raiz, p), 'utf8');
 const existe = p => assert(fs.existsSync(path.join(raiz,p)), 'Falta '+p);
 const guias = JSON.parse(leer('datos/basico1.json')).guias;
-const lineas = JSON.parse(leer('docs/guion-grabacion-b1.json')).lineas;
+const actividades=JSON.parse(leer('datos/actividades.json'));
+assert.equal(actividades.length,15);
+for (const preguntas of actividades) {
+  assert(preguntas.length>=2);
+  for(const [p,...ops] of preguntas) assert(p && ops.length===3 && new Set(ops).size===3);
+}
+for (const f of JSON.parse(leer('audios/frases.json')).frases) existe('audios/'+f.archivo);
 const sesiones = guias.flatMap(g=>g.taller);
 assert.deepEqual(sesiones.map(s=>s.n), Array.from({length:15},(_,i)=>i+1));
-assert.equal(new Set(lineas.map(l=>l.id)).size, lineas.length);
-assert.equal(new Set(lineas.map(l=>l.archivo)).size, lineas.length);
 const faltan = [];
 let turnos = 0;
 for (const g of guias) {
@@ -28,8 +32,10 @@ for (const g of guias) {
     }
   }
 }
-const previstas = lineas.filter(l=>l.pendiente).flatMap(l=>l.sesiones.map(n=>[n,l.voz,l.mz]));
-assert.deepEqual(faltan.sort(),previstas.sort());
+assert(!leer('cuaderno.js').includes('Autoevaluación'));
+assert(!leer('estudio.html').includes('tandas.html'));
+assert(!leer('iney.html').includes('Fotos de mi camino'));
+assert(!leer('herramientas.html').includes('Imagen pendiente'));
 for (const f of fs.readdirSync(raiz).filter(f=>/\.(?:html|js|css)$/.test(f))) {
   const contenido = leer(f);
   assert.doesNotMatch(contenido,/clases\.html|clases\/kimeltun-|img\/(?:kimeltun|afafan|feley|fotx)\.webp|fiest[oó]foro/i, f);
@@ -42,3 +48,17 @@ for (const f of fs.readdirSync(raiz).filter(f=>/\.(?:html|js|css)$/.test(f))) {
 const base = leer('sw.js').split('const BASE = [')[1].split('];')[0];
 for (const [,f] of base.matchAll(/'([^']+)'/g)) existe(f);
 console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'tomas pendientes en el cuaderno. Enlaces y caché verificados.');
+assert.deepEqual(guias.map(g=>g.taller.length),[4,4,4,3]);
+assert.equal(actividades.flat().length,32);
+const archivos=new Set(JSON.parse(leer('audios/frases.json')).frases.map(f=>f.archivo));
+assert.deepEqual(archivos,new Set(JSON.parse(leer('audios/lista.json'))));
+for(const f of ['estudio.html','practica.html','index.html','iney.html','cuaderno.html',...guias.map(g=>'b1-guia-'+g.n+'.html')]){
+  assert.doesNotMatch(leer(f),/href="(?:guion|tandas|basico|guia-\d)\.html|Imagen pendiente|cuaderno de conversación/i);
+}
+const turnosDispo=sesiones.flatMap(s=>s.escena.filter(t=>t.a));
+for(const s of sesiones) assert(s.escena.some(t=>t.a) || s.n===5);
+for(const g of guias) {
+  const partes=g.partes.flatMap(p=>p.s.match(/\d+/g).map(Number));
+  assert.deepEqual([...new Set(partes)].sort((a,b)=>a-b),g.taller.map(s=>s.n));
+}
+console.log(actividades.flat().length,'preguntas,',turnosDispo.length,'turnos con audio y',archivos.size,'grabaciones disponibles.');

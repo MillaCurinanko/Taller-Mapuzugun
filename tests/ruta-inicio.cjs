@@ -17,7 +17,7 @@ for(let hechas=0;hechas<=15;hechas++){
  },addEventListener(){}}});
  const current=ss[hechas];
  assert.equal(dom['#avance'].hidden,!hechas);
- assert.equal(dom['#sigue'].href,current?'b1-guia-'+current.g+'.html#t-ruta':'basico.html');
+ assert.equal(dom['#sigue'].href,current?'b1-guia-'+current.g+'.html#t-ruta':'estudio.html');
  if(current) assert(dom['#sigue-seccion'].textContent.includes(current.t));
  assert.equal(dom['#sigue-barra'].i.style.width,hechas/15*100+'%');
  assert.equal(dom['#sigue-barra']['aria-valuemax'],'15');

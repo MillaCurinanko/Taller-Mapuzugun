@@ -1,5 +1,4 @@
 /* Wiñokintun mapuzugun mew · Mapuzugun básico
-   - En basico.html: tarjetas de las guías imprimibles de Básico 1 y vocabulario base.
    - En b1-guia-N.html: el apoyo web de una guía: PDF, partes, ejercicios con audio y diccionario.
    Los datos salen de datos/basico1.json (scripts/arma_basico1.py). Solo voz real (audios/).
    ◇ = forma armada por regla: va en el diccionario con aviso y nunca en los ejercicios. */
@@ -32,29 +31,10 @@
   const main = $('main[data-b1]');
   if (!main) return;
   fetch('datos/basico1.json').then(r => r.json()).then(D => {
-    if (main.dataset.b1 === 'inicio') return portada(D);
+
     const G = D.guias.find(g => String(g.n) === main.dataset.b1);
     if (G) guia(G, D);
   }).catch(() => { main.insertAdjacentHTML('beforeend', '<p class="pr-nota">No se pudo cargar el material. Revisa la conexión y vuelve a abrir la página.</p>'); });
-
-  /* ---------------- Portada: Mapuzugun básico ---------------- */
-  function portada(D) {
-    const caja = $('#b1-guias');
-    caja.innerHTML = D.guias.map(g =>
-      `<li class="b1-guia" style="--c:var(${COLOR[g.n - 1]})"><a class="b1-guia-ir" href="b1-guia-${g.n}.html">` +
-        `<span class="num" aria-hidden="true">${g.n}</span><span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small><b>Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span></b>` +
-        `<span class="sub">${esc(g.sub)}</span><span class="ir">Abrir el apoyo: audios, diccionario y ejercicios ›</span></span></a>` +
-        `<p class="b1-pdf"><a class="btn sec" href="${esc(g.pdf.color)}" download>PDF a color</a><a class="btn sec" href="${esc(g.pdf.byn)}" download>PDF blanco y negro</a></p></li>`).join('') +
-      D.proximas.map(g =>
-        `<li class="b1-guia pronto"><div class="b1-guia-ir"><span class="num" aria-hidden="true">${g.n}</span><span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small>` +
-        `<b>Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span></b><span class="sub">${esc(g.sub)}</span><span class="etq-pronto">En preparación</span></span></div></li>`).join('');
-    const v = $('#b1-voc');
-    v.innerHTML = D.vocabulario.map((t, k) =>
-      `<details class="b1-voc"${k === 0 ? ' open' : ''}><summary>${esc(t.tema)} <small>${t.items.length} palabras</small></summary><ul class="dic">` +
-      t.items.map(x => `<li>${oir(x)}<b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span>` +
-        (x.guia ? ` <a class="dic-guia" href="b1-guia-${x.guia}.html">Guía ${x.guia}</a>` : '') + '</li>').join('') + '</ul></details>').join('');
-    activaOir(v);
-  }
 
   /* ---------------- Apoyo de una guía ---------------- */
   /* Una ronda es una lista de pasos. Un ejercicio suelto es un paso; la ruta de una sesión son cinco:
@@ -80,15 +60,11 @@
 
   function guia(g, D) {
     G = g; DATOS = D;
-    document.title = `Guía ${g.n} · ${g.titulo} · Mapuzugun básico`;
-    $('#ap-titulo').innerHTML = `Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small>`;
-    $('#ap-pdf').innerHTML = `<a class="btn" href="${esc(g.pdf.color)}" download>Descargar la guía a color</a><a class="btn sec" href="${esc(g.pdf.byn)}" download>Blanco y negro</a>`;
     $('#ap-partes').innerHTML = g.partes.map(p => `<li><b>${p.p}.</b> ${esc(p.t)} <small>${esc(p.s)}</small></li>`).join('');
     pintaRuta();
     pintaPistas();
     pintaModos();
     pintaDic();
-    $('#ap-web').innerHTML = g.web.map(w => `<li><a class="guia-fila" href="${esc(w.href)}" style="--c:var(--kallfu)"><span class="num" aria-hidden="true">+</span><span><b>${esc(w.t)}</b><small>${esc(w.s)}</small></span><span class="avance"></span></a></li>`).join('');
   }
 
   /* Sesiones de la guía, según la sesión que la guía impresa indica en cada parte */
@@ -99,14 +75,14 @@
   }
   function pintaRuta() {
     const [, m] = memG(), hechas = m.ses || {};
-    const ss = sesiones(), sigue = ss.find(s => !hechas[s.n])?.n;
-    $('#ap-ruta').innerHTML = '<ol class="ap-sesiones">' + ss.map(s => {
+    const ss = sesiones();
+    $('#ap-ruta').innerHTML = '<ol class="camino">' + ss.map(s => {
       const h = hechas[s.n], ficha = G.taller.find(t => t.n === s.n);
-      return `<li><button type="button" class="ap-ses${s.n === sigue ? ' sigue' : ''}${h ? ' hecha' : ''}" data-s="${s.n}">` +
-        `<span class="num" aria-hidden="true">${h ? '✓' : s.n}</span><span><b>Sesión ${s.n} · ${esc(ficha.t)}</b><small>${esc(ficha.meta)}</small>` +
-        (h ? `<small class="ap-ses-res">Completada: ${h[0]} de ${h[1]} respuestas. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Tu próxima sesión · Empezar</small>' : '') + `</span></button><a class="a-cuaderno" href="cuaderno.html#sesion-${s.n}">Ensayar la sesión ${s.n}</a></li>`;
+      return `<li><div><span class="nivel">Sesión ${s.n}${h ? ' · Completada' : ''}</span><h3>${esc(ficha.t)}</h3><p>${esc(ficha.meta)}</p></div>
+        <div class="pasos"><button class="btn" data-s="${s.n}" aria-label="${h?'Repetir':'Comenzar'} ejercicios de la sesión ${s.n}">${h?'Repetir ejercicios':'Comenzar ejercicios'}</button>
+        <a href="cuaderno.html#sesion-${s.n}" aria-label="Cuaderno interactivo de la sesión ${s.n}">Cuaderno interactivo</a></div></li>`;
     }).join('') + '</ol>';
-    $$('#ap-ruta .ap-ses').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
+    $$('#ap-ruta [data-s]').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
   }
 
   /* Pistas de escucha: mismo número y mismo orden que la guía impresa. La respuesta se ve al final. */
@@ -115,7 +91,7 @@
     $('#ap-pistas').closest('section').hidden = !ps.length;
     $('#ap-pistas').innerHTML = ps.map(p => `<div class="ap-pista"><h3>${p.p}. ${esc(p.t)}</h3><p>${esc(p.d)}</p><ol class="ap-pista-n">` +
       p.n.map((x, k) => `<li>${x.a ? `<button type="button" class="oir" data-a="${esc(x.a)}" aria-label="Pista ${k + 1}"></button>` : ''}<span>Pista ${k + 1}</span>` +
-        (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ol>' +
+        (x.a ? '' : ' <small class="audio-pendiente">Para leer</small>') + '</li>').join('') + '</ol>' +
       `<details class="ap-pista-r"><summary>Ver las respuestas</summary><ol>${p.n.map(x => `<li lang="arn">${esc(x.r)}</li>`).join('')}</ol></details></div>`).join('');
     activaOir($('#ap-pistas'));
   }
@@ -137,7 +113,7 @@
       if (!xs.length) return '';
       return `<details class="b1-voc"${k === 0 ? ' open' : ''}><summary>${p.p}. ${esc(p.t)} <small>${xs.length}</small></summary><ul class="dic">` +
         xs.map(x => `<li>${oir(x)}<b class="mz" lang="arn">${esc(x.mz)}</b>${x.d ? ' <span class="diamante" title="Armada por regla: verificar con hablante">◇</span>' : ''} <span class="es">${esc(x.es)}</span>` +
-          (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ul></details>';
+          (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">Para leer</small>') + '</li>').join('') + '</ul></details>';
     }).join('');
     const avisos = [];
     if (G.items.some(x => x.d)) avisos.push('◇ indica una forma por confirmar con hablantes. No se usa en los ejercicios.');
@@ -148,7 +124,7 @@
   }
 
   /* Arma una ronda: primero lo fallado en visitas anteriores, después el resto al azar.
-     En la Guía 2, las rondas de frases traen dos del chalin (Guía 1) para repasar. */
+     En la Unidad 2, las rondas de frases traen dos del chalin (Unidad 1) para repasar. */
   function rondaDe(m, pool, n) {
     const [, mem] = memG(), fall = mem.fall || [];
     const antes = pool.filter(x => fall.includes(clave(x))).slice(0, 3);
@@ -185,17 +161,17 @@
     if (!pasos.length) return;
     document.body.classList.add('en-sesion');
     inicio().hidden = true; juego().hidden = false;
-    entraPaso(); scrollTo(0, 0);
+    entraPaso(); scrollTo({top:0, behavior:'instant'});
   }
   function entraPaso() {
     modo = pasos[paso].modo; ronda = pasos[paso].items.slice(); i = 0; repetidas = new Set();
     if (pasos.length < 2) return muestra();
     juego().innerHTML = '<div class="pr-cab"><p class="pr-cuenta">Sesión ' + rutaSes.n + ` · paso ${paso + 1} de ${pasos.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Salir</button>' +
+      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
       `<div class="pr-barra" aria-hidden="true"><i style="width:${100 * paso / pasos.length}%"></i></div></div>` +
       `<div class="pr-tarea entra ap-paso"><p class="pr-tipo">Paso ${paso + 1} de ${pasos.length}</p><h2 class="pr-pide" tabindex="-1">${esc(MODOS[modo].t)}</h2>` +
       `<p>${esc(MODOS[modo].d)}</p><ol class="ap-pasos">${pasos.map((p, k) => `<li class="${k < paso ? 'hecho' : k === paso ? 'ahora' : ''}">${esc(MODOS[p.modo].t)}</li>`).join('')}</ol>` +
-      '<div class="pr-acciones"><button type="button" class="btn grande" id="ap-vamos">Empezar</button></div></div>';
+      '<div class="pr-acciones"><button type="button" class="btn grande" id="ap-vamos">Continuar</button></div></div>';
     $('#ap-salir').addEventListener('click', sale);
     $('#ap-vamos').addEventListener('click', muestra);
     $('.pr-pide', juego()).focus({ preventScroll: true });
@@ -214,7 +190,7 @@
   function cabeza() {
     const que = rutaSes ? `Sesión ${rutaSes.n} · ${MODOS[modo].t}` : MODOS[modo].t;
     return `<div class="pr-cab"><p class="pr-cuenta">${esc(que)} · ${i + 1} de ${ronda.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Salir</button>' +
+      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
       `<div class="pr-barra" role="progressbar" aria-label="Avance de la ronda" aria-valuemin="0" aria-valuemax="${ronda.length}" aria-valuenow="${i}"><i style="width:${100 * i / ronda.length}%"></i></div></div>`;
   }
 
@@ -223,7 +199,7 @@
     if (modo === 'modelo') return modelo();
     const x = ronda[i]; let cuerpo = '', pide = '';
     const otra = repetidas.has(clave(x)) && falladas.includes(x) ? '<p class="ap-otra-vez">Otra vez</p>' : '';
-    const rep = x.rep ? '<p class="ap-rep">Repaso de la Guía 1</p>' : '';
+    const rep = x.rep ? '<p class="ap-rep">Repaso de la Unidad 1</p>' : '';
     if (modo === 'escucha' || modo === 'dictado') {
       pide = modo === 'escucha' ? '¿Qué significa?' : 'Escucha y escribe';
       cuerpo = `<div class="es-botones"><button type="button" class="es-oir" id="ap-oir" data-a="${esc(x.a)}" aria-label="Escuchar el audio"><span aria-hidden="true"></span>Escuchar</button>` +
@@ -456,11 +432,11 @@
     const fr = !total ? ['¡Kümey!', 'Dijiste las frases en voz alta. Eso también cuenta.']
       : r >= 9 ? ['Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!', 'Va muy bien tu mapuzugun. ¡Un afafan!']
         : r >= 5 ? ['Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.', 'Bien, salió bien. Aún falta prepararse en este tema.']
-          : ['Fotxü anay', '¡Pucha! Vuelve a la guía y prueba otra ronda: se aprende de a poco.'];
+          : ['Fotxü anay', '¡Pucha! Vuelve a la unidad y prueba otra ronda: se aprende de a poco.'];
     const repaso = falladas.map(x => x.o ? `<li>${esc(x.p)} <b>${esc(x.o[0])}</b></li>`
       : (x.f || x.orden) ? `<li><b class="mz" lang="arn">${esc(x.orden || fichas(x).ok.join(''))}</b> <span class="es">${esc(x.es)}</span></li>`
         : `<li>${oir(x)} <b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span></li>`).join('');
-    const titulo = rutaSes ? `Sesión ${rutaSes.n} · Guía ${G.n}` : `${MODOS[modo].t} · Guía ${G.n}`;
+    const titulo = rutaSes ? `Sesión ${rutaSes.n} · Unidad ${G.n}` : `${MODOS[modo].t} · Unidad ${G.n}`;
     juego().innerHTML = '<div class="pr-tarea entra es-final">' +
       `<p class="pr-tipo">${rutaSes ? 'Ruta terminada' : 'Ronda terminada'}</p><h2 class="pr-pide" tabindex="-1">${esc(titulo)}</h2>` +
       (total ? `<div class="puntaje"><span lang="arn">${NUM[pts] || pts}</span><small>${pts} de ${total}</small></div>` : '') +
@@ -469,12 +445,12 @@
       '<p class="pr-nota">Cada ronda suma una corrida a tu telar en Práctica.</p>' +
       (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p><div class="meta-hueco"></div>` : '') +
       '<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="ap-otra">Ka kiñe<small>Otra vez</small></button>' +
-      '<button type="button" class="btn sec grande" id="ap-volver">Volver a la guía</button></div></div>';
+      '<button type="button" class="btn sec grande" id="ap-volver">Volver a la unidad</button></div></div>';
     if (window.Telar) Telar.avisa($('.meta-hueco', juego()), false);
     activaOir(juego());
     const ses = rutaSes, m = modo;
     if (ses) $('.pr-acciones', juego()).insertAdjacentHTML('beforebegin',
-      `<p><a class="btn" href="cuaderno.html#sesion-${ses.n}">Ensayar esta conversación</a></p>`);
+      `<p><a class="btn" href="cuaderno.html#sesion-${ses.n}">Cuaderno interactivo</a></p>`);
     $('#ap-otra').addEventListener('click', () => { if (window.Personaje) Personaje.di('ka-kine'); ses ? ruta(ses) : empieza(m); });
     $('#ap-volver').addEventListener('click', sale);
     $('.pr-pide', juego()).focus({ preventScroll: true });
@@ -484,6 +460,6 @@
     voz.pause(); sueltaVoz();
     document.body.classList.remove('en-sesion');
     juego().hidden = true; juego().innerHTML = ''; inicio().hidden = false;
-    pintaRuta(); pintaModos(); scrollTo(0, 0);
+    pintaRuta(); pintaModos(); $('#t-ruta').scrollIntoView({behavior:'instant'});
   }
 })();

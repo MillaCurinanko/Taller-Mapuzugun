@@ -603,13 +603,7 @@
      "pt": "VI"
     }
    ],
-   "web": [
-    {
-     "href": "guia-1.html",
-     "t": "Explicación web anterior de la Guía 1",
-     "s": "Grafemario, chat de Rayen y presentación en ocho partes"
-    }
-   ],
+   "web": [],
    "pistas": [
     {
      "p": "I",
@@ -829,7 +823,7 @@
     },
     {
      "p": "IV",
-     "t": "Tuwün: de dónde viene mi gente",
+     "t": "Tuwün · Mi origen territorial",
      "s": "Sesión 6"
     },
     {
@@ -1395,11 +1389,11 @@
     {
      "p": "¿Qué es el tuwün?",
      "o": [
-      "El lugar de donde viene tu gente o donde naciste",
+      "El origen territorial que orienta nuestra identidad",
       "El lugar donde vives hoy",
       "Tu edad"
      ],
-     "x": "El tuwün puede ser distinto del lugar donde vives hoy, y puede ser una waria.",
+     "x": "El tuwün da forma a nuestra identidad mapuche, a nuestra manera de ser y de hablar. Puede ser distinto de donde vivimos hoy.",
      "pt": "IV"
     },
     {
@@ -1473,23 +1467,7 @@
      "pt": "V"
     }
    ],
-   "web": [
-    {
-     "href": "guia-2.html",
-     "t": "Iñche, eymi, fey",
-     "s": "La persona del verbo, con juegos de conjugación"
-    },
-    {
-     "href": "guia-3.html",
-     "t": "Tañi, tami, ñi",
-     "s": "Posesivos, pu y ke, y el orden de la frase"
-    },
-    {
-     "href": "conjugar.html",
-     "t": "Tabla de conjugación",
-     "s": "Cada verbo en iñche, eymi y fey, con audio"
-    }
-   ],
+   "web": [],
    "pistas": [
     {
      "p": "II",
@@ -1598,7 +1576,7 @@
        "a": "tani-tuwun-mew.mp3"
       }
      ],
-     "pista": "En este ensayo se usa una tarjeta de 24 años. En epu mari, el dos multiplica a diez. En mari epu, el dos se suma a diez. El tuwün puede referirse a un territorio o una ciudad. Si lo desconoces, Kimlan es una respuesta válida.",
+     "pista": "En este ensayo se usa una tarjeta de 24 años. En epu mari, el dos multiplica a diez. En mari epu, el dos se suma a diez. El tuwün es el origen territorial que orienta nuestra identidad mapuche y nuestra manera de hablar. Si lo desconoces, Kimlan es una respuesta válida.",
      "ejercicio": "Escribe las cifras y subraya la edad del ejemplo.\n1. mari epu    2. epu mari    3. epu mari meli\n¿Qué pregunta usarías para conocer el tuwün?",
      "clave": "1. 12    2. 20    3. 24. La pregunta es ¿Chew tuwimi?",
      "dupla": "Elijan edades ficticias de 12, 20 o 24 años. Entrevisten a su dupla y anoten solo los datos que el personaje quiera compartir. Cambien los papeles.",
@@ -2010,13 +1988,7 @@
      "pt": "III"
     }
    ],
-   "web": [
-    {
-     "href": "guia-3.html#posesivos",
-     "t": "Práctica de posesivos",
-     "s": "Tañi, tami y ñi en otros ejemplos."
-    }
-   ],
+   "web": [],
    "pistas": [],
    "taller": [
     {
@@ -2390,13 +2362,7 @@
      "pt": "II"
     }
    ],
-   "web": [
-    {
-     "href": "guia-4.html",
-     "t": "Repaso general",
-     "s": "Juegos y tablas de consulta del taller anterior."
-    }
-   ],
+   "web": [],
    "pistas": [],
    "taller": [
     {

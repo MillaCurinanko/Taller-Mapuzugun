@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Práctica · Wiñokintun mapuzugun mew</title>
-<meta name="description" content="Práctica diaria de mapuzugun: sesiones de 5 a 7 minutos con lo visto en las guías del taller, repaso espaciado y un telar que crece con cada sesión.">
+<meta name="description" content="Práctica diaria de mapuzugun: sesiones de 5 a 7 minutos con lo visto en las unidades del taller, repaso espaciado y un telar que crece con cada sesión.">
 <meta name="theme-color" content="#213272">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
@@ -20,8 +20,7 @@
 <main class="practica">
   <div class="intro-pag">
     <div class="faja corta" aria-hidden="true"></div>
-    <h1>Práctica<small>Sesiones de 5 a 7 minutos, una tarea por pantalla, en el orden de las Guías 1 y 2 de Básico 1.</small></h1>
-    <a class="btn sec" href="cuaderno.html">Conversar con los personajes · Guías 1 a 4</a>
+    <h1>Práctica</h1><p>Repasa las dos primeras unidades en rondas de 5 a 7 minutos.</p>
   </div>
 
   <section class="bloque pr-inicio" id="pr-inicio" aria-labelledby="t-hoy">
@@ -31,21 +30,21 @@
     <div class="pr-tres" role="group" aria-label="Qué quieres hacer hoy">
       <button type="button" class="btn rojo grande" id="pr-empezar" disabled>Sesión de hoy<small>5 a 7 minutos: oír, recordar, armar y decir</small></button>
       <a class="btn grande" href="escucha.html">Solo escuchar<small>10 audios: elige lo que escuchaste</small></a>
-      <a class="btn sec grande" href="#pr-mas">Juegos de las guías<small>Chat con Rayen, semáforo, awkantun, memorice</small></a>
+      <a class="btn sec grande" href="sayen.html">Conversar con Sayen<small>Practica, escucha y consulta traducciones</small></a>
     </div>
     <div class="pr-ajustes">
       <label class="interruptor"><input type="checkbox" id="pr-mudo"> Modo sin sonido</label>
       <label class="interruptor"><input type="checkbox" id="pr-vibra" checked> Vibración al acertar</label>
     </div>
-    <p class="pr-nota" id="pr-fuera"></p>
+
     <details class="pr-como">
       <summary>Cómo funciona</summary>
       <ul>
-        <li><b>Primero oyes, después lees.</b> Mientras un audio no esté grabado dice «audio pendiente» y lees la frase en voz alta. No hay voces sintéticas.</li>
-        <li><b>Recuerdas antes de ver la respuesta.</b> Tú dices si la recordaste; lo que cuesta vuelve antes y lo que sabes vuelve más espaciado.</li>
+        <li><b>Primero oyes, después lees.</b> En los turnos de lectura, intenta decir la frase en voz alta.</li>
+        <li><b>Recuerdas antes de ver la respuesta.</b> Indica si recordaste la frase. Las que te cuestan volverán a aparecer más pronto.</li>
         <li><b>Te grabas y comparas.</b> Nadie califica tu pronunciación y la grabación no sale de tu celular.</li>
-        <li><b>En el orden de las guías.</b> Empieza por la Guía 1 (Chalin), parte por parte, y sigue con la Guía 2 (Iney am ta iñche).</li>
-        <li><b>Metas.</b> Practicar días seguidos y terminar actividades cumple metas. Si un día no practicas, no pierdes nada: queda tu mejor racha y cada sesión teje una corrida de tu telar.</li>
+        <li><b>En el orden de las unidades.</b> Empieza por la Unidad 1 (Chalin), parte por parte, y sigue con la Unidad 2 (Iney am ta iñche).</li>
+        <li><b>Metas.</b> Cada sesión teje una corrida de tu telar. Si un día no practicas, conservas tu mejor racha.</li>
       </ul>
       <p>Tu avance se guarda solo en este navegador, sin cuentas ni servidor.</p>
     </details>
@@ -55,13 +54,13 @@
     <div class="pr-cab">
       <div class="pr-barra" aria-hidden="true"><i id="pr-barra-llena"></i></div>
       <span id="pr-cuenta" class="pr-cuenta"></span>
-      <button type="button" class="btn enlace" id="pr-salir">Salir</button>
+      <button type="button" class="btn enlace" id="pr-salir">Volver a Práctica</button>
     </div>
     <div class="pr-tarea" id="pr-tarea"></div>
   </section>
 
   <section class="bloque" id="metas" aria-labelledby="t-metas">
-    <h2 id="t-metas">Tus metas<small>Días seguidos, actividades terminadas y avance en cada guía. Cuentan la sesión de hoy, Solo escuchar y los ejercicios de cada guía.</small></h2>
+    <h2 id="t-metas">Tus metas<small>Días seguidos, actividades terminadas y avance en las unidades 1 y 2. También suman las rondas de escucha.</small></h2>
     <div class="pr-metas" id="pr-metas"></div>
   </section>
 
@@ -72,16 +71,7 @@
     <p><button type="button" class="btn sec" id="telar-descarga" hidden>Descargar mi telar como imagen</button></p>
   </section>
 
-  <section class="bloque" id="pr-mas" aria-labelledby="t-mas">
-    <h2 id="t-mas">Más juegos de las guías</h2>
-    <ul class="pasos-practica">
-      <li style="--c:var(--inche)"><span class="fig" aria-hidden="true">●</span><span><b><a href="guia-1.html#mensajes">Un chalin por mensajes</a></b><br>Conversa con Rayen: saluda, di cómo estás y preséntate.</span></li>
-      <li style="--c:var(--eymi)"><span class="fig" aria-hidden="true">■</span><span><b><a href="guia-2.html#juegos">Semáforo: ¿iñche, eymi o fey?</a></b><br>Mira la terminación y elige quién hace la acción.</span></li>
-      <li style="--c:var(--fey)"><span class="fig" aria-hidden="true">▲</span><span><b><a href="guia-3.html#awkantun">Awkantun en dupla: tañi, tami, ñi</a></b><br>Diez preguntas para responder de a dos desde un celular.</span></li>
-      <li><span class="fig" aria-hidden="true">◆</span><span><b><a href="guia-4.html#memorice">Memorice</a></b><br>Elige diez palabras y juega con ellas.</span></li>
-    </ul>
-    <p class="pr-nota">Para quien facilita: <a href="guion.html">guion de grabación de los audios</a>.</p>
-  </section>
+  <section class="bloque" id="pr-mas"><h2>Más juegos</h2><div class="acciones"><a class="btn sec" href="herramientas.html#juegos">Semáforo</a><a class="btn sec" href="herramientas.html#memorice">Memorice</a><a class="btn sec" href="herramientas.html#awkantun">Awkantun en dupla</a></div></section>
 </main>
 <script src="telar.js"></script>
 <script src="practica-datos.js"></script>

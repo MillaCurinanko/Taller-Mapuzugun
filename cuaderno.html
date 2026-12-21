@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuaderno de conversación · Wiñokintun mapuzugun mew</title>
+<title>Cuaderno interactivo · Wiñokintun mapuzugun mew</title>
 <meta name="theme-color" content="#213272">
 <link rel="stylesheet" href="estilos.css">
 <link rel="stylesheet" href="cuaderno.css">
@@ -11,15 +11,16 @@
 <body>
 <script src="marco.js"></script>
 <main class="cuaderno">
-  <nav class="cu-nav"><a href="estudio.html">‹ Estudio</a><a href="guias/basico-1/cuaderno.pdf" download>Descargar el cuaderno</a></nav>
-  <p class="cu-nivel">Básico 1 · Cuaderno de conversación</p>
-  <label for="sesiones" class="solo-lector">Cambiar sesión</label>
-  <select id="sesiones" aria-label="Cambiar sesión" disabled><option>Cargando las sesiones…</option></select>
-  <article id="ficha"><h1>Ensaya a tu ritmo</h1><p>Elige una conversación y el papel que quieras interpretar.</p></article>
+  <nav class="cu-nav"><a href="estudio.html" id="guia">‹ Volver a la unidad</a><a href="estudio.html">Todas las unidades</a></nav>
+  <h1>Cuaderno interactivo</h1>
+  <p>Primero escucha la conversación. Luego elige un personaje y responde en voz alta, a solas o con alguien más.</p>
+  <label for="sesiones">Elige otra sesión</label>
+  <select id="sesiones" disabled><option>Cargando las sesiones…</option></select>
+  <article id="ficha"><p>Elige una conversación y el papel que quieras interpretar.</p></article>
   <nav class="cu-nav" aria-label="Avanzar por las sesiones">
-    <a id="ant" hidden>‹ Anterior</a><a id="guia" hidden>Guía</a><a id="sig" hidden>Siguiente ›</a>
+    <a id="ant" hidden>‹ Anterior</a><a href="estudio.html" id="volver">Volver a la unidad</a><a id="sig" hidden>Siguiente ›</a>
   </nav>
-  <p class="cu-pie">Las escenas proponen papeles para practicar. El audio de ejemplo usa las grabaciones del taller. Puedes inventar los datos de tu personaje. La autoevaluación queda en este navegador si permite guardar datos.</p>
+  <p class="cu-pie">Puedes inventar tus datos. Las voces son grabaciones de ejemplo del taller. Cuando veas «Solo lectura», lee ese turno a tu ritmo.</p>
 </main>
 <script src="cuaderno.js"></script>
 </body>

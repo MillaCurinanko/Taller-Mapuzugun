@@ -18,13 +18,13 @@
   if (proxima) {
     const {g,n} = proxima;
     $('#sigue').href = 'b1-guia-'+g.n+'.html#t-ruta';
-    $('#sigue-titulo').textContent = 'Guía '+g.n+' · '+g.t;
+    $('#sigue-titulo').textContent = 'Unidad '+g.n+' · '+g.t;
     $('#sigue-seccion').textContent = 'Sesión '+n+' · '+sesiones[n-1]+'.';
     $('#sigue-ir').textContent = hechas ? 'Continuar ›' : 'Comenzar ›';
   } else {
-    $('#sigue').href = 'basico.html';
+    $('#sigue').href = 'estudio.html';
     $('#sigue-titulo').textContent = '¡Completaste las 15 sesiones!';
-    $('#sigue-seccion').textContent = 'Repasa la guía que prefieras o vuelve a conversar.';
+    $('#sigue-seccion').textContent = 'Repasa la unidad que prefieras o vuelve a conversar.';
     $('#sigue-ir').textContent = 'Ver ruta ›';
   }
   $('#sigue-barra').querySelector('i').style.width = hechas/sesiones.length*100+'%';
@@ -38,7 +38,7 @@
   $('#avance').hidden = !hechas;
   if (hechas) {
     $('#primera').href = $('#sigue').href;
-    $('#primera').textContent = proxima ? 'Continuar la sesión ' + proxima.n + '' : 'Volver a las guías';
+    $('#primera').textContent = proxima ? 'Continuar la sesión ' + proxima.n + '' : 'Volver a las unidades';
     $('#sigue-ir').textContent = hechas + ' de ' + sesiones.length + ' sesiones completadas';
   }
 

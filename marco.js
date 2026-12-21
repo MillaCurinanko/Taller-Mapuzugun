@@ -14,9 +14,9 @@
     ['practica.html', 'Práctica', 'rombo', '0 0 311 336'],
     ['iney.html', 'Iney am ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
   ];
-  const aqui = location.pathname.split('/').pop() || 'index.html';
+  const aqui = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
-    : /^(practica|guion|escucha)/.test(aqui) ? 'practica.html'
+    : /^(practica|sayen|escucha)/.test(aqui) ? 'practica.html'
     : /^iney/.test(aqui) ? 'iney.html' : 'estudio.html';
 
   /* Lo que se guarda queda solo en este navegador (localStorage): sin cuentas ni servidor */
@@ -47,7 +47,7 @@
       '<p class="pie-nombre">Kimelfe y creador de los personajes · <b>Cristián Milla Curiñanco</b></p>' +
       '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
       '<p class="pie-creditos">Tipografía Alegreya · Las guías son gratuitas</p>' +
-      '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz del personaje: encendida</button></p>' +
+      '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz de los resultados: encendida</button></p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +
     '</footer>';
 
@@ -134,7 +134,7 @@
     if (!enApp && esApple) document.querySelectorAll('[data-instalar-ios]').forEach(x => { x.hidden = false; });
   }
 
-  /* ---------- Voz del personaje: reacciona a las respuestas ----------
+  /* ---------- Voz de los resultados: reacciona a las respuestas ----------
      Grabación real (audios/personaje-*.mp3, guion «Respuestas del personaje»). Suena solo después de que
      la persona responde o toca un botón. Se puede silenciar desde el pie de página (km-voz-personaje). */
   const VOZ_P = {
@@ -165,7 +165,7 @@
   function initVozPersonaje() {
     const p = document.getElementById('pie-voz'); if (!p) return;
     const b = p.querySelector('button');
-    const pinta = () => { const no = callado(); b.setAttribute('aria-pressed', String(!no)); b.textContent = no ? 'Voz del personaje: apagada' : 'Voz del personaje: encendida'; };
+    const pinta = () => { const no = callado(); b.setAttribute('aria-pressed', String(!no)); b.textContent = no ? 'Voz de los resultados: apagada' : 'Voz de los resultados: encendida'; };
     b.addEventListener('click', () => {
       try { localStorage.setItem('km-voz-personaje', callado() ? 'si' : 'no'); } catch (e) {}
       pinta(); if (callado()) { if (vozP) vozP.pause(); } else Personaje.di('bien');

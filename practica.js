@@ -4,7 +4,7 @@
      datos/*.json: cada palabra debe estar en el banco de datos, o ser la forma regular de un
      verbo validado y sin dudas abiertas.
    - Oír antes de leer, recordar antes de ver, repaso espaciado (cajas de Leitner en este navegador).
-   - Los audios son voces reales (audios/lista.json). Sin archivo se muestra «audio pendiente».
+   - Los audios son voces reales (audios/lista.json). Sin archivo se muestra «Lee la frase en voz alta».
      Nunca se usa voz sintética y nunca se califica la pronunciación: te grabas y comparas.
    - Sin cuentas ni servidor: todo queda en localStorage.
    - Metas dentro de la web (telar.js): días seguidos y actividades terminadas, sin castigos si se corta la racha. */
@@ -13,7 +13,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const BANCO = window.PRACTICA_BANCO || [];
-  if (!BANCO.length || (!$('#pr-inicio') && !$('#guion'))) return;
+  if (!BANCO.length || !$('#pr-inicio')) return;
 
   const CLAVE = 'km-practica';
   const NUEVOS = 6;            // elementos nuevos por sesión (la regla del taller permite hasta 10)
@@ -115,31 +115,6 @@
       });
   }
 
-  /* ---------- Guion de grabación (guion.html) ---------- */
-  function guion() {
-    const g = $('#guion');
-    const fila = (id, mz, es, estado) => `<tr><td class="mz">${esc(mz)}</td><td>${esc(es)}</td><td><code>${esc(id)}.mp3</code></td><td>${estado}</td></tr>`;
-    const audio = id => AUDIOS[id] ? '<span class="sello val">grabado</span>' : '<span class="sello resp">pendiente</span>';
-    const total = UNIDADES.reduce((n, u) => n + u.items.length + (u.dialogo ? u.dialogo.lineas.length : 0), 0);
-    const hechos = UNIDADES.reduce((n, u) => n + u.items.filter(i => AUDIOS[i.id]).length + (u.dialogo ? u.dialogo.lineas.filter(l => AUDIOS[l.id]).length : 0), 0);
-    $('#guion-resumen').textContent = `${hechos} de ${total} audios grabados. ${FUERA.length} formas de las guías quedan fuera de la práctica.`;
-    /* Para revisar la grabación: cada línea del guion de la guía con su audio */
-    const grupos = [...new Set(FRASES.map(f => f.grupo || 'Guía 1'))];
-    const revisa = grupos.map((gr, k) => `<section class="bloque"${k ? '' : ' id="revisar-audios"'}><h2>Audios grabados: ${esc(gr)}<small>Escucha cada uno y avisa si alguno no calza con su frase</small></h2>` +
-      '<ol class="rev-audios">' +
-      FRASES.filter(f => (f.grupo || 'Guía 1') === gr).map(f => `<li><p><code>${esc(f.id)}</code> <span class="mz">${esc(f.mz)}</span></p><audio controls preload="none" src="audios/${esc(f.archivo)}"></audio></li>`).join('') +
-      '</ol></section>').join('');
-    g.innerHTML = revisa + UNIDADES.map(u =>
-      `<section class="bloque"><h2>${esc(u.titulo)}<small>${esc(u.donde)}</small></h2><div class="tabla-ancha"><table class="tabla guion-tabla"><thead><tr><th>Di</th><th>Significa</th><th>Archivo</th><th>Audio</th></tr></thead><tbody>` +
-      u.items.map(i => fila(i.id, i.mz.replace(/___/g, '(pausa)'), i.es, audio(i.id))).join('') +
-      (u.dialogo ? u.dialogo.lineas.map(l => fila(l.id, `${l.rol}: ${l.mz.replace(/___/g, '(pausa)')}`, l.es, audio(l.id))).join('') : '') +
-      '</tbody></table></div></section>').join('') +
-      (FUERA.length ? '<section class="bloque"><h2>Fuera de la práctica<small>Están en las guías, pero no pasan la revisión contra el banco de datos</small></h2>' +
-        '<div class="tabla-ancha"><table class="tabla"><thead><tr><th>Forma</th><th>Guía</th><th>Qué falta en el Excel</th></tr></thead><tbody>' +
-        FUERA.map(x => `<tr><td class="mz">${esc(x.mz)}</td><td>${esc(x.u.donde)}</td><td class="mz">${esc(x.f.join(', '))}</td></tr>`).join('') +
-        '</tbody></table></div><p class="nota">Cuando una forma se agregue al Excel maestro como validada (o se aclare la raíz del verbo) y se exporten los datos de nuevo, entra sola a la práctica.</p></section>' : '');
-  }
-
   /* ---------- Sesión ---------- */
   const todos = () => UNIDADES.flatMap(u => u.items);
   const unidadDe = i => UNIDADES.find(u => u.id === i.u);
@@ -190,7 +165,7 @@
   const tarea = $('#pr-tarea');
   const sonido = (id, auto) => E.mudo ? '<p class="pr-mudo">Modo sin sonido: lee la frase.</p>'
     : AUDIOS[id] ? `<audio class="pr-audio" controls preload="auto" src="${esc(AUDIOS[id])}"${auto ? ' data-auto' : ''}></audio>`
-    : '<p class="audio-pendiente">audio pendiente</p>';
+    : '<p class="audio-pendiente">Lee la frase en voz alta</p>';
   const cab = (tipo, pide, u) => `<p class="pr-tipo">${tipo}</p><h2 class="pr-pide" tabindex="-1">${pide}</h2>` + (u ? `<p class="pr-donde">Está en <a href="${u.href}">${esc(u.donde)}</a></p>` : '');
   const sig = (texto) => `<div class="pr-acciones"><button type="button" class="btn grande" id="pr-sig">${texto || 'Siguiente'}</button></div>`;
   const alSig = () => { const b = $('#pr-sig'); if (b) { b.addEventListener('click', avanza); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
@@ -448,7 +423,7 @@
     const st = E.items;
     const avance = [1, 2].map(n => {
       const its = UNIDADES.filter(u => u.guia === n).flatMap(u => u.items), vistos = its.filter(i => st[i.id]).length;
-      return its.length ? `<li><span>Guía ${n}: ${vistos} de ${its.length} frases vistas</span><span class="pr-avance" aria-hidden="true"><span style="width:${Math.round(vistos / its.length * 100)}%"></span></span></li>` : '';
+      return its.length ? `<li><span>Unidad ${n}: ${vistos} de ${its.length} frases vistas</span><span class="pr-avance" aria-hidden="true"><span style="width:${Math.round(vistos / its.length * 100)}%"></span></span></li>` : '';
     }).join('');
     m.innerHTML = (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha() || 'Tu primera sesión empieza tu racha de días seguidos.')}</b></p>` : '') +
       `<ul class="pr-avances">${avance}</ul><div id="pr-metas-lista"></div>`;
@@ -465,13 +440,11 @@
     $('#pr-empezar').disabled = !n;
     $('#pr-empezar').innerHTML = (E.sesiones ? 'Sesión de hoy' : 'Mi primera sesión') + `<small>Unos ${min} minutos: oír, recordar, armar y decir</small>`;
     $('#pr-mudo').checked = !!E.mudo; $('#pr-vibra').checked = E.vibra !== false;
-    $('#pr-fuera').innerHTML = FUERA.length ? `${FUERA.length} formas de las guías todavía no están validadas en el banco de datos y quedan fuera de la práctica. <a href="guion.html">Ver cuáles</a>.` : '';
     metas();
     telar();
   }
 
   carga().then(() => {
-    if ($('#guion')) return guion();
     $('#pr-empezar').addEventListener('click', empieza);
     $('#pr-salir').addEventListener('click', sale);
     $('#pr-mudo').addEventListener('change', e => { E.mudo = e.target.checked; guarda(); inicio(); });
@@ -479,7 +452,7 @@
     $('#telar-descarga').addEventListener('click', () => Telar.descarga('mi-telar-mapuzugun.png').catch(() => { $('#telar-texto').textContent = 'No se pudo crear la imagen en este navegador.'; }));
     inicio();
   }).catch(() => {
-    const d = $('#pr-resumen') || $('#guion-resumen');
+    const d = $('#pr-resumen');
     if (d) d.textContent = 'No se pudo cargar el banco de datos. Revisa tu conexión y vuelve a intentarlo: sin esa revisión no se arma ninguna sesión.';
     if ($('#pr-empezar')) $('#pr-empezar').disabled = true;
     if (window.Telar && $('#telar-completo')) Telar.pinta($('#telar-completo'), { ultimas: 0, minimo: 5 });

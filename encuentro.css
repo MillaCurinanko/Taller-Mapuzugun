@@ -77,3 +77,5 @@
  .perfil .fotos{grid-template-columns:1fr 1fr}
  .puertas{margin-top:1rem}
 }
+
+.perfil .relato{display:block;max-width:70ch;margin-inline:auto}.sentido .ciudad h3{margin-top:1.25em;font-size:1.28em}
