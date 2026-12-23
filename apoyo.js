@@ -1,5 +1,4 @@
 /* Wiñokintun mapuzugun mew · Mapuzugun básico
-   - En basico.html: tarjetas de las guías imprimibles de Básico 1 y vocabulario base.
    - En b1-guia-N.html: el apoyo web de una guía: PDF, partes, ejercicios con audio y diccionario.
    Los datos salen de datos/basico1.json (scripts/arma_basico1.py). Solo voz real (audios/).
    ◇ = forma armada por regla: va en el diccionario con aviso y nunca en los ejercicios. */
@@ -32,29 +31,10 @@
   const main = $('main[data-b1]');
   if (!main) return;
   fetch('datos/basico1.json').then(r => r.json()).then(D => {
-    if (main.dataset.b1 === 'inicio') return portada(D);
+
     const G = D.guias.find(g => String(g.n) === main.dataset.b1);
     if (G) guia(G, D);
   }).catch(() => { main.insertAdjacentHTML('beforeend', '<p class="pr-nota">No se pudo cargar el material. Revisa la conexión y vuelve a abrir la página.</p>'); });
-
-  /* ---------------- Portada: Mapuzugun básico ---------------- */
-  function portada(D) {
-    const caja = $('#b1-guias');
-    caja.innerHTML = D.guias.map(g =>
-      `<li class="b1-guia" style="--c:var(${COLOR[g.n - 1]})"><a class="b1-guia-ir" href="b1-guia-${g.n}.html">` +
-        `<span class="num" aria-hidden="true">${g.n}</span><span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small><b>Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span></b>` +
-        `<span class="sub">${esc(g.sub)}</span><span class="ir">Abrir el apoyo: audios, diccionario y ejercicios ›</span></span></a>` +
-        `<p class="b1-pdf"><a class="btn sec" href="${esc(g.pdf.color)}" download>PDF a color</a><a class="btn sec" href="${esc(g.pdf.byn)}" download>PDF blanco y negro</a></p></li>`).join('') +
-      D.proximas.map(g =>
-        `<li class="b1-guia pronto"><div class="b1-guia-ir"><span class="num" aria-hidden="true">${g.n}</span><span><small>${esc(g.modulo)} · ${esc(g.sesiones)}</small>` +
-        `<b>Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span></b><span class="sub">${esc(g.sub)}</span><span class="etq-pronto">En preparación</span></span></div></li>`).join('');
-    const v = $('#b1-voc');
-    v.innerHTML = D.vocabulario.map((t, k) =>
-      `<details class="b1-voc"${k === 0 ? ' open' : ''}><summary>${esc(t.tema)} <small>${t.items.length} palabras</small></summary><ul class="dic">` +
-      t.items.map(x => `<li>${oir(x)}<b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span>` +
-        (x.guia ? ` <a class="dic-guia" href="b1-guia-${x.guia}.html">Guía ${x.guia}</a>` : '') + '</li>').join('') + '</ul></details>').join('');
-    activaOir(v);
-  }
 
   /* ---------------- Apoyo de una guía ---------------- */
   /* Una ronda es una lista de pasos. Un ejercicio suelto es un paso; la ruta de una sesión son cinco:
@@ -72,7 +52,7 @@
     inversa: { t: 'Del español al mapuzugun', d: 'Lees la frase en español y eliges cómo se dice.', pool: () => G.items.filter(sirve) },
     armar: { t: 'Arma la palabra', d: 'Armas la palabra con fichas, o la frase en orden.', pool: () => G.armar },
     decir: { t: 'Decir y grabarte', d: 'Oyes la frase, la dices en voz alta y, si quieres, te grabas para comparar. Nadie te califica.', pool: () => G.items.filter(x => sirve(x) && corta(x)) },
-    test: { t: 'Test de alternativas', d: 'Preguntas sobre lo que explica la guía.', pool: () => G.test },
+    test: { t: 'Test de alternativas', d: 'Preguntas sobre lo aprendido en la unidad.', pool: () => G.test },
     dictado: { t: 'Dictado', d: 'Oyes y escribes. La ü y la ñ cuentan.', pool: () => G.items.filter(x => sirve(x) && x.mz.split(' ').length <= 5) },
   };
   const SUELTOS = ['escucha', 'inversa', 'armar', 'decir', 'test', 'dictado'];
@@ -80,15 +60,11 @@
 
   function guia(g, D) {
     G = g; DATOS = D;
-    document.title = `Guía ${g.n} · ${g.titulo} · Mapuzugun básico`;
-    $('#ap-titulo').innerHTML = `Guía ${g.n} · <span lang="arn">${esc(g.titulo)}</span><small>${esc(g.modulo)} · ${esc(g.sesiones)}. ${esc(g.sub)}</small>`;
-    $('#ap-pdf').innerHTML = `<a class="btn" href="${esc(g.pdf.color)}" download>Descargar la guía a color</a><a class="btn sec" href="${esc(g.pdf.byn)}" download>Blanco y negro</a>`;
     $('#ap-partes').innerHTML = g.partes.map(p => `<li><b>${p.p}.</b> ${esc(p.t)} <small>${esc(p.s)}</small></li>`).join('');
     pintaRuta();
     pintaPistas();
     pintaModos();
     pintaDic();
-    $('#ap-web').innerHTML = g.web.map(w => `<li><a class="guia-fila" href="${esc(w.href)}" style="--c:var(--kallfu)"><span class="num" aria-hidden="true">+</span><span><b>${esc(w.t)}</b><small>${esc(w.s)}</small></span><span class="avance"></span></a></li>`).join('');
   }
 
   /* Sesiones de la guía, según la sesión que la guía impresa indica en cada parte */
@@ -99,14 +75,14 @@
   }
   function pintaRuta() {
     const [, m] = memG(), hechas = m.ses || {};
-    const ss = sesiones(), sigue = (ss.find(s => !hechas[s.n]) || ss[0]).n;
-    $('#ap-ruta').innerHTML = '<ol class="ap-sesiones">' + ss.map(s => {
-      const h = hechas[s.n];
-      return `<li><button type="button" class="ap-ses${s.n === sigue ? ' sigue' : ''}${h ? ' hecha' : ''}" data-s="${s.n}">` +
-        `<span class="num" aria-hidden="true">${h ? '✓' : s.n}</span><span><b>Sesión ${s.n}</b><small>${s.titulos.map(esc).join(' · ')}</small>` +
-        (h ? `<small class="ap-ses-res">Hecha: ${h[0]} de ${h[1]}. Puedes repetirla.</small>` : s.n === sigue ? '<small class="ap-ses-res">Te toca esta</small>' : '') + '</span></button></li>';
+    const ss = sesiones();
+    $('#ap-ruta').innerHTML = '<ol class="camino">' + ss.map(s => {
+      const h = hechas[s.n], ficha = G.taller.find(t => t.n === s.n);
+      return `<li><div><span class="nivel">Sesión ${s.n}${h ? ' · Completada' : ''}</span><h3>${esc(ficha.t)}</h3><p>${esc(ficha.meta)}</p></div>
+        <div class="pasos"><button class="btn" data-s="${s.n}" aria-label="${h?'Repetir':'Comenzar'} ejercicios de la sesión ${s.n}">${h?'Repetir ejercicios':'Comenzar ejercicios'}</button>
+        <a href="cuaderno.html#sesion-${s.n}" aria-label="Cuaderno interactivo de la sesión ${s.n}">Cuaderno interactivo</a></div></li>`;
     }).join('') + '</ol>';
-    $$('#ap-ruta .ap-ses').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
+    $$('#ap-ruta [data-s]').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
   }
 
   /* Pistas de escucha: mismo número y mismo orden que la guía impresa. La respuesta se ve al final. */
@@ -115,7 +91,7 @@
     $('#ap-pistas').closest('section').hidden = !ps.length;
     $('#ap-pistas').innerHTML = ps.map(p => `<div class="ap-pista"><h3>${p.p}. ${esc(p.t)}</h3><p>${esc(p.d)}</p><ol class="ap-pista-n">` +
       p.n.map((x, k) => `<li>${x.a ? `<button type="button" class="oir" data-a="${esc(x.a)}" aria-label="Pista ${k + 1}"></button>` : ''}<span>Pista ${k + 1}</span>` +
-        (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ol>' +
+        (x.a ? '' : ' <small class="audio-pendiente">Para leer</small>') + '</li>').join('') + '</ol>' +
       `<details class="ap-pista-r"><summary>Ver las respuestas</summary><ol>${p.n.map(x => `<li lang="arn">${esc(x.r)}</li>`).join('')}</ol></details></div>`).join('');
     activaOir($('#ap-pistas'));
   }
@@ -137,20 +113,23 @@
       if (!xs.length) return '';
       return `<details class="b1-voc"${k === 0 ? ' open' : ''}><summary>${p.p}. ${esc(p.t)} <small>${xs.length}</small></summary><ul class="dic">` +
         xs.map(x => `<li>${oir(x)}<b class="mz" lang="arn">${esc(x.mz)}</b>${x.d ? ' <span class="diamante" title="Armada por regla: verificar con hablante">◇</span>' : ''} <span class="es">${esc(x.es)}</span>` +
-          (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">audio pendiente</small>') + '</li>').join('') + '</ul></details>';
+          (x.nota ? ` <small class="dic-nota">${esc(x.nota)}</small>` : '') + (x.a ? '' : ' <small class="audio-pendiente">Para leer</small>') + '</li>').join('') + '</ul></details>';
     }).join('');
-    $('#ap-dic-nota').innerHTML = '<span class="diamante">◇</span> Forma armada por regla, sin fuente escrita en el banco: <b>verificar con hablante</b>. No entra en los ejercicios.' +
-      (sin ? ` · ${sin} frases todavía no tienen audio: están en el guion de grabación de esta guía.` : '');
+    const avisos = [];
+    if (G.items.some(x => x.d)) avisos.push('◇ indica una forma por confirmar con hablantes. No se usa en los ejercicios.');
+    if (sin) avisos.push('Las entradas sin audio pueden leerse y quedan fuera de los ejercicios de escucha.');
+    $('#ap-dic-nota').hidden = !avisos.length;
+    $('#ap-dic-nota').textContent = avisos.join(' ');
     activaOir($('#ap-dic'));
   }
 
   /* Arma una ronda: primero lo fallado en visitas anteriores, después el resto al azar.
-     En la Guía 2, las rondas de frases traen dos del chalin (Guía 1) para repasar. */
+     En la Unidad 2, las rondas de frases traen dos del chalin (Unidad 1) para repasar. */
   function rondaDe(m, pool, n) {
     const [, mem] = memG(), fall = mem.fall || [];
     const antes = pool.filter(x => fall.includes(clave(x))).slice(0, 3);
     let r = antes.concat(mezcla(pool.filter(x => !antes.includes(x)))).slice(0, n);
-    const G1 = G.n > 1 && DATOS && DATOS.guias.find(g => g.n === 1);
+    const G1 = G.n === 2 && DATOS && DATOS.guias.find(g => g.n === 1);
     if (G1 && ['escucha', 'inversa', 'dictado', 'decir'].includes(m)) {
       const m1 = lee().g1 || {}, f1 = m1.fall || [];
       const p1 = G1.items.filter(x => sirve(x) && (m !== 'dictado' || x.mz.split(' ').length <= 5) && (m !== 'decir' || corta(x)));
@@ -182,17 +161,17 @@
     if (!pasos.length) return;
     document.body.classList.add('en-sesion');
     inicio().hidden = true; juego().hidden = false;
-    entraPaso(); scrollTo(0, 0);
+    entraPaso(); scrollTo({top:0, behavior:'instant'});
   }
   function entraPaso() {
     modo = pasos[paso].modo; ronda = pasos[paso].items.slice(); i = 0; repetidas = new Set();
     if (pasos.length < 2) return muestra();
     juego().innerHTML = '<div class="pr-cab"><p class="pr-cuenta">Sesión ' + rutaSes.n + ` · paso ${paso + 1} de ${pasos.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Salir</button>' +
+      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
       `<div class="pr-barra" aria-hidden="true"><i style="width:${100 * paso / pasos.length}%"></i></div></div>` +
       `<div class="pr-tarea entra ap-paso"><p class="pr-tipo">Paso ${paso + 1} de ${pasos.length}</p><h2 class="pr-pide" tabindex="-1">${esc(MODOS[modo].t)}</h2>` +
       `<p>${esc(MODOS[modo].d)}</p><ol class="ap-pasos">${pasos.map((p, k) => `<li class="${k < paso ? 'hecho' : k === paso ? 'ahora' : ''}">${esc(MODOS[p.modo].t)}</li>`).join('')}</ol>` +
-      '<div class="pr-acciones"><button type="button" class="btn grande" id="ap-vamos">Empezar</button></div></div>';
+      '<div class="pr-acciones"><button type="button" class="btn grande" id="ap-vamos">Continuar</button></div></div>';
     $('#ap-salir').addEventListener('click', sale);
     $('#ap-vamos').addEventListener('click', muestra);
     $('.pr-pide', juego()).focus({ preventScroll: true });
@@ -211,7 +190,7 @@
   function cabeza() {
     const que = rutaSes ? `Sesión ${rutaSes.n} · ${MODOS[modo].t}` : MODOS[modo].t;
     return `<div class="pr-cab"><p class="pr-cuenta">${esc(que)} · ${i + 1} de ${ronda.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Salir</button>' +
+      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
       `<div class="pr-barra" role="progressbar" aria-label="Avance de la ronda" aria-valuemin="0" aria-valuemax="${ronda.length}" aria-valuenow="${i}"><i style="width:${100 * i / ronda.length}%"></i></div></div>`;
   }
 
@@ -220,7 +199,7 @@
     if (modo === 'modelo') return modelo();
     const x = ronda[i]; let cuerpo = '', pide = '';
     const otra = repetidas.has(clave(x)) && falladas.includes(x) ? '<p class="ap-otra-vez">Otra vez</p>' : '';
-    const rep = x.rep ? '<p class="ap-rep">Repaso de la Guía 1</p>' : '';
+    const rep = x.rep ? '<p class="ap-rep">Repaso de la Unidad 1</p>' : '';
     if (modo === 'escucha' || modo === 'dictado') {
       pide = modo === 'escucha' ? '¿Qué significa?' : 'Escucha y escribe';
       cuerpo = `<div class="es-botones"><button type="button" class="es-oir" id="ap-oir" data-a="${esc(x.a)}" aria-label="Escuchar el audio"><span aria-hidden="true"></span>Escuchar</button>` +
@@ -277,46 +256,75 @@
       '<div class="pr-acciones"></div></div>';
     $('#ap-salir').addEventListener('click', sale);
     const muestraTxt = k => $(`.ap-modelo li[data-k="${k}"] .mz`, juego()).classList.remove('oculta');
-    $$('.ap-modelo .oir', juego()).forEach(b => b.addEventListener('click', () => { suena(b.dataset.a, b); muestraTxt(b.closest('li').dataset.k); }));
-    let seguido = false;
-    $('#ap-todo').addEventListener('click', () => {
-      if (seguido) return; seguido = true;
-      const bs = $$('.ap-modelo .oir', juego());
-      const uno = k => {
-        if (k >= bs.length || !juego().contains(bs[0])) { seguido = false; return; }
-        suena(bs[k].dataset.a, bs[k]); muestraTxt(k);
-        const sigue = () => setTimeout(() => uno(k + 1), 500);
-        voz.onended = () => { bs[k].classList.remove('suena'); sigue(); };
-        voz.onerror = () => { bs[k].classList.remove('suena'); sigue(); };
+    const bs = $$('.ap-modelo .oir', juego()), todo = $('#ap-todo');
+    let turno = 0, espera;
+    function parar() {
+      turno++; clearTimeout(espera); voz.pause();
+      voz.onended = voz.onerror = null;
+      bs.forEach(b => b.classList.remove('suena'));
+      todo.textContent = 'Escuchar todo';
+    }
+    function tocar(k, serie, id) {
+      if (!todo.isConnected || id !== turno) return;
+      if (k >= bs.length) return parar();
+      const boton = bs[k];
+      let listo = false;
+      const fin = () => {
+        if (listo || id !== turno || !boton.isConnected) return;
+        listo = true;
+        boton.classList.remove('suena'); muestraTxt(k);
+        if (serie) espera = setTimeout(() => tocar(k + 1, true, id), 450);
       };
-      uno(0);
+      boton.classList.add('suena');
+      voz.src = 'audios/' + boton.dataset.a;
+      voz.playbackRate = 1;
+      voz.onended = voz.onerror = fin;
+      voz.play().catch(fin);
+    }
+    bs.forEach((b, k) => b.addEventListener('click', () => { parar(); tocar(k, false, turno); }));
+    todo.addEventListener('click', () => {
+      const detener = todo.textContent === 'Detener';
+      parar();
+      if (!detener) { todo.textContent = 'Detener'; tocar(0, true, turno); }
     });
+    $('#ap-salir').addEventListener('click', parar);
     $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${paso < pasos.length - 1 ? 'Siguiente paso' : 'Ver resultado'}</button>`;
-    $('#ap-sig').addEventListener('click', () => { voz.pause(); finPaso(); });
+    $('#ap-sig').addEventListener('click', () => { parar(); finPaso(); });
     $('.pr-pide', juego()).focus({ preventScroll: true });
   }
 
   /* Grabarse con MediaRecorder: la grabación vive solo en la memoria de esta pantalla */
   let flujo = null, urlVoz = null;
+  window.addEventListener('pagehide', () => { voz.pause(); sueltaVoz(); });
   function sueltaVoz() { if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; } if (urlVoz) { URL.revokeObjectURL(urlVoz); urlVoz = null; } }
   function grabadora() {
     const caja = $('#ap-mivoz');
     if (!navigator.mediaDevices || !window.MediaRecorder) { caja.innerHTML = '<p class="pr-nota">Este navegador no permite grabar. Dila en voz alta igual.</p>'; return; }
     const empieza = async () => {
-      try { flujo = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      try {
+        $('#ap-grabar').disabled = true;
+        sueltaVoz();
+        const entrada = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!caja.isConnected) { entrada.getTracks().forEach(t => t.stop()); return; }
+        flujo = entrada;
+      }
       catch (e) { caja.innerHTML = '<p class="pr-nota">No se pudo usar el micrófono. Dila en voz alta igual; no pasa nada.</p>'; return; }
-      const trozos = [], rec = new MediaRecorder(flujo);
+      const trozos = [], entrada = flujo;
+      let rec, corte;
+      try { rec = new MediaRecorder(entrada); rec.start(); }
+      catch { sueltaVoz(); caja.textContent = 'No se pudo grabar. Puedes practicar en voz alta.'; return; }
       rec.ondataavailable = e => { if (e.data.size) trozos.push(e.data); };
       rec.onstop = () => {
-        clearTimeout(corte); if (flujo) { flujo.getTracks().forEach(t => t.stop()); flujo = null; }
+        clearTimeout(corte); entrada.getTracks().forEach(t => t.stop());
+        if (entrada !== flujo || !caja.isConnected) return;
+        flujo = null;
         urlVoz = URL.createObjectURL(new Blob(trozos, { type: rec.mimeType || 'audio/webm' }));
         caja.innerHTML = `<p class="pr-rotulo">Tu voz</p><audio controls src="${urlVoz}"></audio><button type="button" class="btn sec" id="ap-grabar">● Grabar otra vez</button>`;
         $('#ap-grabar').addEventListener('click', empieza);
       };
-      rec.start();
       caja.innerHTML = '<button type="button" class="btn rojo" id="ap-parar">■ Parar</button><span class="pr-grabando">Grabando…</span>';
       $('#ap-parar').addEventListener('click', () => rec.state !== 'inactive' && rec.stop());
-      const corte = setTimeout(() => rec.state !== 'inactive' && rec.stop(), 10000);
+      corte = setTimeout(() => rec.state !== 'inactive' && rec.stop(), 10000);
     };
     $('#ap-grabar').addEventListener('click', empieza);
   }
@@ -424,11 +432,11 @@
     const fr = !total ? ['¡Kümey!', 'Dijiste las frases en voz alta. Eso también cuenta.']
       : r >= 9 ? ['Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!', 'Va muy bien tu mapuzugun. ¡Un afafan!']
         : r >= 5 ? ['Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.', 'Bien, salió bien. Aún falta prepararse en este tema.']
-          : ['Fotxü anay', '¡Pucha! Vuelve a la guía y prueba otra ronda: se aprende de a poco.'];
+          : ['Fotxü anay', '¡Pucha! Vuelve a la unidad y prueba otra ronda: se aprende de a poco.'];
     const repaso = falladas.map(x => x.o ? `<li>${esc(x.p)} <b>${esc(x.o[0])}</b></li>`
       : (x.f || x.orden) ? `<li><b class="mz" lang="arn">${esc(x.orden || fichas(x).ok.join(''))}</b> <span class="es">${esc(x.es)}</span></li>`
         : `<li>${oir(x)} <b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span></li>`).join('');
-    const titulo = rutaSes ? `Sesión ${rutaSes.n} · Guía ${G.n}` : `${MODOS[modo].t} · Guía ${G.n}`;
+    const titulo = rutaSes ? `Sesión ${rutaSes.n} · Unidad ${G.n}` : `${MODOS[modo].t} · Unidad ${G.n}`;
     juego().innerHTML = '<div class="pr-tarea entra es-final">' +
       `<p class="pr-tipo">${rutaSes ? 'Ruta terminada' : 'Ronda terminada'}</p><h2 class="pr-pide" tabindex="-1">${esc(titulo)}</h2>` +
       (total ? `<div class="puntaje"><span lang="arn">${NUM[pts] || pts}</span><small>${pts} de ${total}</small></div>` : '') +
@@ -437,10 +445,12 @@
       '<p class="pr-nota">Cada ronda suma una corrida a tu telar en Práctica.</p>' +
       (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p><div class="meta-hueco"></div>` : '') +
       '<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="ap-otra">Ka kiñe<small>Otra vez</small></button>' +
-      '<button type="button" class="btn sec grande" id="ap-volver">Volver a la guía</button></div></div>';
+      '<button type="button" class="btn sec grande" id="ap-volver">Volver a la unidad</button></div></div>';
     if (window.Telar) Telar.avisa($('.meta-hueco', juego()), false);
     activaOir(juego());
     const ses = rutaSes, m = modo;
+    if (ses) $('.pr-acciones', juego()).insertAdjacentHTML('beforebegin',
+      `<p><a class="btn" href="cuaderno.html#sesion-${ses.n}">Cuaderno interactivo</a></p>`);
     $('#ap-otra').addEventListener('click', () => { if (window.Personaje) Personaje.di('ka-kine'); ses ? ruta(ses) : empieza(m); });
     $('#ap-volver').addEventListener('click', sale);
     $('.pr-pide', juego()).focus({ preventScroll: true });
@@ -450,6 +460,6 @@
     voz.pause(); sueltaVoz();
     document.body.classList.remove('en-sesion');
     juego().hidden = true; juego().innerHTML = ''; inicio().hidden = false;
-    pintaRuta(); pintaModos(); scrollTo(0, 0);
+    pintaRuta(); pintaModos(); $('#t-ruta').scrollIntoView({behavior:'instant'});
   }
 })();

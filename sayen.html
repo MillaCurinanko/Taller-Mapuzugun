@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversar con Sayen · Wiñokintun mapuzugun mew</title>
+<meta name="theme-color" content="#213272">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="ruta.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main class="ruta" >
+<a class="vuelta" href="practica.html">‹ Volver a Práctica</a>
+<section class="chat">
+<header class="fila"><div><span class="nivel">Conversación guiada</span><h1>Conversar con Sayen</h1></div>
+<img src="img/guia/sayen.jpg" width="76" height="76" alt="Sayen"></header>
+<p>Responde con tus palabras o elige una frase. Puedes inventar tu nombre y los lugares. Sayen te da pistas sobre tu respuesta escrita y reproduce grabaciones del taller.</p>
+<div class="fila"><label><input type="checkbox" id="voz" checked> Escuchar las respuestas</label><button class="ligero" id="reiniciar">Volver a empezar</button></div>
+<div id="hilo" role="log" aria-label="Mensajes con Sayen" aria-live="polite"></div>
+<div id="respuestas" class="utiles"></div>
+<form id="enviar">
+<label for="accion">Quiero</label>
+<select id="accion"><option value="hablar">Conversar</option><option value="traducir">Traducir</option><option value="regla">Consultar una regla</option></select>
+<div class="fila"><input id="mensaje" type="text" maxlength="180" aria-label="Tu mensaje" placeholder="Escribe tu respuesta" autocomplete="off" required><button class="btn" id="enviarBtn" disabled>Enviar</button></div>
+</form>
+<p class="cuidado">Las traducciones son orientativas. Valídalas con personas que conozcan la lengua y la cultura mapuche de tu territorio.</p>
+<p role="status" id="info">Cargando…</p></section>
+</main>
+<script src="voces.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
- "nota": "Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.",
+ "nota": "Básico 1 · Audios del taller. ◇ indica una forma construida por regla que se debe verificar con hablantes.",
  "guias": [
   {
    "n": 1,
@@ -7,10 +7,6 @@
    "sub": "Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.",
    "modulo": "Módulos 1 y 2",
    "sesiones": "Sesiones 1 a 4",
-   "pdf": {
-    "color": "guias/basico-1/guia-1-chalin-color.pdf",
-    "byn": "guias/basico-1/guia-1-chalin-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
@@ -559,17 +555,17 @@
       "Dice que es eymi",
       "Dice que es una pregunta"
      ],
-     "x": "-la- niega lo que dice la palabra: kümelkalelan es «no estoy bien».",
+     "x": "En el modo indicativo podemos negar con -la-. Kümelkalelan significa «no estoy bien». Más adelante veremos otras formas de negar.",
      "pt": "V"
     },
     {
-     "p": "¿Dónde va -la-?",
+     "p": "¿Dónde va -la- en kümelkalelan?",
      "o": [
       "Justo antes de la persona: kümelka·le·la·n",
       "Al principio de la palabra",
       "Después de la persona"
      ],
-     "x": "Raíz, estado, negación y persona, siempre en ese orden.",
+     "x": "Aquí se añade -la- entre kümelkale- y la terminación personal -n.",
      "pt": "V"
     },
     {
@@ -603,13 +599,7 @@
      "pt": "VI"
     }
    ],
-   "web": [
-    {
-     "href": "guia-1.html",
-     "t": "Explicación web anterior de la Guía 1",
-     "s": "Grafemario, chat de Rayen y presentación en ocho partes"
-    }
-   ],
+   "web": [],
    "pistas": [
     {
      "p": "I",
@@ -650,6 +640,419 @@
       }
      ]
     }
+   ],
+   "taller": [
+    {
+     "n": 1,
+     "g": 1,
+     "t": "El oído primero",
+     "meta": "Reconoce cuatro sonidos y aprende a pedir ayuda.",
+     "escena": [
+      {
+       "quien": "Sayen",
+       "mz": "¿Kelluafen?",
+       "es": "¿Me ayudas?",
+       "a": "kelluafen.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Feley.",
+       "es": "De acuerdo.",
+       "a": "feley.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+       "es": "¿Cómo se dice esto en mapuzugun?",
+       "a": "chumgechi-pigey-tufa-mapuzugun-mew.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Ruka.",
+       "es": "Casa.",
+       "a": "ruka.mp3"
+      }
+     ],
+     "pista": "En el taller escribimos en Azümchefe. Escucha cada palabra completa. Luego vuelve a decirla más despacio y busca el sonido que se indica. La ü es una vocal distinta de la u. Para probarla, empieza con la lengua como al decir u y relaja los labios.",
+     "ejercicio": "Completa cada palabra con ü, g, tx o z. Usa cada opción una vez. Cantar   ·   __lkantun Hermana o hermano   ·   lam__en Año   ·   __ipantu Hablar   ·   __ugun\nSayen quiere saber cómo se dice «casa». Rodea la pregunta que pide ayuda y escribe la respuesta de Txewa en la línea. ¿Kelluafen?     /     ¿Chumleymi? ¿Chumgechi pigey tüfa mapuzugun mew? Txewa    ___________________________________",
+     "clave": "ülkantun, lamgen, txipantu, zugun. Para pedir ayuda, ¿Kelluafen? Txewa dice «Ruka» (casa).",
+     "dupla": "Di ruka. Luego apunta a algo que tengas cerca y ensaya la pregunta de Sayen. Si estás con alguien, espera su respuesta.",
+     "logro": "Puedo reconocer los cuatro sonidos y pedir ayuda.",
+     "concepto": "Escuchar antes de repetir",
+     "ejemplos": [
+      {
+       "mz": "ülkantun",
+       "es": "Cantar · escucha la ü inicial.",
+       "a": "ulkantun.mp3"
+      },
+      {
+       "mz": "lamgen",
+       "es": "Hermana o hermano · escucha la g después de la m.",
+       "a": "lamgen.mp3"
+      },
+      {
+       "mz": "txipantu",
+       "es": "Año · tx representa un solo sonido.",
+       "a": "txipantu.mp3"
+      },
+      {
+       "mz": "zugun",
+       "es": "Hablar · escucha la z al comienzo.",
+       "a": "zugun.mp3"
+      }
+     ],
+     "observa": "La g de lamgen es nasal, como el sonido de la n antes de la c en «banco». En el habla huenteche de este taller oirás z. En otros territorios puedes escuchar d. Compara las voces sin tener que cambiar tu forma de hablar.",
+     "practica": [
+      {
+       "t": "Busca el sonido",
+       "p": "Completa cada palabra con ü, g, tx o z. Usa cada opción una vez.",
+       "items": [
+        "Cantar   ·   __lkantun",
+        "Hermana o hermano   ·   lam__en",
+        "Año   ·   __ipantu",
+        "Hablar   ·   __ugun"
+       ]
+      },
+      {
+       "t": "Pide ayuda",
+       "p": "Sayen quiere saber cómo se dice «casa». Rodea la pregunta que pide ayuda y escribe la respuesta de Txewa en la línea.",
+       "items": [
+        "¿Kelluafen?     /     ¿Chumleymi?",
+        "¿Chumgechi pigey tüfa mapuzugun mew?",
+        "Txewa    ___________________________________"
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Sayen",
+      "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
+      "es": "¿Cómo se dice esto en mapuzugun? Tüfa señala «esto». Mapuzugun mew indica en qué lengua quieres escuchar la respuesta. Txewa le dice ruka, «casa».",
+      "a": "chumgechi-pigey-tufa-mapuzugun-mew.mp3"
+     }
+    },
+    {
+     "n": 2,
+     "g": 1,
+     "t": "A quién saludo",
+     "meta": "Elige el saludo según a quién te diriges.",
+     "escena": [
+      {
+       "quien": "Sayen",
+       "mz": "Mari mari papay.",
+       "es": "Hola, papay.",
+       "a": "mari-mari-papay.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "Mari mari lamgen.",
+       "es": "Hola, lamgen.",
+       "a": "mari-mari-lamgen.mp3"
+      }
+     ],
+     "pista": "Chalin es saludar. El saludo puede nombrar el vínculo con la persona que tienes delante. Cuando Sayen saluda a Kuche, una mujer mayor, le dice papay. Al contestar, Kuche se dirige a Sayen. Por eso cambia la palabra al final.",
+     "ejercicio": "Escribe kom pu che, chachay o papay al final de cada saludo. A todo el grupo     ·     Mari mari ____________________ . A Fücha     ·     Mari mari ____________________ . A Kuche     ·     Mari mari ____________________ .\nAhora responden las otras personas. Rodea una opción en cada línea. Kuche saluda a Sayen     ·     lamgen   /   chachay Fücha saluda a Txewa     ·     peñi   /   papay",
+     "clave": "Grupo, kom pu che. Fücha, chachay. Kuche, papay. Kuche dice lamgen a Sayen y Fücha dice peñi a Txewa.",
+     "dupla": "Imagina que entras a una reunión. Saluda al grupo y luego a una persona mayor. Deja un momento para que pueda responder.",
+     "logro": "Puedo adaptar mi saludo a la persona o al grupo.",
+     "concepto": "¿A quién le dices mari mari?",
+     "ejemplos": [
+      {
+       "mz": "Mari mari kom pu che.",
+       "es": "Hola a toda la gente. Se dirige al grupo.",
+       "a": "mari-mari-kom-pu-che.mp3"
+      },
+      {
+       "mz": "Mari mari papay.",
+       "es": "Sayen saluda con respeto a Kuche.",
+       "a": "mari-mari-papay.mp3"
+      },
+      {
+       "mz": "Mari mari chachay.",
+       "es": "Sayen saluda con respeto a Fücha.",
+       "a": "mari-mari-chachay.mp3"
+      },
+      {
+       "mz": "Mari mari lamgen.",
+       "es": "Kuche responde a Sayen.",
+       "a": "mari-mari-lamgen.mp3"
+      }
+     ],
+     "observa": "En los ejemplos del taller, dos hombres pueden saludarse con peñi. Entre mujeres o entre una mujer y un hombre usamos lamgen. En tu familia o territorio puedes encontrar otros tratos.",
+     "practica": [
+      {
+       "t": "Saluda como Sayen",
+       "p": "Escribe kom pu che, chachay o papay al final de cada saludo.",
+       "items": [
+        "A todo el grupo     ·     Mari mari ____________________ .",
+        "A Fücha     ·     Mari mari ____________________ .",
+        "A Kuche     ·     Mari mari ____________________ ."
+       ]
+      },
+      {
+       "t": "Cambia de lugar",
+       "p": "Ahora responden las otras personas. Rodea una opción en cada línea.",
+       "items": [
+        "Kuche saluda a Sayen     ·     lamgen   /   chachay",
+        "Fücha saluda a Txewa     ·     peñi   /   papay"
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Fücha",
+      "mz": "Mari mari peñi.",
+      "es": "Fücha saluda a Txewa. Si el grupo entero entra con él, Fücha puede dirigirse a todas las personas diciendo Mari mari kom pu che.",
+      "a": "mari-mari-peni.mp3"
+     }
+    },
+    {
+     "n": 3,
+     "g": 1,
+     "t": "¿Chumleymi?",
+     "meta": "Pregunta cómo está alguien y responde según lo que escuchaste.",
+     "escena": [
+      {
+       "quien": "Txewa",
+       "mz": "Mari mari lamgen. ¿Chumleymi?",
+       "es": "Hola, lamgen. ¿Cómo estás?",
+       "a": "mari-mari-lamgen-chumleymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Kümelkalen. ¿Eymi kay?",
+       "es": "Estoy bien. ¿Y tú?",
+       "a": "kumelkalen-eymi-kay.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Iñche ka kümelkalen.",
+       "es": "Yo también estoy bien.",
+       "a": "inche-ka-kumelkalen.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Feley. Pewkayal, lamgen.",
+       "es": "De acuerdo. Hasta luego, lamgen.",
+       "a": "feley-pewkayal-lamgen.mp3"
+      }
+     ],
+     "pista": "¿Chumleymi? significa «¿Cómo estás?». Quien responde puede preguntar a su vez ¿Eymi kay?, «¿Y tú?». Imagina que eres Txewa. Tú estás bien en los dos casos. Escucha primero cómo se siente Sayen.",
+     "ejercicio": "En ambos casos Txewa está bien. En el primero quiere decir «Yo también estoy bien». En el segundo, «Yo estoy bien». Rodea su respuesta en cada caso. Sayen    Kümelkalen. ¿Eymi kay?   (Estoy bien. ¿Y tú?) Txewa    Iñche ka kümelkalen.    /    Iñche kümelkalen. Sayen    Kutxankülen. ¿Eymi kay?   (Estoy enferma. ¿Y tú?) Txewa    Iñche ka kümelkalen.    /    Iñche kümelkalen.\nCompleta cada frase con zugun, zuguymi o zuguy. Yo hablé    ·    Iñche ________________ . Tú hablaste    ·    Eymi ________________ . Ella habló    ·    Fey ________________ .",
+     "clave": "Si ambos están bien, Iñche ka kümelkalen. Si Sayen está enferma, Iñche kümelkalen. En orden, zugun, zuguymi y zuguy.",
+     "dupla": "Lee en voz alta los dos papeles. Vuelve a decirlos sin mirar la respuesta de Txewa. ¿En cuál dirías «también» en español?",
+     "logro": "Puedo decidir cuándo usar ka al responder.",
+     "pronombres": [
+      [
+       "Primera",
+       "iñche",
+       "iñchiw",
+       "iñchiñ"
+      ],
+      [
+       "Segunda",
+       "eymi",
+       "eymu",
+       "eymün"
+      ],
+      [
+       "Tercera",
+       "fey",
+       "feyegu",
+       "feyegün"
+      ]
+     ],
+     "verbos": [
+      {
+       "mz": "Iñche zugun.",
+       "es": "Yo hablé · zugu-n",
+       "a": "inche-zugun.mp3"
+      },
+      {
+       "mz": "Eymi zuguymi.",
+       "es": "Tú hablaste · zugu-ymi",
+       "a": "eymi-zuguymi.mp3"
+      },
+      {
+       "mz": "Fey zuguy.",
+       "es": "Ella o él habló · zugu-y",
+       "a": "fey-zuguy.mp3"
+      }
+     ],
+     "antes": [
+      "Los pronombres permiten reconocer a quien habla (primera persona), a quien escucha (segunda) y a quien se menciona (tercera). Hay formas para una persona (singular), dos (dual) y más de dos (plural). Por ahora practicaremos solo el singular.",
+      "El infinitivo nombra una acción sin decir quién la realiza. En una lista, zugun significa «hablar» y txipan, «salir». Conjugar es cambiar la forma del verbo para indicar, por ejemplo, quién realiza la acción.",
+      "Usamos el modo indicativo para contar lo que ocurre o lo que ocurrió. En este ejemplo, zugu- es la raíz, la parte que se mantiene. Cambia la terminación según la persona. Los guiones sirven para ver las partes. Al hablar y escribir usamos la palabra entera.",
+      "En la lista viste zugun, «hablar». En la frase Iñche zugun, la misma forma dice «yo hablé». El contexto permite distinguir los dos usos. Compara ahora Iñche txipan, «yo salí», y Fey txipay, «ella o él salió»."
+     ],
+     "concepto": "¿Cuándo puedo decir «yo también»?",
+     "ejemplos": [
+      {
+       "mz": "Kümelkalen. ¿Eymi kay?",
+       "es": "Sayen está bien y pregunta «¿Y tú?».",
+       "a": "kumelkalen-eymi-kay.mp3"
+      },
+      {
+       "mz": "Iñche ka kümelkalen.",
+       "es": "Txewa dice «Yo también estoy bien».",
+       "a": "inche-ka-kumelkalen.mp3"
+      },
+      {
+       "mz": "Kutxankülen. ¿Eymi kay?",
+       "es": "Ahora Sayen está enferma y pregunta «¿Y tú?».",
+       "a": "kutxankulen-eymi-kay.mp3"
+      },
+      {
+       "mz": "Iñche kümelkalen.",
+       "es": "Txewa dice «Yo estoy bien».",
+       "a": "inche-kumelkalen.mp3"
+      }
+     ],
+     "observa": "En esta respuesta, ka significa «también». Si ambos están bien, Txewa puede decir iñche ka. Si Sayen está enferma y Txewa está bien, él responde sin ka. La pregunta ¿Eymi kay? devuelve el turno en ambos casos.",
+     "practica": [
+      {
+       "t": "¿Qué le responde Txewa a Sayen?",
+       "p": "En ambos casos Txewa está bien. En el primero quiere decir «Yo también estoy bien». En el segundo, «Yo estoy bien». Rodea su respuesta en cada caso.",
+       "items": [
+        "Sayen    Kümelkalen. ¿Eymi kay?   (Estoy bien. ¿Y tú?)",
+        "Txewa    Iñche ka kümelkalen.    /    Iñche kümelkalen.",
+        "Sayen    Kutxankülen. ¿Eymi kay?   (Estoy enferma. ¿Y tú?)",
+        "Txewa    Iñche ka kümelkalen.    /    Iñche kümelkalen."
+       ]
+      },
+      {
+       "t": "¿Quién habló?",
+       "p": "Completa cada frase con zugun, zuguymi o zuguy.",
+       "items": [
+        "Yo hablé    ·    Iñche ________________ .",
+        "Tú hablaste    ·    Eymi ________________ .",
+        "Ella habló    ·    Fey ________________ ."
+       ]
+      }
+     ],
+     "comentarios": [
+      "La terminación -n corresponde a iñche, la persona que habla.",
+      "¿Eymi kay? significa «¿Y tú?».",
+      "Ambos están bien. Aquí ka expresa «también».",
+      "Sayen está enferma. Txewa está bien, así que responde sin ka."
+     ],
+     "modelo": {
+      "quien": "Sayen",
+      "mz": "Kutxankülen. ¿Eymi kay?",
+      "es": "«Estoy enferma. ¿Y tú?». Escucha la primera frase antes de contestar. Si estás bien, en esta conversación dirías Iñche kümelkalen.",
+      "a": "kutxankulen-eymi-kay.mp3"
+     }
+    },
+    {
+     "n": 4,
+     "g": 1,
+     "t": "Un chalin completo",
+     "meta": "Reconoce la negación en el indicativo y cierra el saludo.",
+     "escena": [
+      {
+       "quien": "Txewa",
+       "mz": "Mari mari chachay.",
+       "es": "Hola, chachay.",
+       "a": "mari-mari-chachay.mp3"
+      },
+      {
+       "quien": "Fücha",
+       "mz": "Mari mari peñi.",
+       "es": "Hola, peñi.",
+       "a": "mari-mari-peni.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "¿Chumleymi?",
+       "es": "¿Cómo estás?",
+       "a": "chumleymi.mp3"
+      },
+      {
+       "quien": "Fücha",
+       "mz": "Kümelkalelan. ¿Eymi kay?",
+       "es": "No estoy bien. ¿Y tú?"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Iñche kümelkalen.",
+       "es": "Yo estoy bien.",
+       "a": "inche-kumelkalen.mp3"
+      },
+      {
+       "quien": "Fücha",
+       "mz": "Feley. Pewayu, peñi.",
+       "es": "De acuerdo. Nos vemos, peñi.",
+       "a": "feley-pewayu-peni.mp3"
+      }
+     ],
+     "pista": "El indicativo también permite contar que algo no ocurrió o que alguien no está bien. Una manera de negar en este modo es agregar -la- antes de la terminación que indica la persona. Más adelante veremos otras formas de negar.",
+     "ejercicio": "Rodea la frase que corresponde a cada situación. Está bien     ·     Kümelkalen.   /   Kümelkalelan. No está bien     ·     Kümelkalen.   /   Kümelkalelan.\nNiega cada frase con -la-. Escribe la palabra completa, como en zugun, que pasa a ser zugulan. Tú hablaste   ·   zuguymi     /     No hablaste   __________________ Ella habló   ·   zuguy     /     No habló   __________________\nRodea la despedida que significa «nos vemos» entre dos. Pewayu.     /     Mañum.     /     Feley.",
+     "clave": "Kümelkalen y Kümelkalelan. Al negar, zugu-la-ymi y zugu-la-y se escriben zugulaymi y zugulay. Entre dos, Pewayu.",
+     "dupla": "Saluda a Fücha y pregúntale cómo está. Responde como él. Cierra el diálogo con una despedida y prueba después otro estado.",
+     "logro": "Puedo sostener un chalin desde el saludo hasta la despedida.",
+     "concepto": "Una forma de negar en el indicativo",
+     "ejemplos": [
+      {
+       "mz": "Kümelkalen.",
+       "es": "Estoy bien · kümelkale-n",
+       "a": "kumelkalen.mp3"
+      },
+      {
+       "mz": "Kümelkalelan.",
+       "es": "No estoy bien · kümelkale-la-n",
+       "a": "kumelkalelan.mp3"
+      },
+      {
+       "mz": "Zugulan.",
+       "es": "No hablé · zugu-la-n",
+       "a": "zugulan.mp3"
+      },
+      {
+       "mz": "Zugulaymi.",
+       "es": "No hablaste · zugu-la-ymi",
+       "a": "zugulaymi.mp3"
+      },
+      {
+       "mz": "Zugulay.",
+       "es": "No habló · zugu-la-y",
+       "a": "zugulay.mp3"
+      }
+     ],
+     "observa": "En kümelkalelan la terminación -n sigue indicando «yo». La parte -la- cambia lo que afirmamos. Para cerrar el saludo, Pewayu significa «nos vemos» entre dos personas. También puedes despedirte con Pewkayal, «hasta luego».",
+     "practica": [
+      {
+       "t": "¿Qué le pasa a Fücha?",
+       "p": "Rodea la frase que corresponde a cada situación.",
+       "items": [
+        "Está bien     ·     Kümelkalen.   /   Kümelkalelan.",
+        "No está bien     ·     Kümelkalen.   /   Kümelkalelan."
+       ]
+      },
+      {
+       "t": "Conserva la persona",
+       "p": "Niega cada frase con -la-. Escribe la palabra completa, como en zugun, que pasa a ser zugulan.",
+       "items": [
+        "Tú hablaste   ·   zuguymi     /     No hablaste   __________________",
+        "Ella habló   ·   zuguy     /     No habló   __________________"
+       ]
+      },
+      {
+       "t": "Cierra el encuentro",
+       "p": "Rodea la despedida que significa «nos vemos» entre dos.",
+       "items": [
+        "Pewayu.     /     Mañum.     /     Feley."
+       ]
+      }
+     ],
+     "comentarios": [
+      "Kümelkale-la-n conserva la -n de primera persona.",
+      "La terminación -ymi se mantiene. Añade -la- justo antes de ella.",
+      "Pewayu se usa para decir «nos vemos» entre dos personas."
+     ],
+     "modelo": {
+      "quien": "Fücha",
+      "mz": "Kümelkalelan. ¿Eymi kay?",
+      "es": "«No estoy bien. ¿Y tú?». La negación está dentro de la primera palabra. La segunda parte te invita a responder."
+     }
+    }
    ]
   },
   {
@@ -658,10 +1061,6 @@
    "sub": "Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.",
    "modulo": "Módulo 3",
    "sesiones": "Sesiones 5 a 8",
-   "pdf": {
-    "color": "guias/basico-1/guia-2-iney-am-ta-inche-color.pdf",
-    "byn": "guias/basico-1/guia-2-iney-am-ta-inche-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
@@ -680,7 +1079,7 @@
     },
     {
      "p": "IV",
-     "t": "Tuwün: de dónde viene mi gente",
+     "t": "Tuwün · Mi origen territorial",
      "s": "Sesión 6"
     },
     {
@@ -1246,11 +1645,11 @@
     {
      "p": "¿Qué es el tuwün?",
      "o": [
-      "El lugar de donde viene tu gente o donde naciste",
+      "El origen territorial que orienta nuestra identidad",
       "El lugar donde vives hoy",
       "Tu edad"
      ],
-     "x": "El tuwün puede ser distinto del lugar donde vives hoy, y puede ser una waria.",
+     "x": "El tuwün da forma a nuestra identidad mapuche, a nuestra manera de ser y de hablar. Puede ser distinto de donde vivimos hoy.",
      "pt": "IV"
     },
     {
@@ -1324,23 +1723,7 @@
      "pt": "V"
     }
    ],
-   "web": [
-    {
-     "href": "guia-2.html",
-     "t": "Iñche, eymi, fey",
-     "s": "La persona del verbo, con juegos de conjugación"
-    },
-    {
-     "href": "guia-3.html",
-     "t": "Tañi, tami, ñi",
-     "s": "Posesivos, pu y ke, y el orden de la frase"
-    },
-    {
-     "href": "conjugar.html",
-     "t": "Tabla de conjugación",
-     "s": "Cada verbo en iñche, eymi y fey, con audio"
-    }
-   ],
+   "web": [],
    "pistas": [
     {
      "p": "II",
@@ -1394,25 +1777,1504 @@
       }
      ]
     }
+   ],
+   "taller": [
+    {
+     "n": 5,
+     "g": 2,
+     "t": "La rueda de nombres",
+     "meta": "Pregunta un nombre y distingue quién se presenta.",
+     "escena": [
+      {
+       "quien": "Sayen",
+       "mz": "Mari mari kom pu che. Iñche ta Sayen pigen.",
+       "es": "Hola a todo el grupo. Me llamo Sayen."
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Fey Sayen pigey. Iñche ta Txewa pigen.",
+       "es": "Ella se llama Sayen. Yo me llamo Txewa."
+      }
+     ],
+     "pista": "¿Iney? pregunta por una persona. Para preguntar el nombre a quien tienes delante, usa ¿Iney pigeymi? Si respondes sobre ti, terminas con pigen. Para decir cómo se llama otra persona, terminas con pigey. Mira cómo cambia el final de pige-.",
+     "ejercicio": "Usa pigeymi, pigen y pigey una vez cada una. Preguntas a Kuche    ·    ¿Iney _______________________? Kuche responde    ·    Iñche ta Kuche __________________ . Tú la presentas    ·    Fey Kuche ______________________ .\nEscribe una cifra junto a cada palabra. Lee la serie primero. 1 kiñe    ·    2 epu    ·    3 küla    ·    4 meli    ·    5 kechu 6 kayu    ·    7 reqle    ·    8 pura    ·    9 aylla    ·    10 mari epu  ________         meli  ________         reqle  ________",
+     "clave": "¿Iney pigeymi? Iñche ta Kuche pigen. Fey Kuche pigey. Epu equivale a 2, meli a 4 y reqle a 7.",
+     "dupla": "Elige el nombre de un personaje. Pregunta por su nombre, responde como si fueras ese personaje y luego preséntalo.",
+     "logro": "Puedo presentarme y decir cómo se llama otra persona.",
+     "concepto": "Preguntar, responder y presentar",
+     "ejemplos": [
+      {
+       "mz": "¿Iney pigeymi?",
+       "es": "¿Cómo te llamas? · pige-ymi",
+       "a": "iney-pigeymi.mp3"
+      },
+      {
+       "mz": "Iñche ta Kuche pigen.",
+       "es": "Me llamo Kuche · pige-n"
+      },
+      {
+       "mz": "Fey Kuche pigey.",
+       "es": "Ella se llama Kuche · pige-y"
+      }
+     ],
+     "observa": "En la rueda, escucha el nombre de la persona anterior y preséntala antes de decir el tuyo. Puedes devolver la pregunta del nombre diciendo ¿Eymi kay, iney pigeymi?, «¿Y tú, cómo te llamas?».",
+     "practica": [
+      {
+       "t": "Completa cada frase en su línea",
+       "p": "Usa pigeymi, pigen y pigey una vez cada una.",
+       "items": [
+        "Preguntas a Kuche    ·    ¿Iney _______________________?",
+        "Kuche responde    ·    Iñche ta Kuche __________________ .",
+        "Tú la presentas    ·    Fey Kuche ______________________ ."
+       ]
+      },
+      {
+       "t": "Los números del 1 al 10",
+       "p": "Escribe una cifra junto a cada palabra. Lee la serie primero.",
+       "items": [
+        "1 kiñe    ·    2 epu    ·    3 küla    ·    4 meli    ·    5 kechu",
+        "6 kayu    ·    7 reqle    ·    8 pura    ·    9 aylla    ·    10 mari",
+        "epu  ________         meli  ________         reqle  ________"
+       ]
+      }
+     ],
+     "serie": [
+      "kiñe",
+      "epu",
+      "küla",
+      "meli",
+      "kechu",
+      "kayu",
+      "reqle",
+      "pura",
+      "aylla",
+      "mari"
+     ],
+     "comentarios": [
+      "Al preguntar a otra persona usas la terminación -ymi.",
+      "Kuche habla de sí misma. Usa la terminación -n.",
+      "Al hablar de Kuche usas la tercera persona, -y.",
+      "En la serie, reqle va entre kayu (6) y pura (8)."
+     ],
+     "modelo": {
+      "quien": "Txewa",
+      "mz": "Fey Sayen pigey. Iñche ta Txewa pigen.",
+      "es": "«Ella se llama Sayen. Yo me llamo Txewa». Observa cómo se pasa de fey a iñche y de pigey a pigen."
+     }
+    },
+    {
+     "n": 6,
+     "g": 2,
+     "t": "Edad y tuwün",
+     "meta": "Habla del origen territorial y entiende cómo se expresa la edad.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "¿Chumten txipantu nieymi?",
+       "es": "¿Cuántos años tienes?",
+       "a": "chumten-txipantu-nieymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Iñche epu mari meli txipantu nien.",
+       "es": "Tengo 24 años."
+      },
+      {
+       "quien": "Kuche",
+       "mz": "¿Chew tuwimi?",
+       "es": "¿De dónde vienes?",
+       "a": "chew-tuwimi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume.",
+       "a": "tani-tuwun-mew.mp3"
+      }
+     ],
+     "pista": "El tuwün es el origen territorial desde el que construimos nuestra identidad mapuche. Orienta nuestra manera de ser, de relacionarnos y de hablar. Por ejemplo, Cristián vincula su pronunciación de la z en mapuzugun con su identidad huenteche.",
+     "ejercicio": "Completa con txipantu o tuwün. Si prefieres, habla como Sayen. ¿Chumten txipantu nieymi?     ·     ¿Cuántos años tienes? Iñche epu mari meli _______________ nien. ¿Chew tuwimi?     ·     ¿De dónde vienes? Tañi _______________ Eltume mapu mew.\nAnota la edad en cifras. Busca primero dónde aparece mari. mari epu   _______    epu mari   _______    epu mari meli   _______",
+     "clave": "Txipantu va con la edad y tuwün con el origen. Mari epu es 12, epu mari es 20 y epu mari meli es 24.",
+     "dupla": "Cuenta solo lo que quieras compartir. Puedes practicar con los datos de Sayen. Si todavía estás conociendo tu historia, puedes responder Kimlan.",
+     "logro": "Puedo distinguir una pregunta sobre edad de otra sobre tuwün.",
+     "concepto": "¿Qué compartimos al decir tuwün?",
+     "ejemplos": [
+      {
+       "mz": "¿Chew tuwimi?",
+       "es": "¿De dónde vienes? Aquí se pregunta por el origen territorial.",
+       "a": "chew-tuwimi.mp3"
+      },
+      {
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume. Tañi significa «mi» y mapu, «tierra» o «territorio».",
+       "a": "tani-tuwun-mew.mp3"
+      },
+      {
+       "mz": "Kimlan.",
+       "es": "No sé. Puedes decirlo si aún no conoces tu tuwün.",
+       "a": "kimlan.mp3"
+      }
+     ],
+     "observa": "Para la edad usamos txipantu, «año». En epu mari el dos indica dos decenas (20). Después de mari se suman unidades. Así, mari epu es 12 y epu mari meli es 24. Nien significa «tengo» y nieymi, «tienes».",
+     "practica": [
+      {
+       "t": "Reconoce cada pregunta",
+       "p": "Completa con txipantu o tuwün. Si prefieres, habla como Sayen.",
+       "items": [
+        "¿Chumten txipantu nieymi?     ·     ¿Cuántos años tienes?",
+        "Iñche epu mari meli _______________ nien.",
+        "¿Chew tuwimi?     ·     ¿De dónde vienes?",
+        "Tañi _______________ Eltume mapu mew."
+       ]
+      },
+      {
+       "t": "Cuenta por decenas",
+       "p": "Anota la edad en cifras. Busca primero dónde aparece mari.",
+       "items": [
+        "mari epu   _______    epu mari   _______    epu mari meli   _______"
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Sayen",
+      "mz": "Iñche epu mari meli txipantu nien.",
+      "es": "«Tengo 24 años». Kuche preguntó ¿Chumten txipantu nieymi?, «¿Cuántos años tienes?». Chumten pregunta por una cantidad. El número va antes de txipantu."
+     }
+    },
+    {
+     "n": 7,
+     "g": 2,
+     "t": "Origen y lugar de residencia",
+     "meta": "Distingue el lugar donde vives de tu origen territorial.",
+     "escena": [
+      {
+       "quien": "Txewa",
+       "mz": "¿Chew tuwimi?",
+       "es": "¿De dónde vienes?",
+       "a": "chew-tuwimi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume.",
+       "a": "tani-tuwun-mew.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "¿Chew mületuymi?",
+       "es": "¿Dónde vives?",
+       "a": "chew-muletuymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Mülen Santiago waria mew.",
+       "es": "Vivo en Santiago.",
+       "a": "mulen-mew.mp3"
+      }
+     ],
+     "pista": "Waria significa «ciudad» y lelfun, «campo» o «sector rural». Para situar algo en un lugar usamos mew después del nombre de ese lugar. En español ponemos «en» antes. Compara el orden de las palabras en estos ejemplos.",
+     "ejercicio": "Responde como Sayen. Completa con Eltume o Santiago. ¿Chew tuwimi?     ·     ¿De dónde vienes? Tañi tuwün _______________ mapu mew. ¿Chew mületuymi?     ·     ¿Dónde vives? Mülen _______________ waria mew.\nEscribe cada expresión en mapuzugun. Usa waria, lelfun y mew. En la ciudad     ·     ______________________________ En el campo     ·     ______________________________",
+     "clave": "Eltume es el origen y Santiago la residencia. En la ciudad se dice waria mew y en el campo, lelfun mew. Mew va después del lugar.",
+     "dupla": "Di en voz alta dónde vive Sayen. Imagina que cambia de residencia. ¿Cuál de las dos respuestas cambiaría?",
+     "logro": "Puedo hablar de dos lugares sin confundir su significado.",
+     "concepto": "¿De dónde vienes y dónde vives?",
+     "ejemplos": [
+      {
+       "mz": "waria mew",
+       "es": "En la ciudad · waria + mew"
+      },
+      {
+       "mz": "lelfun mew",
+       "es": "En el campo o en un sector rural · lelfun + mew"
+      },
+      {
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume. Hablo de mi origen territorial.",
+       "a": "tani-tuwun-mew.mp3"
+      },
+      {
+       "mz": "Mülen Santiago waria mew.",
+       "es": "Vivo en la ciudad de Santiago. Mülen indica aquí dónde vivo.",
+       "a": "mulen-mew.mp3"
+      }
+     ],
+     "observa": "El tuwün y el lugar donde vivimos pueden coincidir o ser distintos. Mew también aparece en mapuzugun mew, «en mapuzugun». En esa frase indica la lengua en que hablamos.",
+     "practica": [
+      {
+       "t": "¿Qué dato pide Txewa?",
+       "p": "Responde como Sayen. Completa con Eltume o Santiago.",
+       "items": [
+        "¿Chew tuwimi?     ·     ¿De dónde vienes?",
+        "Tañi tuwün _______________ mapu mew.",
+        "¿Chew mületuymi?     ·     ¿Dónde vives?",
+        "Mülen _______________ waria mew."
+       ]
+      },
+      {
+       "t": "¿Dónde va mew?",
+       "p": "Escribe cada expresión en mapuzugun. Usa waria, lelfun y mew.",
+       "items": [
+        "En la ciudad     ·     ______________________________",
+        "En el campo     ·     ______________________________"
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Txewa",
+      "mz": "¿Chew mületuymi?",
+      "es": "«¿Dónde vives?». Chew pregunta por el lugar. Si escuchas Mülen Santiago waria mew, busca primero el nombre de la ciudad y luego la expresión waria mew.",
+      "a": "chew-muletuymi.mp3"
+     }
+    },
+    {
+     "n": 8,
+     "g": 2,
+     "t": "Mi presentación",
+     "meta": "Elige qué contar y enlaza las partes de una presentación.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "¿Iney pigeymi?",
+       "es": "¿Cómo te llamas?",
+       "a": "iney-pigeymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Iñche Sayen pigen.",
+       "es": "Me llamo Sayen.",
+       "a": "inche-pigen.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "¿Chew tuwimi?",
+       "es": "¿De dónde vienes?",
+       "a": "chew-tuwimi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume.",
+       "a": "tani-tuwun-mew.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "¿Chew mületuymi?",
+       "es": "¿Dónde vives?",
+       "a": "chew-muletuymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Mülen Santiago waria mew.",
+       "es": "Vivo en Santiago.",
+       "a": "mulen-mew.mp3"
+      }
+     ],
+     "pista": "Piensa qué te gustaría compartir. Primero puedes decir tu nombre. Después puedes contar tu tuwün y dónde vives hoy. Para practicar, puedes elegir un personaje y usar sus datos. Cada frase responde a una pregunta distinta.",
+     "ejercicio": "Escribe nombre, origen o residencia junto a cada pregunta. ¿Chew mületuymi?    ________________________ ¿Iney pigeymi?    ________________________ ¿Chew tuwimi?    ________________________\nCompleta con su nombre, su tuwün y la ciudad donde vive. Iñche ________________________ pigen. Tañi tuwün ________________________ mapu mew. Mülen ________________________ waria mew.",
+     "clave": "Las preguntas piden residencia, nombre y origen, en ese orden. En las respuestas de Sayen van Sayen, Eltume y Santiago.",
+     "dupla": "Saluda al grupo. Preséntate a tu manera o como Sayen y cierra con Fey müten. Mañum. Prueba otra vez mirando solo las preguntas.",
+     "logro": "Puedo presentarme sin leer y responder dos preguntas.",
+     "concepto": "Construye tu presentación",
+     "ejemplos": [
+      {
+       "mz": "Iñche Sayen pigen.",
+       "es": "Me llamo Sayen. Responde a ¿Iney pigeymi?",
+       "a": "inche-pigen.mp3"
+      },
+      {
+       "mz": "Tañi tuwün Eltume mapu mew.",
+       "es": "Mi tuwün es Eltume. Responde a ¿Chew tuwimi?",
+       "a": "tani-tuwun-mew.mp3"
+      },
+      {
+       "mz": "Mülen Santiago waria mew.",
+       "es": "Vivo en Santiago. Responde a ¿Chew mületuymi?",
+       "a": "mulen-mew.mp3"
+      },
+      {
+       "mz": "Fey müten. Mañum.",
+       "es": "Eso es todo. Gracias."
+      }
+     ],
+     "observa": "En una presentación se puede omitir la edad o reservar información personal. Si quieres enlazar dos lugares distintos, welu significa «pero» y fachantü significa «hoy».",
+     "practica": [
+      {
+       "t": "Escucha qué te piden",
+       "p": "Escribe nombre, origen o residencia junto a cada pregunta.",
+       "items": [
+        "¿Chew mületuymi?    ________________________",
+        "¿Iney pigeymi?    ________________________",
+        "¿Chew tuwimi?    ________________________"
+       ]
+      },
+      {
+       "t": "Habla como Sayen",
+       "p": "Completa con su nombre, su tuwün y la ciudad donde vive.",
+       "items": [
+        "Iñche ________________________ pigen.",
+        "Tañi tuwün ________________________ mapu mew.",
+        "Mülen ________________________ waria mew."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Kuche",
+      "mz": "¿Chew tuwimi?",
+      "es": "«¿De dónde vienes?». De las tres preguntas que recibió Sayen, esta le permite contar su vínculo con Eltume. Puede responder aunque hoy viva en otro lugar.",
+      "a": "chew-tuwimi.mp3"
+     }
+    }
    ]
-  }
- ],
- "proximas": [
+  },
   {
    "n": 3,
    "titulo": "Tañi pu che",
-   "sub": "Mi gente: la familia, los posesivos y presentar a otras personas.",
+   "sub": "Nombrar vínculos, preguntar por otra persona y presentarla.",
    "modulo": "Módulo 4",
-   "sesiones": "Sesiones 9 a 12"
+   "sesiones": "Sesiones 9 a 12",
+   "partes": [
+    {
+     "p": "I",
+     "t": "Parentesco y punto de vista",
+     "s": "Sesión 9"
+    },
+    {
+     "p": "II",
+     "t": "Preguntar por otra persona",
+     "s": "Sesión 10"
+    },
+    {
+     "p": "III",
+     "t": "Amistades y vínculos",
+     "s": "Sesión 11"
+    },
+    {
+     "p": "IV",
+     "t": "Presentar a alguien",
+     "s": "Sesión 12"
+    }
+   ],
+   "items": [
+    {
+     "mz": "ñuke",
+     "es": "madre",
+     "p": "I",
+     "a": "nuke.mp3"
+    },
+    {
+     "mz": "chaw",
+     "es": "padre",
+     "p": "I",
+     "a": "chaw.mp3"
+    },
+    {
+     "mz": "chuchu",
+     "es": "abuela materna",
+     "p": "I",
+     "a": "chuchu.mp3"
+    },
+    {
+     "mz": "lhaku",
+     "es": "abuelo paterno",
+     "p": "I",
+     "a": "lhaku.mp3"
+    },
+    {
+     "mz": "reñma",
+     "es": "familia",
+     "p": "I",
+     "a": "renma.mp3"
+    },
+    {
+     "mz": "fotüm",
+     "es": "hijo de un hombre",
+     "p": "I",
+     "a": "fotum.mp3"
+    },
+    {
+     "mz": "ñawe",
+     "es": "hija de un hombre",
+     "p": "I",
+     "a": "nawe.mp3"
+    },
+    {
+     "mz": "tañi ñuke",
+     "es": "mi madre",
+     "p": "I",
+     "a": "tani-nuke-b.mp3"
+    },
+    {
+     "mz": "tami ñuke",
+     "es": "tu madre",
+     "p": "I",
+     "a": "tami-nuke-b.mp3"
+    },
+    {
+     "mz": "tañi chaw",
+     "es": "mi padre",
+     "p": "I",
+     "a": "tani-chaw-b.mp3"
+    },
+    {
+     "mz": "tami chaw",
+     "es": "tu padre",
+     "p": "I",
+     "a": "tami-chaw-b.mp3"
+    },
+    {
+     "mz": "¿Chumleymi?",
+     "es": "¿Cómo estás?",
+     "p": "II",
+     "a": "chumleymi.mp3",
+     "g": "como-estas"
+    },
+    {
+     "mz": "¿Chumley tami ñuke?",
+     "es": "¿Cómo está tu madre?",
+     "p": "II",
+     "a": "chumley-tami-nuke.mp3"
+    },
+    {
+     "mz": "Kümelkaley tañi ñuke.",
+     "es": "Mi madre está bien.",
+     "p": "II",
+     "a": "kumelkaley-tani-nuke.mp3"
+    },
+    {
+     "mz": "¿Chumley tami chaw?",
+     "es": "¿Cómo está tu padre?",
+     "p": "II",
+     "a": "chumley-tami-chaw.mp3"
+    },
+    {
+     "mz": "¿Iney pigey tami ñuke?",
+     "es": "¿Cómo se llama tu madre?",
+     "p": "II",
+     "a": "iney-pigey-tami-nuke.mp3"
+    },
+    {
+     "mz": "Kümelkalen.",
+     "es": "Estoy bien.",
+     "p": "II",
+     "a": "kumelkalen.mp3",
+     "g": "estoy-bien"
+    },
+    {
+     "mz": "wenhüy",
+     "es": "amiga o amigo",
+     "p": "III",
+     "a": "wenhuy.mp3"
+    },
+    {
+     "mz": "tañi wenhüy",
+     "es": "mi amiga o amigo",
+     "p": "III",
+     "a": "tani-wenhuy-b.mp3"
+    },
+    {
+     "mz": "tami pu wenhüy",
+     "es": "tus amistades",
+     "p": "III",
+     "a": "tami-pu-wenhuy.mp3"
+    },
+    {
+     "mz": "tañi pu lamgen",
+     "es": "mis lamgen",
+     "p": "III",
+     "a": "tani-pu-lamgen.mp3"
+    },
+    {
+     "mz": "tañi lamgen",
+     "es": "mi lamgen",
+     "p": "III",
+     "a": "tani-lamgen-b.mp3"
+    },
+    {
+     "mz": "tami lamgen",
+     "es": "tu lamgen",
+     "p": "III",
+     "a": "tami-lamgen-b.mp3"
+    },
+    {
+     "mz": "tañi poyen",
+     "es": "mi pareja, con cariño",
+     "p": "III"
+    },
+    {
+     "mz": "tañi konpay",
+     "es": "mi pareja, con quien convivo",
+     "p": "III"
+    }
+   ],
+   "armar": [
+    {
+     "orden": "Tañi ñuke",
+     "es": "Mi madre",
+     "pt": "I"
+    },
+    {
+     "orden": "Tami chaw",
+     "es": "Tu padre",
+     "pt": "I"
+    },
+    {
+     "orden": "¿Chumley tami ñuke?",
+     "es": "¿Cómo está tu madre?",
+     "pt": "II"
+    },
+    {
+     "orden": "Kümelkaley tañi ñuke.",
+     "es": "Mi madre está bien.",
+     "pt": "II"
+    },
+    {
+     "orden": "¿Chumley tami chaw?",
+     "es": "¿Cómo está tu padre?",
+     "pt": "II"
+    },
+    {
+     "orden": "Tañi wenhüy",
+     "es": "Mi amiga o amigo",
+     "pt": "III"
+    },
+    {
+     "orden": "Tami pu wenhüy",
+     "es": "Tus amistades",
+     "pt": "III"
+    },
+    {
+     "orden": "Tañi pu lamgen",
+     "es": "Mis lamgen",
+     "pt": "III"
+    }
+   ],
+   "test": [
+    {
+     "p": "¿Con qué expresión hablas de la madre de tu interlocutor?",
+     "o": [
+      "Tami ñuke",
+      "Tañi ñuke",
+      "Tami chaw"
+     ],
+     "x": "Tami señala la relación con la persona que escucha.",
+     "pt": "I"
+    },
+    {
+     "p": "En la ficha del taller, ¿quién es la madre de tu madre?",
+     "o": [
+      "Chuchu",
+      "Lhaku",
+      "Chaw"
+     ],
+     "x": "En este ejemplo, chuchu nombra a la abuela materna.",
+     "pt": "I"
+    },
+    {
+     "p": "¿Qué expresión corresponde a «mi padre»?",
+     "o": [
+      "Tañi chaw",
+      "Tami chaw",
+      "Tañi ñuke"
+     ],
+     "x": "El vínculo con quien habla se indica aquí con tañi.",
+     "pt": "I"
+    },
+    {
+     "p": "¿Cuál pregunta es sobre una tercera persona?",
+     "o": [
+      "¿Chumley tami ñuke?",
+      "¿Chumleymi?",
+      "¿Eymi kay?"
+     ],
+     "x": "En chumley, la terminación -y se refiere a la madre.",
+     "pt": "II"
+    },
+    {
+     "p": "¿Cómo respondes que tu madre está bien?",
+     "o": [
+      "Kümelkaley tañi ñuke.",
+      "Kümelkalen.",
+      "¿Chumley tami ñuke?"
+     ],
+     "x": "Tañi ñuke nombra a tu madre. El verbo habla de ella.",
+     "pt": "II"
+    },
+    {
+     "p": "¿A quién se refiere la pregunta «¿Chumley tami chaw?»?",
+     "o": [
+      "Al padre de quien escucha",
+      "A la persona que habla",
+      "A la madre de quien escucha"
+     ],
+     "x": "Aquí chaw es padre y tami se refiere a la persona que escucha.",
+     "pt": "II"
+    },
+    {
+     "p": "¿Qué señala pu en «tami pu wenhüy»?",
+     "o": [
+      "Varias personas",
+      "La edad",
+      "Una pregunta"
+     ],
+     "x": "Pu señala un grupo de personas en esta expresión.",
+     "pt": "III"
+    },
+    {
+     "p": "¿Cómo dices «mi amiga o amigo»?",
+     "o": [
+      "Tañi wenhüy",
+      "Tami pu wenhüy",
+      "Tami ñuke"
+     ],
+     "x": "Tañi expresa el vínculo con quien habla y wenhüy nombra a la amistad.",
+     "pt": "III"
+    },
+    {
+     "p": "¿Qué fórmula se usó para nombrar a la pareja con quien se convive?",
+     "o": [
+      "Tañi konpay",
+      "Tañi wenhüy",
+      "Tañi ñuke"
+     ],
+     "x": "En este ejemplo, tañi konpay expresa ese vínculo de convivencia.",
+     "pt": "III"
+    }
+   ],
+   "web": [],
+   "pistas": [],
+   "taller": [
+    {
+     "n": 9,
+     "g": 3,
+     "t": "Tañi pu che",
+     "meta": "Distingue «mi» y «tu» según quién habla.",
+     "escena": [
+      {
+       "quien": "Sayen",
+       "mz": "Tañi ñuke.",
+       "es": "Mi madre.",
+       "a": "tani-nuke-b.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Tami ñuke.",
+       "es": "Tu madre.",
+       "a": "tami-nuke-b.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Tañi chaw.",
+       "es": "Mi padre.",
+       "a": "tani-chaw-b.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Tami chaw.",
+       "es": "Tu padre.",
+       "a": "tami-chaw-b.mp3"
+      }
+     ],
+     "pista": "Sayen le muestra a Txewa una foto de su madre. Al hablar de ella, Sayen dice tañi ñuke, «mi madre». Txewa mira la misma foto y le dice tami ñuke, «tu madre». Cambia quién habla. Los dos siguen hablando de la misma mujer.",
+     "ejercicio": "Completa con tañi o tami. Sayen habla de su familia y Txewa le responde. Sayen dice «mi madre»    ·    ______________ ñuke. Txewa dice «tu madre»    ·    ______________ ñuke. Sayen dice «mi padre»    ·    ______________ chaw. Txewa dice «tu padre»    ·    ______________ chaw.\nCompleta con tañi, tami o ñi según el ejemplo. Mi casa    ·    __________ ruka. Tu casa    ·    __________ ruka. Su casa (de Kuche)    ·    __________ ruka.",
+     "clave": "En la foto, tañi, tami, tañi y tami. La casa puede ser tañi ruka, tami ruka o ñi ruka según de quién hablemos.",
+     "dupla": "Imagina una foto o haz un dibujo. Nombra a la persona como Sayen y después responde como Txewa. Puedes inventar el vínculo.",
+     "logro": "Puedo cambiar de tañi a tami cuando cambia quién habla.",
+     "concepto": "La misma persona, dos puntos de vista",
+     "ejemplos": [
+      {
+       "mz": "Tañi ñuke.",
+       "es": "Mi madre · Sayen habla de su madre.",
+       "a": "tani-nuke-b.mp3"
+      },
+      {
+       "mz": "Tami ñuke.",
+       "es": "Tu madre · Txewa se dirige a Sayen.",
+       "a": "tami-nuke-b.mp3"
+      },
+      {
+       "mz": "Tañi chaw.",
+       "es": "Mi padre · Sayen habla de su padre.",
+       "a": "tani-chaw-b.mp3"
+      },
+      {
+       "mz": "Tami chaw.",
+       "es": "Tu padre · Txewa se dirige a Sayen.",
+       "a": "tami-chaw-b.mp3"
+      }
+     ],
+     "observa": "Tañi y tami van antes de la palabra que nombra el vínculo. También puedes usarlas con ruka, «casa». Compara tañi ruka, «mi casa», y tami ruka, «tu casa». En este ejemplo, para la casa de una tercera persona decimos ñi ruka, «su casa».",
+     "practica": [
+      {
+       "t": "Miran la misma foto",
+       "p": "Completa con tañi o tami. Sayen habla de su familia y Txewa le responde.",
+       "items": [
+        "Sayen dice «mi madre»    ·    ______________ ñuke.",
+        "Txewa dice «tu madre»    ·    ______________ ñuke.",
+        "Sayen dice «mi padre»    ·    ______________ chaw.",
+        "Txewa dice «tu padre»    ·    ______________ chaw."
+       ]
+      },
+      {
+       "t": "Ahora hablan de una casa",
+       "p": "Completa con tañi, tami o ñi según el ejemplo.",
+       "items": [
+        "Mi casa    ·    __________ ruka.",
+        "Tu casa    ·    __________ ruka.",
+        "Su casa (de Kuche)    ·    __________ ruka."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Txewa",
+      "mz": "Tami ñuke.",
+      "es": "«Tu madre». Si esa foto fuera de la madre de Txewa, ¿qué diría él? Tañi ñuke. Para decidir entre tañi y tami, fíjate en quién está hablando.",
+      "a": "tami-nuke-b.mp3"
+     }
+    },
+    {
+     "n": 10,
+     "g": 3,
+     "t": "Preguntar por alguien",
+     "meta": "Pregunta por alguien y responde desde tu lugar en la conversación.",
+     "escena": [
+      {
+       "quien": "Txewa",
+       "mz": "¿Chumleymi?",
+       "es": "¿Cómo estás?",
+       "a": "chumleymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Kümelkalen.",
+       "es": "Estoy bien.",
+       "a": "kumelkalen.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre?",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Kümelkaley tañi ñuke.",
+       "es": "Mi madre está bien.",
+       "a": "kumelkaley-tani-nuke.mp3"
+      }
+     ],
+     "pista": "Primero Txewa le pregunta a Sayen cómo está ella. Luego pregunta por la madre de Sayen. Fíjate en el final del verbo. En chumleymi, -ymi apunta a la persona que escucha. En chumley, -y se refiere a la persona por la que se pregunta.",
+     "ejercicio": "Rodea la respuesta que habla de la persona por la que pregunta Txewa. ¿Chumleymi?    ·    Kümelkalen.   /   Kümelkaley tañi ñuke. ¿Chumley tami ñuke?    ·    Kümelkalen.   /   Kümelkaley tañi ñuke.\nAhora hablan del padre de Sayen. Completa con tami o tañi. Txewa pregunta    ·    ¿Chumley _____________ chaw? Sayen responde    ·    Kümelkaley _____________ chaw.",
+     "clave": "Kümelkalen cuando respondo por mí. Kümelkaley tañi ñuke cuando hablo de mi madre. Para el padre, tami chaw y tañi chaw.",
+     "dupla": "Di primero «estoy bien» y después «mi madre está bien». Escucha qué cambia al final de kümelkale-. Puedes usar otro vínculo.",
+     "logro": "Puedo reconocer de quién se habla por la terminación del verbo.",
+     "concepto": "¿Por quién me estás preguntando?",
+     "ejemplos": [
+      {
+       "mz": "¿Chumleymi?",
+       "es": "¿Cómo estás? Txewa se dirige a Sayen.",
+       "a": "chumleymi.mp3"
+      },
+      {
+       "mz": "Kümelkalen.",
+       "es": "Estoy bien. Sayen responde sobre sí misma.",
+       "a": "kumelkalen.mp3"
+      },
+      {
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre? Txewa pregunta por otra persona.",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "mz": "Kümelkaley tañi ñuke.",
+       "es": "Mi madre está bien. Sayen habla de su madre.",
+       "a": "kumelkaley-tani-nuke.mp3"
+      }
+     ],
+     "observa": "En la segunda pregunta aparece tami porque Txewa le habla a Sayen de «tu madre». Sayen responde tañi porque dice «mi madre». En los dos turnos, la -y del verbo se mantiene porque hablan de ella.",
+     "practica": [
+      {
+       "t": "¿Quién está bien?",
+       "p": "Rodea la respuesta que habla de la persona por la que pregunta Txewa.",
+       "items": [
+        "¿Chumleymi?    ·    Kümelkalen.   /   Kümelkaley tañi ñuke.",
+        "¿Chumley tami ñuke?    ·    Kümelkalen.   /   Kümelkaley tañi ñuke."
+       ]
+      },
+      {
+       "t": "Pasa de «tu» a «mi»",
+       "p": "Ahora hablan del padre de Sayen. Completa con tami o tañi.",
+       "items": [
+        "Txewa pregunta    ·    ¿Chumley _____________ chaw?",
+        "Sayen responde    ·    Kümelkaley _____________ chaw."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Sayen",
+      "mz": "Kümelkaley tañi ñuke.",
+      "es": "«Mi madre está bien». Si Sayen hablara de su padre, podría cambiar solo la última palabra y decir Kümelkaley tañi chaw.",
+      "a": "kumelkaley-tani-nuke.mp3"
+     }
+    },
+    {
+     "n": 11,
+     "g": 3,
+     "t": "Amistades y vínculos",
+     "meta": "Usa pu para referirte a varias personas.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "Tañi wenhüy.",
+       "es": "Mi amiga o amigo.",
+       "a": "tani-wenhuy-b.mp3"
+      },
+      {
+       "quien": "Fücha",
+       "mz": "Tami pu wenhüy.",
+       "es": "Tus amigas o amigos.",
+       "a": "tami-pu-wenhuy.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "Tañi pu lamgen.",
+       "es": "Mis lamgen.",
+       "a": "tani-pu-lamgen.mp3"
+      }
+     ],
+     "pista": "Wenhüy nombra a una amiga o un amigo. Al hablar de varias personas, en estos ejemplos agregamos pu antes de la palabra que las nombra. Tañi y tami nos siguen diciendo desde qué relación hablamos.",
+     "ejercicio": "Escribe «una» o «varias» según la expresión. Tañi wenhüy    ·    ______________________ Tami pu wenhüy    ·    ______________________ Tañi pu lamgen    ·    ______________________\nEscribe la palabra que falta. Puedes usar tañi, tami o pu. Mis amistades    ·    Tañi __________ wenhüy. Tus amistades    ·    __________ pu wenhüy. Mi amiga    ·    __________ wenhüy.",
+     "clave": "Una, varias, varias. Las palabras que faltan son pu, tami y tañi. Pu se coloca delante de wenhüy.",
+     "dupla": "Nombra a una amistad. Ahora incluye a otras. Puedes hacerlo sin decir ningún nombre. ¿En qué lugar de la frase aparece pu?",
+     "logro": "Puedo distinguir uno o varios vínculos de amistad al escuchar.",
+     "concepto": "Una amistad o varias",
+     "ejemplos": [
+      {
+       "mz": "Tañi wenhüy.",
+       "es": "Mi amiga o amigo. Hablo de una persona.",
+       "a": "tani-wenhuy-b.mp3"
+      },
+      {
+       "mz": "Tañi pu wenhüy.",
+       "es": "Mis amigas o amigos. Ahora son varias personas."
+      },
+      {
+       "mz": "Tami pu wenhüy.",
+       "es": "Tus amigas o amigos. Hablo de tus vínculos.",
+       "a": "tami-pu-wenhuy.mp3"
+      },
+      {
+       "mz": "Tañi pu lamgen.",
+       "es": "Mis lamgen. Cambia el vínculo y se conserva el grupo.",
+       "a": "tani-pu-lamgen.mp3"
+      }
+     ],
+     "observa": "Ya escuchaste pu al saludar con Mari mari kom pu che. Allí kom incluye a todo el grupo y che significa «persona» o «gente». En tañi pu che estoy hablando de mi gente.",
+     "practica": [
+      {
+       "t": "¿Una persona o varias?",
+       "p": "Escribe «una» o «varias» según la expresión.",
+       "items": [
+        "Tañi wenhüy    ·    ______________________",
+        "Tami pu wenhüy    ·    ______________________",
+        "Tañi pu lamgen    ·    ______________________"
+       ]
+      },
+      {
+       "t": "¿Mis amistades o las tuyas?",
+       "p": "Escribe la palabra que falta. Puedes usar tañi, tami o pu.",
+       "items": [
+        "Mis amistades    ·    Tañi __________ wenhüy.",
+        "Tus amistades    ·    __________ pu wenhüy.",
+        "Mi amiga    ·    __________ wenhüy."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Kuche",
+      "mz": "Tañi pu lamgen.",
+      "es": "¿Cómo puedes decir «mis amistades»? Conserva tañi y pu. Cambia lamgen por wenhüy. La frase queda Tañi pu wenhüy.",
+      "a": "tani-pu-lamgen.mp3"
+     }
+    },
+    {
+     "n": 12,
+     "g": 3,
+     "t": "Presentar a otra persona",
+     "meta": "Presenta a una persona por su vínculo y su nombre.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "¿Iney pigey tami ñuke?",
+       "es": "¿Cómo se llama tu madre?",
+       "a": "iney-pigey-tami-nuke.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Tañi ñuke Ayelen pigey.",
+       "es": "Mi madre se llama Ayelen."
+      },
+      {
+       "quien": "Kuche",
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre?",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Kümelkaley tañi ñuke.",
+       "es": "Mi madre está bien.",
+       "a": "kumelkaley-tani-nuke.mp3"
+      }
+     ],
+     "pista": "Cuando Kuche pregunta ¿Iney pigey tami ñuke?, le habla a Txewa, pero quiere conocer el nombre de la madre de él. Por eso usa pigey. Si preguntara el nombre de Txewa directamente, diría ¿Iney pigeymi?",
+     "ejercicio": "Completa con Iney o Chumley. Para saber su nombre    ·    ¿___________ pigey tami ñuke? Para saber cómo está    ·    ¿_____________ tami ñuke?\nUsa pigen, pigey o kümelkaley una vez cada una. Dices tu nombre    ·    Iñche ta Txewa ______________ . Presentas a tu madre    ·    Tañi ñuke Ayelen ______________ . Dices que está bien    ·    ___________________ tañi ñuke.",
+     "clave": "Iney pregunta el nombre y Chumley, el estado. Txewa usa pigen para sí, pigey para Ayelen y Kümelkaley para contar que está bien.",
+     "dupla": "Presenta a una persona inventada. Di después cómo está. Si alguien te acompaña, pídele que te pregunte primero el nombre.",
+     "logro": "Puedo presentar a una tercera persona y responder sobre ella.",
+     "concepto": "Decir el nombre de otra persona",
+     "ejemplos": [
+      {
+       "mz": "¿Iney pigey tami ñuke?",
+       "es": "¿Cómo se llama tu madre?",
+       "a": "iney-pigey-tami-nuke.mp3"
+      },
+      {
+       "mz": "Tañi ñuke Ayelen pigey.",
+       "es": "Mi madre se llama Ayelen."
+      },
+      {
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre?",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "mz": "Kümelkaley tañi ñuke.",
+       "es": "Mi madre está bien.",
+       "a": "kumelkaley-tani-nuke.mp3"
+      }
+     ],
+     "observa": "En la respuesta, tañi ñuke presenta el vínculo, Ayelen nombra a la persona y pigey indica que se habla de ella. La terminación -y se repite en kümelkaley porque seguimos hablando de Ayelen.",
+     "practica": [
+      {
+       "t": "¿Nombre o estado?",
+       "p": "Completa con Iney o Chumley.",
+       "items": [
+        "Para saber su nombre    ·    ¿___________ pigey tami ñuke?",
+        "Para saber cómo está    ·    ¿_____________ tami ñuke?"
+       ]
+      },
+      {
+       "t": "Responde como Txewa",
+       "p": "Usa pigen, pigey o kümelkaley una vez cada una.",
+       "items": [
+        "Dices tu nombre    ·    Iñche ta Txewa ______________ .",
+        "Presentas a tu madre    ·    Tañi ñuke Ayelen ______________ .",
+        "Dices que está bien    ·    ___________________ tañi ñuke."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Txewa",
+      "mz": "Tañi ñuke Ayelen pigey.",
+      "es": "«Mi madre se llama Ayelen». Para presentarse ella misma, Ayelen podría decir Iñche ta Ayelen pigen."
+     }
+    }
+   ]
   },
   {
    "n": 4,
-   "titulo": "Witxan: la visita",
-   "sub": "Recibir y visitar, ofrecer y despedirse. Cierre con mizawün.",
+   "titulo": "Witxan",
+   "sub": "Recibir a una visita, conversar, agradecer y despedirte.",
    "modulo": "Módulo 5",
-   "sesiones": "Sesiones 13 a 15"
+   "sesiones": "Sesiones 13 a 15",
+   "partes": [
+    {
+     "p": "I",
+     "t": "Recibir y agradecer",
+     "s": "Sesión 13"
+    },
+    {
+     "p": "II",
+     "t": "Conversar y pedir una opinión",
+     "s": "Sesión 14"
+    },
+    {
+     "p": "III",
+     "t": "La visita completa",
+     "s": "Sesión 15"
+    }
+   ],
+   "items": [
+    {
+     "mz": "Küme akukonpaymi.",
+     "es": "Te doy la bienvenida.",
+     "p": "I",
+     "a": "kume-akukonpaymi.mp3"
+    },
+    {
+     "mz": "Mari mari papay.",
+     "es": "Hola, papay.",
+     "p": "I",
+     "a": "mari-mari-papay.mp3"
+    },
+    {
+     "mz": "Rume mañumeyu.",
+     "es": "Te agradezco mucho.",
+     "p": "I",
+     "a": "rume-manumeyu.mp3"
+    },
+    {
+     "mz": "Anüpage.",
+     "es": "Pasa a sentarte.",
+     "p": "I"
+    },
+    {
+     "mz": "Wagkutupage.",
+     "es": "Toma asiento acá.",
+     "p": "I"
+    },
+    {
+     "mz": "Mañum.",
+     "es": "Gracias.",
+     "p": "I",
+     "a": "manum.mp3",
+     "g": "gracias"
+    },
+    {
+     "mz": "Rume",
+     "es": "mucho",
+     "p": "I",
+     "a": "rume.mp3"
+    },
+    {
+     "mz": "mate",
+     "es": "mate",
+     "p": "I",
+     "a": "mate.mp3"
+    },
+    {
+     "mz": "Feley.",
+     "es": "De acuerdo.",
+     "p": "I",
+     "a": "feley.mp3"
+    },
+    {
+     "mz": "nütxam",
+     "es": "conversación, relato",
+     "p": "II",
+     "a": "nutxam.mp3"
+    },
+    {
+     "mz": "rakizuam",
+     "es": "pensamiento",
+     "p": "II",
+     "a": "rakizuam.mp3"
+    },
+    {
+     "mz": "piwke",
+     "es": "corazón",
+     "p": "II",
+     "a": "piwke.mp3"
+    },
+    {
+     "mz": "tami rakizuam",
+     "es": "tu pensamiento",
+     "p": "II",
+     "a": "tami-rakizuam-b.mp3"
+    },
+    {
+     "mz": "¿Chem piley tami rakizuam?",
+     "es": "¿Qué opinas?",
+     "p": "II"
+    },
+    {
+     "mz": "¿Chem piley tami piwke?",
+     "es": "¿Qué dice tu corazón?",
+     "p": "II"
+    },
+    {
+     "mz": "¿Chumley tami ñuke?",
+     "es": "¿Cómo está tu madre?",
+     "p": "II",
+     "a": "chumley-tami-nuke.mp3"
+    },
+    {
+     "mz": "Kümelkaley tañi ñuke.",
+     "es": "Mi madre está bien.",
+     "p": "II",
+     "a": "kumelkaley-tani-nuke.mp3"
+    },
+    {
+     "mz": "¿Kelluafen?",
+     "es": "¿Me ayudas?",
+     "p": "II",
+     "a": "kelluafen.mp3"
+    }
+   ],
+   "armar": [
+    {
+     "orden": "Küme akukonpaymi.",
+     "es": "Te doy la bienvenida.",
+     "pt": "I"
+    },
+    {
+     "orden": "Rume mañumeyu.",
+     "es": "Te agradezco mucho.",
+     "pt": "I"
+    },
+    {
+     "orden": "Mari mari papay.",
+     "es": "Hola, papay.",
+     "pt": "I"
+    },
+    {
+     "orden": "¿Chem piley tami rakizuam?",
+     "es": "¿Qué opinas?",
+     "pt": "II"
+    },
+    {
+     "orden": "¿Chem piley tami piwke?",
+     "es": "¿Qué dice tu corazón?",
+     "pt": "II"
+    },
+    {
+     "orden": "¿Chumley tami ñuke?",
+     "es": "¿Cómo está tu madre?",
+     "pt": "II"
+    }
+   ],
+   "test": [
+    {
+     "p": "Tu visita acaba de llegar. ¿Cómo le das la bienvenida?",
+     "o": [
+      "Küme akukonpaymi.",
+      "Pewkayal.",
+      "Rume mañumeyu."
+     ],
+     "x": "Küme akukonpaymi es la bienvenida dirigida a una persona.",
+     "pt": "I"
+    },
+    {
+     "p": "¿Qué dices para ofrecer asiento?",
+     "o": [
+      "Anüpage.",
+      "Kümelkalen.",
+      "Mañum."
+     ],
+     "x": "Anüpage invita a sentarse. También puedes oír Wagkutupage.",
+     "pt": "I"
+    },
+    {
+     "p": "¿Qué expresión agradece con énfasis?",
+     "o": [
+      "Rume mañumeyu.",
+      "Pewayu.",
+      "¿Eymi kay?"
+     ],
+     "x": "Rume expresa intensidad en este agradecimiento.",
+     "pt": "I"
+    },
+    {
+     "p": "¿Qué pregunta invita a compartir una opinión?",
+     "o": [
+      "¿Chem piley tami rakizuam?",
+      "¿Iney pigeymi?",
+      "¿Chew tuwimi?"
+     ],
+     "x": "La expresión con rakizuam invita a compartir el pensamiento.",
+     "pt": "II"
+    },
+    {
+     "p": "¿Cuál pregunta menciona el corazón?",
+     "o": [
+      "¿Chem piley tami piwke?",
+      "¿Chumley tami ñuke?",
+      "¿Chem piley tami rakizuam?"
+     ],
+     "x": "Piwke significa corazón.",
+     "pt": "II"
+    },
+    {
+     "p": "Tu visita pregunta por tu madre. ¿Qué respuesta corresponde?",
+     "o": [
+      "Kümelkaley tañi ñuke.",
+      "Pewkayal.",
+      "Mañum."
+     ],
+     "x": "La respuesta identifica a tu madre y dice cómo está.",
+     "pt": "II"
+    }
+   ],
+   "web": [],
+   "pistas": [],
+   "taller": [
+    {
+     "n": 13,
+     "g": 4,
+     "t": "Witxan",
+     "meta": "Recibe a una visita y responde a una invitación.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "Küme akukonpaymi.",
+       "es": "Te doy la bienvenida.",
+       "a": "kume-akukonpaymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Mari mari papay.",
+       "es": "Hola, papay.",
+       "a": "mari-mari-papay.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "Anüpage.",
+       "es": "Pasa a sentarte."
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Rume mañumeyu.",
+       "es": "Te agradezco mucho.",
+       "a": "rume-manumeyu.mp3"
+      }
+     ],
+     "pista": "Witxan se refiere aquí a la visita. Kuche recibe a Sayen en su casa. Fíjate en lo que hace cada una con sus palabras. Kuche da la bienvenida y ofrece asiento. Sayen saluda a Kuche y agradece la invitación.",
+     "ejercicio": "Escribe Kuche o Sayen según el diálogo. Da la bienvenida   ·   Küme akukonpaymi.    ______________ Saluda a la mayor   ·   Mari mari papay.    ______________ Ofrece asiento   ·   Anüpage.    ______________ Agradece   ·   Rume mañumeyu.    ______________\nKuche te dice Anüpage. Rodea la respuesta que expresa gratitud. Küme akukonpaymi.    /    Rume mañumeyu.    /    Anüpage.",
+     "clave": "Kuche, Sayen, Kuche y Sayen. Al recibir la invitación a sentarse, Sayen responde Rume mañumeyu.",
+     "dupla": "Imagina que abres la puerta y recibes a alguien. Ahora cambia de papel y responde como la visita. ¿Cómo agradecerías el asiento?",
+     "logro": "Puedo dar la bienvenida y ofrecer asiento.",
+     "concepto": "¿Quién recibe y quién llega?",
+     "ejemplos": [
+      {
+       "mz": "Küme akukonpaymi.",
+       "es": "Te doy la bienvenida. Habla quien recibe.",
+       "a": "kume-akukonpaymi.mp3"
+      },
+      {
+       "mz": "Mari mari papay.",
+       "es": "Hola, papay. Sayen saluda a Kuche.",
+       "a": "mari-mari-papay.mp3"
+      },
+      {
+       "mz": "Anüpage.",
+       "es": "Pasa a sentarte. Kuche invita a Sayen."
+      },
+      {
+       "mz": "Rume mañumeyu.",
+       "es": "Te agradezco mucho. Sayen agradece.",
+       "a": "rume-manumeyu.mp3"
+      }
+     ],
+     "observa": "Anüpage invita a alguien a hacer algo. Es una expresión que puedes aprender completa. La terminación que escuchas aquí cumple otra función que las de los ejemplos del indicativo.",
+     "practica": [
+      {
+       "t": "¿A quién le toca hablar?",
+       "p": "Escribe Kuche o Sayen según el diálogo.",
+       "items": [
+        "Da la bienvenida   ·   Küme akukonpaymi.    ______________",
+        "Saluda a la mayor   ·   Mari mari papay.    ______________",
+        "Ofrece asiento   ·   Anüpage.    ______________",
+        "Agradece   ·   Rume mañumeyu.    ______________"
+       ]
+      },
+      {
+       "t": "Llegas de visita",
+       "p": "Kuche te dice Anüpage. Rodea la respuesta que expresa gratitud.",
+       "items": [
+        "Küme akukonpaymi.    /    Rume mañumeyu.    /    Anüpage."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Sayen",
+      "mz": "Rume mañumeyu.",
+      "es": "«Te agradezco mucho». En el primer saludo aprendiste Mañum, «gracias». Aquí, rume le da intensidad al agradecimiento.",
+      "a": "rume-manumeyu.mp3"
+     }
+    },
+    {
+     "n": 14,
+     "g": 4,
+     "t": "Nütxam",
+     "meta": "Distingue una pregunta sobre alguien de una invitación a compartir.",
+     "escena": [
+      {
+       "quien": "Fücha",
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre?",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "quien": "Txewa",
+       "mz": "Kümelkaley tañi ñuke.",
+       "es": "Mi madre está bien.",
+       "a": "kumelkaley-tani-nuke.mp3"
+      },
+      {
+       "quien": "Fücha",
+       "mz": "¿Chem piley tami rakizuam?",
+       "es": "¿Qué opinas?"
+      }
+     ],
+     "pista": "En un nütxam, una conversación, podemos preguntar por otras personas y también escuchar lo que piensa o siente quien está con nosotros. Aquí chem significa «qué», piley se entiende como «dice» y tami como «tu».",
+     "ejercicio": "Completa cada invitación con rakizuam o piwke. Su opinión    ·    ¿Chem piley tami _______________________? Lo que dice su corazón    ·    ¿Chem piley tami __________________?\nRodea la palabra que significa «tu». Luego escribe la que significa «qué». ¿Chem piley tami rakizuam? ¿Qué?    ·    __________________________",
+     "clave": "Rakizuam invita a compartir un pensamiento y piwke alude al corazón. Tami equivale a «tu» y chem a «qué».",
+     "dupla": "Imagina que termina un encuentro. Elige una de las dos preguntas y dila en voz alta. Puedes pensar tu respuesta en la lengua que prefieras.",
+     "logro": "Puedo elegir una pregunta según lo que quiero conocer.",
+     "concepto": "Una pregunta que deja espacio",
+     "ejemplos": [
+      {
+       "mz": "¿Chumley tami ñuke?",
+       "es": "¿Cómo está tu madre? Se pregunta por una persona.",
+       "a": "chumley-tami-nuke.mp3"
+      },
+      {
+       "mz": "¿Chem piley tami rakizuam?",
+       "es": "¿Qué dice tu pensamiento? Es una manera de preguntar qué opinas."
+      },
+      {
+       "mz": "¿Chem piley tami piwke?",
+       "es": "¿Qué dice tu corazón? Es una invitación a compartir lo que sientes."
+      }
+     ],
+     "observa": "Al pasar de rakizuam, «pensamiento», a piwke, «corazón», se conserva la pregunta y cambia lo que se invita a compartir. Deja tiempo para la respuesta. Cada persona decide cuánto desea contar.",
+     "practica": [
+      {
+       "t": "¿Qué quieres saber?",
+       "p": "Completa cada invitación con rakizuam o piwke.",
+       "items": [
+        "Su opinión    ·    ¿Chem piley tami _______________________?",
+        "Lo que dice su corazón    ·    ¿Chem piley tami __________________?"
+       ]
+      },
+      {
+       "t": "Cambia una palabra",
+       "p": "Rodea la palabra que significa «tu». Luego escribe la que significa «qué».",
+       "items": [
+        "¿Chem piley tami rakizuam?",
+        "¿Qué?    ·    __________________________"
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Fücha",
+      "mz": "¿Chem piley tami rakizuam?",
+      "es": "Para entender la pregunta, recórrela por partes. Chem pide saber qué, piley indica lo que dice y tami rakizuam nombra tu pensamiento."
+     }
+    },
+    {
+     "n": 15,
+     "g": 4,
+     "t": "El encuentro de cierre",
+     "meta": "Combina lo aprendido y toma decisiones al escuchar.",
+     "escena": [
+      {
+       "quien": "Kuche",
+       "mz": "Küme akukonpaymi.",
+       "es": "Te doy la bienvenida.",
+       "a": "kume-akukonpaymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Mari mari papay.",
+       "es": "Hola, papay.",
+       "a": "mari-mari-papay.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "¿Chumleymi?",
+       "es": "¿Cómo estás?",
+       "a": "chumleymi.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Kümelkalen. ¿Eymi kay?",
+       "es": "Estoy bien. ¿Y tú?",
+       "a": "kumelkalen-eymi-kay.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "Iñche ka kümelkalen.",
+       "es": "Yo también estoy bien.",
+       "a": "inche-ka-kumelkalen.mp3"
+      },
+      {
+       "quien": "Sayen",
+       "mz": "Rume mañumeyu.",
+       "es": "Te agradezco mucho.",
+       "a": "rume-manumeyu.mp3"
+      },
+      {
+       "quien": "Kuche",
+       "mz": "Pewkayal.",
+       "es": "Hasta luego.",
+       "a": "pewkayal.mp3"
+      }
+     ],
+     "pista": "Ya puedes combinar un saludo, una pregunta, una respuesta y una despedida. La conversación cambia según lo que escuchas. Aquí Kuche recibe a Sayen y le pregunta cómo está. Sayen contesta y devuelve la pregunta.",
+     "ejercicio": "Usa papay, kay, ka y Pewkayal una vez cada una. Ambas están bien. Sayen saluda a Kuche    ·    Mari mari _____________ . Sayen responde    ·    Kümelkalen. ¿Eymi ___________? Kuche responde    ·    Iñche ___________ kümelkalen. Kuche se despide    ·    _____________________ .\nAhora Sayen dice «Kutxankülen. ¿Eymi kay?». Kuche está bien. Rodea la respuesta que expresa la diferencia. Iñche ka kümelkalen.     /     Iñche kümelkalen.",
+     "clave": "Papay, kay, ka y Pewkayal. Si Sayen está enferma y Kuche está bien, Kuche responde Iñche kümelkalen, sin ka.",
+     "dupla": "Ensaya el encuentro sin leerlo completo. Elige una forma de saludar, pregunta, escucha y despídete. Puedes volver a cualquier sesión para buscar una frase.",
+     "logro": "Puedo recibir o visitar a alguien y sostener un intercambio breve.",
+     "concepto": "Sostener el encuentro",
+     "ejemplos": [
+      {
+       "mz": "Küme akukonpaymi.",
+       "es": "Kuche da la bienvenida a Sayen.",
+       "a": "kume-akukonpaymi.mp3"
+      },
+      {
+       "mz": "Kümelkalen. ¿Eymi kay?",
+       "es": "Sayen está bien y le pregunta a Kuche cómo está.",
+       "a": "kumelkalen-eymi-kay.mp3"
+      },
+      {
+       "mz": "Iñche ka kümelkalen.",
+       "es": "Kuche también está bien. Aquí puede usar ka.",
+       "a": "inche-ka-kumelkalen.mp3"
+      },
+      {
+       "mz": "Rume mañumeyu.",
+       "es": "Sayen agradece.",
+       "a": "rume-manumeyu.mp3"
+      },
+      {
+       "mz": "Pewkayal.",
+       "es": "Kuche se despide hasta otro momento.",
+       "a": "pewkayal.mp3"
+      }
+     ],
+     "observa": "Piensa qué cambiaría si Sayen dijera Kutxankülen, «estoy enferma». Si Kuche sigue bien, puede responder Iñche kümelkalen. Para continuar, elige una pregunta sobre alguien o invita a compartir un pensamiento.",
+     "practica": [
+      {
+       "t": "Completa el encuentro",
+       "p": "Usa papay, kay, ka y Pewkayal una vez cada una. Ambas están bien.",
+       "items": [
+        "Sayen saluda a Kuche    ·    Mari mari _____________ .",
+        "Sayen responde    ·    Kümelkalen. ¿Eymi ___________?",
+        "Kuche responde    ·    Iñche ___________ kümelkalen.",
+        "Kuche se despide    ·    _____________________ ."
+       ]
+      },
+      {
+       "t": "Escucha un cambio",
+       "p": "Ahora Sayen dice «Kutxankülen. ¿Eymi kay?». Kuche está bien. Rodea la respuesta que expresa la diferencia.",
+       "items": [
+        "Iñche ka kümelkalen.     /     Iñche kümelkalen."
+       ]
+      }
+     ],
+     "modelo": {
+      "quien": "Kuche",
+      "mz": "Pewkayal.",
+      "es": "«Hasta luego». Si quisieras seguir conversando un poco más antes de despedirte, ¿qué preguntarías? Puedes volver a ¿Chumley tami ñuke?",
+      "a": "pewkayal.mp3"
+     }
+    }
+   ]
   }
  ],
+ "proximas": [],
  "vocabulario": [
   {
    "tema": "Presentarme",
@@ -1755,6 +3617,184 @@
      "es": "solo, no más",
      "a": "muten.mp3",
      "guia": 2
+    }
+   ]
+  },
+  {
+   "tema": "Tañi pu che",
+   "items": [
+    {
+     "mz": "ñuke",
+     "es": "madre",
+     "a": "nuke.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "chaw",
+     "es": "padre",
+     "a": "chaw.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "chuchu",
+     "es": "abuela materna",
+     "a": "chuchu.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "lhaku",
+     "es": "abuelo paterno",
+     "a": "lhaku.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "reñma",
+     "es": "familia",
+     "a": "renma.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "fotüm",
+     "es": "hijo de un hombre",
+     "a": "fotum.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "ñawe",
+     "es": "hija de un hombre",
+     "a": "nawe.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tañi ñuke",
+     "es": "mi madre",
+     "a": "tani-nuke-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tami ñuke",
+     "es": "tu madre",
+     "a": "tami-nuke-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tañi chaw",
+     "es": "mi padre",
+     "a": "tani-chaw-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tami chaw",
+     "es": "tu padre",
+     "a": "tami-chaw-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "¿Chumleymi?",
+     "es": "¿Cómo estás?",
+     "a": "chumleymi.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "Kümelkalen.",
+     "es": "Estoy bien.",
+     "a": "kumelkalen.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "wenhüy",
+     "es": "amiga o amigo",
+     "a": "wenhuy.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tañi wenhüy",
+     "es": "mi amiga o amigo",
+     "a": "tani-wenhuy-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tañi lamgen",
+     "es": "mi lamgen",
+     "a": "tani-lamgen-b.mp3",
+     "guia": 3
+    },
+    {
+     "mz": "tami lamgen",
+     "es": "tu lamgen",
+     "a": "tami-lamgen-b.mp3",
+     "guia": 3
+    }
+   ]
+  },
+  {
+   "tema": "Witxan",
+   "items": [
+    {
+     "mz": "Küme akukonpaymi.",
+     "es": "Te doy la bienvenida.",
+     "a": "kume-akukonpaymi.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "Rume mañumeyu.",
+     "es": "Te agradezco mucho.",
+     "a": "rume-manumeyu.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "Mañum.",
+     "es": "Gracias.",
+     "a": "manum.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "Rume",
+     "es": "mucho",
+     "a": "rume.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "mate",
+     "es": "mate",
+     "a": "mate.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "Feley.",
+     "es": "De acuerdo.",
+     "a": "feley.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "nütxam",
+     "es": "conversación, relato",
+     "a": "nutxam.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "rakizuam",
+     "es": "pensamiento",
+     "a": "rakizuam.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "piwke",
+     "es": "corazón",
+     "a": "piwke.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "tami rakizuam",
+     "es": "tu pensamiento",
+     "a": "tami-rakizuam-b.mp3",
+     "guia": 4
+    },
+    {
+     "mz": "¿Kelluafen?",
+     "es": "¿Me ayudas?",
+     "a": "kelluafen.mp3",
+     "guia": 4
     }
    ]
   }

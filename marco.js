@@ -12,11 +12,11 @@
     ['index.html', 'Inicio', 'waglen', '0 0 549 554'],
     ['estudio.html', 'Estudio', 'cruz', '0 0 235 244'],
     ['practica.html', 'Práctica', 'rombo', '0 0 311 336'],
-    ['iney.html', 'Iney ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
+    ['iney.html', 'Iney am ta iñche', 'luku1', '0 0 225 360', 'Quién soy']
   ];
-  const aqui = location.pathname.split('/').pop() || 'index.html';
+  const aqui = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') + '.html';
   const activa = /^(index\.html)?$/.test(aqui) ? 'index.html'
-    : /^(practica|guion|escucha)/.test(aqui) ? 'practica.html'
+    : /^(practica|sayen|escucha)/.test(aqui) ? 'practica.html'
     : /^iney/.test(aqui) ? 'iney.html' : 'estudio.html';
 
   /* Lo que se guarda queda solo en este navegador (localStorage): sin cuentas ni servidor */
@@ -39,17 +39,16 @@
     '<div class="nimin" aria-hidden="true"></div>';
   document.currentScript.insertAdjacentHTML('afterend', cab);
 
-  /* Pie: los dos correos de Cristian. El enlace para escribir se arma al cargar. */
-  const CORREOS = ['cristian.milla@ug.uchile.cl', 'cristian.milla89@gmail.com'];
+  /* Pie del taller */
   const pie =
     '<div class="nimin abajo" aria-hidden="true"></div>' +
     '<footer class="pie">' +
       '<img class="pie-logo" src="img/marca/logo-horizontal-blanco.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1634" height="616" loading="lazy" decoding="async">' +
-      '<p class="pie-nombre">Kimelfe: <b>Cristian Milla Curiñanco</b></p>' +
+      '<p class="pie-nombre">Kimelfe y creador de los personajes · <b>Cristián Milla Curiñanco</b></p>' +
       '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
-      '<p class="pie-correos">' + CORREOS.map(c => `<a data-correo>${c}</a>`).join('') + '</p>' +
-      '<p class="pie-creditos">Ilustraciones: Fiestóforo · Tipografía Alegreya · Las guías son gratuitas</p>' +
-      '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz del personaje: encendida</button></p>' +
+      '<p class="pie-creditos">Tipografía Alegreya · Materiales gratuitos</p>' +
+      '<p class="pie-contacto">Contacto · <a class="correo-taller" href="mailto:cristian.milla89@gmail.com">cristian.milla89@gmail.com</a></p>' +
+      '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz de los resultados: encendida</button></p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +
     '</footer>';
 
@@ -136,7 +135,7 @@
     if (!enApp && esApple) document.querySelectorAll('[data-instalar-ios]').forEach(x => { x.hidden = false; });
   }
 
-  /* ---------- Voz del personaje: reacciona a las respuestas ----------
+  /* ---------- Voz de los resultados: reacciona a las respuestas ----------
      Grabación real (audios/personaje-*.mp3, guion «Respuestas del personaje»). Suena solo después de que
      la persona responde o toca un botón. Se puede silenciar desde el pie de página (km-voz-personaje). */
   const VOZ_P = {
@@ -167,7 +166,7 @@
   function initVozPersonaje() {
     const p = document.getElementById('pie-voz'); if (!p) return;
     const b = p.querySelector('button');
-    const pinta = () => { const no = callado(); b.setAttribute('aria-pressed', String(!no)); b.textContent = no ? 'Voz del personaje: apagada' : 'Voz del personaje: encendida'; };
+    const pinta = () => { const no = callado(); b.setAttribute('aria-pressed', String(!no)); b.textContent = no ? 'Voz de los resultados: apagada' : 'Voz de los resultados: encendida'; };
     b.addEventListener('click', () => {
       try { localStorage.setItem('km-voz-personaje', callado() ? 'si' : 'no'); } catch (e) {}
       pinta(); if (callado()) { if (vozP) vozP.pause(); } else Personaje.di('bien');
@@ -185,7 +184,7 @@
         if (b.getAttribute('aria-pressed') === 'true') return;
         caja.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
         v.pause(); v.poster = `${base}-${b.dataset.v}.webp`; v.src = `${base}-${b.dataset.v}.mp4`;
-        v.setAttribute('aria-label', `${caja.dataset.titulo || 'Video'}, versión ${b.textContent.trim().toLowerCase()}`);
+        v.setAttribute('aria-label', `${caja.dataset.titulo || 'Video'}, versión ${b.dataset.lugar || b.textContent.trim().replace(/\s+/g, ' ')}`);
         try { localStorage.setItem('km-video-lugar', b.dataset.v); } catch (e) {}
       }));
       /* Recuerda la versión elegida la última vez */
@@ -202,7 +201,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     const main = document.querySelector('main'); if (main && !main.id) main.id = 'contenido';
     document.body.insertAdjacentHTML('beforeend', pie);
-    document.querySelectorAll('a[data-correo]').forEach(a => { a.href = 'mailto:' + a.textContent.trim(); });
     initMarcos(); initIndice(); initPWA(); initVozPersonaje(); initVideos();
   });
 })();

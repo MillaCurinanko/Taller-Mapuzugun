@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas · Wiñokintun mapuzugun mew</title>
+<meta name="theme-color" content="#213272">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="ruta.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main class="ruta" >
+<a class="vuelta" href="estudio.html">‹ Volver a Estudio</a><h1>Herramientas</h1><label for="recurso">Elige qué quieres practicar</label>
+<select id="recurso"><option value="tarjeta">Mi presentación</option><option value="rakin">Números</option><option value="formas-estar">Formas de estar</option><option value="grafemario">Letras y sonidos</option><option value="verbos">Verbos</option><option value="juegos">Semáforo</option><option value="memorice">Memorice</option><option value="awkantun">Awkantun</option></select><section hidden data-panel class="bloque" id="tarjeta">
+  <h2>Mi presentación<small>Completa y descarga tu tarjeta</small></h2>
+  <div class="grid dos-tj">
+    <form class="tj-form" id="tj-form" onsubmit="return false">
+      <label>Nombre <input name="nombre" maxlength="30"></label>
+      <label>Edad <input name="edad" type="number" min="1" max="120"></label>
+      <label>Tuwün (origen territorial) <input name="tuwun" maxlength="30"></label>
+      <label>Dónde vives hoy <input name="mulen" maxlength="30"></label>
+      <label>Cómo estás hoy
+        <select name="estado">
+          <option value="kümelkalen" data-es="estoy bien">kümelkalen · estoy bien</option>
+          <option value="kümelkalelan" data-es="no estoy bien">kümelkalelan · no estoy bien</option>
+          <option value="txemolen" data-es="estoy bien de salud">txemolen · bien de salud</option>
+          <option value="ürkülen" data-es="estoy con cansancio">ürkülen · con cansancio</option>
+          <option value="mañumkülen" data-es="estoy con gratitud">mañumkülen · con gratitud</option>
+          <option value="newenkülen" data-es="estoy con energía">newenkülen · con energía</option>
+          <option value="kümezuamkülen" data-es="me siento de buen ánimo">kümezuamkülen · de buen ánimo</option>
+          <option value="tunkülen" data-es="estoy tranquila/o">tunkülen · tranquila/o</option>
+          <option value="kutxankülen" data-es="estoy con enfermedad">kutxankülen · con enfermedad</option>
+        </select>
+      </label>
+      <label>Nombre de tu ñuke (opcional) <input name="nuke" maxlength="30"></label>
+      <label>Un animal (opcional)
+        <span style="display:flex;gap:.4rem"><select name="tiene" aria-label="Tengo o no tengo"><option value="si">nien · tengo</option><option value="no">nielan · no tengo</option></select>
+        <select name="mascota" aria-label="Animal"><option value="">—</option><option>txewa</option><option>ñarki</option><option>achawall</option><option>kawellu</option></select></span>
+      </label>
+      <label id="tj-mascota-nombre" hidden>Nombre de tu animal (opcional) <input name="mascotaNombre" maxlength="30"></label>
+    </form>
+    <div>
+      <div class="tarjeta" id="tj-salida" aria-live="polite"></div>
+      <div class="acciones solo-web"><button class="btn" type="button" id="tj-descargar">Descargar imagen</button><button class="btn sec" type="button" id="tj-copiar">Copiar texto</button></div>
+    </div>
+  </div>
+</section><section hidden data-panel class="bloque" id="rakin">
+  <h2>Rakin<small>Contar en mapuzugun</small></h2>
+  <p>El mapuzugun cuenta con base diez. Aprende del 1 al 10 y con eso puedes formar cualquier número.</p>
+  <div class="numeros" id="numeros"></div>
+  <h3 style="margin-top:1.6rem">¿Cómo se forman los demás?</h3>
+  <div class="grid">
+    <p><b>Decenas:</b> el número va <b>antes</b> de mari y se multiplica.<br><span class="mz">epu mari</span> = 2 × 10 = 20<br><span class="mz">küla mari</span> = 3 × 10 = 30</p>
+    <p><b>Unidades:</b> van <b>después</b> y se suman.<br><span class="mz">mari kiñe</span> = 10 + 1 = 11<br><span class="mz">epu mari kechu</span> = 20 + 5 = 25</p>
+    <p><b>Centenas:</b> <span class="mz">pataka</span> = 100<br><span class="mz">epu pataka</span> = 200<br><span class="mz">pataka mari</span> = 110</p>
+  </div>
+  <div class="traductor solo-web">
+    <h3>Arma un número</h3>
+    <p>Mueve la barra o escribe un número.</p>
+    <div class="acciones" style="margin-top:0"><input type="range" id="rk-rango" aria-label="Desliza para elegir un número del 1 al 199" min="1" max="199" value="37" style="flex:1;min-width:200px"><input type="number" id="rk-num" aria-label="Número del 1 al 999" min="1" max="999" value="37" class="corto"></div>
+    <div id="rk-salida" aria-live="polite" style="margin-top:1rem"></div>
+  </div>
+  <div class="ej" data-gen="rakin">
+    <h3>Escribe en mapuzugun</h3>
+    <ol>
+      <li>12 <input class="largo" data-r="mari epu"></li>
+      <li>20 <input class="largo" data-r="epu mari"></li>
+      <li>37 <input class="largo" data-r="küla mari reqle"></li>
+      <li>48 <input class="largo" data-r="meli mari pura"></li>
+      <li>100 <input class="largo" data-r="pataka|kiñe pataka"></li>
+    </ol>
+    <h3>¿Qué número es?</h3>
+    <ol>
+      <li><span class="mz">küla mari aylla</span> <input class="corto" data-r="39"></li>
+      <li><span class="mz">meli mari kayu</span> <input class="corto" data-r="46"></li>
+      <li><span class="mz">mari reqle</span> <input class="corto" data-r="17"></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar respuestas</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+</section><section hidden data-panel class="bloque" id="formas-estar">
+  <h2>Chumleymi: formas de estar<small>-le- tras vocal, -küle- tras consonante</small></h2>
+  <p>Para responder <b class="mz">¿chumleymi?</b> se usa una palabra + <b class="mz">-le-</b> o <b class="mz">-küle-</b> (estado) + la persona. Elige una forma de estar, la persona y si quieres negarla.</p>
+  <div class="traductor">
+    <div class="selector estados-lista" id="es-lista"></div>
+    <div class="selector" id="es-persona" style="margin-top:.8rem">
+      <button type="button" class="p-inche" aria-pressed="true"><span class="fig">●</span> iñche</button><button type="button" class="p-eymi"><span class="fig">■</span> eymi</button><button type="button" class="p-fey"><span class="fig">▲</span> fey</button>
+    </div>
+    <label class="interruptor" style="margin-top:.6rem"><input type="checkbox" id="es-neg"> Negación (-la-)</label>
+    <div id="es-salida" aria-live="polite"></div>
+  </div>
+  <div class="nota aviso" id="le-meke"><p><b>Ojo con -le- y los verbos.</b> Con palabras que dicen cómo está la persona (küme, txemo, newen), <b class="mz">-le-</b> / <b class="mz">-küle-</b> es «estar»: <span class="mz">kümelkalen</span>, estoy bien. Con un verbo, <b class="mz">-le-</b> dice cómo quedó la acción: <span class="mz">zugulen</span>, quedé hablando; <span class="mz">küzawkülen</span>, quedé trabajando.</p><p>Para decir lo que estás haciendo en este momento se usa <b class="mz">-meke-</b>: <span class="mz">zugumeken</span> (estoy hablando), <span class="mz">küzawmeken</span> (estoy trabajando), <span class="mz">mañumeken</span> (estoy agradeciendo), <span class="mz">pimeken</span> (estoy diciendo). Se usa poco, porque no se habla tanto de lo que uno está haciendo.</p></div>
+  <div class="tabla-wrap solo-print"><table class="resumen" id="es-tabla"></table></div>
+</section><section hidden data-panel class="bloque" id="grafemario">
+  <h2>Chumgechi wirintukugekey<small>Tres grafemarios, una misma lengua</small></h2>
+  <p class="solo-web">Toca una letra para ver cómo se escribe una palabra en los tres grafemarios.</p>
+  <div class="grafemas solo-web" id="grafemas">
+    <button type="button" class="grafema" data-w="ürkülen"><span class="g">ü</span><div class="eq">Unificado <b>ü</b>, Ragileo <b>v</b></div><div class="ej-g">k<mark>ü</mark>melkalen<br><mark>ü</mark>rk<mark>ü</mark>len</div></button>
+    <button type="button" class="grafema" data-w="lamgen"><span class="g">g</span><div class="eq">Unificado <b>ng</b>, Ragileo <b>g</b></div><div class="ej-g">lam<mark>g</mark>en<br><mark>g</mark>en</div></button>
+    <button type="button" class="grafema" data-w="txawün"><span class="g">tx</span><div class="eq">Unificado <b>tr</b>, Ragileo <b>x</b></div><div class="ej-g"><mark>tx</mark>ipantu<br><mark>tx</mark>awün</div></button>
+    <button type="button" class="grafema" data-w="mapuzugun"><span class="g">z</span><div class="eq">Unificado <b>d</b>, Ragileo <b>z</b></div><div class="ej-g"><mark>z</mark>ugun<br>mapu<mark>z</mark>ugun</div></button>
+    <button type="button" class="grafema" data-w="allkütun"><span class="g">ll</span><div class="eq">Unificado <b>ll</b>, Ragileo <b>j</b></div><div class="ej-g">ay<mark>ll</mark>a<br>a<mark>ll</mark>kütun</div></button>
+    <button type="button" class="grafema" data-w="reqle"><span class="g">q</span><div class="eq">Unificado <b>g</b>, Ragileo <b>q</b></div><div class="ej-g">re<mark>q</mark>le<br><span class="es" style="font-size:1rem">siete</span></div></button>
+  </div>
+  <div class="conversor solo-web">
+    <label for="conv-in"><b>Escribe en Azümchefe</b></label><br>
+    <input id="conv-in" value="kümelkalen" autocomplete="off">
+    <div class="conv-salida"><div><small>Unificado</small><b id="conv-u"></b></div><div><small>Ragileo</small><b id="conv-r"></b></div></div>
+  </div>
+  <div class="solo-print"><div class="tabla-wrap"><table>
+    <tr><th>Azümchefe</th><th>Unificado</th><th>Ragileo</th><th>Ejemplos</th></tr>
+    <tr><td class="mz">ü</td><td>ü</td><td>v</td><td>kümelkalen, ürkülen</td></tr>
+    <tr><td class="mz">g</td><td>ng</td><td>g</td><td>lamgen, gen</td></tr>
+    <tr><td class="mz">tx</td><td>tr</td><td>x</td><td>txipantu, txewa, txawün</td></tr>
+    <tr><td class="mz">z</td><td>d</td><td>z</td><td>zugun, mapuzugun</td></tr>
+    <tr><td class="mz">ll</td><td>ll</td><td>j</td><td>aylla, allkütun</td></tr>
+    <tr><td class="mz">q</td><td>g</td><td>q</td><td>reqle (siete)</td></tr>
+  </table></div></div>
+  <h3 style="margin-top:1.5rem">Kiñeke aukiñ: cuatro sonidos para practicar</h3>
+  <div class="grid">
+    <div class="sonido"><div><span class="letra">ü</span><br><span class="mz">ülkantun</span> <span class="es">canto</span></div></div>
+    <div class="sonido"><div><span class="letra">g</span><br><span class="mz">lamgen</span> <span class="es">hermana o hermano</span></div></div>
+    <div class="sonido"><div><span class="letra">tx</span><br><span class="mz">txayenko</span> <span class="es">cascada</span></div></div>
+    <div class="sonido"><div><span class="letra">r</span><br><span class="mz">rali</span> <span class="es">plato</span></div></div>
+  </div>
+  <p class="nota">La pronunciación cambia según el territorio, y todas las formas son válidas: en algunos lugares <b class="mz">z</b> suena d (mapuzugun, mapudugun) y <b class="mz">f</b> suena b (feley, beley).</p>
+</section><section hidden data-panel class="bloque" id="verbos">
+  <h2>Kiñeke nemül<small>Muchos verbos para conjugar</small></h2>
+  <p>Quitamos la terminación del verbo y agregamos la de quien hace la acción: zugu<b class="suf p-inche">n</b>, zugu<b class="suf p-eymi">ymi</b>, zugu<b class="suf p-fey">y</b>. Si la raíz termina en consonante, iñche suma una ü para unir y la y se escribe i: azüm<b class="suf p-inche">ün</b>, azüm<b class="suf p-eymi">imi</b>, azüm<b class="suf p-fey">i</b>. Es la misma terminación.</p>
+  <div class="solo-web">
+    <div class="acciones" style="margin-top:0"><input id="banco-busca" class="medio" placeholder="Buscar verbo o significado" aria-label="Buscar verbo" style="flex:1;max-width:22rem"><span class="es" id="banco-cuenta"></span></div>
+    <div class="banco-cats" id="banco-cats"></div>
+    <div class="banco" id="banco"></div>
+    <p id="conj-raiz" style="margin-top:1rem"></p>
+    <div class="conj" id="conj-filas"></div>
+  </div>
+  <p class="nota"><b>¿Hablé o hablo?</b> Sin marca de tiempo, los verbos de acción se entienden como acción realizada (<span class="mz">zugun</span> = hablé). Los verbos de estado se entienden en presente (<span class="mz">mülen</span> = estoy).<br><b>Truco:</b> <b class="suf p-inche">-n</b> suena a «iñche», <b class="suf p-eymi">-ymi</b> termina como «eymi», y <b class="suf p-fey">-y</b> es la más corta, para quien no está en la conversación.</p>
+  <p class="nota aviso">Las formas se generan con la regla del taller. Algunos verbos pueden tener formas propias en el habla (por ejemplo, verbos cuya raíz termina en i, que por eso no aparecen aquí). Ante la duda, pregunta a tu kimelfe o a un hablante.</p>
+  <h3>Los diez verbos del Kimeltun 3</h3>
+  <div class="tabla-wrap"><table>
+    <thead><tr><th>Verbo</th><th>iñche · yo</th><th>eymi · tú</th><th>fey · él / ella / elle</th></tr></thead>
+    <tbody id="tabla-verbos"></tbody>
+  </table></div>
+  <details><summary>Para más adelante: dual y plural</summary>
+    <div class="tabla-wrap"><table>
+      <tr><th></th><th>Pronombre</th><th>Sufijo</th><th>Ejemplo</th><th>Traducción</th></tr>
+      <tr><td rowspan="3">Dos personas</td><td class="mz">iñchiw</td><td>-yu</td><td class="mz">zuguyu</td><td>hablamos los dos</td></tr>
+      <tr><td class="mz">eymu</td><td>-ymu</td><td class="mz">zuguymu</td><td>hablaron ustedes dos</td></tr>
+      <tr><td class="mz">feyegu</td><td>-ygu</td><td class="mz">zuguygu</td><td>hablaron ellas o ellos dos</td></tr>
+      <tr><td rowspan="3">Más de dos</td><td class="mz">iñchiñ</td><td>-iñ</td><td class="mz">zuguiñ</td><td>hablamos</td></tr>
+      <tr><td class="mz">eymün</td><td>-ymün</td><td class="mz">zuguymün</td><td>hablaron ustedes</td></tr>
+      <tr><td class="mz">feyegün</td><td>-ygün</td><td class="mz">zuguygün</td><td>hablaron ellas o ellos</td></tr>
+    </table></div>
+  </details>
+</section><section hidden data-panel class="bloque" id="juegos">
+  <h2>Awkantun<small>Juegos y ejercicios</small></h2>
+  <div class="solo-web">
+    <h3>Semáforo: ¿iñche, eymi o fey?</h3>
+    <div class="semaforo" id="semaforo">
+      <div class="sem-palabra" id="sem-palabra" aria-live="polite"></div>
+      <div class="sem-botones">
+        <button type="button" class="p-inche">iñche<small>yo · -n</small></button>
+        <button type="button" class="p-eymi">eymi<small>tú · -ymi</small></button>
+        <button type="button" class="p-fey">fey<small>él / ella / elle · -y / -i</small></button>
+      </div>
+      <p class="fb" id="sem-fb"></p>
+      <p class="marcador" id="sem-marcador">También puedes usar las teclas 1, 2 y 3.</p>
+    </div>
+    <div class="ej" id="conjuga">
+      <h3>Conjuga tú</h3>
+      <p>Escribe la forma completa. Cada vez que presiones «Otros verbos» aparecen verbos nuevos.</p>
+      <ol id="conjuga-lista"></ol>
+      <div class="acciones"><button class="btn revisar">Revisar respuestas</button><button class="btn sec ver">Ver respuestas</button><button class="btn sec" type="button" id="conjuga-otros">Otros verbos</button></div><p class="fb"></p>
+    </div>
+  </div>
+  <div class="ej" data-gen="terminacion">
+    <h3>2. Completa con la terminación correcta</h3>
+    <ol>
+      <li><span class="mz">Iñche küpa</span><input class="corto" data-r="n"> <span class="es">Vine.</span></li>
+      <li><span class="mz">Eymi zugu</span><input class="corto" data-r="ymi"> <span class="es">Hablaste.</span></li>
+      <li><span class="mz">Fey amu</span><input class="corto" data-r="y"> <span class="es">Fue.</span></li>
+      <li><span class="mz">Iñche azüm</span><input class="corto" data-r="ün"> <span class="es">Entendí.</span></li>
+      <li><span class="mz">Eymi müle</span><input class="corto" data-r="ymi"> <span class="mz">ruka mew</span> <span class="es">Estás en la casa.</span></li>
+      <li><span class="mz">Fey ülkantu</span><input class="corto" data-r="y"> <span class="es">Cantó.</span></li>
+      <li><span class="mz">Iñche ko putu</span><input class="corto" data-r="n"> <span class="es">Tomé agua.</span></li>
+      <li><span class="mz">Eymi fachantü küzaw</span><input class="corto" data-r="imi"> <span class="es">Trabajaste hoy.</span></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar respuestas</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej" data-gen="quien">
+    <h3>3. ¿Quién es? Escribe iñche, eymi o fey</h3>
+    <ol>
+      <li><span class="mz">azümimi</span> <input class="medio" data-r="eymi"></li>
+      <li><span class="mz">küpay</span> <input class="medio" data-r="fey"></li>
+      <li><span class="mz">mülen</span> <input class="medio" data-r="iñche"></li>
+      <li><span class="mz">zuguy</span> <input class="medio" data-r="fey"></li>
+      <li><span class="mz">allkütuymi</span> <input class="medio" data-r="eymi"></li>
+      <li><span class="mz">txipan</span> <input class="medio" data-r="iñche"></li>
+      <li><span class="mz">küzawi</span> <input class="medio" data-r="fey"></li>
+      <li><span class="mz">amuymi</span> <input class="medio" data-r="eymi"></li>
+    </ol>
+    <div class="acciones"><button class="btn revisar">Revisar respuestas</button><button class="btn sec ver">Ver respuestas</button></div><p class="fb"></p>
+  </div>
+
+  <div class="ej">
+    <h3>Actividad sugerida · Tres frases sobre tu semana</h3>
+    <p>Una con <span class="chip p-inche">iñche</span>, una con <span class="chip p-eymi">eymi</span> y una con <span class="chip p-fey">fey</span>. Usa los verbos de la tabla.</p>
+    <p>Puedes decirlas en voz alta o escribirlas aquí para comprobar los pronombres.</p><textarea data-check="#check-frases" aria-label="Tus tres frases"></textarea>
+    <ul class="lista-check solo-web" id="check-frases">
+      <li data-k="iñche">Una frase con iñche</li>
+      <li data-k="eymi|eimi">Una frase con eymi</li>
+      <li data-k="fey">Una frase con fey</li>
+    </ul>
+  </div>
+</section><section hidden data-panel class="bloque solo-web" id="memorice">
+  <h2>Memorice<small>Elige diez palabras y juega con ellas</small></h2>
+  <p>Elige hasta diez palabras o frases: preguntas para devolver la conversación y formas de estar. Primero el memorice (encuentra cada palabra con su traducción) y después una ronda rápida para recordarlas sin verlas. Tu elección queda guardada en este navegador.</p>
+  <div class="mem-elige" id="mem-elige"></div>
+  <p class="es" id="mem-cuenta"></p>
+  <div class="acciones"><button class="btn" type="button" id="mem-jugar">Jugar memorice</button><button class="btn sec" type="button" id="mem-ronda">Ronda rápida</button></div>
+  <div id="mem-juego" aria-live="polite"></div>
+</section><section hidden data-panel class="bloque solo-web" id="awkantun">
+  <h2>Awkantun en dupla<small>Cuatro actividades de diez preguntas</small></h2>
+  <div class="inicio-quiz">
+    <div class="lukus" aria-hidden="true"><svg viewBox="0 0 225 360"><use href="#luku1"/></svg><svg viewBox="0 0 225 360"><use href="#luku2"/></svg><svg viewBox="0 0 225 360"><use href="#luku3"/></svg></div>
+    <div>
+      <p>Respondan en dupla desde un celular. Si se equivocan, aparece una <b>pista</b> y tienen un segundo intento. Siempre se explica la respuesta.</p>
+      <p style="margin-bottom:.3rem"><b>Nivel</b></p>
+      <div class="selector" id="g4-nivel">
+        <button type="button" aria-pressed="true" data-nivel="basico" data-desc="Singular, indicativo y negación con -la-.">Básico</button>
+        <button type="button" data-nivel="intermedio">Intermedio</button>
+      </div>
+      <p id="g4-nivel-desc">Repaso de singular, indicativo y negación con -la-.</p>
+      <div class="aviso-nivel" id="g4-aviso" hidden>
+        <b>Nivel intermedio.</b> El nivel intermedio está pensado para quienes ya conocen:
+        <ul><li>dual y plural (iñchiw, eymu, feyegu · iñchiñ, eymün, feyegün)</li><li>condicional (-li, -lmi, -le) e imperativo (-ge), con sus negaciones -no- y -kil-</li><li>futuro -a-, -fu- y -afu-</li><li>formas como -am, -ael y -lu</li></ul>
+        Cada pregunta trae pista y explicación, pero no se repasan aquí.
+      </div>
+      <div class="acciones" style="margin-top:.4rem"><input id="quiz-dupla" placeholder="Nombre de la dupla" aria-label="Nombre de la dupla" maxlength="40"></div>
+      <p id="quiz-aviso" style="color:var(--copihue);font-family:var(--sans);font-weight:700"></p>
+    </div>
+  </div>
+  <div class="actividades" id="g4-actividades">
+    <button type="button" data-act="presentarse" style="--c:var(--inche)"><span class="fig">●</span><b>Kiñe · Presentarse</b><small>Nombre, edad, origen, dónde vives, cómo estás.</small></button>
+    <button type="button" data-act="conjugacion" style="--c:var(--eymi)"><span class="fig">■</span><b>Epu · Conjugación y posesivos</b><small>¿Quién hace la acción? ¿De quién es?</small></button>
+    <button type="button" data-act="preguntas" style="--c:var(--fey)"><span class="fig">▲</span><b>Küla · Preguntas y estados</b><small>Iney, chew, chumten, chumley tami ___.</small></button>
+    <button type="button" data-act="gutxam" style="--c:var(--kallfu)"><span class="fig">●■▲</span><b>Meli · Gütxam</b><small>Un diálogo entre Sayen y Txewa que mezcla todo.</small></button>
+  </div>
+  <p class="es" style="margin-top:1rem">Cada actividad incluye dos preguntas de repaso de otros temas.</p>
+</section>
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Awkantun en dupla">
+  <div class="quiz-cab"><span>Awkantun · <span id="quiz-cont"></span></span><button type="button" id="quiz-cerrar">Cerrar ✕</button></div>
+  <div class="barra"><i></i></div>
+  <div class="quiz-cuerpo"></div>
+</div>
+
+
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="guia4.js"></script>
+<script src="herramientas.js"></script>
+</body>
+</html>

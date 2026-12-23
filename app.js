@@ -491,88 +491,13 @@ function glosar(texto) {
 }
 
 /* ---------- Guía 1: chalin por mensajes ---------- */
-function initChat() {
-  const box = $('#wsp-msgs'); if (!box) return;
-  const inp = $('#wsp-in'), sug = $('#wsp-sug'), expl = $('#wsp-explica'), gl = $('#wsp-glosa');
-  const hora = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
-  const ESTADOS = ['kümelkalen', 'kümelkalelan', 'txemolen', 'ürkülen', 'kutxankülen', 'mañumkülen', 'txemolelan', 'ürkülelan'];
-  let nombre = '', paso = 0, fallos = 0, ocupado = false;
-  /* Rayen responde según lo que dijo quien aprende: «Iñche ka…» (yo también) solo cuando está igual */
-  let estado = '', rayen = '';
-  const OTROS = ['kümelkalen', 'txemolen', 'ürkülen'];
-  const eligeRayen = e => { const o = OTROS.filter(x => x !== e); return Math.random() < 0.5 ? e : o[Math.floor(Math.random() * o.length)]; };
-  const PASOS = [
-    { ella: () => ['Mari mari lamgen!'], tarea: 'Responde el saludo.', sug: ['Mari mari lamgen', 'Mari mari peñi'],
-      ok: t => t.includes('mari mari'),
-      exp: () => '<p><b class="mz">Mari mari</b> es el saludo. <b class="mz">Mari</b> es «diez»: nos damos las dos manos.</p><p><b class="mz">Lamgen</b> se usa entre mujeres, o entre mujer y hombre. Entre hombres se dice <b class="mz">peñi</b>.</p>' },
-    { ella: () => ['¿Chumleymi?'], tarea: 'Te pregunta cómo estás. Responde con una forma de estar.', sug: ['Kümelkalen', 'Ürkülen', 'Txemolen'],
-      ok: t => ESTADOS.some(e => t.includes(e)),
-      exp: t => { const e = ESTADOS.find(x => t.includes(x)); estado = e; rayen = eligeRayen(e); return `<p>Ella preguntó <b class="mz">chum-le-<span class="suf p-eymi">ymi</span></b>: termina en <b>-ymi</b> porque te habla a ti (eymi).</p><p>Tú respondiste <b class="mz">${e}</b>: ${GLOSA[e] || ''}. Termina en <b class="suf p-inche">-n</b> porque hablas de ti (iñche).</p>`; } },
-    { ella: () => [], tarea: 'Ahora pregúntale de vuelta: ¿y tú?', sug: ['¿Eymi kay?', '¿Chumleymi?'],
-      ok: t => /\be[yi]mi ka|chumle[yi]mi/.test(t),
-      exp: () => '<p><b class="mz">¿Eymi kay?</b> = ¿y tú? <b class="mz">Kay</b> es una variación de <b class="mz">ka</b> que suele ir con eymi.</p>' },
-    { ella: () => [(rayen === estado ? 'Iñche ka ' : 'Iñche ') + rayen + '.', '¿Iney pigeymi?'], tarea: 'Te pregunta tu nombre. Usa: Iñche ___ pigen.', sug: ['Iñche ___ pigen'],
-      ok: t => /pigen/.test(t),
-      antes: () => rayen === estado
-        ? `<p><b class="mz">Iñche ka ${rayen}</b>: yo también. Rayen dice <b class="mz">ka</b> (también) porque está igual que tú: ${GLOSA[rayen] || ''}.</p>`
-        : `<p><b class="mz">Iñche ${rayen}</b>: ${GLOSA[rayen] || ''}. Rayen no dice <b class="mz">ka</b> (también) porque no está igual que tú: tú dijiste <b class="mz">${estado}</b>. <b class="mz">Iñche ka…</b> solo va cuando la otra persona está igual.</p>`,
-      exp: t => { const m = t.match(/(?:iñche )?(\S+) pigen/); nombre = m && m[1] !== 'iñche' ? m[1][0].toUpperCase() + m[1].slice(1) : ''; return '<p><b class="mz">Pigen</b> = pi (decir) + ge (a mí) + <span class="suf p-inche">n</span> (iñche). Literalmente «me dicen».</p>'; } },
-    { ella: () => [`Feley${nombre ? ', ' + nombre : ''}. Iñche Rayen pigen.`, '¿Chew müleymi fachantü?'], tarea: '¿Dónde estás hoy? Usa: Iñche mülen ___ mew.', sug: ['Iñche mülen Santiago mew', 'Mülen ruka mew'],
-      ok: t => /\bmülen\b/.test(t),
-      exp: () => '<p><b class="mz">Mew</b> marca el lugar (en) y se suele decir al final: mülen Santiago mew. <b class="mz">Müle-<span class="suf p-inche">n</span></b>: estoy. Ella preguntó <b class="mz">müle-<span class="suf p-eymi">ymi</span></b>: estás.</p>' },
-    { ella: () => ['Iñche mülen Temuko mew. Pewkayal lamgen!'], tarea: 'Despídete.', sug: ['Feley. Pewkayal lamgen', 'Mañum lamgen'],
-      ok: t => /pewkayal|feley|mañum/.test(t),
-      exp: () => '<p><b class="mz">Pewkayal</b>: hasta luego. <b class="mz">Feley</b>: de acuerdo, así es. <b class="mz">Mañum</b>: gracias.</p>' }
-  ];
-  const agrega = (html, quien) => { box.insertAdjacentHTML('beforeend', `<div class="msg ${quien}">${html}${quien !== 'sis' ? `<small>${hora()}</small>` : ''}</div>`); box.scrollTop = box.scrollHeight; };
-  const escribe = (lineas, fin) => {
-    ocupado = true;
-    const sig = i => {
-      if (i >= lineas.length) { ocupado = false; fin && fin(); return; }
-      box.insertAdjacentHTML('beforeend', '<div class="escribiendo"><i></i><i></i><i></i></div>'); box.scrollTop = box.scrollHeight;
-      setTimeout(() => { $('.escribiendo', box)?.remove(); agrega(lineas[i], 'ella'); setTimeout(() => sig(i + 1), 350); }, 900);
-    };
-    sig(0);
-  };
-  const muestraPaso = () => {
-    const p = PASOS[paso];
-    sug.innerHTML = p.sug.map(x => `<button type="button">${x}</button>`).join('');
-    $('#wsp-tarea').textContent = p.tarea;
-  };
-  const avanza = () => {
-    if (paso >= PASOS.length) {
-      escribe(['Kümey! Pewkayal.'], () => { agrega('Terminaste el chalin. Reinícialo y prueba otras respuestas.', 'sis'); sug.innerHTML = ''; $('#wsp-tarea').textContent = '¡Kümey!'; });
-      return;
-    }
-    const p = PASOS[paso];
-    if (p.antes) expl.innerHTML = p.antes();
-    escribe(p.ella(), muestraPaso);
-  };
-  const envia = () => {
-    const txt = inp.value.trim(); if (!txt || ocupado) return;
-    agrega(txt.replace(/</g, '&lt;'), 'yo'); inp.value = ''; gl.innerHTML = '';
-    const t = norm(txt), p = PASOS[paso];
-    if (p.ok(t)) { fallos = 0; expl.innerHTML = p.exp(t); paso++; setTimeout(avanza, 500); }
-    else { fallos++; agrega(`Pista: ${p.tarea} ${fallos > 1 ? 'Toca una sugerencia si necesitas ayuda.' : ''}`, 'sis'); }
-  };
-  $('#wsp-env').addEventListener('click', envia);
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') envia(); });
-  inp.addEventListener('input', () => {
-    gl.innerHTML = glosar(inp.value).map(([w, d, c]) => `<span class="gl" style="--c:var(--${c})"><b>${w}</b>: ${d}</span>`).join('');
-  });
-  sug.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; inp.value = b.textContent; inp.focus(); inp.dispatchEvent(new Event('input')); });
-  $('#wsp-reinicia').addEventListener('click', () => { box.innerHTML = ''; paso = 0; fallos = 0; nombre = ''; estado = ''; rayen = ''; expl.innerHTML = '<p>Aquí aparece la explicación de cada respuesta.</p>'; avanza(); });
-  avanza();
-}
-
-/* ---------- Guía 1: de español a mapuzugun (estados) ---------- */
 const ESTADOS_ES = [
   [/me siento bien|de [aá]nimo/, 'kümezuam', 'küle', 'me siento bien de ánimo', 'Planilla', false],
-  [/bien de salud|\bsan[oa]\b|\bsane\b/, 'txemo', 'le', 'bien de salud', 'Guía 1', false],
-  [/\bbien\b/, 'kümelka', 'le', 'bien', 'Guía 1', false],
-  [/cansad|cansancio/, 'ürkü', 'le', 'con cansancio', 'Guía 1', false],
-  [/enferm/, 'kutxan', 'küle', 'con enfermedad', 'Guía 1', false],
-  [/agradecid|gratitud/, 'mañum', 'küle', 'con gratitud', 'Guía 1', false],
+  [/bien de salud|\bsan[oa]\b|\bsane\b/, 'txemo', 'le', 'bien de salud', 'Unidad 1', false],
+  [/\bbien\b/, 'kümelka', 'le', 'bien', 'Unidad 1', false],
+  [/cansad|cansancio/, 'ürkü', 'le', 'con cansancio', 'Unidad 1', false],
+  [/enferm/, 'kutxan', 'küle', 'con enfermedad', 'Unidad 1', false],
+  [/agradecid|gratitud/, 'mañum', 'küle', 'con gratitud', 'Unidad 1', false],
   [/energ[ií]a|fuerza/, 'newen', 'küle', 'con energía (newen)', 'Planilla', false],
   [/content|feliz|alegr/, 'ayüw', 'küle', 'con alegría', 'Por verificar', true],
   [/trist/, 'weñag', 'küle', 'con tristeza', 'Por verificar', true]
@@ -731,12 +656,11 @@ function initQuiz() {
   const final = () => {
     barra();
     const pts = resp.filter(r => r.ok).length;
-    let img, anim, frase, es;
-    const cred = '<p class="credito-img">Ilustración: Fiestóforo</p>';
-    if (pts >= 9) { img = 'img/afafan.webp'; anim = 'a-afafan'; frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
-    else if (pts >= 5) { img = 'img/feley.webp'; anim = 'a-feley'; frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
-    else { img = 'img/fotx.webp'; anim = 'a-fotx'; frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
-    cuerpo.innerHTML = `<div class="resultado"><img class="${anim}" src="${img}" alt="">${cred}` +
+    let frase, es;
+    if (pts >= 9) { frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
+    else if (pts >= 5) { frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
+    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la unidad y vuelve a intentarlo.'; }
+    cuerpo.innerHTML = `<div class="resultado">` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +
       `<p class="registro" id="q-reg"></p></div>`;
@@ -853,7 +777,7 @@ function initEtiquetas() {
 
 /* ---------- Audios grabados: botón «escuchar» junto a cada frase que tiene voz ---------- */
 /* audios/frases.json dice qué frase dice cada archivo. Pregunta y afirmación se distinguen.
-   Sirve para el texto fijo (.mz), para lo que aparece al usar un ejercicio y para los mensajes de Rayen. */
+   Sirve para el texto fijo (.mz), para lo que aparece al usar un ejercicio. */
 const claveAudio = t => norm(String(t).replace(/…/g, ' ').replace(/!/g, '.')) + (/\?/.test(t) ? '?' : '');
 function initAudios() {
   const main = $('main');
@@ -918,7 +842,7 @@ function initAudios() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  initAudios(); initGeneradores(); initGrafemario(); initChat(); initTraductor();
+  initAudios(); initGeneradores(); initGrafemario(); initTraductor();
   initEjercicios(); initTeclado(); initVarios(); initChalin(); initEstados();
   initPresentacion(); initChecklist(); initEscena(); initConjugador(); initSemaforo(); initConjuga(); initPigei(); initRakin();
   initPosesivos(); initPuKe(); initOrdenar(); initQuiz(); initPanel(); initEtiquetas();

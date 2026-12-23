@@ -70,7 +70,7 @@
     }
     if (neg) r.push('La negación <b class="mz">-la-</b> va entre la raíz y la persona. Después de -la- la palabra sigue en vocal.');
     if (fut) r.push(`El futuro <b class="mz">-a-</b> va antes de la persona${neg ? '; después de -la- se escribe <b class="mz">-ya-</b>' : ''}.`);
-    if (n) r.push('Dual y plural son para más adelante: en las guías 1 a 4 trabajamos el singular.');
+    if (n) r.push('Dual y plural son para más adelante: en estas cuatro unidades practicamos el singular.');
     return r.map(x => `<p>${x}</p>`).join('');
   }
 
@@ -93,8 +93,8 @@
         `<div class="fichas-fila" aria-hidden="true">${f.fichas.map(fichaHTML).join('')}</div>` +
         `<p class="cj-palabra" lang="arn"><span class="mz">${f.palabra}</span>${VOZ[claveV(f.palabra)] ? `<button type="button" class="oir" data-src="${VOZ[claveV(f.palabra)]}" aria-label="Escuchar: ${f.palabra}" title="Escuchar (voz de Cristian)"></button>` : ''}</p>` +
         `<p class="cj-es"><span class="chip p-${PID[p]}"><span class="fig">${FIG[p].repeat(n + 1)}</span> ${PRON[n][p]}</span> ${PRON_ES[n][p]} · «${v.es}»${marcas ? ' · ' + marcas : ''}</p>` +
-        (enGuia ? '<p class="sello-linea"><span class="sello val">Forma de las guías</span></p>'
-          : '<p class="aviso-resp"><b>Verificar con hablante.</b> Esta forma se armó por regla (raíz + sufijos); no está escrita en las guías.</p>') +
+        (enGuia ? '<p class="sello-linea"><span class="sello val">Forma del taller</span></p>'
+          : '<p class="aviso-resp"><b>Verificar con hablante.</b> Esta forma se armó por regla (raíz + sufijos); falta confirmarla con hablantes.</p>') +
         (v.ver ? `<p class="aviso-resp"><b>Raíz por verificar:</b> ${v.ver}</p>` : '') +
         (v.val === 'Respaldada' ? '<p class="aviso-resp"><b>Verbo respaldado:</b> aparece en dos fuentes escritas y falta confirmarlo con hablantes.</p>' : '') +
         `<div class="cj-regla">${regla(v)}</div>`;
@@ -153,5 +153,5 @@
     const pedido = new URLSearchParams(location.search).get('v');
     if (pedido) verbo = VERBOS.find(v => v.mz === pedido) || verbo;
     listaVerbos(); pinta();
-  }).catch(() => { $('#cj-cuenta').textContent = 'Sin conexión al banco de datos: solo están los verbos de las guías.'; });
+  }).catch(() => { $('#cj-cuenta').textContent = 'Sin conexión al banco de datos: solo están los verbos del taller.'; });
 })();

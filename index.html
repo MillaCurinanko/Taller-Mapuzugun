@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiñokintun mapuzugun mew · Taller de mapuzugun nivel básico</title>
-<meta name="description" content="Wiñokintun mapuzugun mew. Taller de mapuzugun nivel básico: guías de estudio, práctica diaria de 5 minutos y presentaciones de cada kimeltun. Grafemario Azümchefe.">
+<meta name="description" content="Talleres de mapuzugun desde la reclamación lingüística. Conoce el proyecto, escucha tu primera conversación y estudia con las unidades de Básico 1.">
 <meta name="theme-color" content="#213272">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
@@ -13,112 +13,79 @@
 <link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="encuentro.css">
 </head>
-<body>
+<body class="acogida">
 <script src="marco.js"></script>
-
-<section class="hero" aria-labelledby="saludo">
-  <div class="hero-in">
-    <div class="hero-simbolo" aria-hidden="true">
-      <img class="hs-estrella" src="img/marca/estrella.svg" alt="" width="556" height="615">
-      <img class="hs-ramas" src="img/marca/ramas.svg" alt="" width="556" height="615">
-    </div>
-    <div class="hero-texto">
-      <img class="hero-nombre una" src="img/marca/texto-una-linea.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1580" height="199">
-      <img class="hero-nombre dos" src="img/marca/texto-dos-lineas.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="933" height="316">
-      <h1 id="saludo"><span>Mari mari</span> <span>kom pu che</span></h1>
-      <p class="sub">Taller de mapuzugun · nivel básico</p>
-      <div class="acciones">
-        <a class="btn rojo grande" href="practica.html"><svg viewBox="0 0 311 336" aria-hidden="true"><use href="#rombo"/></svg>Practicar hoy (5 min)</a>
-        <button class="btn claro" type="button" data-instalar hidden>Instalar app</button>
-      </div>
-      <p class="instalar-ios" data-instalar-ios hidden>Para instalarla en iPhone o iPad: abre esta página en Safari, toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>.</p>
-    </div>
-  </div>
-</section>
-
 <main>
-  <section class="bloque pasos-inicio" aria-labelledby="t-pasos">
-    <h2 id="t-pasos">Empieza en 3 pasos<small>Primero oyes, después estudias y cada día practicas un poco.</small></h2>
-    <ol class="pasos3">
-      <li><a href="#video-mari-mari"><span class="num" aria-hidden="true">1</span><span><b>Mira «¡Mari mari!»</b><small>Un video de 2 min 40 s con tu primera conversación, en la ciudad o en el campo.</small></span></a></li>
-      <li><a href="b1-guia-1.html" id="paso-guia"><span class="num" aria-hidden="true">2</span><span><b>Estudia la Guía 1</b><small>Descárgala, escucha sus frases y practica: el saludo y cómo estás.</small></span></a></li>
-      <li><a href="practica.html"><span class="num" aria-hidden="true">3</span><span><b>Practica 5 minutos</b><small>Una sesión corta con audio cada día, o solo escucha.</small></span></a></li>
-    </ol>
-  </section>
-
-  <div class="tarjeta-inicio una" role="group" aria-label="Tu avance">
-    <a class="ti-sigue" id="sigue" href="guia-1.html">
-      <span class="etq">Sigue donde quedaste</span>
-      <b id="sigue-titulo">Guía 1: chalin ka üy</b>
-      <span id="sigue-seccion">Empieza por el saludo y tu presentación.</span>
-      <span class="sigue-barra" aria-hidden="true"><i id="sigue-barra" style="width:0%"></i></span>
-      <span class="ir" id="sigue-ir">Comenzar ›</span>
-    </a>
-    <a class="ti-telar" href="practica.html#telar">
-      <span class="etq">Tu telar</span>
-      <span class="telar-mini" id="telar-mini"></span>
-      <span id="telar-texto">Cada sesión de práctica teje una corrida.</span>
-      <span class="ir">Ver mi telar ›</span>
-    </a>
-  </div>
-
-  <section class="bloque" id="video-mari-mari" aria-labelledby="t-mm">
-    <h2 id="t-mm">1. ¡Mari mari! Mi primera conversación<small>Un video corto (2 min 40 s) con Pichi y Nico: el saludo, tu nombre y tañi ñuke</small></h2>
-  <div class="video-elige" data-base="videos/mari-mari" data-titulo="¡Mari mari! Mi primera conversación">
-    <div class="selector" role="group" aria-label="Elige dónde ocurre la conversación">
-      <button type="button" data-v="urbano" aria-pressed="true">En la ciudad</button>
-      <button type="button" data-v="rural" aria-pressed="false">En el campo</button>
+  <section class="entrada" aria-labelledby="saludo">
+    <div>
+      <p class="sobrelinea" lang="arn">Mari mari kom pu che</p>
+      <h1 id="saludo">Talleres de <span lang="arn">mapuzugun</span></h1>
+      <p class="bajada"><strong>Wiñokintun mapuzugun mew</strong> es un espacio gratuito para aprender y enseñar la lengua mapuche en comunidad.</p>
+      <p>Empezamos con <strong>Básico 1</strong>. Aquí puedes aprender a saludar, presentarte y recibir una visita. Los materiales se renuevan con cada taller y sumaremos otros niveles junto a las comunidades.</p>
+      <div class="puertas"><a class="btn" id="primera" href="#video-mari-mari">Ver la primera conversación</a><a href="#t-guias">Explorar el sitio</a></div>
     </div>
-    <video controls playsinline preload="none" poster="videos/mari-mari-urbano.webp" src="videos/mari-mari-urbano.mp4" aria-label="¡Mari mari! Mi primera conversación, versión en la ciudad"></video>
-  </div>
-  <p class="nota">La misma conversación en dos lugares: elige la que prefieras. Necesita conexión a internet (pesa entre 6 y 9 MB).</p>
-  <p class="credito">Video: Wiñokintun mapuzugun mew.</p>
-  </section>
-
-  <div class="faja" aria-hidden="true"></div>
-
-  <section aria-labelledby="t-guias">
-    <h2 id="t-guias">Mapuzugun básico<small>Propuesta de taller · Básico 1. Guías para imprimir, con audios y ejercicios en la web.</small></h2>
-    <ul class="lista-guias dos-col">
-      <li><a class="guia-fila" href="b1-guia-1.html" style="--c:var(--inche)"><span class="num" aria-hidden="true">1</span><span><b>Guía 1: <span lang="arn">Chalin</span></b><small>Saludos, cómo estás, decir que no, agradecer y despedirte.</small></span><span class="avance"></span></a></li>
-      <li><a class="guia-fila" href="b1-guia-2.html" style="--c:var(--eymi)"><span class="num" aria-hidden="true">2</span><span><b>Guía 2: <span lang="arn">Iney am ta iñche</span></b><small>Tu nombre, tu edad, tu tuwün y tus mayores.</small></span><span class="avance"></span></a></li>
-      <li><a class="guia-fila" href="basico.html" style="--c:var(--fey)"><span class="num" aria-hidden="true">+</span><span><b>Vocabulario base y niveles</b><small>Las primeras palabras con audio, y lo que viene.</small></span><span class="avance"></span></a></li>
-      <li><a class="guia-fila" href="clases.html" style="--c:var(--tinta)"><span class="num" aria-hidden="true">+</span><span><b>Clases</b><small>Las presentaciones de cada kimeltun.</small></span><span class="avance"></span></a></li>
-    </ul>
-  </section>
-
-  <section class="bloque" aria-labelledby="t-video">
-    <h2 id="t-video">Un ülkantun de bienvenida</h2>
-    <div class="video" id="video">
-      <button type="button" class="video-lite" data-yt="jloQAdf24OU" data-titulo="Ülkantun de Joel Maripil">
-        <span class="play" aria-hidden="true"></span>
-        <span>Ver el ülkantun de Joel Maripil</span>
-        <small>El video se carga desde YouTube solo cuando lo tocas. Necesita conexión.</small>
-      </button>
-    </div>
-    <p class="credito">Para darles la bienvenida, un <b>ülkantun</b> (canto mapuche) de <b>Joel Maripil</b>. Todos los derechos son del artista. <a href="https://www.youtube.com/watch?v=jloQAdf24OU" target="_blank" rel="noopener">Escúchalo en YouTube</a> y conoce más de su trabajo.</p>
-  </section>
-
-  <section class="bloque">
-    <h2>Chumgechi kimürkey che kagelu kewün<small>Cómo se aprende otra lengua</small></h2>
-    <div class="grid dos">
-      <figure class="foto"><img src="img/kimeltun.webp" width="712" height="610" loading="lazy" decoding="async" alt="Ilustración de un kimelfe enseñando a un grupo"><figcaption>Ilustración: Fiestóforo</figcaption></figure>
-      <div class="principios">
-        <div><span class="mz">Zugun</span>La lógica gramatical siempre se queda corta. Lo primero es hablar.</div>
-        <div><span class="mz">Allkütun</span>Escuchar y decir las palabras en distintas tonalidades ayuda a aprender los sonidos.</div>
-        <div><span class="mz">Az zugun</span>Evita traducir palabra por palabra: cada lengua tiene su propia forma.</div>
+    <div class="saludo-breve">
+      <div class="parlamento">
+        <img src="img/guia/txewa.jpg" alt="" width="144" height="144">
+        <p><strong>Txewa</strong><b lang="arn">Mari mari lamgen. ¿Chumleymi?</b><span>Hola, lamgen. ¿Cómo estás?</span></p>
       </div>
+      <div class="parlamento">
+        <img src="img/guia/sayen.jpg" alt="" width="144" height="144">
+        <p><strong>Sayen</strong><b lang="arn">Kümelkalen. ¿Eymi kay?</b><span>Estoy bien. ¿Y tú?</span></p>
+      </div>
+      <a href="cuaderno.html#sesion-3">Escuchar y ensayar este saludo</a>
     </div>
   </section>
-
-  <section class="bloque">
-    <h2>Cómo usar las guías</h2>
-    <p>Las guías de Mapuzugun básico se descargan en PDF para imprimir y usar en clase. En la web está su apoyo: cada frase con audio, el diccionario de la guía y ejercicios que se revisan solos. Si tu teclado no tiene <b class="mz">ü</b> o <b class="mz">ñ</b>, al escribir aparecen dos botones en la esquina inferior derecha.</p>
-    <p>Lee todo en voz alta y vuelve unos minutos cada día. Practicar días seguidos cumple metas y teje tu telar.</p>
+  <aside id="avance" hidden aria-label="Tu avance en este navegador">
+    <a id="sigue" href="b1-guia-1.html#t-ruta"><b id="sigue-titulo">Básico 1</b><span id="sigue-seccion"></span><span class="sigue-barra" id="sigue-barra"><i style="width:0%"></i></span><span id="sigue-ir"></span></a>
+    <a href="practica.html#telar"><span class="telar-mini" id="telar-mini"></span><span id="telar-texto">Ver mi telar de práctica</span></a>
+  </aside>
+  <section class="sentido" aria-labelledby="t-espacio">
+    <div>
+      <h2 id="t-espacio">Un espacio protegido para aprender</h2>
+      <p>La <strong>reclamación lingüística</strong> parte de lo que cada comunidad quiere hacer con su lengua. En este taller, aprender mapuzugun nos ayuda a descolonizar la enseñanza al reconocer el saber mapuche y las formas de usar la lengua en comunidad.</p>
+      <p>El despojo y el racismo siguen desplazando nuestra lengua. La violencia estructural silenció a muchas personas. En nuestras familias, dejar de transmitir el mapuzugun también fue una forma de proteger a las generaciones que venían.</p>
+      <p>Nos sumamos a muchos otros espacios. Agradecemos a quienes han luchado, a quienes hoy luchan y a quienes seguirán luchando por mantener vivo nuestro idioma.</p>
+      <p><strong>Aquí puedes preguntar, equivocarte y volver a intentar.</strong> Tú decides qué compartir de tu historia.</p>
+    </div>
+    <div class="ciudad">
+      <h2>El mapuzugun también está en la ciudad</h2>
+      <p>En la ciudad levantamos <i lang="arn">ruka</i>, celebramos <i lang="arn">gillatun</i> y compartimos un <i lang="arn">mizawün</i>. En esos encuentros necesitamos nuestra lengua para recibirnos, conversar y agradecer.</p>
+      <details><summary>Según el Censo 2024, cerca de 3 de cada 4 personas mapuche vivían en zonas urbanas</summary><p>En el Censo 2024, 1.210.484 de las 1.623.073 personas que se identificaron como mapuche vivían en áreas urbanas (74,6 %). Esta cifra indica lugar de residencia. No mide cuántas personas hablan mapuzugun.</p>
+      <p>Fuente del cálculo · INE, <a href="https://censo2024.ine.gob.cl/wp-content/uploads/2025/12/sintesis_resultados_censo2024.pdf#page=50">síntesis del Censo 2024</a> y <a href="https://redatam.ine.gob.cl/redbin/RpWebEngine.exe/Portal?BASE=CENSO_2024&amp;lang=esp">Redatam</a>. En Personas, cruza las preguntas 28 (pueblo) y 20 (sexo). Selecciona País y área urbana. Lee el total de la fila Mapuche.</p></details>
+      <h3>El pueblo mapuche es una diversidad en la unidad</h3>
+      <p>Como nos invita a pensar Elicura Chihuailaf en <cite>Recado confidencial a los chilenos</cite>, cada persona expresa la diversidad del pueblo mapuche. Así como cambia la tierra, también cambia nuestra forma de hablar.</p>
+      <p>En este taller se escucha sobre todo el habla huenteche, junto con palabras de otros territorios. Por eso aquí escribimos <i lang="arn">mapuzugun</i> con z. También encontrarás <i lang="arn">mapudugun</i> con d.</p>
+    </div>
+    <p class="cierre" lang="arn">¡Fill püle mülerkey ta mapuche, ka wenuntualu che ñi mapuzugun tati!</p>
   </section>
-
-  <p class="origen">Este sitio nació del taller <b class="mz">«Iney am ta iñche mapuzugun mew»</b>, proyecto de 2026 con la SESOPO de la FECH. <a href="iney.html">Iney ta iñche (Quién soy)</a></p>
+  <nav aria-labelledby="t-guias" class="mapa" id="t-pasos">
+    <h2 id="t-guias">¿Qué encontrarás aquí?</h2>
+    <div>
+      <a href="estudio.html"><b>Estudio</b>Cuatro unidades para escuchar, conversar y practicar con el cuaderno interactivo.</a>
+      <a href="practica.html"><b>Práctica</b>Ejercicios breves para escuchar, recordar y responder a tu ritmo.</a>
+      <a href="iney.html"><b lang="arn">Iney am ta iñche</b>Lee la presentación de Cristián Milla Curiñanco y conoce sus talleres.</a>
+    </div>
+  </nav>
+  <section id="video-mari-mari" class="muestra" aria-labelledby="t-mm">
+    <div><p class="sobrelinea">Básico 1 · 2 min 40 s</p>
+      <h2 id="t-mm"><span lang="arn">¡Mari mari!</span><br> Tu primera conversación</h2>
+      <p>Elige dónde se encuentran Pichi y Nico. Escucha cómo se saludan. Luego vuelve a oír el saludo y responde en voz alta.</p>
+      <a class="btn" href="b1-guia-1.html">Empezar la unidad 1 · Chalin</a>
+    </div>
+    <div><div class="video-elige" data-base="videos/mari-mari" data-titulo="¡Mari mari! Mi primera conversación">
+    <div class="selector" role="group" aria-label="Elige dónde ocurre la conversación">
+      <button type="button" data-v="urbano" data-lugar="waria mew (en la ciudad)" aria-pressed="true"><span lang="arn">waria mew</span><small>En la ciudad</small></button>
+      <button type="button" data-v="rural" data-lugar="lelfun mew (en el campo)" aria-pressed="false"><span lang="arn">lelfun mew</span><small>En el campo / zona rural</small></button>
+    </div>
+    <video controls playsinline preload="none" poster="videos/mari-mari-urbano.webp" src="videos/mari-mari-urbano.mp4" aria-label="¡Mari mari! Mi primera conversación, versión waria mew (en la ciudad)"></video>
+  </div><small>El video necesita conexión a internet.</small></div>
+  </section>
+  <p class="origen">Este espacio nació del taller <i lang="arn">Iney am ta iñche mapuzugun mew</i>, realizado en 2026 junto a la SESOPO de la FECH.</p>
+  <button class="btn sec" type="button" data-instalar hidden>Instalar en mi dispositivo</button>
+  <p data-instalar-ios hidden>En Safari, toca Compartir y elige Agregar a pantalla de inicio.</p>
 </main>
 <script src="telar.js"></script>
 <script src="inicio.js"></script>

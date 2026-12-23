@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de audios · Wiñokintun mapuzugun mew</title>
+<meta name="theme-color" content="#213272">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="ruta.css">
+</head>
+<body>
+<script src="marco.js"></script>
+
+<main class="ruta" >
+<a class="vuelta" href="estudio.html">‹ Volver a Estudio</a>
+<h1>Biblioteca de audios</h1>
+<p>Busca una palabra o frase, escucha cómo suena y descarga el MP3 para practicar sin conexión.</p>
+<div class="fila filtros">
+<label>Palabra o frase<input type="search" id="buscar" placeholder="Por ejemplo, mari mari" autocomplete="off"></label>
+<label>Tema<select id="tema"><option value="">Todos los temas</option></select></label></div>
+<p role="status" id="info">Cargando las grabaciones…</p>
+<ul id="audios" class="audios"></ul>
+<nav class="fila" aria-label="Páginas de grabaciones"><button id="antes" class="btn sec" disabled>‹ Anterior</button><span id="pagina"></span><button id="despues" class="btn sec" disabled>Siguiente ›</button></nav>
+
+</main>
+<script src="voces.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Las páginas de presentación se leen de corrido. Las actividades conservan su interfaz. */
+:is(.acogida,.perfil){background:#fcfaf4;--azul:#1b326a;--borde:#d8d1bf;color:#202c40;line-height:1.48}
+:is(.acogida,.perfil) main{max-width:1150px;padding:0 clamp(1.2rem,4vw,3rem) 2rem}
+:is(.acogida,.perfil) :is(h2,section,nav)[id],#t-ruta{scroll-margin-top:6rem}
+:is(.acogida,.perfil) h1{color:var(--azul);font-size:clamp(3rem,6.1vw,5.25rem);line-height:.97;letter-spacing:-.032em;margin:.28em 0}
+:is(.acogida,.perfil) h2{color:var(--azul);font-size:clamp(1.8rem,3vw,2.28rem);text-wrap:balance}
+.entrada,.muestra,.semblanza,.relato,.sentido,.historia{display:grid;align-items:center;gap:clamp(1.5rem,5vw,4rem);padding:clamp(1.8rem,5vw,4rem) 0}
+.entrada,.semblanza{grid-template-columns:1.15fr 1fr}
+.sobrelinea{font:800 1.05rem/1.1 var(--sans);text-transform:uppercase;letter-spacing:.105em;color:#963631;margin:0}
+.bajada{font-size:clamp(1.34rem,2vw,1.55rem);line-height:1.35}
+.perfil figure{margin:0}
+.semblanza img,.relato>img{width:100%;height:auto;border-radius:45% 45% .4rem .4rem;object-fit:cover}
+.saludo-breve{display:grid;gap:1.3rem;padding:1.4rem 0;border-block:1px solid var(--borde)}
+.parlamento{display:flex;gap:clamp(.75rem,1.6vw,1.35rem);align-items:center}
+.parlamento img{flex:none;width:clamp(78px,10vw,144px);height:auto;mix-blend-mode:multiply;border-radius:50%}
+.parlamento p{margin:0;display:grid;gap:.24rem;line-height:1.23}
+.parlamento strong{color:#963631;font:800 1.04rem var(--sans)}
+.parlamento b{color:var(--azul);font-size:clamp(1.34rem,2vw,1.67rem);text-wrap:balance}
+.parlamento span{font-size:1.07rem}
+.parlamento:nth-child(2){flex-direction:row-reverse;text-align:right}
+.parlamento:nth-child(2) strong{color:#14665b}
+.saludo-breve a{justify-self:center;padding:.5rem;font:700 1.15rem var(--sans);text-underline-offset:.2em}
+.puertas{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;font:700 1.1rem var(--sans)}
+.puertas .btn,.muestra .btn{padding:.8rem 1.1rem;line-height:1.2;min-height:48px;white-space:normal}
+.sentido,.historia{grid-template-columns:1.2fr 1fr;align-items:start;border-top:1px solid var(--borde);gap:2rem 5%}
+.sentido p,.perfil article p{margin:.8rem 0 0}
+.ciudad{padding:1.6rem 1.8rem;background:#f2eddd;border-radius:.6rem;border-top:5px solid #d3a13a}
+.ciudad details{margin-top:1em;font-size:1.02rem}
+:is(.acogida,.perfil) summary{font:700 1.15rem/1.35 var(--sans);color:var(--azul);cursor:pointer;padding:.6rem 0}
+.sentido .cierre{grid-column:1/-1;color:var(--azul);font:italic clamp(1.45rem,2.7vw,2rem)/1.3 var(--serif);border-left:5px solid #d3a13a;padding-left:1rem;margin:.35rem auto 0;text-wrap:balance}
+.mapa{padding:2rem 0;border-block:1px solid var(--borde)}
+.mapa>div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.mapa a{padding:.6rem 0;text-decoration:none;color:inherit;font:400 1.15rem/1.45 var(--serif)}
+.mapa b{display:block;font:800 1.55rem var(--sans);margin-bottom:.35rem;color:var(--azul)}
+.mapa a:hover b{text-decoration:underline}
+.mapa b span{color:#a33336}
+.muestra{grid-template-columns:2fr 3fr}
+.muestra small{font:400 .95rem var(--sans)}
+.acogida .origen{text-align:left;font-size:1.04rem;max-width:75ch;margin:1.4rem 0}
+#avance{background:#e9eff8;padding:1rem 1.4rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;border-left:4px solid var(--azul)}
+#avance a{display:grid;flex:1 1 190px;gap:.3rem;font:500 1.1rem var(--sans);text-decoration:none}
+#avance a:hover{text-decoration:underline}
+#avance .telar-mini{max-height:48px;overflow:hidden}
+#sigue-ir{font-weight:700}
+.presentacion{border-bottom:1px solid var(--borde);padding:clamp(1.4rem,4vw,3rem) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.perfil .retrato h1{font-size:clamp(2.5rem,4.2vw,3.65rem);margin:0 0 .48em;text-wrap:balance}
+.retrato img{width:94%;max-width:300px;height:auto;border-radius:48% 48% .5rem .5rem;box-shadow:7px 7px #ebdfbc}
+.presentacion .frases{font:800 clamp(1.28rem,2.05vw,1.57rem)/1.22 var(--sans);color:var(--azul)}
+.presentacion .par{margin-bottom:1.22rem}
+.presentacion .par p{font:inherit;margin:0;color:inherit}
+.presentacion .par .tr-es{display:block;font:400 1.16rem/1.4 var(--serif);margin-top:.32rem;color:#414b5f}
+.presentacion .frases.sin-es .tr-es{display:none}
+.presentacion details{margin-top:1rem}
+@media(max-width:800px){
+ .perfil .presentacion{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+ .retrato{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center}
+ .retrato img{grid-column:2;grid-row:1/3;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;max-width:110px;justify-self:end}
+ .perfil .retrato h1{margin:0;font-size:clamp(2rem,7.5vw,2.65rem)}
+}
+.relato{grid-template-columns:1fr 1.65fr}
+.relato>img{border-radius:.3rem;aspect-ratio:1/1.15}
+.historia .cronologia{list-style:none;border-left:2px solid #c7a04d;padding:0 0 0 1.2rem}
+.cronologia li{position:relative;margin-bottom:1.1rem}
+.cronologia li::before{content:"";position:absolute;top:.44rem;left:-1.63rem;background:#954038;transform:rotate(45deg);width:.78rem;height:.78rem}
+.cronologia b{display:block;color:var(--azul);font-family:var(--sans)}
+.historia aside{background:#f2eddd;padding:1.6rem;border-radius:.5rem;overflow-wrap:anywhere}
+.historia aside h2:not(:first-child){margin-top:1.2em}
+.historia summary{margin-top:.75rem}
+.perfil .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+.fotos img{width:100%;height:auto;aspect-ratio:1.32;object-fit:cover;border-radius:.25rem}
+@media(max-width:760px){
+ .entrada,.muestra,.semblanza,.relato,.sentido,.historia,.mapa>div,.presentacion,.perfil .semblanza{grid-template-columns:minmax(0,1fr);gap:1.15rem}
+ .mapa>div{gap:.2rem}
+ .saludo-breve{gap:1rem;padding:1.25rem 0 0;border-bottom:0}
+ .entrada{padding-bottom:1.2rem}
+ .mapa a+a{border-top:1px dashed var(--borde)}
+ .semblanza img,.relato>img{max-width:300px;justify-self:center;aspect-ratio:1.12;object-position:50% 26%}
+ .muestra>div:first-child{display:contents}
+ .muestra>div:first-child .btn{order:3;justify-self:start}
+ .muestra p,.muestra h2{margin:0}
+ .ciudad,.historia aside{padding:1.15rem}
+ .perfil .fotos{grid-template-columns:1fr 1fr}
+ .puertas{margin-top:1rem}
+}
+
+.perfil .relato{display:block;max-width:70ch;margin-inline:auto}.sentido .ciudad h3{margin-top:1.25em;font-size:1.28em}

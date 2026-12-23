@@ -20,6 +20,7 @@
 
   fetch('audios/escucha.json').then(r => r.json()).then(d => {
     TEMAS = d.temas.map(t => {
+      t.titulo=t.titulo.replace(/^Guía /,'Unidad ');
       const vistos = new Set();
       return Object.assign({}, t, { items: t.items.filter(x => !vistos.has(x.mz) && vistos.add(x.mz)) });
     }).filter(t => t.items.length >= 4);

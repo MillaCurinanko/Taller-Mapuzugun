@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía 1 · Chalin · Wiñokintun mapuzugun mew</title>
-<meta name="description" content="Apoyo web de la Guía 1 de mapuzugun Básico 1 (Chalin): descarga en PDF, diccionario con audio de voz real y ejercicios.">
+<title>Unidad 1 · Chalin · Wiñokintun mapuzugun mew</title>
 <meta name="theme-color" content="#213272">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
@@ -13,51 +12,26 @@
 <link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="ruta.css">
 </head>
 <body>
 <script src="marco.js"></script>
 
-<main data-b1="1">
-  <section id="ap-inicio">
-    <div class="intro-pag">
-      <p class="miga"><a href="basico.html">‹ Mapuzugun básico</a></p>
-      <h1 id="ap-titulo">Guía 1 · <span lang="arn">Chalin</span></h1>
-      <p class="b1-pdf" id="ap-pdf"></p>
-    </div>
-
-    <section class="bloque" aria-labelledby="t-ruta">
-      <h2 id="t-ruta">Tu ruta por sesión<small>Después de cada clase, o en casa, sigue los pasos de esa sesión: oír el modelo, escucha y elige, armar, decir y grabarte, y un test corto.</small></h2>
-      <div class="ap-ruta" id="ap-ruta"></div>
-    </section>
-
-    <section class="bloque" aria-labelledby="t-pistas">
-      <h2 id="t-pistas">Pistas de escucha de la guía<small>Las actividades «Escucha…» de la guía impresa, con las pistas numeradas en el mismo orden.</small></h2>
-      <div id="ap-pistas"></div>
-    </section>
-
-    <section class="bloque" aria-labelledby="t-prac">
-      <h2 id="t-prac">Ejercicios sueltos<small>Una tarea por pantalla. Solo entra lo que la guía explica. Lo que falles vuelve al final de la ronda y en tu próxima visita.</small></h2>
-      <div class="es-temas" id="ap-modos"></div>
-    </section>
-
-    <section class="bloque" aria-labelledby="t-dic">
-      <h2 id="t-dic">Diccionario de la guía<small>Las frases y palabras de cada parte, con lo que quieren decir.</small></h2>
-      <div id="ap-dic"></div>
-      <p class="nota aviso" id="ap-dic-nota"></p>
-    </section>
-
-    <section class="bloque" aria-labelledby="t-partes">
-      <h2 id="t-partes">Qué trae la guía impresa</h2>
-      <ol class="b1-partes" id="ap-partes"></ol>
-    </section>
-
-    <section class="bloque" aria-labelledby="t-web">
-      <h2 id="t-web">Otro material, con otros personajes<small>Explicaciones web anteriores: siguen otro orden de temas y tienen otros personajes (por ejemplo, Rayen). Sirven para profundizar, no para seguir la guía.</small></h2>
-      <ul class="lista-guias" id="ap-web"></ul>
-    </section>
-  </section>
-
-  <section class="pr-sesion es-juego" id="ap-juego" aria-label="Ronda de ejercicios" hidden></section>
+<main class="ruta" data-b1="1">
+<a class="vuelta" href="estudio.html">‹ Volver a Estudio</a>
+<section id="ap-inicio">
+ <div class="cab-unidad"><div><span class="nivel">Unidad 1 · 4 sesiones</span><h1 id="ap-titulo" lang="arn">Chalin</h1></div></div>
+ <p>Saluda, pregunta cómo está la otra persona y despídete.</p>
+ <div class="personas"><div><img alt="" src="img/guia/sayen.jpg" width="59" height="59"><div><strong>Sayen</strong><span lang="arn">Ülcha zomo</span><small>Mujer joven</small></div></div><div><img alt="" src="img/guia/txewa.jpg" width="59" height="59"><div><strong>Txewa</strong><span lang="arn">Weche wentxu</span><small>Hombre joven</small></div></div><div><img alt="" src="img/guia/kuche.jpg" width="59" height="59"><div><strong>Kuche</strong><span lang="arn">Kuche</span><small>Mujer mayor</small></div></div><div><img alt="" src="img/guia/fucha.jpg" width="59" height="59"><div><strong>Fücha</strong><span lang="arn">Fücha</span><small>Hombre mayor</small></div></div></div>
+ <h2 id="t-ruta">Elige una sesión</h2>
+ <p>En el <b>Cuaderno interactivo</b> puedes escuchar la conversación, ver cómo se forman las frases y ensayar tu parte.</p>
+ <div id="ap-ruta"></div>
+ <h2>Para repasar</h2>
+ <details class="extra"><summary>Ejercicios por tipo</summary><div class="es-temas" id="ap-modos"></div></details>
+ <details class="extra"><summary>Palabras y expresiones de la unidad</summary><div id="ap-dic"></div><p class="nota aviso" id="ap-dic-nota"></p></details>
+ <details class="extra"><summary>Temas y audios de la unidad</summary><ol class="b1-partes" id="ap-partes"></ol><section><div id="ap-pistas"></div></section></details>
+</section>
+<section class="pr-sesion es-juego" id="ap-juego" aria-label="Ronda de ejercicios" hidden></section>
 </main>
 <script src="telar.js"></script>
 <script src="apoyo.js"></script>

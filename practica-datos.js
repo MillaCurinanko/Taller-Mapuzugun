@@ -1,20 +1,19 @@
 /* Kimeltun mapuzugun · Banco de PRÁCTICA
-   La práctica diaria sigue el orden de las guías imprimibles de Básico 1: primero la Guía 1 (Chalin),
-   parte por parte, y después la Guía 2 (Iney am ta iñche). Al final quedan los temas de las
-   explicaciones web anteriores (verbos, posesivos, preguntas, negación), que son de las guías que vienen.
+   La práctica diaria sigue el orden de las guías imprimibles de Básico 1: primero la Unidad 1 (Chalin),
+   parte por parte, y después la Unidad 2 (Iney am ta iñche).
    Todo está en una guía: no hay ninguna forma nueva. Las formas armadas por regla (◇) no entran.
    Antes de usar un elemento, practica.js lo compara con datos/*.json (Diccionario maestro):
    solo entra si cada palabra está en el banco de datos, o si es la forma regular de un verbo
-   validado y sin dudas abiertas. Lo que no pasa queda fuera de la práctica y aparece en guion.html.
+   validado y sin dudas abiertas. Lo que no pasa queda fuera de la práctica.
 
    Cada elemento: [id, mapuzugun, español, grupo?]. El id es también el nombre del audio: audios/<id>.mp3
    El grupo junta frases que significan lo mismo (gracias, despedidas…): no salen juntas como alternativas.
    ___ marca un espacio que cada persona completa con su nombre, su edad o su lugar.
    Fichas: partes separadas por «|». Sin marca = raíz; :e estado; :n negación; :0 iñche, :1 eymi, :2 fey. */
 window.PRACTICA_BANCO = [
-  /* ---------- Guía 1 · Chalin (Módulos 1 y 2, sesiones 1 a 4) ---------- */
+  /* ---------- Unidad 1 · Chalin (Módulos 1 y 2, sesiones 1 a 4) ---------- */
   {
-    id: 'b1g1-suena', guia: 1, donde: 'Guía 1 · I. Cómo suena el mapuzugun', href: 'b1-guia-1.html',
+    id: 'b1g1-suena', guia: 1, donde: 'Unidad 1 · I. Cómo suena el mapuzugun', href: 'b1-guia-1.html',
     titulo: 'Cómo suena el mapuzugun',
     items: [
       ['mapuzugun', 'mapuzugun', 'la lengua mapuche'],
@@ -33,7 +32,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g1-chalin', guia: 1, donde: 'Guía 1 · II. Mari mari: a quién saludo', href: 'b1-guia-1.html',
+    id: 'b1g1-chalin', guia: 1, donde: 'Unidad 1 · II. Mari mari: a quién saludo', href: 'b1-guia-1.html',
     titulo: 'Mari mari: el saludo cambia según la persona',
     pide: '¿A quién se saluda así?',
     items: [
@@ -50,7 +49,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g1-chumleymi', guia: 1, donde: 'Guía 1 · III. ¿Chumleymi?', href: 'b1-guia-1.html',
+    id: 'b1g1-chumleymi', guia: 1, donde: 'Unidad 1 · III. ¿Chumleymi?', href: 'b1-guia-1.html',
     titulo: '¿Chumleymi? Preguntar y decir cómo estás',
     items: [
       ['chumleymi', '¿Chumleymi?', '¿Cómo estás?', 'como-estas'],
@@ -71,7 +70,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g1-eymi-kay', guia: 1, donde: 'Guía 1 · IV. ¿Eymi kay? Iñche ka', href: 'b1-guia-1.html',
+    id: 'b1g1-eymi-kay', guia: 1, donde: 'Unidad 1 · IV. ¿Eymi kay? Iñche ka', href: 'b1-guia-1.html',
     titulo: '¿Eymi kay? Devolver la pregunta',
     items: [
       ['eymi-kay', '¿Eymi kay?', '¿Y tú?'],
@@ -94,8 +93,8 @@ window.PRACTICA_BANCO = [
     }
   },
   {
-    id: 'b1g1-no', guia: 1, donde: 'Guía 1 · V. Decir que no', href: 'b1-guia-1.html',
-    titulo: 'Decir que no: -la- antes de la persona',
+    id: 'b1g1-no', guia: 1, donde: 'Unidad 1 · V. Decir que no', href: 'b1-guia-1.html',
+    titulo: 'Cómo negar en el indicativo con -la-',
     items: [
       ['kumelkalelan', 'Kümelkalelan', 'No estoy bien', 'no-bien'],
       ['inche-newe-kumelkalelan', 'Iñche newe kümelkalelan', 'Estoy relativamente bien (no tan bien)', 'no-bien'],
@@ -106,7 +105,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g1-despedida', guia: 1, donde: 'Guía 1 · VI. Agradecer y despedirse', href: 'b1-guia-1.html',
+    id: 'b1g1-despedida', guia: 1, donde: 'Unidad 1 · VI. Agradecer y despedirse', href: 'b1-guia-1.html',
     titulo: 'Agradecer y despedirse',
     items: [
       ['manum', 'Mañum', 'Gracias', 'gracias'],
@@ -125,7 +124,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g1-palabra', guia: 1, donde: 'Guía 1 · VII. Cómo se arma la palabra', href: 'b1-guia-1.html',
+    id: 'b1g1-palabra', guia: 1, donde: 'Unidad 1 · VII. Cómo se arma la palabra', href: 'b1-guia-1.html',
     titulo: 'La palabra se arma: raíz + estado + persona',
     items: [
       ['kutxankuleymi', 'Kutxanküleymi', 'Estás con enfermedad'],
@@ -136,9 +135,9 @@ window.PRACTICA_BANCO = [
       { t: 'fichas', p: 'kutxan|küle:e|y:2', es: '(fey) está con enfermedad' }
     ]
   },
-  /* ---------- Guía 2 · Iney am ta iñche (Módulo 3, sesiones 5 a 8) ---------- */
+  /* ---------- Unidad 2 · Iney am ta iñche (Módulo 3, sesiones 5 a 8) ---------- */
   {
-    id: 'b1g2-nombre', guia: 2, donde: 'Guía 2 · I. ¿Iney pigeymi?', href: 'b1-guia-2.html',
+    id: 'b1g2-nombre', guia: 2, donde: 'Unidad 2 · I. ¿Iney pigeymi?', href: 'b1-guia-2.html',
     titulo: '¿Iney pigeymi? Decir tu nombre',
     items: [
       ['iney-pigeymi', '¿Iney pigeymi?', '¿Cómo te llamas?'],
@@ -156,7 +155,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g2-rakin', guia: 2, donde: 'Guía 2 · II. Kiñe a mari', href: 'b1-guia-2.html',
+    id: 'b1g2-rakin', guia: 2, donde: 'Unidad 2 · II. Kiñe a mari', href: 'b1-guia-2.html',
     titulo: 'Kiñe a mari: contar',
     pide: '¿Qué número es?',
     items: [
@@ -166,7 +165,7 @@ window.PRACTICA_BANCO = [
     armar: []
   },
   {
-    id: 'b1g2-edad', guia: 2, donde: 'Guía 2 · III. ¿Chumten txipantu nieymi? (y las decenas)', href: 'b1-guia-2.html',
+    id: 'b1g2-edad', guia: 2, donde: 'Unidad 2 · III. ¿Chumten txipantu nieymi? (y las decenas)', href: 'b1-guia-2.html',
     titulo: '¿Chumten txipantu nieymi? Decir tu edad',
     items: [
       ['chumten-txipantu-nieymi', '¿Chumten txipantu nieymi?', '¿Cuántos años tienes?'],
@@ -189,8 +188,8 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g2-tuwun', guia: 2, donde: 'Guía 2 · IV. Tuwün: de dónde viene mi gente', href: 'b1-guia-2.html',
-    titulo: 'Tuwün: de dónde viene mi gente (si lo sabes y quieres decirlo)',
+    id: 'b1g2-tuwun', guia: 2, donde: 'Unidad 2 · IV. Tuwün · Mi origen territorial', href: 'b1-guia-2.html',
+    titulo: 'Tuwün · Mi origen territorial (si lo sabes y quieres decirlo)',
     items: [
       ['chew-tuwimi', '¿Chew tuwimi?', '¿De dónde vienes?'],
       ['tani-tuwun-mew', 'Tañi tuwün ___ mew', 'Mi tuwün es ___'],
@@ -204,7 +203,7 @@ window.PRACTICA_BANCO = [
     armar: []
   },
   {
-    id: 'b1g2-vivo', guia: 2, donde: 'Guía 2 · V. Dónde vivo hoy', href: 'b1-guia-2.html',
+    id: 'b1g2-vivo', guia: 2, donde: 'Unidad 2 · V. Dónde vivo hoy', href: 'b1-guia-2.html',
     titulo: 'Dónde vivo hoy',
     items: [
       ['chew-muletuymi', '¿Chew mületuymi?', '¿Dónde vives?', 'donde-vive'],
@@ -233,7 +232,7 @@ window.PRACTICA_BANCO = [
     }
   },
   {
-    id: 'b1g2-mayores', guia: 2, donde: 'Guía 2 · VI. Mis mayores', href: 'b1-guia-2.html',
+    id: 'b1g2-mayores', guia: 2, donde: 'Unidad 2 · VI. Mis mayores', href: 'b1-guia-2.html',
     titulo: 'Mis mayores',
     items: [
       ['nuke', 'ñuke', 'madre'],
@@ -246,7 +245,7 @@ window.PRACTICA_BANCO = [
     ]
   },
   {
-    id: 'b1g2-tani', guia: 2, donde: 'Guía 2 · VII. Tañi, tami y la persona del verbo', href: 'b1-guia-2.html',
+    id: 'b1g2-tani', guia: 2, donde: 'Unidad 2 · VII. Tañi, tami y la persona del verbo', href: 'b1-guia-2.html',
     titulo: 'Tañi, tami, ñi: de quién es algo',
     items: [
       ['inche', 'iñche', 'yo ●'],
@@ -260,123 +259,5 @@ window.PRACTICA_BANCO = [
       ['mate', 'mate', 'mate']
     ],
     armar: []
-  },
-  /* ---------- Para seguir: temas de las explicaciones web anteriores (guías que vienen) ---------- */
-  {
-    id: 'g2-personas', donde: 'Explicación web · Guía 2 · I a III. Iñche, eymi, fey', href: 'guia-2.html#personas',
-    titulo: 'Quién hace la acción: -n, -ymi, -y',
-    items: [
-      ['inche-zugun', 'Iñche zugun', 'Yo hablé'],
-      ['eymi-zuguymi', 'Eymi zuguymi', 'Tú hablaste'],
-      ['fey-zuguy', 'Fey zuguy', 'Habló (él, ella)'],
-      ['chumley', '¿Chumley?', '¿Cómo está? (otra persona)'],
-      ['kumelkaley', 'Kümelkaley', 'Está bien'],
-      ['iney-pigey', '¿Iney pigey?', '¿Cómo se llama?'],
-      ['pigeymi', 'pigeymi', 'te llamas'],
-      ['pigey', 'pigey', 'se llama'],
-      ['iney-pigey-tami-nuke', '¿Iney pigey tami ñuke?', '¿Cómo se llama tu madre?']
-    ],
-    armar: [
-      { t: 'fichas', p: 'zugu|n:0', es: 'hablé' },
-      { t: 'fichas', p: 'zugu|ymi:1', es: 'hablaste' },
-      { t: 'fichas', p: 'zugu|y:2', es: 'habló' },
-      { t: 'fichas', p: 'chum|le:e|y:2', es: '¿cómo está?' },
-      { t: 'fichas', p: 'kümelka|le:e|y:2', es: 'está bien' },
-      { t: 'fichas', p: 'pige|y:2', es: 'se llama' }
-    ]
-  },
-  {
-    id: 'g2-verbos', donde: 'Explicación web · Guía 2 · IV. Los verbos del Kimeltun 3', href: 'guia-2.html#verbos',
-    titulo: 'Diez verbos para conjugar',
-    items: [
-      ['zugun', 'zugun', 'hablar · hablé'],
-      ['allkutun', 'allkütun', 'escuchar · escuché'],
-      ['azumun', 'azümün', 'entender · entendí'],
-      ['kupan', 'küpan', 'venir · vine'],
-      ['amun', 'amun', 'ir · fui'],
-      ['txipan', 'txipan', 'salir · salí'],
-      ['mulen', 'mülen', 'estar · estoy'],
-      ['kuzawun', 'küzawün', 'trabajar · trabajé'],
-      ['ulkantun', 'ülkantun', 'cantar · canté'],
-      ['putun', 'putun', 'tomar, beber · tomé']
-    ],
-    armar: [
-      { t: 'fichas', p: 'küpa|ymi:1', es: 'viniste' },
-      { t: 'fichas', p: 'amu|y:2', es: 'fue' },
-      { t: 'fichas', p: 'küzaw|imi:1', es: 'trabajaste' },
-      { t: 'fichas', p: 'küzaw|i:2', es: 'trabajó' },
-      { t: 'fichas', p: 'ülkantu|y:2', es: 'cantó' },
-      { t: 'fichas', p: 'allkütu|ymi:1', es: 'escuchaste' },
-      { t: 'fichas', p: 'txipa|n:0', es: 'salí' }
-    ]
-  },
-  {
-    id: 'g3-posesivos', donde: 'Explicación web · Guía 3 · Tañi, tami, ñi', href: 'guia-3.html#posesivos',
-    titulo: 'Tañi, tami, ñi: decir de quién es algo',
-    items: [
-      ['tani-ruka', 'tañi ruka', 'mi casa'],
-      ['tami-ruka', 'tami ruka', 'tu casa'],
-      ['ni-ruka', 'ñi ruka', 'su casa'],
-      ['tani-pu-txewa', 'tañi pu txewa', 'mis perros'],
-      ['tami-pu-narki', 'tami pu ñarki', 'tus gatos'],
-      ['tani-kume-ke-txewa', 'tañi küme ke txewa', 'mis perros buenos'],
-      ['tani-nuke-kuzawi', 'Tañi ñuke küzawi', 'Mi madre trabajó'],
-      ['tami-chaw-ulkantuy', 'Tami chaw ülkantuy', 'Tu padre cantó'],
-      ['inche-mulen-tami-ruka-mew', 'Iñche mülen tami ruka mew', 'Estoy en tu casa'],
-      ['inche-mulen-waria-mew', 'Iñche mülen waria mew', 'Estoy en la ciudad']
-    ],
-    armar: [
-      { t: 'palabras', mz: 'Iñche mülen waria mew', es: 'Estoy en la ciudad' },
-      { t: 'palabras', mz: 'Iñche mülen tami ruka mew', es: 'Estoy en tu casa' },
-      { t: 'palabras', mz: 'Tañi ñuke küzawi', es: 'Mi madre trabajó' },
-      { t: 'palabras', mz: 'tañi küme ke txewa', es: 'mis perros buenos' }
-    ]
-  },
-  {
-    id: 'g4-preguntas', donde: 'Explicación web · Guía 4 · III y IV. Preguntas', href: 'guia-4.html#preguntas',
-    titulo: 'Ramtun: iney, chem, chew, chum, chumten, chumgelu',
-    items: [
-      ['iney', 'iney', 'quién'], ['chem', 'chem', 'qué'], ['chew', 'chew', 'dónde'], ['chum', 'chum', 'cómo'],
-      ['chumten', 'chumten', 'cuánto'], ['chumgelu', 'chumgelu', 'por qué'],
-      ['chem-nieymi', '¿Chem nieymi?', '¿Qué tienes?'],
-      ['chew-muley-tami-ruka', '¿Chew müley tami ruka?', '¿Dónde está tu casa?'],
-      ['chumley-tami-nuke', '¿Chumley tami ñuke?', '¿Cómo está tu madre?'],
-      ['kumelkaley-tani-nuke', 'Kümelkaley tañi ñuke', 'Mi madre está bien']
-    ],
-    armar: [
-      { t: 'palabras', mz: '¿Chew müley tami ruka?', es: '¿Dónde está tu casa?' },
-      { t: 'palabras', mz: '¿Chumley tami ñuke?', es: '¿Cómo está tu madre?' },
-      { t: 'palabras', mz: 'Kümelkaley tañi ñuke', es: 'Mi madre está bien' }
-    ],
-    dialogo: {
-      titulo: 'Preguntar por alguien que no está',
-      lineas: [
-        ['A', '¿Chumleymi?', '¿Cómo estás?'],
-        ['B', 'Kümelkalen. ¿Eymi kay?', 'Estoy bien. ¿Y tú?'],
-        ['A', 'Iñche ka kümelkalen. ¿Chumley tami ñuke?', 'Yo también estoy bien. ¿Cómo está tu madre?'],
-        ['B', 'Kümelkaley tañi ñuke.', 'Mi madre está bien.']
-      ]
-    }
-  },
-  {
-    id: 'g4-negacion', donde: 'Explicación web · Guía 4 · V. Negación -la-', href: 'guia-4.html#negacion',
-    titulo: 'Negar: -la- entre la raíz y la persona',
-    items: [
-      ['nielan', 'nielan', 'no tengo'],
-      ['nielaymi', 'nielaymi', 'no tienes'],
-      ['nielay', 'nielay', 'no tiene'],
-      ['pigelan', 'pigelan', 'no me llamo'],
-      ['kuzawlan', 'küzawlan', 'no trabajé'],
-      ['kumelkalelaymi', 'kümelkalelaymi', 'no estás bien'],
-      ['kumelkalelay', 'kümelkalelay', 'no está bien']
-    ],
-    armar: [
-      { t: 'fichas', p: 'nie|la:n|n:0', es: 'no tengo' },
-      { t: 'fichas', p: 'nie|la:n|ymi:1', es: 'no tienes' },
-      { t: 'fichas', p: 'nie|la:n|y:2', es: 'no tiene' },
-      { t: 'fichas', p: 'pige|la:n|n:0', es: 'no me llamo' },
-      { t: 'fichas', p: 'küzaw|la:n|n:0', es: 'no trabajé' },
-      { t: 'fichas', p: 'kümelka|le:e|la:n|y:2', es: 'no está bien' }
-    ]
   }
 ];

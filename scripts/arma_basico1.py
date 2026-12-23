@@ -1,9 +1,7 @@
-"""Arma datos/basico1.json: el apoyo web de las guías imprimibles de Básico 1.
+"""Genera las cuatro unidades de Básico 1 y relaciona las sesiones con los audios.
 
-Las guías imprimibles mandan (guias/basico-1/*.pdf). Aquí va lo que la web necesita para
-apoyarlas: las frases y palabras de cada guía con su significado (el de la guía, que dice lo
-que la frase quiere decir y no cada palabra), las fichas para armar, el test de alternativas
-y el vocabulario base. El audio de cada frase se busca en audios/frases.json (voz real).
+Mientras se revisan las guías, la web ofrece el cuaderno de estudio y la práctica
+interactiva. Los datos de las unidades no incluyen enlaces a las guías en PDF.
 
 ◇ = forma armada por regla, sin fuente escrita en el banco: va en el diccionario con aviso
 «verificar con hablante» y nunca en los ejercicios.
@@ -95,8 +93,8 @@ G1_TEST = [
  {'p': 'Te dicen «Kutxankülen. ¿Eymi kay?» y tú estás bien. ¿Qué respondes?', 'o': ['Iñche kümelkalen.', 'Iñche ka kümelkalen.', 'Kutxankülen.'], 'x': 'Sin ka: iñche ka va solo cuando estás igual que la persona que habló antes (regla validada por hablantes).'},
  {'p': 'Te dicen «Kümelkalen» y tú también estás bien. ¿Qué respondes?', 'o': ['Iñche ka kümelkalen.', 'Iñche kümelkalen.', 'Kümelkalelan.'], 'x': 'Estás igual que la otra persona, así que va ka: «yo también».'},
  {'p': '¿Qué dice la -n final de kümelkalen?', 'o': ['Que quien está así es iñche', 'Que quien está así es eymi', 'Que es una pregunta'], 'x': 'La persona va al final: -n es iñche ●, -ymi es eymi ■, -y es fey ▲.'},
- {'p': '¿Qué agrega -la- en kümelkalelan?', 'o': ['Dice que no', 'Dice que es eymi', 'Dice que es una pregunta'], 'x': '-la- niega lo que dice la palabra: kümelkalelan es «no estoy bien».'},
- {'p': '¿Dónde va -la-?', 'o': ['Justo antes de la persona: kümelka·le·la·n', 'Al principio de la palabra', 'Después de la persona'], 'x': 'Raíz, estado, negación y persona, siempre en ese orden.'},
+ {'p': '¿Qué agrega -la- en kümelkalelan?', 'o': ['Dice que no', 'Dice que es eymi', 'Dice que es una pregunta'], 'x': 'En el modo indicativo podemos negar con -la-. Kümelkalelan significa «no estoy bien». Más adelante veremos otras formas de negar.'},
+ {'p': '¿Dónde va -la- en kümelkalelan?', 'o': ['Justo antes de la persona: kümelka·le·la·n', 'Al principio de la palabra', 'Después de la persona'], 'x': 'Aquí se añade -la- entre kümelkale- y la terminación personal -n.'},
  {'p': '¿Por qué kutxankülen lleva -küle- y no -le-?', 'o': ['Porque la raíz termina en consonante', 'Porque dice que no', 'Porque es eymi'], 'x': 'Si la raíz termina en vocal lleva -le- (txemo·le·n); si termina en consonante, -küle- (kutxan·küle·n).'},
  {'p': '¿Qué significa «Pewayu»?', 'o': ['Nos vemos (entre dos personas)', 'Gracias', '¿Y tú?'], 'x': 'Pewayu es «nos vemos» entre dos personas. Pewkayal es «hasta luego».'},
  {'p': '¿Cuál de estas se usa para agradecer?', 'o': ['Mañum', 'Feley', 'Pewkayal'], 'x': 'Mañum es «gracias». Feley es «de acuerdo» y pewkayal, «hasta luego».'},
@@ -104,7 +102,7 @@ G1_TEST = [
 
 # ---------------- Guía 2 · Iney am ta iñche ----------------
 G2_PARTES = [('I', '¿Iney pigeymi?', 'Sesión 5'), ('II', 'Kiñe a mari', 'Sesión 5'), ('III', '¿Chumten txipantu nieymi?', 'Sesión 6'),
-             ('IV', 'Tuwün: de dónde viene mi gente', 'Sesión 6'), ('V', 'Dónde vivo hoy', 'Sesión 7'), ('VI', 'Mis mayores', 'Sesión 7'),
+             ('IV', 'Tuwün · Mi origen territorial', 'Sesión 6'), ('V', 'Dónde vivo hoy', 'Sesión 7'), ('VI', 'Mis mayores', 'Sesión 7'),
              ('VII', 'Tañi, tami y la persona del verbo', 'Sesiones 6 y 7'), ('VIII', 'Awkantun en dupla e hito 2', 'Sesión 8')]
 NUMS = [('kiñe', '1'), ('epu', '2'), ('küla', '3'), ('meli', '4'), ('kechu', '5'), ('kayu', '6'), ('reqle', '7'), ('pura', '8'), ('aylla', '9'), ('mari', '10')]
 G2 = [
@@ -154,7 +152,7 @@ G2_TEST = [
  {'p': 'Presentas a Txewa, que está a tu lado. ¿Qué dices?', 'o': ['Fey Txewa pigey.', 'Iñche Txewa pigen.', 'Txewa pigeymi.'], 'x': 'Para presentar a quien está al lado: Fey ___ pigey. La -y es de fey ▲.'},
  {'p': '¿Cuánto es «epu mari meli»?', 'o': ['24', '42', '12'], 'x': 'Lo que va antes de mari multiplica (epu mari = 20) y lo que va después suma (+ meli = 24).'},
  {'p': '¿Cómo se dice 12?', 'o': ['mari epu', 'epu mari', 'epu meli'], 'x': 'Mari epu = 10 + 2. Epu mari = 2 × 10 = 20.'},
- {'p': '¿Qué es el tuwün?', 'o': ['El lugar de donde viene tu gente o donde naciste', 'El lugar donde vives hoy', 'Tu edad'], 'x': 'El tuwün puede ser distinto del lugar donde vives hoy, y puede ser una waria.'},
+ {'p': '¿Qué es el tuwün?', 'o': ['El origen territorial que orienta nuestra identidad', 'El lugar donde vives hoy', 'Tu edad'], 'x': 'El tuwün da forma a nuestra identidad mapuche, a nuestra manera de ser y de hablar. Puede ser distinto de donde vivimos hoy.'},
  {'p': 'Alguien no sabe su tuwün. ¿Qué puede decir?', 'o': ['Kimlan.', 'Kümelkalen.', 'Feley.'], 'x': 'Kimlan es «no sé», y es una respuesta válida. También se puede usar el tuwün de un personaje.'},
  {'p': '¿Dónde va el lugar con mew en la frase?', 'o': ['Al final', 'Al principio', 'Antes del verbo'], 'x': 'El tiempo abre la frase y el lugar con mew va al final: fachantü · mülen · Santiago waria mew.'},
  {'p': 'Txewa le pregunta a Kuche: «¿Chew müley ___ ruka?»', 'o': ['tami', 'tañi', 'fey'], 'x': 'Tami es «tu»: la casa de la persona a quien le hablas.'},
@@ -216,27 +214,24 @@ for tema, ws in VOC:
         xs.append(x)
     vocab.append({'tema': tema, 'items': xs})
 
-def guia(n, titulo, sub, modulo, sesiones, pdf, partes, items, armar, test, web, pistas):
+def guia(n, titulo, sub, modulo, sesiones, partes, items, armar, test, web, pistas):
     vis = set(); its = []
     for x in items:
         k = norm(x['mz'])
         if k in vis: continue
         vis.add(k); its.append(x)
     return {'n': n, 'titulo': titulo, 'sub': sub, 'modulo': modulo, 'sesiones': sesiones,
-            'pdf': {'color': f'guias/basico-1/{pdf}-color.pdf', 'byn': f'guias/basico-1/{pdf}-byn.pdf'},
             'partes': [{'p': p, 't': t, 's': s} for p, t, s in partes], 'items': its, 'armar': armar, 'test': test, 'web': web, 'pistas': pistas}
 
 out = {
- 'nota': 'Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.',
+ 'nota': 'Básico 1 · Audios del taller. ◇ indica una forma construida por regla que se debe verificar con hablantes.',
  'guias': [
   guia(1, 'Chalin', 'Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.', 'Módulos 1 y 2', 'Sesiones 1 a 4',
-       'guia-1-chalin', G1_PARTES, G1, G1_ARMAR, G1_TEST,
-       [{'href': 'guia-1.html', 't': 'Explicación web anterior de la Guía 1', 's': 'Grafemario, chat de Rayen y presentación en ocho partes'}], G1_PISTAS),
+       G1_PARTES, G1, G1_ARMAR, G1_TEST,
+       [], G1_PISTAS),
   guia(2, 'Iney am ta iñche', 'Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.', 'Módulo 3', 'Sesiones 5 a 8',
-       'guia-2-iney-am-ta-inche', G2_PARTES, G2, G2_ARMAR, G2_TEST,
-       [{'href': 'guia-2.html', 't': 'Iñche, eymi, fey', 's': 'La persona del verbo, con juegos de conjugación'},
-        {'href': 'guia-3.html', 't': 'Tañi, tami, ñi', 's': 'Posesivos, pu y ke, y el orden de la frase'},
-        {'href': 'conjugar.html', 't': 'Tabla de conjugación', 's': 'Cada verbo en iñche, eymi y fey, con audio'}], G2_PISTAS),
+       G2_PARTES, G2, G2_ARMAR, G2_TEST,
+       [], G2_PISTAS),
  ],
  'proximas': [
   {'n': 3, 'titulo': 'Tañi pu che', 'sub': 'Mi gente: la familia, los posesivos y presentar a otras personas.', 'modulo': 'Módulo 4', 'sesiones': 'Sesiones 9 a 12'},
@@ -244,7 +239,90 @@ out = {
  ],
  'vocabulario': vocab,
 }
-json.dump(out, open(RAIZ + 'datos/basico1.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# Material adaptado de las guías «Tañi pu che» y «Witxan» del taller.
+# Cada fila del test incluye una explicación y comienza por la alternativa correcta.
+def bloque(n, titulo, sub, mod, rango, lista, web):
+    items=[]; armar=[]; test=[]; partes=[]
+    for parte, ses, nombre, pares, ordenes, preguntas in lista:
+        partes.append((parte,nombre,'Sesión '+str(ses)))
+        items.extend(it(m,e,parte) for m,e in pares)
+        armar.extend({'orden':m,'es':e,'pt':parte} for m,e in ordenes)
+        test.extend({'p':p,'o':o,'x':explica,'pt':parte} for p,o,explica in preguntas)
+    return guia(n,titulo,sub,mod,rango,partes,items,armar,test,web,[])
+
+familia = [
+ ('I',9,'Parentesco y punto de vista',[
+  ('ñuke','madre'),('chaw','padre'),('chuchu','abuela materna'),('lhaku','abuelo paterno'),
+  ('reñma','familia'),('fotüm','hijo de un hombre'),('ñawe','hija de un hombre'),
+  ('tañi ñuke','mi madre'),('tami ñuke','tu madre'),('tañi chaw','mi padre'),('tami chaw','tu padre')],
+  [('Tañi ñuke','Mi madre'),('Tami chaw','Tu padre')],
+  [('¿Con qué expresión hablas de la madre de tu interlocutor?',['Tami ñuke','Tañi ñuke','Tami chaw'],'Tami señala la relación con la persona que escucha.'),
+   ('En la ficha del taller, ¿quién es la madre de tu madre?',['Chuchu','Lhaku','Chaw'],'En este ejemplo, chuchu nombra a la abuela materna.'),
+   ('¿Qué expresión corresponde a «mi padre»?',['Tañi chaw','Tami chaw','Tañi ñuke'],'El vínculo con quien habla se indica aquí con tañi.')]),
+ ('II',10,'Preguntar por otra persona',[
+  ('¿Chumleymi?','¿Cómo estás?'),('¿Chumley tami ñuke?','¿Cómo está tu madre?'),
+  ('Kümelkaley tañi ñuke.','Mi madre está bien.'),('¿Chumley tami chaw?','¿Cómo está tu padre?'),
+  ('¿Iney pigey tami ñuke?','¿Cómo se llama tu madre?'),('Kümelkalen.','Estoy bien.')],
+  [('¿Chumley tami ñuke?','¿Cómo está tu madre?'),('Kümelkaley tañi ñuke.','Mi madre está bien.'),('¿Chumley tami chaw?','¿Cómo está tu padre?')],
+  [('¿Cuál pregunta es sobre una tercera persona?',['¿Chumley tami ñuke?','¿Chumleymi?','¿Eymi kay?'],'En chumley, la terminación -y se refiere a la madre.'),
+   ('¿Cómo respondes que tu madre está bien?',['Kümelkaley tañi ñuke.','Kümelkalen.','¿Chumley tami ñuke?'],'Tañi ñuke nombra a tu madre. El verbo habla de ella.'),
+   ('¿A quién se refiere la pregunta «¿Chumley tami chaw?»?',['Al padre de quien escucha','A la persona que habla','A la madre de quien escucha'],'Aquí chaw es padre y tami se refiere a la persona que escucha.')]),
+ ('III',11,'Amistades y vínculos',[
+  ('wenhüy','amiga o amigo'),('tañi wenhüy','mi amiga o amigo'),('tami pu wenhüy','tus amistades'),
+  ('tañi pu lamgen','mis lamgen'),('tañi lamgen','mi lamgen'),('tami lamgen','tu lamgen'),
+  ('tañi poyen','mi pareja, con cariño'),('tañi konpay','mi pareja, con quien convivo')],
+  [('Tañi wenhüy','Mi amiga o amigo'),('Tami pu wenhüy','Tus amistades'),('Tañi pu lamgen','Mis lamgen')],
+  [('¿Qué señala pu en «tami pu wenhüy»?',['Varias personas','La edad','Una pregunta'],'Pu señala un grupo de personas en esta expresión.'),
+   ('¿Cómo dices «mi amiga o amigo»?',['Tañi wenhüy','Tami pu wenhüy','Tami ñuke'],'Tañi expresa el vínculo con quien habla y wenhüy nombra a la amistad.'),
+   ('¿Qué fórmula se usó para nombrar a la pareja con quien se convive?',['Tañi konpay','Tañi wenhüy','Tañi ñuke'],'En este ejemplo, tañi konpay expresa ese vínculo de convivencia.')]),
+ ('IV',12,'Presentar a alguien',[],[],[])]
+visita = [
+ ('I',13,'Recibir y agradecer',[
+  ('Küme akukonpaymi.','Te doy la bienvenida.'),('Mari mari papay.','Hola, papay.'),('Rume mañumeyu.','Te agradezco mucho.'),
+  ('Anüpage.','Pasa a sentarte.'),('Wagkutupage.','Toma asiento acá.'),('Mañum.','Gracias.'),('Rume','mucho'),('mate','mate'),('Feley.','De acuerdo.')],
+  [('Küme akukonpaymi.','Te doy la bienvenida.'),('Rume mañumeyu.','Te agradezco mucho.'),('Mari mari papay.','Hola, papay.')],
+  [('Tu visita acaba de llegar. ¿Cómo le das la bienvenida?',['Küme akukonpaymi.','Pewkayal.','Rume mañumeyu.'],'Küme akukonpaymi es la bienvenida dirigida a una persona.'),
+   ('¿Qué dices para ofrecer asiento?',['Anüpage.','Kümelkalen.','Mañum.'],'Anüpage invita a sentarse. También puedes oír Wagkutupage.'),
+   ('¿Qué expresión agradece con énfasis?',['Rume mañumeyu.','Pewayu.','¿Eymi kay?'],'Rume expresa intensidad en este agradecimiento.')]),
+ ('II',14,'Conversar y pedir una opinión',[
+  ('nütxam','conversación, relato'),('rakizuam','pensamiento'),('piwke','corazón'),('tami rakizuam','tu pensamiento'),
+  ('¿Chem piley tami rakizuam?','¿Qué opinas?'),('¿Chem piley tami piwke?','¿Qué dice tu corazón?'),
+  ('¿Chumley tami ñuke?','¿Cómo está tu madre?'),('Kümelkaley tañi ñuke.','Mi madre está bien.'),('¿Kelluafen?','¿Me ayudas?')],
+  [('¿Chem piley tami rakizuam?','¿Qué opinas?'),('¿Chem piley tami piwke?','¿Qué dice tu corazón?'),('¿Chumley tami ñuke?','¿Cómo está tu madre?')],
+  [('¿Qué pregunta invita a compartir una opinión?',['¿Chem piley tami rakizuam?','¿Iney pigeymi?','¿Chew tuwimi?'],'La expresión con rakizuam invita a compartir el pensamiento.'),
+   ('¿Cuál pregunta menciona el corazón?',['¿Chem piley tami piwke?','¿Chumley tami ñuke?','¿Chem piley tami rakizuam?'],'Piwke significa corazón.'),
+   ('Tu visita pregunta por tu madre. ¿Qué respuesta corresponde?',['Kümelkaley tañi ñuke.','Pewkayal.','Mañum.'],'La respuesta identifica a tu madre y dice cómo está.')]),
+ ('III',15,'La visita completa',[],[],[])]
+out['guias'].extend([
+ bloque(3,'Tañi pu che','Nombrar vínculos, preguntar por otra persona y presentarla.','Módulo 4','Sesiones 9 a 12',familia,
+        []),
+ bloque(4,'Witxan','Recibir a una visita, conversar, agradecer y despedirte.','Módulo 5','Sesiones 13 a 15',visita,
+        [])])
+out['proximas']=[]
+sesiones=json.load(open(RAIZ+'datos/sesiones.json',encoding='utf-8'))
+aceptados=json.load(open(RAIZ+'audios/escenas.json',encoding='utf-8'))
+for g in out['guias']:
+    g['taller']=[s for s in sesiones if s['g']==g['n']]
+    for s in g['taller']:
+        for ejemplo in s['ejemplos'] + s.get('verbos', []) + [s['modelo']]:
+            archivo = AUDIO.get(norm(ejemplo['mz']))
+            if archivo in hay:
+                ejemplo['a'] = archivo
+        for turno in s['escena']:
+            # El catálogo por voz solo admite archivos ya revisados; en su defecto usar el modelo.
+            ficha=aceptados.get(turno['quien'],{}).get(norm(turno['mz']))
+            if ficha:
+                assert ficha in hay and ficha.endswith('.mp3'), ficha
+                turno.update(a=ficha,propia=True)
+            elif AUDIO.get(norm(turno['mz'])) in hay:
+                turno['a']=AUDIO[norm(turno['mz'])]
+    nuevas=[x for x in g['items'] if x.get('a') and not x.get('d')]
+    if g['n']>2:
+        out['vocabulario'].append({'tema':g['titulo'],'items':[dict(mz=x['mz'],es=x['es'],a=x['a'],guia=g['n']) for x in nuevas if len(x['mz'].split())<=2]})
+
+with open(RAIZ + 'datos/basico1.json', 'w', encoding='utf-8') as archivo:
+    json.dump(out, archivo, ensure_ascii=False, indent=1)
+    archivo.write('\n')
 for g in out['guias']:
     con = [x for x in g['items'] if 'a' in x]
     print(f"Guía {g['n']}: {len(g['items'])} frases, {len(con)} con audio, sin audio: {[x['mz'] for x in g['items'] if 'a' not in x and not x.get('d')]}")
