@@ -684,6 +684,10 @@ figcaption{font-family:var(--sans);font-size:.85rem;color:var(--gris);margin-top
 .pie{padding:1.6rem 1rem 1.8rem;font-size:.98rem}
 .pie-waglen{width:34px;height:34px;fill:#fff;opacity:.9;margin-bottom:.4rem}
 .pie a{color:#fff}
+.correo-taller{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.18em;font-weight:700}
+.pie .pie-contacto{font-size:1.02rem;margin:.55rem auto}
+.pie .correo-taller:focus-visible{outline:2px solid white;outline-offset:4px}
+.perfil .historia .correo-taller{font-family:var(--sans);color:var(--azul)}
 .pie-creditos,.pie-estado{font-size:.88rem;opacity:.92}
 
 /* ---------- Ajustes de componentes existentes al celular ---------- */

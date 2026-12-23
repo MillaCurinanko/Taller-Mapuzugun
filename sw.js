@@ -1,7 +1,7 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-c28';
+const VERSION = 'km-2026-12-c29';
 const CACHE = 'kimeltun-' + VERSION;
 /* Los audios van en una caja aparte que no se borra con cada VERSION: así el celular solo baja los nuevos.
    Si se reemplaza una grabación que ya estaba (mismo nombre de archivo), cambia también AUDIOS. */

@@ -1,9 +1,7 @@
-"""Arma datos/basico1.json: el apoyo web de las guías imprimibles de Básico 1.
+"""Genera las cuatro unidades de Básico 1 y relaciona las sesiones con los audios.
 
-Las guías imprimibles mandan (guias/basico-1/*.pdf). Aquí va lo que la web necesita para
-apoyarlas: las frases y palabras de cada guía con su significado (el de la guía, que dice lo
-que la frase quiere decir y no cada palabra), las fichas para armar, el test de alternativas
-y el vocabulario base. El audio de cada frase se busca en audios/frases.json (voz real).
+Mientras se revisan las guías, la web ofrece el cuaderno de estudio y la práctica
+interactiva. Los datos de las unidades no incluyen enlaces a las guías en PDF.
 
 ◇ = forma armada por regla, sin fuente escrita en el banco: va en el diccionario con aviso
 «verificar con hablante» y nunca en los ejercicios.
@@ -216,24 +214,23 @@ for tema, ws in VOC:
         xs.append(x)
     vocab.append({'tema': tema, 'items': xs})
 
-def guia(n, titulo, sub, modulo, sesiones, pdf, partes, items, armar, test, web, pistas):
+def guia(n, titulo, sub, modulo, sesiones, partes, items, armar, test, web, pistas):
     vis = set(); its = []
     for x in items:
         k = norm(x['mz'])
         if k in vis: continue
         vis.add(k); its.append(x)
     return {'n': n, 'titulo': titulo, 'sub': sub, 'modulo': modulo, 'sesiones': sesiones,
-            'pdf': {'color': f'guias/basico-1/{pdf}-color.pdf', 'byn': f'guias/basico-1/{pdf}-byn.pdf'},
             'partes': [{'p': p, 't': t, 's': s} for p, t, s in partes], 'items': its, 'armar': armar, 'test': test, 'web': web, 'pistas': pistas}
 
 out = {
- 'nota': 'Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.',
+ 'nota': 'Básico 1 · Audios del taller. ◇ indica una forma construida por regla que se debe verificar con hablantes.',
  'guias': [
   guia(1, 'Chalin', 'Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.', 'Módulos 1 y 2', 'Sesiones 1 a 4',
-       'guia-1-chalin', G1_PARTES, G1, G1_ARMAR, G1_TEST,
+       G1_PARTES, G1, G1_ARMAR, G1_TEST,
        [], G1_PISTAS),
   guia(2, 'Iney am ta iñche', 'Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.', 'Módulo 3', 'Sesiones 5 a 8',
-       'guia-2-iney-am-ta-inche', G2_PARTES, G2, G2_ARMAR, G2_TEST,
+       G2_PARTES, G2, G2_ARMAR, G2_TEST,
        [], G2_PISTAS),
  ],
  'proximas': [
@@ -244,14 +241,14 @@ out = {
 }
 # Material adaptado de las guías «Tañi pu che» y «Witxan» del taller.
 # Cada fila del test incluye una explicación y comienza por la alternativa correcta.
-def bloque(n, titulo, sub, mod, rango, slug, lista, web):
+def bloque(n, titulo, sub, mod, rango, lista, web):
     items=[]; armar=[]; test=[]; partes=[]
     for parte, ses, nombre, pares, ordenes, preguntas in lista:
         partes.append((parte,nombre,'Sesión '+str(ses)))
         items.extend(it(m,e,parte) for m,e in pares)
         armar.extend({'orden':m,'es':e,'pt':parte} for m,e in ordenes)
         test.extend({'p':p,'o':o,'x':explica,'pt':parte} for p,o,explica in preguntas)
-    return guia(n,titulo,sub,mod,rango,slug,partes,items,armar,test,web,[])
+    return guia(n,titulo,sub,mod,rango,partes,items,armar,test,web,[])
 
 familia = [
  ('I',9,'Parentesco y punto de vista',[
@@ -277,7 +274,7 @@ familia = [
   [('Tañi wenhüy','Mi amiga o amigo'),('Tami pu wenhüy','Tus amistades'),('Tañi pu lamgen','Mis lamgen')],
   [('¿Qué señala pu en «tami pu wenhüy»?',['Varias personas','La edad','Una pregunta'],'Pu señala un grupo de personas en esta expresión.'),
    ('¿Cómo dices «mi amiga o amigo»?',['Tañi wenhüy','Tami pu wenhüy','Tami ñuke'],'Tañi expresa el vínculo con quien habla y wenhüy nombra a la amistad.'),
-   ('¿Qué fórmula se usó para nombrar a la pareja con quien se convive?',['Tañi konpay','Tañi wenhüy','Tañi ñuke'],'En la guía, tañi konpay expresa ese vínculo de convivencia.')]),
+   ('¿Qué fórmula se usó para nombrar a la pareja con quien se convive?',['Tañi konpay','Tañi wenhüy','Tañi ñuke'],'En este ejemplo, tañi konpay expresa ese vínculo de convivencia.')]),
  ('IV',12,'Presentar a alguien',[],[],[])]
 visita = [
  ('I',13,'Recibir y agradecer',[
@@ -297,9 +294,9 @@ visita = [
    ('Tu visita pregunta por tu madre. ¿Qué respuesta corresponde?',['Kümelkaley tañi ñuke.','Pewkayal.','Mañum.'],'La respuesta identifica a tu madre y dice cómo está.')]),
  ('III',15,'La visita completa',[],[],[])]
 out['guias'].extend([
- bloque(3,'Tañi pu che','Nombrar vínculos, preguntar por otra persona y presentarla.','Módulo 4','Sesiones 9 a 12','guia-3-tani-pu-che',familia,
+ bloque(3,'Tañi pu che','Nombrar vínculos, preguntar por otra persona y presentarla.','Módulo 4','Sesiones 9 a 12',familia,
         []),
- bloque(4,'Witxan','Recibir a una visita, conversar, agradecer y despedirte.','Módulo 5','Sesiones 13 a 15','guia-4-witxan',visita,
+ bloque(4,'Witxan','Recibir a una visita, conversar, agradecer y despedirte.','Módulo 5','Sesiones 13 a 15',visita,
         [])])
 out['proximas']=[]
 sesiones=json.load(open(RAIZ+'datos/sesiones.json',encoding='utf-8'))
@@ -323,7 +320,9 @@ for g in out['guias']:
     if g['n']>2:
         out['vocabulario'].append({'tema':g['titulo'],'items':[dict(mz=x['mz'],es=x['es'],a=x['a'],guia=g['n']) for x in nuevas if len(x['mz'].split())<=2]})
 
-json.dump(out, open(RAIZ + 'datos/basico1.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+with open(RAIZ + 'datos/basico1.json', 'w', encoding='utf-8') as archivo:
+    json.dump(out, archivo, ensure_ascii=False, indent=1)
+    archivo.write('\n')
 for g in out['guias']:
     con = [x for x in g['items'] if 'a' in x]
     print(f"Guía {g['n']}: {len(g['items'])} frases, {len(con)} con audio, sin audio: {[x['mz'] for x in g['items'] if 'a' not in x and not x.get('d')]}")

@@ -195,7 +195,7 @@ function itemConjAvanzado() {
 
 /* Mezcla de lo antiguo: guía 3, rakin y vocabulario del maestro */
 function itemsAntiguos(k) {
-  const g3 = azar(QUIZ, 3).map(q => ({ id: q[0], n: 'b', t: q[1], s: q[2], o: q[3], p: 'Recuerda la guía 3: tañi (mío), tami (tuyo), ñi (suyo). La terminación dice quién hace la acción.', e: q[4], viejo: 'Guía 3' }));
+  const g3 = azar(QUIZ, 3).map(q => ({ id: q[0], n: 'b', t: q[1], s: q[2], o: q[3], p: 'Recuerda la unidad 3: tañi (mío), tami (tuyo), ñi (suyo). La terminación dice quién hace la acción.', e: q[4], viejo: 'Guía 3' }));
   const n = 11 + Math.floor(Math.random() * 88);
   const mal = [...new Set([n + 10 > 99 ? n - 10 : n + 10, (n % 10) * 10 + Math.floor(n / 10), n + 1, n - 1].filter(x => x > 0 && x !== n).map(rakin))];
   const rk = { id: `gen:rk:${n}`, n: 'b', t: `${n}`, s: '¿Cómo se dice este número?', o: [rakin(n), ...mal.slice(0, 2)], p: 'Primero las decenas (… mari), después las unidades.', e: `${n} = ${rakin(n)}.`, viejo: 'Guía 1' };
@@ -288,7 +288,7 @@ function initAwkantun() {
     let frase, es;
     if (pts >= 9) { frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
     else if (pts >= 5) { frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
-    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
+    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la unidad y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado">` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 al primer intento${conPista ? ` · ${conPista} más con pista` : ''} · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +

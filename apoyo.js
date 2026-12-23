@@ -52,7 +52,7 @@
     inversa: { t: 'Del español al mapuzugun', d: 'Lees la frase en español y eliges cómo se dice.', pool: () => G.items.filter(sirve) },
     armar: { t: 'Arma la palabra', d: 'Armas la palabra con fichas, o la frase en orden.', pool: () => G.armar },
     decir: { t: 'Decir y grabarte', d: 'Oyes la frase, la dices en voz alta y, si quieres, te grabas para comparar. Nadie te califica.', pool: () => G.items.filter(x => sirve(x) && corta(x)) },
-    test: { t: 'Test de alternativas', d: 'Preguntas sobre lo que explica la guía.', pool: () => G.test },
+    test: { t: 'Test de alternativas', d: 'Preguntas sobre lo aprendido en la unidad.', pool: () => G.test },
     dictado: { t: 'Dictado', d: 'Oyes y escribes. La ü y la ñ cuentan.', pool: () => G.items.filter(x => sirve(x) && x.mz.split(' ').length <= 5) },
   };
   const SUELTOS = ['escucha', 'inversa', 'armar', 'decir', 'test', 'dictado'];

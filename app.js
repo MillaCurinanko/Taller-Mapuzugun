@@ -493,11 +493,11 @@ function glosar(texto) {
 /* ---------- Guía 1: chalin por mensajes ---------- */
 const ESTADOS_ES = [
   [/me siento bien|de [aá]nimo/, 'kümezuam', 'küle', 'me siento bien de ánimo', 'Planilla', false],
-  [/bien de salud|\bsan[oa]\b|\bsane\b/, 'txemo', 'le', 'bien de salud', 'Guía 1', false],
-  [/\bbien\b/, 'kümelka', 'le', 'bien', 'Guía 1', false],
-  [/cansad|cansancio/, 'ürkü', 'le', 'con cansancio', 'Guía 1', false],
-  [/enferm/, 'kutxan', 'küle', 'con enfermedad', 'Guía 1', false],
-  [/agradecid|gratitud/, 'mañum', 'küle', 'con gratitud', 'Guía 1', false],
+  [/bien de salud|\bsan[oa]\b|\bsane\b/, 'txemo', 'le', 'bien de salud', 'Unidad 1', false],
+  [/\bbien\b/, 'kümelka', 'le', 'bien', 'Unidad 1', false],
+  [/cansad|cansancio/, 'ürkü', 'le', 'con cansancio', 'Unidad 1', false],
+  [/enferm/, 'kutxan', 'küle', 'con enfermedad', 'Unidad 1', false],
+  [/agradecid|gratitud/, 'mañum', 'küle', 'con gratitud', 'Unidad 1', false],
   [/energ[ií]a|fuerza/, 'newen', 'küle', 'con energía (newen)', 'Planilla', false],
   [/content|feliz|alegr/, 'ayüw', 'küle', 'con alegría', 'Por verificar', true],
   [/trist/, 'weñag', 'küle', 'con tristeza', 'Por verificar', true]
@@ -659,7 +659,7 @@ function initQuiz() {
     let frase, es;
     if (pts >= 9) { frase = 'Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!'; es = 'Va muy bien tu mapuzugun. ¡Un afafan!'; }
     else if (pts >= 5) { frase = 'Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.'; es = 'Bien, salió bien. ¡Aún debes prepararte para este tema!'; }
-    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la guía y vuelve a intentarlo.'; }
+    else { frase = 'Fotxü anay'; es = '¡Pucha! Repasa la unidad y vuelve a intentarlo.'; }
     cuerpo.innerHTML = `<div class="resultado">` +
       `<div class="puntaje">${numMz(pts)}<small>${pts} de 10 · ${dupla}</small></div><p class="frase">${frase}</p><p class="es">${es}</p>` +
       `<div class="acciones"><button class="btn" id="q-rev">Pellelu take tankun<small>Revisar respuestas</small></button><button class="btn sec" id="q-otra">Ka kiñe<small>Otra vez</small></button><button class="btn sec" id="q-fin">Fey mütem<small>Eso nada más</small></button></div>` +

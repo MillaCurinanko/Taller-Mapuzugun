@@ -15,11 +15,16 @@ for (const preguntas of actividades) {
 for (const f of JSON.parse(leer('audios/frases.json')).frases) existe('audios/'+f.archivo);
 const sesiones = guias.flatMap(g=>g.taller);
 assert.deepEqual(sesiones.map(s=>s.n), Array.from({length:15},(_,i)=>i+1));
+// El cuaderno sigue disponible durante la revisión de las guías.
+assert.deepEqual(fs.readdirSync(path.join(raiz,'guias/basico-1')).filter(n=>n.endsWith('.pdf')),['cuaderno.pdf']);
+assert(leer('estudio.html').includes('guias/basico-1/cuaderno.pdf'));
+for (const f of ['iney.html','marco.js']) assert(leer(f).includes('mailto:cristian.milla89@gmail.com'));
 const faltan = [];
 let turnos = 0;
 for (const g of guias) {
   existe('b1-guia-'+g.n+'.html');
-  for (const pdf of Object.values(g.pdf)) existe(pdf);
+  assert(!g.pdf);
+  assert.doesNotMatch(leer('b1-guia-'+g.n+'.html'),/ap-pdf|guia-[^"]+\.pdf/i);
   for (const s of g.taller) {
     assert.equal(s.g, g.n);
     assert(s.meta && s.pista && s.clave && s.logro && s.ejercicio && s.dupla);

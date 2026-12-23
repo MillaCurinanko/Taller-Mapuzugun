@@ -1,5 +1,5 @@
 {
- "nota": "Hecho con scripts/arma_basico1.py desde las guías imprimibles de Básico 1 y audios/frases.json. Solo voz real. ◇ = armada por regla: verificar con hablante.",
+ "nota": "Básico 1 · Audios del taller. ◇ indica una forma construida por regla que se debe verificar con hablantes.",
  "guias": [
   {
    "n": 1,
@@ -7,10 +7,6 @@
    "sub": "Saludar según la persona, decir cómo estás, decir que no, agradecer y despedirte.",
    "modulo": "Módulos 1 y 2",
    "sesiones": "Sesiones 1 a 4",
-   "pdf": {
-    "color": "guias/basico-1/guia-1-chalin-color.pdf",
-    "byn": "guias/basico-1/guia-1-chalin-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
@@ -1065,10 +1061,6 @@
    "sub": "Decir tu nombre, tu edad, tu tuwün, dónde vives y presentar a tus mayores.",
    "modulo": "Módulo 3",
    "sesiones": "Sesiones 5 a 8",
-   "pdf": {
-    "color": "guias/basico-1/guia-2-iney-am-ta-inche-color.pdf",
-    "byn": "guias/basico-1/guia-2-iney-am-ta-inche-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
@@ -2140,10 +2132,6 @@
    "sub": "Nombrar vínculos, preguntar por otra persona y presentarla.",
    "modulo": "Módulo 4",
    "sesiones": "Sesiones 9 a 12",
-   "pdf": {
-    "color": "guias/basico-1/guia-3-tani-pu-che-color.pdf",
-    "byn": "guias/basico-1/guia-3-tani-pu-che-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
@@ -2448,7 +2436,7 @@
       "Tañi wenhüy",
       "Tañi ñuke"
      ],
-     "x": "En la guía, tañi konpay expresa ese vínculo de convivencia.",
+     "x": "En este ejemplo, tañi konpay expresa ese vínculo de convivencia.",
      "pt": "III"
     }
    ],
@@ -2799,10 +2787,6 @@
    "sub": "Recibir a una visita, conversar, agradecer y despedirte.",
    "modulo": "Módulo 5",
    "sesiones": "Sesiones 13 a 15",
-   "pdf": {
-    "color": "guias/basico-1/guia-4-witxan-color.pdf",
-    "byn": "guias/basico-1/guia-4-witxan-byn.pdf"
-   },
    "partes": [
     {
      "p": "I",
