@@ -3,7 +3,7 @@
   "n": 1,
   "g": 1,
   "t": "El oído primero",
-  "meta": "Reconoce cuatro sonidos y aprende a pedir ayuda.",
+  "meta": "Conoce seis letras y aprende a pedir ayuda.",
   "escena": [
    {
     "quien": "Sayen",
@@ -18,7 +18,12 @@
    {
     "quien": "Sayen",
     "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
-    "es": "¿Cómo se dice esto en mapuzugun?"
+    "es": "¿Cómo se dice esto en mapuzugun?",
+    "imagen": [
+     "img/guia/ruka.webp",
+     "Una casa con techo de paja",
+     "Sayen señala esta casa."
+    ]
    },
    {
     "quien": "Txewa",
@@ -26,45 +31,58 @@
     "es": "Casa."
    }
   ],
-  "pista": "El mapuzugun tiene algunos sonidos distintos a los del español. Antes de la primera conversación vas a conocer cuatro, uno por uno.",
-  "ejercicio": "Completa cada palabra con ü, g, tx o z. Usa cada opción una vez. Cantar   ·   __lkantun Hermana o hermano   ·   lam__en Año   ·   __ipantu Hablar   ·   __ugun\nSayen quiere saber cómo se dice «casa». Rodea la pregunta que pide ayuda y escribe la respuesta de Txewa en la línea. ¿Kelluafen?     /     ¿Chumleymi? ¿Chumgechi pigey tüfa mapuzugun mew? Txewa    ___________________________________",
-  "clave": "ülkantun, lamgen, txipantu, zugun. Para pedir ayuda, ¿Kelluafen? Txewa dice «Ruka» (casa).",
+  "pista": "El mapuzugun tiene algunos sonidos distintos a los del español. Antes de la primera conversación vas a conocer seis letras, una por una. Las cuatro primeras suenan distinto. Las dos últimas, z y f, cambian según el lugar.",
+  "ejercicio": "Completa cada palabra con ü, r, g, tx o z. Usa cada opción una vez. Cantar   ·   __lkantun Casa   ·   __uka Hermana o hermano   ·   lam__en Año   ·   __ipantu Hablar   ·   __ugun\nSayen quiere saber cómo se dice «casa». Rodea la pregunta que pide ayuda y escribe la respuesta de Txewa en la línea. ¿Kelluafen?     /     ¿Chumleymi? ¿Chumgechi pigey tüfa mapuzugun mew? Txewa    ___________________________________",
+  "clave": "ülkantun, ruka, lamgen, txipantu, zugun. Para pedir ayuda, ¿Kelluafen? Txewa dice «Ruka» (casa).",
   "dupla": "Di ruka. Luego apunta a algo que tengas cerca y ensaya la pregunta de Sayen. Si estás con alguien, espera su respuesta.",
-  "logro": "Puedo reconocer los cuatro sonidos y pedir ayuda.",
-  "concepto": "Cuatro sonidos distintos",
+  "logro": "Puedo reconocer las letras que suenan distinto y pedir ayuda.",
+  "concepto": "Seis letras para empezar",
   "ejemplos": [
    {
     "mz": "ülkantun",
     "es": "cantar",
     "letra": "ü",
-    "explica": "Es una vocal distinta de la u. Para probarla, di «u» y estira los labios como para decir «i», sin mover la lengua. En esta palabra suenan las dos: empieza con ü y termina con u."
+    "explica": "Se la conoce como la sexta vocal. Es como una u muda: la lengua queda al medio, sin tocar el paladar. Para probarla, di «u» y estira los labios como para decir «i». En ülkantun suenan las dos: empieza con ü y termina con u."
+   },
+   {
+    "mz": "ruka",
+    "es": "casa",
+    "letra": "r",
+    "explica": "No suena como la r del español. Es como una doble r, pero la lengua no toca arriba ni vibra: se curva y queda al medio de la boca. Si has oído inglés, se parece a la r de «right»."
    },
    {
     "mz": "lamgen",
     "es": "hermana o hermano, según quien habla",
     "letra": "g",
-    "explica": "No suena como la g de «gato». Suena como la n de «tengo» o de «banco». Aquí la oyes después de la m."
+    "explica": "Es un sonido nasal: el aire sale por la nariz. No es la g de «gato», sino la n de «tengo» o de «banco». Muchas veces se confunde con la ñ, pero aquí la lengua toca más atrás. En lamgen la oyes después de la m."
    },
    {
     "mz": "txipantu",
     "es": "año",
     "letra": "tx",
-    "explica": "Se escribe con dos letras, pero es un solo sonido. Se parece a la tr que algunas personas en Chile dicen en «tres» o en «cuatro»."
+    "explica": "Se escribe con dos letras, pero es un solo sonido. Empieza como una t y sigue con una r arrastrada, que se acerca a una «sh». Se parece a la tr que algunas personas en Chile dicen en «tres»."
    },
    {
     "mz": "zugun",
     "es": "hablar",
     "letra": "z",
-    "explica": "Se dice con la punta de la lengua entre los dientes, parecida a la z de España en «zumo». Así se oye en el habla huenteche de este taller. En otros territorios puedes escuchar d, y también es válido."
+    "explica": "Se dice con la punta de la lengua entre los dientes, parecida a la z de España en «zumo». En otros lugares se usa la d: aquí decimos zugun y allá puedes encontrar dungun. Las dos formas son válidas."
+   },
+   {
+    "mz": "feley",
+    "es": "de acuerdo, está bien",
+    "letra": "f",
+    "explica": "Suena como la f del español. La incluimos porque también cambia según el lugar: aquí decimos feley y en otros lugares puedes oír beley. Las dos formas son válidas."
    }
   ],
   "observa": "Un grafemario es una manera de escribir los sonidos de una lengua. El mapuzugun tiene varios, como el Azümchefe, el Unificado y el Raguileo. Por eso puedes encontrar la misma palabra escrita de distintas formas. En Wiñokintun usamos el Azümchefe.",
   "practica": [
    {
     "t": "Busca el sonido",
-    "p": "Completa cada palabra con ü, g, tx o z. Usa cada opción una vez.",
+    "p": "Completa cada palabra con ü, r, g, tx o z. Usa cada opción una vez.",
     "items": [
      "Cantar   ·   __lkantun",
+     "Casa   ·   __uka",
      "Hermana o hermano   ·   lam__en",
      "Año   ·   __ipantu",
      "Hablar   ·   __ugun"
@@ -121,6 +139,13 @@
     "Es ülkantun, «cantar». La ü está al comienzo."
    ],
    [
+    "ruka",
+    "r",
+    "tx",
+    "g",
+    "Es ruka, «casa». La r está al comienzo."
+   ],
+   [
     "txipantu",
     "tx",
     "ü",
@@ -142,7 +167,7 @@
     "Es zugun, «hablar». La z está al comienzo."
    ]
   ],
-  "contexto": "Sayen quiere saber cómo se dice una palabra en mapuzugun y le pide ayuda a Txewa.",
+  "contexto": "Sayen señala una casa. Quiere saber cómo se dice en mapuzugun y le pide ayuda a Txewa.",
   "comentarios": [
    "¿Kelluafen? significa «¿me ayudas?». Txewa responde feley, «de acuerdo».",
    "Ruka es «casa». Es lo que Txewa le responde a Sayen al final."

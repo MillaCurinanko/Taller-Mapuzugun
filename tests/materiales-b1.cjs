@@ -67,11 +67,13 @@ for (const s of sesiones) {
 }
 // Sesión 1: una explicación y un audio por letra, y ejercicios solo con lo que ahí se enseña (Cristian, 25 dic. 2026).
 const uno=sesiones[0];
-assert.deepEqual(uno.ejemplos.map(e=>e.letra),['ü','g','tx','z']);
+assert.deepEqual(uno.ejemplos.map(e=>e.letra),['ü','r','g','tx','z','f']);
 assert(uno.ejemplos.every(e=>e.explica && e.a) && uno.escena.every(t=>t.a) && uno.modelo.a && uno.contexto);
-assert.deepEqual(uno.oido.map(o=>o[0]).sort(),uno.ejemplos.map(e=>e.mz).sort());
+// La f no se pregunta: está solo porque cambia según el lugar (feley, beley).
+assert.deepEqual(uno.oido.map(o=>o[0]).sort(),uno.ejemplos.filter(e=>e.letra!=='f').map(e=>e.mz).sort());
+existe(uno.escena[2].imagen[0]); assert(uno.escena[2].imagen[1] && uno.contexto.includes('casa'));
 for(const [mz,ok,...otras] of uno.oido){ assert(mz.includes(ok)); assert(otras.slice(0,2).every(o=>!mz.includes(o)),mz); }
-assert.deepEqual(guias[0].items.filter(x=>x.p==='I').map(x=>x.mz),['ülkantun','lamgen','txipantu','zugun','¿Chumgechi pigey tüfa mapuzugun mew?','¿Kelluafen?']);
+assert.deepEqual(guias[0].items.filter(x=>x.p==='I').map(x=>x.mz),['ülkantun','ruka','lamgen','txipantu','zugun','¿Chumgechi pigey tüfa mapuzugun mew?','¿Kelluafen?']);
 assert(!leer('sesion.js').includes('Grabarme'));
 assert.equal(sesiones[2].pronombres.length,3);
 assert.equal(sesiones[2].verbos.length,3);

@@ -404,5 +404,40 @@
   "regla": "-ge- y -enew",
   "contenido": "-ge-: alguien hace algo sobre la persona y no se dice quién; es más impreciso. zugugen «me hablaron, fui hablado»; zugugey «le hablaron». -enew: sí hay una persona determinada que lo hace. zuguenew «me habló (tal persona)».",
   "fuente": "Hablantes (Cristian, chat 25 dic. 2026)"
+ },
+ {
+  "id": "R64",
+  "ambito": "Pronunciación",
+  "regla": "ü (v en Raguileo)",
+  "contenido": "Sexta vocal. Es como una u muda; la lengua no toca el paladar.",
+  "fuente": "Hablantes (Cristian, chat 26 dic. 2026)"
+ },
+ {
+  "id": "R65",
+  "ambito": "Pronunciación",
+  "regla": "r",
+  "contenido": "A diferencia del español, la lengua no toca el paladar: queda al medio, como una doble r sin tocar arriba. Zúñiga la llama retrofleja, no interdental (las interdentales son t, n y l con la lengua entre los dientes).",
+  "fuente": "Hablantes (Cristian, chat 26 dic. 2026); Zúñiga 2006"
+ },
+ {
+  "id": "R66",
+  "ambito": "Pronunciación",
+  "regla": "g (ng en Unificado)",
+  "contenido": "Es un sonido nasal. Muchas veces se confunde con la ñ.",
+  "fuente": "Hablantes (Cristian, chat 26 dic. 2026)"
+ },
+ {
+  "id": "R67",
+  "ambito": "Pronunciación",
+  "regla": "tx (tr en Unificado, x en Raguileo)",
+  "contenido": "Como tr con la r arrastrada; se acerca un poco a «sh».",
+  "fuente": "Hablantes (Cristian, chat 26 dic. 2026)"
+ },
+ {
+  "id": "R68",
+  "ambito": "Pronunciación",
+  "regla": "z ~ d, f ~ b según el lugar",
+  "contenido": "En otros lugares se usa d donde aquí va z (zugun / dungun) y b donde aquí va f (feley / beley).",
+  "fuente": "Hablantes (Cristian, chat 26 dic. 2026)"
  }
 ]
