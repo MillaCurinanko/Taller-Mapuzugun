@@ -1,5 +1,6 @@
 /* Wiñokintun mapuzugun mew · Mapuzugun básico
-   - En b1-guia-N.html: el apoyo web de una guía: PDF, partes, ejercicios con audio y diccionario.
+   - En b1-guia-N.html: la ruta de la unidad, ejercicios sueltos por tipo, diccionario y pistas.
+   - En sesion.html: el paso «Ejercita» de cada sesión (window.Apoyo.sesion).
    Los datos salen de datos/basico1.json (scripts/arma_basico1.py). Solo voz real (audios/).
    ◇ = forma armada por regla: va en el diccionario con aviso y nunca en los ejercicios. */
 (function () {
@@ -29,25 +30,32 @@
   function activaOir(c) { $$('.oir[data-a]', c).forEach(b => b.addEventListener('click', () => suena(b.dataset.a, b))); }
 
   const main = $('main[data-b1]');
-  if (!main) return;
-  fetch('datos/basico1.json').then(r => r.json()).then(D => {
-
+  if (main) fetch('datos/basico1.json').then(r => r.json()).then(D => {
     const G = D.guias.find(g => String(g.n) === main.dataset.b1);
     if (G) guia(G, D);
   }).catch(() => { main.insertAdjacentHTML('beforeend', '<p class="pr-nota">No se pudo cargar el material. Revisa la conexión y vuelve a abrir la página.</p>'); });
 
+  /* Las alternativas mezclan español y mapuzugun: va como mapuzugun solo lo que está completo en el banco */
+  const trozos = t => String(t).toLowerCase().match(/[a-záéíóúñü]+/g) || [];
+  let banco;
+  function esMz(t, D = DATOS) {
+    banco = banco || new Set(D.guias.flatMap(g => g.items.map(x => x.mz).concat(g.taller.flatMap(t => t.escena.concat(t.ejemplos, t.verbos || []).map(x => x.mz)))).flatMap(trozos));
+    const w = trozos(t);
+    return w.length > 0 && w.every(x => banco.has(x));
+  }
+
   /* ---------------- Apoyo de una guía ---------------- */
-  /* Una ronda es una lista de pasos. Un ejercicio suelto es un paso; la ruta de una sesión son cinco:
-     oír el modelo, escucha y elige, armar, decir y grabarse, y test. Lo fallado vuelve al final de la
+  /* Una ronda es una lista de pasos. Un ejercicio suelto es un paso; el «Ejercita» de una sesión son cuatro
+     seguidos: oír las frases, escucha y elige, armar y test. Lo fallado vuelve al final de la
      ronda (una vez) y queda guardado para la próxima visita (km-b1, gN.fall). */
   let DATOS = null, G = null, modo = null, ronda = [], i = 0, pts = 0, total = 0, falladas = [], repetidas = new Set();
-  let pasos = [], paso = 0, rutaSes = null;
+  let pasos = [], paso = 0, rutaSes = null, avisa = null;
   const inicio = () => $('#ap-inicio'), juego = () => $('#ap-juego');
   const sirve = x => x.a && !x.d;                       // ejercicios: solo con audio y sin ◇
   const clave = x => x.mz || x.orden || x.f || x.p;
   const corta = x => x.mz.split(' ').length <= 8;
   const MODOS = {
-    modelo: { t: 'Oír el modelo', d: 'Escuchas las frases de la sesión. Cada frase aparece escrita después de oírla.' },
+    modelo: { t: 'Oye las frases', d: 'Escuchas las frases de la sesión. Cada frase aparece escrita después de oírla.' },
     escucha: { t: 'Escucha y elige', d: 'Oyes una frase y marcas qué significa.', pool: () => G.items.filter(sirve) },
     inversa: { t: 'Del español al mapuzugun', d: 'Lees la frase en español y eliges cómo se dice.', pool: () => G.items.filter(sirve) },
     armar: { t: 'Arma la palabra', d: 'Armas la palabra con fichas, o la frase en orden.', pool: () => G.armar },
@@ -73,17 +81,7 @@
     G.partes.forEach(p => (p.s.match(/\d+/g) || []).forEach(n => { (S[n] = S[n] || []).push(p); }));
     return Object.keys(S).map(Number).sort((a, b) => a - b).map(n => ({ n, partes: S[n].map(p => p.p), titulos: S[n].map(p => p.t) }));
   }
-  function pintaRuta() {
-    const [, m] = memG(), hechas = m.ses || {};
-    const ss = sesiones();
-    $('#ap-ruta').innerHTML = '<ol class="camino">' + ss.map(s => {
-      const h = hechas[s.n], ficha = G.taller.find(t => t.n === s.n);
-      return `<li><div><span class="nivel">Sesión ${s.n}${h ? ' · Completada' : ''}</span><h3>${esc(ficha.t)}</h3><p>${esc(ficha.meta)}</p></div>
-        <div class="pasos"><button class="btn" data-s="${s.n}" aria-label="${h?'Repetir':'Comenzar'} ejercicios de la sesión ${s.n}">${h?'Repetir ejercicios':'Comenzar ejercicios'}</button>
-        <a href="cuaderno.html#sesion-${s.n}" aria-label="Cuaderno interactivo de la sesión ${s.n}">Cuaderno interactivo</a></div></li>`;
-    }).join('') + '</ol>';
-    $$('#ap-ruta [data-s]').forEach(b => b.addEventListener('click', () => ruta(ss.find(s => s.n === +b.dataset.s))));
-  }
+  const pintaRuta = () => Ruta.camino($('#ap-ruta'), G.n);
 
   /* Pistas de escucha: mismo número y mismo orden que la guía impresa. La respuesta se ve al final. */
   function pintaPistas() {
@@ -143,6 +141,11 @@
   function empieza(m) {
     arranca([{ modo: m, items: rondaDe(m, MODOS[m].pool(), m === 'decir' ? 4 : POR_RONDA) }], null);
   }
+  /* Desde sesion.html: avisa.listo() al terminar y avisa.seguir() para pasar a «Dilo» */
+  function sesion(D, g, n, a) {
+    DATOS = D; G = D.guias.find(x => x.n === g); avisa = a;
+    ruta(sesiones().find(x => x.n === n));
+  }
   function ruta(s) {
     let its = G.items.filter(x => sirve(x) && s.partes.includes(x.p));
     const repaso = !its.length;                          // sesión de cierre (awkantun, hito): repasa toda la guía
@@ -152,29 +155,19 @@
       { modo: 'modelo', items: (repaso ? mezcla(its) : its).slice(0, 10) },
       { modo: 'escucha', items: rondaDe('escucha', its, 6) },
       { modo: 'armar', items: mezcla(deParte(G.armar)).slice(0, 3) },
-      { modo: 'decir', items: rondaDe('decir', its.filter(corta), 3) },
       { modo: 'test', items: mezcla(deParte(G.test)).slice(0, 4) },
     ], s);
   }
   function arranca(ps, ses) {
     pasos = ps.filter(p => p.items.length); paso = 0; pts = 0; total = 0; falladas = []; rutaSes = ses;
     if (!pasos.length) return;
-    document.body.classList.add('en-sesion');
-    inicio().hidden = true; juego().hidden = false;
+    if (!ses) { document.body.classList.add('en-sesion'); inicio().hidden = true; }
+    juego().hidden = false;
     entraPaso(); scrollTo({top:0, behavior:'instant'});
   }
   function entraPaso() {
     modo = pasos[paso].modo; ronda = pasos[paso].items.slice(); i = 0; repetidas = new Set();
-    if (pasos.length < 2) return muestra();
-    juego().innerHTML = '<div class="pr-cab"><p class="pr-cuenta">Sesión ' + rutaSes.n + ` · paso ${paso + 1} de ${pasos.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
-      `<div class="pr-barra" aria-hidden="true"><i style="width:${100 * paso / pasos.length}%"></i></div></div>` +
-      `<div class="pr-tarea entra ap-paso"><p class="pr-tipo">Paso ${paso + 1} de ${pasos.length}</p><h2 class="pr-pide" tabindex="-1">${esc(MODOS[modo].t)}</h2>` +
-      `<p>${esc(MODOS[modo].d)}</p><ol class="ap-pasos">${pasos.map((p, k) => `<li class="${k < paso ? 'hecho' : k === paso ? 'ahora' : ''}">${esc(MODOS[p.modo].t)}</li>`).join('')}</ol>` +
-      '<div class="pr-acciones"><button type="button" class="btn grande" id="ap-vamos">Continuar</button></div></div>';
-    $('#ap-salir').addEventListener('click', sale);
-    $('#ap-vamos').addEventListener('click', muestra);
-    $('.pr-pide', juego()).focus({ preventScroll: true });
+    muestra();
   }
 
   function distractores(x, campo) {
@@ -187,11 +180,13 @@
     return mezcla([x].concat(otros));
   }
 
+  /* En una sesión la cuenta es una sola para todo el paso; oír las frases vale por uno */
   function cabeza() {
-    const que = rutaSes ? `Sesión ${rutaSes.n} · ${MODOS[modo].t}` : MODOS[modo].t;
-    return `<div class="pr-cab"><p class="pr-cuenta">${esc(que)} · ${i + 1} de ${ronda.length}</p>` +
-      '<button type="button" class="btn enlace" id="ap-salir">Volver a las sesiones</button>' +
-      `<div class="pr-barra" role="progressbar" aria-label="Avance de la ronda" aria-valuemin="0" aria-valuemax="${ronda.length}" aria-valuenow="${i}"><i style="width:${100 * i / ronda.length}%"></i></div></div>`;
+    const largo = (p, k) => p.modo === 'modelo' ? 1 : k === paso ? ronda.length : p.largo || p.items.length;
+    const van = pasos.slice(0, paso).reduce((t, p, k) => t + largo(p, k), 0) + i, son = pasos.reduce((t, p, k) => t + largo(p, k), 0);
+    return `<div class="pr-cab"><p class="pr-cuenta">${rutaSes ? 'Ejercicio' : esc(MODOS[modo].t) + ' ·'} ${van + 1} de ${son}</p>` +
+      (rutaSes ? '' : '<button type="button" class="btn enlace" id="ap-salir">Volver a la unidad</button>') +
+      `<div class="pr-barra" role="progressbar" aria-label="Avance de los ejercicios" aria-valuemin="0" aria-valuemax="${son}" aria-valuenow="${van}"><i style="width:${100 * van / son}%"></i></div></div>`;
   }
 
   function muestra() {
@@ -215,7 +210,7 @@
         distractores(x, 'mz').map(y => `<button type="button" class="pr-op mz" lang="arn" data-k="${esc(y.mz)}">${esc(y.mz)}</button>`).join('') + '</div>';
     } else if (modo === 'test') {
       pide = esc(x.p);
-      cuerpo = '<div class="pr-opciones">' + mezcla(x.o.map((o, k) => [o, k])).map(([o, k]) => `<button type="button" class="pr-op" data-k="${k}">${esc(o)}</button>`).join('') + '</div>';
+      cuerpo = '<div class="pr-opciones">' + mezcla(x.o.map((o, k) => [o, k])).map(([o, k]) => `<button type="button" class="pr-op${esMz(o) ? ' mz" lang="arn' : ''}" data-k="${k}">${esc(o)}</button>`).join('') + '</div>';
     } else if (modo === 'armar') {
       const f = fichas(x);
       pide = x.orden ? 'Ordena la frase' : 'Arma la palabra';
@@ -232,7 +227,7 @@
     }
     juego().innerHTML = cabeza() + '<div class="pr-tarea entra">' + rep + otra + `<p class="pr-tipo">${esc(MODOS[modo].t)}</p><h2 class="pr-pide" tabindex="-1">${pide}</h2>` +
       cuerpo + '<div class="pr-fb" role="status" aria-live="polite"></div><div class="pr-acciones"></div></div>';
-    $('#ap-salir').addEventListener('click', sale);
+    if (!rutaSes) $('#ap-salir').addEventListener('click', sale);
     if (modo === 'escucha' || modo === 'dictado' || modo === 'decir') {
       $('#ap-oir').addEventListener('click', () => suena(x.a, $('#ap-oir')));
       $('#ap-lento').addEventListener('click', () => suena(x.a, $('#ap-oir'), true));
@@ -243,18 +238,18 @@
     if (modo === 'armar') activaArmar(x);
     if (modo === 'decir') { grabadora(); botonSig(); }
     (modo === 'dictado' ? $('#ap-txt') : $('.pr-pide', juego())).focus({ preventScroll: true });
+    if (rutaSes) scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* Oír el modelo: cada frase se ve escrita recién después de oírla (oír antes de leer) */
   function modelo() {
-    juego().innerHTML = cabeza().replace(/ · 1 de \d+/, '') + '<div class="pr-tarea entra"><p class="pr-tipo">Oír el modelo</p>' +
+    juego().innerHTML = cabeza() + '<div class="pr-tarea entra">' +
       '<h2 class="pr-pide" tabindex="-1">Escucha las frases de esta sesión</h2>' +
-      '<p>Toca «Escuchar todo» o cada frase. La frase aparece escrita después de oírla.</p>' +
+      '<p>Están las de la conversación y otras que puedes necesitar. Cada una aparece escrita después de oírla.</p>' +
       '<p><button type="button" class="es-oir" id="ap-todo"><span aria-hidden="true"></span>Escuchar todo</button></p>' +
       '<ol class="ap-modelo">' + ronda.map((x, k) => `<li data-k="${k}"><button type="button" class="oir" data-a="${esc(x.a)}" aria-label="Escuchar la frase ${k + 1}"></button>` +
         `<span><b class="mz oculta" lang="arn">${esc(x.mz)}</b><span class="es">${esc(x.es)}</span></span></li>`).join('') + '</ol>' +
       '<div class="pr-acciones"></div></div>';
-    $('#ap-salir').addEventListener('click', sale);
     const muestraTxt = k => $(`.ap-modelo li[data-k="${k}"] .mz`, juego()).classList.remove('oculta');
     const bs = $$('.ap-modelo .oir', juego()), todo = $('#ap-todo');
     let turno = 0, espera;
@@ -287,8 +282,7 @@
       parar();
       if (!detener) { todo.textContent = 'Detener'; tocar(0, true, turno); }
     });
-    $('#ap-salir').addEventListener('click', parar);
-    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${paso < pasos.length - 1 ? 'Siguiente paso' : 'Ver resultado'}</button>`;
+    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${paso < pasos.length - 1 ? 'Siguiente' : 'Ver resultado'}</button>`;
     $('#ap-sig').addEventListener('click', () => { parar(); finPaso(); });
     $('.pr-pide', juego()).focus({ preventScroll: true });
   }
@@ -392,7 +386,7 @@
 
   function botonSig() {
     const ultimo = i >= ronda.length - 1;
-    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${!ultimo ? 'Siguiente' : paso < pasos.length - 1 ? 'Siguiente paso' : 'Ver resultado'}</button>`;
+    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${!ultimo ? 'Siguiente' : paso < pasos.length - 1 ? 'Siguiente' : 'Ver resultado'}</button>`;
     $('#ap-sig').addEventListener('click', () => { i++; i < ronda.length ? muestra() : finPaso(); });
     if (modo !== 'decir') $('#ap-sig').focus({ preventScroll: true });
   }
@@ -418,7 +412,7 @@
     botonSig();
   }
 
-  function finPaso() { paso++; paso < pasos.length ? entraPaso() : final(); }
+  function finPaso() { pasos[paso].largo = ronda.length; paso++; paso < pasos.length ? entraPaso() : final(); }
 
   function final() {
     sueltaVoz();
@@ -432,27 +426,27 @@
     const fr = !total ? ['¡Kümey!', 'Dijiste las frases en voz alta. Eso también cuenta.']
       : r >= 9 ? ['Münha kümey amuley tami mapuzugun. ¡Kiñe afafan tati!', 'Va muy bien tu mapuzugun. ¡Un afafan!']
         : r >= 5 ? ['Feley, küme txipay. Petu müley mi pepikawal tüfachi zugü mew.', 'Bien, salió bien. Aún falta prepararse en este tema.']
-          : ['Fotxü anay', '¡Pucha! Vuelve a la unidad y prueba otra ronda: se aprende de a poco.'];
+          : ['Fotxü anay', '¡Pucha! Prueba otra ronda: se aprende de a poco.'];
     const repaso = falladas.map(x => x.o ? `<li>${esc(x.p)} <b>${esc(x.o[0])}</b></li>`
       : (x.f || x.orden) ? `<li><b class="mz" lang="arn">${esc(x.orden || fichas(x).ok.join(''))}</b> <span class="es">${esc(x.es)}</span></li>`
         : `<li>${oir(x)} <b class="mz" lang="arn">${esc(x.mz)}</b> <span class="es">${esc(x.es)}</span></li>`).join('');
-    const titulo = rutaSes ? `Sesión ${rutaSes.n} · Unidad ${G.n}` : `${MODOS[modo].t} · Unidad ${G.n}`;
+    const titulo = rutaSes ? 'Terminaste los ejercicios' : `${MODOS[modo].t} · Unidad ${G.n}`;
     juego().innerHTML = '<div class="pr-tarea entra es-final">' +
-      `<p class="pr-tipo">${rutaSes ? 'Ruta terminada' : 'Ronda terminada'}</p><h2 class="pr-pide" tabindex="-1">${esc(titulo)}</h2>` +
+      `<p class="pr-tipo">Ronda terminada</p><h2 class="pr-pide" tabindex="-1">${esc(titulo)}</h2>` +
       (total ? `<div class="puntaje"><span lang="arn">${NUM[pts] || pts}</span><small>${pts} de ${total}</small></div>` : '') +
       `<p class="frase mz" lang="arn">${fr[0]}</p><p class="es">${fr[1]}</p>` +
       (repaso ? `<h3>Para repasar</h3><ul class="es-repaso">${repaso}</ul><p class="pr-nota">Estos vuelven primero en tu próxima ronda.</p>` : '') +
       '<p class="pr-nota">Cada ronda suma una corrida a tu telar en Práctica.</p>' +
       (window.Telar ? `<p class="pr-racha"><b>${esc(Telar.textoRacha())}</b></p><div class="meta-hueco"></div>` : '') +
-      '<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="ap-otra">Ka kiñe<small>Otra vez</small></button>' +
-      '<button type="button" class="btn sec grande" id="ap-volver">Volver a la unidad</button></div></div>';
+      `<div class="pr-acciones pr-dos"><button type="button" class="btn grande" id="ap-volver">${rutaSes ? 'Seguir: Dilo' : 'Volver a la unidad'}</button>` +
+      '<button type="button" class="btn sec grande" id="ap-otra"><span lang="arn">Ka kiñe</span><small>Otra vez</small></button></div></div>';
     if (window.Telar) Telar.avisa($('.meta-hueco', juego()), false);
     activaOir(juego());
     const ses = rutaSes, m = modo;
-    if (ses) $('.pr-acciones', juego()).insertAdjacentHTML('beforebegin',
-      `<p><a class="btn" href="cuaderno.html#sesion-${ses.n}">Cuaderno interactivo</a></p>`);
+    if (ses) avisa.listo();
     $('#ap-otra').addEventListener('click', () => { if (window.Personaje) Personaje.di('ka-kine'); ses ? ruta(ses) : empieza(m); });
-    $('#ap-volver').addEventListener('click', sale);
+    $('#ap-volver').addEventListener('click', ses ? avisa.seguir : sale);
+    if (ses) scrollTo({ top: 0, behavior: 'instant' });
     $('.pr-pide', juego()).focus({ preventScroll: true });
   }
 
@@ -462,4 +456,6 @@
     juego().hidden = true; juego().innerHTML = ''; inicio().hidden = false;
     pintaRuta(); pintaModos(); $('#t-ruta').scrollIntoView({behavior:'instant'});
   }
+
+  window.Apoyo = { sesion, grabadora, esMz, calla() { voz.onended = voz.onerror = null; voz.pause(); sueltaVoz(); } };
 })();

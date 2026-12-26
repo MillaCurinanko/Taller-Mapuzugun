@@ -30,23 +30,21 @@
     '<header class="cab"><div class="cab-in">' +
       '<a class="marca" href="index.html">' +
         '<img src="img/marca/simbolo.svg" alt="" width="556" height="615">' +
-        '<span><b>Wiñokintun</b><b>mapuzugun mew</b></span></a>' +
+        '<span lang="arn"><b>Wiñokintun</b><b>mapuzugun mew</b></span></a>' +
       '<nav class="pestanas" aria-label="Secciones del sitio">' +
         PESTANAS.map(([h, t, s, vb, es]) =>
-          `<a href="${h}"${h === activa ? ' aria-current="page"' : ''}><svg viewBox="${vb}" aria-hidden="true"><use href="#${s}"/></svg><span>${t}${es ? `<small>${es}</small>` : ''}</span></a>`).join('') +
+          `<a href="${h}"${h === activa ? ' aria-current="page"' : ''}><svg viewBox="${vb}" aria-hidden="true"><use href="#${s}"/></svg><span${es ? ' lang="arn"' : ''}>${t}${es ? `<small lang="es">${es}</small>` : ''}</span></a>`).join('') +
       '</nav>' +
-    '</div></header>' +
-    '<div class="nimin" aria-hidden="true"></div>';
+    '</div></header>';
   document.currentScript.insertAdjacentHTML('afterend', cab);
 
   /* Pie del taller */
   const pie =
-    '<div class="nimin abajo" aria-hidden="true"></div>' +
     '<footer class="pie">' +
       '<img class="pie-logo" src="img/marca/logo-horizontal-blanco.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1634" height="616" loading="lazy" decoding="async">' +
       '<p class="pie-nombre">Kimelfe y creador de los personajes · <b>Cristián Milla Curiñanco</b></p>' +
-      '<p>Taller de mapuzugun nivel básico · Grafemario Azümchefe</p>' +
-      '<p class="pie-creditos">Tipografía Alegreya · Materiales gratuitos</p>' +
+      '<p>Mapuzugun Básico 1 · Grafemario Azümchefe</p>' +
+      '<p class="pie-creditos">Tipografías Andada Pro y Atkinson Hyperlegible Next · Materiales gratuitos</p>' +
       '<p class="pie-contacto">Contacto · <a class="correo-taller" href="mailto:cristian.milla89@gmail.com">cristian.milla89@gmail.com</a></p>' +
       '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz de los resultados: encendida</button></p>' +
       '<p class="pie-estado" id="pie-estado" role="status"></p>' +

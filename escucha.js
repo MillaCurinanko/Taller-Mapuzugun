@@ -31,7 +31,7 @@
     const mem = lee();
     lista.innerHTML = TEMAS.map((t, k) => {
       const vuelve = (mem[t.id] || []).length;
-      return `<button type="button" class="es-tema" role="listitem" data-k="${k}" style="--c:var(${['--inche', '--eymi', '--fey', '--kallfu', '--rojo', '--choz'][k % 6]})">` +
+      return `<button type="button" class="es-tema" role="listitem" data-k="${k}">` +
         `<b>${esc(t.titulo)}</b><span>${esc(t.pide)} · ${t.items.length} audios · ${esc(t.guia)}</span>` +
         (vuelve ? `<small>${vuelve} ${vuelve === 1 ? 'vuelve' : 'vuelven'} de la ronda anterior</small>` : '') + '</button>';
     }).join('');
