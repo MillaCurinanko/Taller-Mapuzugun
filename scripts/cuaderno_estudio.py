@@ -107,11 +107,13 @@ def aside(y,t,heading='Para recordar',fill=cream):
 
 def examples(y,items):
     for j,e in enumerate(items):
-        rows = simpleSplit(e['es'],'R',13.5,D-40)
-        h = 32+len(rows)*16.7
+        es = f"{e['es'][0].upper()+e['es'][1:]}. {e['explica']}" if e.get('letra') else e['es']
+        fs,lead = (12.6,15) if e.get('letra') else (13.5,16.7)
+        rows = simpleSplit(es,'R',fs,D-40)
+        h = 32+len(rows)*lead
         box(L,y,D,h,blue if j%2==0 else '#f6f7f9',6)
-        label(L+15,y+19,e['mz'],16,'B',N)
-        wrap(e['es'],y+37,L+15,D-40,13.5,16.7,'R',ink)
+        label(L+15,y+19,e['letra']+'   ·   '+e['mz'] if e.get('letra') else e['mz'],16,'B',N)
+        wrap(es,y+37,L+15,D-40,fs,lead,'R',ink)
         y += h+5
     return y
 
@@ -218,16 +220,16 @@ def estudio(s):
     label(L,140,s['meta'],14.5,'M',soft)
     y = 169
     label(L,y+11,s['concepto'],19,'B',N)
-    y = wrap(s['pista'],y+39)+7
-    y = examples(y,s['ejemplos'])+11
-    y = aside(y,s['observa'],'En qué fijarte')
+    y = wrap(s['pista'],y+39)+(0 if s.get('grafemarios') else 7)
+    y = examples(y,s['ejemplos'])+(4 if s.get('grafemarios') else 11)
+    y = aside(y,s['observa'],'Cómo los escribimos' if s.get('grafemarios') else 'En qué fijarte')
     if s.get('serie'):
         label(L,y+32,'Los números del 1 al 10',17,'B',N)
         for j,t in enumerate(s['serie']):
             label(L+(j%5)*D/5,y+58+j//5*24,str(j+1)+'  '+t,14.5,'M',ink)
         y += 96
     m = s['modelo']
-    y += 23
+    y += 13 if s.get('grafemarios') else 23
     line(y)
     avatar(m['quien'],L,y+13,66)
     label(L+82,y+22,m['quien'],13,'B',rust)

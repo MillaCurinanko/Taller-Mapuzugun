@@ -5446,5 +5446,17 @@
   "validacion": "Validada",
   "origen": "hablantes",
   "verificar": null
+ },
+ {
+  "id": "EXP-0519",
+  "mz": "Tañi üy ___ / ___ tañi üy",
+  "es": "Mi nombre es ___",
+  "situacion": "Presentación",
+  "registro": "Estándar / familiar",
+  "ejemplo": "Tañi üy Cristian / Cristian tañi üy",
+  "ejemplo_es": "Mi nombre es Cristian",
+  "validacion": "Validada",
+  "origen": "hablantes",
+  "verificar": null
  }
 ]

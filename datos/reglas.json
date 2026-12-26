@@ -101,7 +101,7 @@
   "id": "R15",
   "ambito": "Verbo",
   "regla": "-fi- e inversos",
-  "contenido": "zugun «hablé»; zugufin «le hablé»; zugugen «me hablaron»; zuguenew «me habló (alguien)»; zuguen «háblame»",
+  "contenido": "zugun «hablé»; zugufin «le hablé»; zugugen «me hablaron»; zuguenew «me habló (tal persona)»; zuguen «háblame»",
   "fuente": "Hablantes (Cristian)"
  },
  {
@@ -390,5 +390,19 @@
   "regla": "Personas por edad",
   "contenido": "ülcha (ülcha zomo): mujer joven. weche (weche wentxu): hombre joven. kuze (kude; kuche es la forma suavizada): mujer mayor; también se le dice papay.",
   "fuente": "Hablantes (Cristian, chat 17 dic. 2026)"
+ },
+ {
+  "id": "R62",
+  "ambito": "Verbo",
+  "regla": "pigen",
+  "contenido": "pi- (decir) + -ge- + persona: pigen es «me dicen» (fui dicho), pigey «le dicen». Por eso sirve para el nombre: Iñche Cristian pigen, «me dicen Cristian», que en español se traduce «me llamo Cristian». También se usa üy (nombre): Tañi üy Cristian / Cristian tañi üy, «mi nombre es Cristian». Se usan las dos.",
+  "fuente": "Hablantes (Cristian, chat 25 dic. 2026)"
+ },
+ {
+  "id": "R63",
+  "ambito": "Verbo",
+  "regla": "-ge- y -enew",
+  "contenido": "-ge-: alguien hace algo sobre la persona y no se dice quién; es más impreciso. zugugen «me hablaron, fui hablado»; zugugey «le hablaron». -enew: sí hay una persona determinada que lo hace. zuguenew «me habló (tal persona)».",
+  "fuente": "Hablantes (Cristian, chat 25 dic. 2026)"
  }
 ]

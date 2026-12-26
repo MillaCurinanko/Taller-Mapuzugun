@@ -64,6 +64,13 @@ class Sesion:
             for c, w in zip(fila.cells, ANCHOS): c.width = w
 
 
+def sonidos(S, s, T):
+    S.tabla('Paso 1. Sonidos', 'Los sonidos se presentan antes de la conversación, uno por pantalla.',
+            [('Título', None, s['concepto'], f'{T}.concepto', []), ('Explicación', None, s['pista'], f'{T}.pista', []), ('Grafemarios', None, s['observa'], f'{T}.observa', [' · '.join(x) for x in s['grafemarios']])] +
+            [(f"Letra {x['letra']}", x['mz'], x['es'], f'{T}.ejemplos[{k}]', [x['explica']]) for k, x in enumerate(s['ejemplos'])] +
+            [('Pregunta', None, 'Escucha la palabra. ¿Cuál de estos sonidos tiene?', f'{T}.oido[{k}]', ['Suena: ' + mz] + pregunta(o, c)) for k, (mz, *o, c) in enumerate(s['oido'])])
+
+
 def pregunta(ops, explica):
     return [('✓ ' if i == 0 else '✗ ') + o for i, o in enumerate(ops)] + ([f'Al acertar: {explica}'] if explica else [])
 
@@ -84,17 +91,24 @@ for g in basico['guias']:
         S = Sesion(doc, n)
         h = doc.add_heading(f"Sesión {n}. {s['t']}", 1); h.paragraph_format.page_break_before = n != g['taller'][0]['n']
         S.tabla('Presentación', 'El título y lo que la persona va a aprender.', [('Título', None, s['t'], f'{T}[{i}].t', []), ('Meta', None, s['meta'], f'{T}[{i}].meta', [])])
-        S.tabla('Paso 1. Escucha', 'La conversación. Primero se oye y después se lee.',
+        escena = lambda t: S.tabla(t, 'La conversación. Primero se oye y después se lee.',
+            ([('Contexto', None, s['contexto'], f'{T}[{i}].contexto', [])] if s.get('contexto') else []) +
                 [(x['quien'], x['mz'], x['es'], f'{T}[{i}].escena[{k}]', [] if re.sub(r'\W', '', x['mz'].lower()) in audio else ['Falta el audio.']) for k, x in enumerate(s['escena'])])
+        if s.get('oido'):
+            sonidos(S, s, f'{T}[{i}]'); escena('Paso 2. Escucha')
+        else: escena('Paso 1. Escucha')
         f = []
+        if s.get('oido'): s = {**s, 'ejemplos': []}
         f += [('Explicación', None, x, f'{T}[{i}].antes[{k}]', []) for k, x in enumerate(s.get('antes', []))]
         f += [('Ejemplo', x['mz'], x['es'], f'{T}[{i}].verbos[{k}]', []) for k, x in enumerate(s.get('verbos', []))]
-        f += [('Título', None, s['concepto'], f'{T}[{i}].concepto', []), ('Explicación', None, s['pista'], f'{T}[{i}].pista', [])]
+        if not s.get('oido'): f += [('Título', None, s['concepto'], f'{T}[{i}].concepto', []), ('Explicación', None, s['pista'], f'{T}[{i}].pista', [])]
         f += [('Ejemplo', x['mz'], x['es'], f'{T}[{i}].ejemplos[{k}]', []) for k, x in enumerate(s['ejemplos'])]
-        f += [('Observa', None, s['observa'], f'{T}[{i}].observa', []), ('Dice '+s['modelo']['quien'], s['modelo']['mz'], s['modelo']['es'], f'{T}[{i}].modelo', [])]
-        S.tabla('Paso 2. Fíjate: explicaciones', 'Las explicaciones y los ejemplos, una idea por pantalla.', f)
+        if not s.get('oido'): f.append(('Observa', None, s['observa'], f'{T}[{i}].observa', []))
+        f += [('Dice '+s['modelo']['quien'], s['modelo']['mz'], s['modelo']['es'], f'{T}[{i}].modelo', [])]
+        paso2 = 'Paso 2. Escucha' if s.get('oido') else 'Paso 2. Fíjate'
+        S.tabla(f'{paso2}: explicaciones', 'Las explicaciones y los ejemplos, una idea por pantalla.', f)
         co = s.get('comentarios', [])
-        S.tabla('Paso 2. Fíjate: preguntas', '✓ es la respuesta correcta.',
+        S.tabla(f'{paso2}: preguntas', '✓ es la respuesta correcta.',
                 [('Pregunta', None, p, f'actividades.json[{i}][{k}]', pregunta(o, co[k] if co else '')) for k, (p, *o) in enumerate(actividades[i])])
         partes = [p for p in g['partes'] if str(n) in re.findall(r'\d+', p['s']) and p['p'] not in vistos]
         vistos |= {p['p'] for p in partes}; pp = {p['p'] for p in partes}

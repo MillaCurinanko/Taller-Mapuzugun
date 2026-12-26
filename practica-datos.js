@@ -20,7 +20,7 @@ window.PRACTICA_BANCO = [
       ['zugun', 'zugun', 'hablar'],
       ['ulkantun', 'ülkantun', 'cantar'],
       ['lamgen', 'lamgen', 'hermana, hermano (según quien habla)'],
-      ['pigen', 'pigen', 'me llamo'],
+      ['pigen', 'pigen', 'me llamo (me dicen)'],
       ['txipantu', 'txipantu', 'año'],
       ['kumelkalen', 'kümelkalen', 'estoy bien', 'estoy-bien'],
       ['txemolen', 'txemolen', 'estoy bien de salud', 'estoy-bien'],
@@ -143,15 +143,15 @@ window.PRACTICA_BANCO = [
       ['iney-pigeymi', '¿Iney pigeymi?', '¿Cómo te llamas?'],
       ['inche-pigen', 'Iñche ___ pigen', 'Me llamo ___'],
       ['iney-pigey', '¿Iney pigey?', '¿Cómo se llama?'],
-      ['pigeymi', 'pigeymi', 'te llamas'],
-      ['pigey', 'pigey', 'se llama'],
+      ['pigeymi', 'pigeymi', 'te llamas (te dicen)'],
+      ['pigey', 'pigey', 'se llama (le dicen)'],
       ['iney', 'iney', 'quién'],
       ['uy-b', 'üy', 'nombre']
     ],
     armar: [
-      { t: 'fichas', p: 'pige|n:0', es: 'me llamo' },
-      { t: 'fichas', p: 'pige|ymi:1', es: 'te llamas' },
-      { t: 'fichas', p: 'pige|y:2', es: 'se llama' }
+      { t: 'fichas', p: 'pige|n:0', es: 'me llamo (me dicen)' },
+      { t: 'fichas', p: 'pige|ymi:1', es: 'te llamas (te dicen)' },
+      { t: 'fichas', p: 'pige|y:2', es: 'se llama (le dicen)' }
     ]
   },
   {

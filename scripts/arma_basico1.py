@@ -43,9 +43,8 @@ G1_PARTES = [('I', 'Cómo suena el mapuzugun', 'Sesión 1'), ('II', 'Mari mari: 
              ('VI', 'Agradecer y despedirse', 'Sesión 4'), ('VII', 'Cómo se arma la palabra', 'Sesiones 3 y 4'),
              ('VIII', 'Awkantun en dupla y chaliwün', 'Sesión 4')]
 G1 = [
- it('ülkantun', 'cantar', 'I'), it('kümelkalen', 'estoy bien', 'I'), it('lamgen', 'hermana, hermano (según quien habla)', 'I'),
- it('pigen', 'me llamo', 'I'), it('txemolen', 'estoy bien de salud', 'I'), it('txipantu', 'año', 'I'), it('zugun', 'hablar', 'I'),
- it('mapuzugun', 'la lengua mapuche', 'I'),
+ # Sesión 1: solo lo que se enseña ahí (Cristian, 25 dic. 2026)
+ it('ülkantun', 'cantar', 'I'), it('lamgen', 'hermana, hermano (según quien habla)', 'I'), it('txipantu', 'año', 'I'), it('zugun', 'hablar', 'I'),
  it('¿Chumgechi pigey tüfa mapuzugun mew?', '¿Cómo se dice esto en mapuzugun?', 'I'), it('¿Kelluafen?', '¿Me ayudas?', 'I'),
  it('Mari mari kom pu che.', 'Hola a todas las personas del grupo', 'II'), it('Mari mari peñi.', 'Hola, entre hombres', 'II'),
  it('Mari mari lamgen.', 'Hola, entre mujeres o entre mujer y hombre', 'II'), it('Mari mari ñaña.', 'Hola, a una mujer, con cariño', 'II'),
@@ -86,6 +85,7 @@ G1_ARMAR = [
  {'es': '¿Cómo se dice esto en mapuzugun?', 'orden': '¿Chumgechi pigey tüfa mapuzugun mew?'},
 ]
 G1_TEST = [
+ {'p': 'Quieres saber cómo se dice algo en mapuzugun. ¿Qué preguntas?', 'o': ['¿Chumgechi pigey tüfa mapuzugun mew?', '¿Kelluafen?', 'Feley.'], 'x': 'Señalas algo y preguntas ¿Chumgechi pigey tüfa mapuzugun mew? Es «¿cómo se dice esto en mapuzugun?».'},
  {'p': '¿A quién saludas con «Mari mari papay»?', 'o': ['A una mujer mayor, con respeto', 'A todo el grupo', 'Entre hombres', 'A un hombre, con cariño'], 'x': 'Papay es el trato de respeto a una mujer mayor (parte II).'},
  {'p': 'Un hombre saluda a otro hombre. ¿Qué dice?', 'o': ['Mari mari peñi', 'Mari mari ñaña', 'Mari mari papay'], 'x': 'Peñi es el trato entre hombres. Lamgen va entre mujeres, o entre una mujer y un hombre.'},
  {'p': 'Una mujer saluda a un hombre. ¿Qué dice?', 'o': ['Mari mari lamgen', 'Mari mari peñi', 'Mari mari papay'], 'x': 'Lamgen va entre mujeres, o entre una mujer y un hombre.'},
@@ -105,7 +105,8 @@ G2 = [
  it('¿Iney pigeymi?', '¿Cómo te llamas?', 'I'), it('Iñche Sayen pigen.', 'Me llamo Sayen', 'I'),
  it('Mari mari kom pu che. Iñche ta Sayen pigen.', 'Hola a todo el grupo. Me llamo Sayen.', 'I'),
  it('Fey Sayen pigey. Iñche ta Txewa pigen.', 'Ella se llama Sayen. Yo me llamo Txewa.', 'I'),
- it('¿Iney pigey?', '¿Cómo se llama?', 'I'), it('pigen', 'me llamo', 'I'), it('pigeymi', 'te llamas', 'I'), it('pigey', 'se llama', 'I'),
+ # pigen: pi- «decir» + -ge- + -n. Se traduce «me llamo», pero dice «me dicen» (Cristian, 25 dic. 2026)
+ it('¿Iney pigey?', '¿Cómo se llama?', 'I'), it('pigen', 'me llamo (me dicen)', 'I'), it('pigeymi', 'te llamas (te dicen)', 'I'), it('pigey', 'se llama (le dicen)', 'I'),
  it('iney', 'quién', 'I'), it('üy', 'nombre', 'I'),
 ] + [it(m, e, 'II') for m, e in NUMS] + [
  it('Kiñe, epu, küla, meli, kechu… ¡Kechu!', 'Uno, dos, tres, cuatro, cinco… ¡Cinco!', 'II'),
@@ -157,7 +158,7 @@ G2_TEST = [
 
 # Parte de la guía de cada ficha y de cada pregunta del test, en el mismo orden (para la ruta por sesión)
 for lista, partes in ((G1_ARMAR, ['III', 'V', 'III', 'III', 'III', 'III', 'VII', 'VII', 'II', 'IV', 'VI', 'I']),
-                      (G1_TEST, ['II', 'II', 'II', 'II', 'IV', 'IV', 'VI', 'VI']),
+                      (G1_TEST, ['I', 'II', 'II', 'II', 'II', 'IV', 'IV', 'VI', 'VI']),
                       (G2_ARMAR, ['I', 'I', 'I', 'III', 'III', 'III', 'V', 'V', 'IV', 'V', 'III', 'V', 'III']),
                       (G2_TEST, ['I', 'I', 'III', 'III', 'IV', 'IV', 'VII', 'VI', 'VI'])):
     assert len(lista) == len(partes), (len(lista), len(partes))
@@ -170,8 +171,8 @@ def pista(mz, r):
     if a and a in hay: x['a'] = a
     return x
 G1_PISTAS = [
- {'p': 'I', 't': 'Escucha y marca', 'd': 'Vas a oír ocho palabras. Marca qué sonido oíste en cada una: ü, g, tx o z.',
-  'n': [pista(m, f'{m} · {r}') for m, r in [('kümelkalen', 'ü'), ('lamgen', 'g'), ('txemolen', 'tx'), ('zugun', 'z'), ('ülkantun', 'ü'), ('pigen', 'g'), ('txipantu', 'tx'), ('mapuzugun', 'z')]]},
+ {'p': 'I', 't': 'Escucha y marca', 'd': 'Vas a oír cinco palabras. Marca qué sonidos oíste en cada una: ü, g, tx o z. Puede haber más de uno.',
+  'n': [pista(m, f'{m} · {r}') for m, r in [('lamgen', 'g'), ('zugun', 'z, g'), ('ülkantun', 'ü'), ('txipantu', 'tx'), ('mapuzugun', 'z, g')]]},
 ]
 G2_PISTAS = [
  {'p': 'II', 't': 'Escucha y escribe el número', 'd': 'Vas a oír ocho números. Escribe la cifra.',
@@ -183,7 +184,7 @@ G2_PISTAS = [
 
 # ---------------- Vocabulario base (todo grabado; cada palabra dice en qué guía se ve) ----------------
 VOC = [
- ('Presentarme', [('üy', 'nombre', 2), ('pigen', 'me llamo', 1), ('pigeymi', 'te llamas', 2), ('pigey', 'se llama', 2), ('txipantu', 'año', 2),
+ ('Presentarme', [('üy', 'nombre', 2), ('pigen', 'me llamo (me dicen)', 2), ('pigeymi', 'te llamas (te dicen)', 2), ('pigey', 'se llama (le dicen)', 2), ('txipantu', 'año', 2),
                   ('mapu', 'tierra, territorio', 2), ('waria', 'ciudad, pueblo', 2), ('ruka', 'casa', 2), ('mülen', 'estar, vivir', 2), ('fachantü', 'hoy', 2)]),
  ('Personas y familia', [('che', 'persona, gente', 1), ('kom pu che', 'toda la gente', 1), ('ñuke', 'madre', 2), ('chaw', 'padre', 2),
                   ('lamgen', 'hermana, hermano (según quien habla)', 1), ('peñi', 'hermano (entre hombres)', 1), ('ñaña', 'hermana; trato cariñoso a una mujer', 1),

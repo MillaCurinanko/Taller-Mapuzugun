@@ -26,7 +26,7 @@
     ['zugun', 'zugu', 'vocal', 'hablar'], ['allkütun', 'allkütu', 'vocal', 'escuchar'], ['azümün', 'azüm', 'consonante', 'entender'],
     ['küpan', 'küpa', 'vocal', 'venir'], ['amun', 'amu', 'vocal', 'ir'], ['txipan', 'txipa', 'vocal', 'salir'],
     ['mülen', 'müle', 'vocal', 'estar'], ['küzawün', 'küzaw', 'consonante', 'trabajar'], ['ülkantun', 'ülkantu', 'vocal', 'cantar'],
-    ['putun', 'putu', 'vocal', 'tomar, beber'], ['pigen', 'pige', 'vocal', 'llamarse (me llaman)'], ['nien', 'nie', 'vocal', 'tener']
+    ['putun', 'putu', 'vocal', 'tomar, beber'], ['pigen', 'pige', 'vocal', 'llamarse (me dicen)'], ['nien', 'nie', 'vocal', 'tener']
   ].map(([mz, raiz, final, es]) => ({ mz, raiz, final, es, guia: true, val: 'Validada' }));
   /* Formas que están escritas en las guías: no llevan aviso */
   const EN_GUIA = new Set([

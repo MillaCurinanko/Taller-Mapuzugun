@@ -54,7 +54,7 @@ const base = leer('sw.js').split('const BASE = [')[1].split('];')[0];
 for (const [,f] of base.matchAll(/'([^']+)'/g)) existe(f);
 console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'turnos sin audio. Enlaces y caché verificados.');
 assert.deepEqual(guias.map(g=>g.taller.length),[4,4,4,3]);
-assert.equal(actividades.flat().length,39);
+assert.equal(actividades.flat().length,38);
 // La gramática se explica, pero no se pregunta en las alternativas (Cristian, 25 dic. 2026).
 for (const p of [...actividades.flat().map(q=>q[0]),...guias.flatMap(g=>g.test.map(q=>q.p))]) assert.doesNotMatch(p,/indicativo|terminaci|sufijo|ra[ií]z|negaci|niegas|tercera persona|-\w+-|par de letras/i);
 for (const s of sesiones) {
@@ -65,6 +65,14 @@ for (const s of sesiones) {
   }
   if(s.comentarios) assert.equal(s.comentarios.length,actividades[s.n-1].length);
 }
+// Sesión 1: una explicación y un audio por letra, y ejercicios solo con lo que ahí se enseña (Cristian, 25 dic. 2026).
+const uno=sesiones[0];
+assert.deepEqual(uno.ejemplos.map(e=>e.letra),['ü','g','tx','z']);
+assert(uno.ejemplos.every(e=>e.explica && e.a) && uno.escena.every(t=>t.a) && uno.modelo.a && uno.contexto);
+assert.deepEqual(uno.oido.map(o=>o[0]).sort(),uno.ejemplos.map(e=>e.mz).sort());
+for(const [mz,ok,...otras] of uno.oido){ assert(mz.includes(ok)); assert(otras.slice(0,2).every(o=>!mz.includes(o)),mz); }
+assert.deepEqual(guias[0].items.filter(x=>x.p==='I').map(x=>x.mz),['ülkantun','lamgen','txipantu','zugun','¿Chumgechi pigey tüfa mapuzugun mew?','¿Kelluafen?']);
+assert(!leer('sesion.js').includes('Grabarme'));
 assert.equal(sesiones[2].pronombres.length,3);
 assert.equal(sesiones[2].verbos.length,3);
 assert(sesiones[3].pista.includes('indicativo'));

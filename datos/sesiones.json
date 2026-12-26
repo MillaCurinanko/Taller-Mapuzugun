@@ -26,31 +26,39 @@
     "es": "Casa."
    }
   ],
-  "pista": "En el taller escribimos en Azümchefe. Escucha cada palabra completa. Luego vuelve a decirla más despacio y busca el sonido que se indica. La ü es una vocal distinta de la u. Para probarla, empieza con la lengua como al decir u y relaja los labios.",
+  "pista": "El mapuzugun tiene algunos sonidos distintos a los del español. Antes de la primera conversación vas a conocer cuatro, uno por uno.",
   "ejercicio": "Completa cada palabra con ü, g, tx o z. Usa cada opción una vez. Cantar   ·   __lkantun Hermana o hermano   ·   lam__en Año   ·   __ipantu Hablar   ·   __ugun\nSayen quiere saber cómo se dice «casa». Rodea la pregunta que pide ayuda y escribe la respuesta de Txewa en la línea. ¿Kelluafen?     /     ¿Chumleymi? ¿Chumgechi pigey tüfa mapuzugun mew? Txewa    ___________________________________",
   "clave": "ülkantun, lamgen, txipantu, zugun. Para pedir ayuda, ¿Kelluafen? Txewa dice «Ruka» (casa).",
   "dupla": "Di ruka. Luego apunta a algo que tengas cerca y ensaya la pregunta de Sayen. Si estás con alguien, espera su respuesta.",
   "logro": "Puedo reconocer los cuatro sonidos y pedir ayuda.",
-  "concepto": "Escuchar antes de repetir",
+  "concepto": "Cuatro sonidos distintos",
   "ejemplos": [
    {
     "mz": "ülkantun",
-    "es": "Cantar · escucha la ü inicial."
+    "es": "cantar",
+    "letra": "ü",
+    "explica": "Es una vocal distinta de la u. Para probarla, di «u» y estira los labios como para decir «i», sin mover la lengua. En esta palabra suenan las dos: empieza con ü y termina con u."
    },
    {
     "mz": "lamgen",
-    "es": "Hermana o hermano · escucha la g después de la m."
+    "es": "hermana o hermano, según quien habla",
+    "letra": "g",
+    "explica": "No suena como la g de «gato». Suena como la n de «tengo» o de «banco». Aquí la oyes después de la m."
    },
    {
     "mz": "txipantu",
-    "es": "Año · tx representa un solo sonido."
+    "es": "año",
+    "letra": "tx",
+    "explica": "Se escribe con dos letras, pero es un solo sonido. Se parece a la tr que algunas personas en Chile dicen en «tres» o en «cuatro»."
    },
    {
     "mz": "zugun",
-    "es": "Hablar · escucha la z al comienzo."
+    "es": "hablar",
+    "letra": "z",
+    "explica": "Se dice con la punta de la lengua entre los dientes, parecida a la z de España en «zumo». Así se oye en el habla huenteche de este taller. En otros territorios puedes escuchar d, y también es válido."
    }
   ],
-  "observa": "La g de lamgen es nasal, como el sonido de la n antes de la c en «banco». En el habla huenteche de este taller oirás z. En otros territorios puedes escuchar d. Compara las voces sin tener que cambiar tu forma de hablar.",
+  "observa": "Un grafemario es una manera de escribir los sonidos de una lengua. El mapuzugun tiene varios, como el Azümchefe, el Unificado y el Raguileo. Por eso puedes encontrar la misma palabra escrita de distintas formas. En Wiñokintun usamos el Azümchefe.",
   "practica": [
    {
     "t": "Busca el sonido",
@@ -75,8 +83,70 @@
   "modelo": {
    "quien": "Sayen",
    "mz": "¿Chumgechi pigey tüfa mapuzugun mew?",
-   "es": "¿Cómo se dice esto en mapuzugun? Tüfa señala «esto». Mapuzugun mew indica en qué lengua quieres escuchar la respuesta. Txewa le dice ruka, «casa»."
-  }
+   "es": "«¿Cómo se dice esto en mapuzugun?». Con esta pregunta puedes pedir la palabra que te falte. Señala algo que tengas cerca y pregunta. Tüfa quiere decir «esto» y mapuzugun mew, «en mapuzugun»."
+  },
+  "grafemarios": [
+   [
+    "Azümchefe",
+    "Unificado",
+    "Raguileo"
+   ],
+   [
+    "ü",
+    "ü",
+    "v"
+   ],
+   [
+    "g",
+    "ng",
+    "g"
+   ],
+   [
+    "tx",
+    "tr",
+    "x"
+   ],
+   [
+    "z",
+    "d",
+    "z"
+   ]
+  ],
+  "oido": [
+   [
+    "ülkantun",
+    "ü",
+    "g",
+    "z",
+    "Es ülkantun, «cantar». La ü está al comienzo."
+   ],
+   [
+    "txipantu",
+    "tx",
+    "ü",
+    "g",
+    "Es txipantu, «año». La tx está al comienzo."
+   ],
+   [
+    "lamgen",
+    "g",
+    "tx",
+    "z",
+    "Es lamgen, «hermana» o «hermano». La g va después de la m."
+   ],
+   [
+    "zugun",
+    "z",
+    "tx",
+    "ü",
+    "Es zugun, «hablar». La z está al comienzo."
+   ]
+  ],
+  "contexto": "Sayen quiere saber cómo se dice una palabra en mapuzugun y le pide ayuda a Txewa.",
+  "comentarios": [
+   "¿Kelluafen? significa «¿me ayudas?». Txewa responde feley, «de acuerdo».",
+   "Ruka es «casa». Es lo que Txewa le responde a Sayen al final."
+  ]
  },
  {
   "n": 2,
@@ -387,7 +457,7 @@
     "es": "Ella se llama Sayen. Yo me llamo Txewa."
    }
   ],
-  "pista": "¿Iney? pregunta por una persona. Para preguntar el nombre a quien tienes delante, usa ¿Iney pigeymi? Si respondes sobre ti, terminas con pigen. Para decir cómo se llama otra persona, terminas con pigey. Mira cómo cambia el final de pige-.",
+  "pista": "¿Iney? pregunta por una persona. Para preguntar el nombre a quien tienes delante, usa ¿Iney pigeymi? Si respondes sobre ti, terminas con pigen. Para decir cómo se llama otra persona, terminas con pigey. Mira cómo cambia el final de pige-. Pigen quiere decir «me dicen». En español lo traducimos «me llamo».",
   "ejercicio": "Usa pigeymi, pigen y pigey una vez cada una. Preguntas a Kuche    ·    ¿Iney _______________________? Kuche responde    ·    Iñche ta Kuche __________________ . Tú la presentas    ·    Fey Kuche ______________________ .\nEscribe una cifra junto a cada palabra. Lee la serie primero. 1 kiñe    ·    2 epu    ·    3 küla    ·    4 meli    ·    5 kechu 6 kayu    ·    7 reqle    ·    8 pura    ·    9 aylla    ·    10 mari epu  ________         meli  ________         reqle  ________",
   "clave": "¿Iney pigeymi? Iñche ta Kuche pigen. Fey Kuche pigey. Epu equivale a 2, meli a 4 y reqle a 7.",
   "dupla": "Elige el nombre de un personaje. Pregunta por su nombre, responde como si fueras ese personaje y luego preséntalo.",
