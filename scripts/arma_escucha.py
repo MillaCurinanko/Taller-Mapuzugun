@@ -24,7 +24,7 @@ for f in ['expresiones', 'vocabulario']:
             es_de.setdefault(norm(e['mz']) + ('?' if '?' in e['mz'] else ''), re.split(r';', e['es'])[0].strip())
 
 
-MANO = {'pigen': 'me llamo', 'mapuzugun': 'la lengua mapuche', '¿Chumleymi am?': '¿Cómo estás? (am refuerza la pregunta)',
+MANO = {'pigen': 'me llamo (me dicen)', 'mapuzugun': 'la lengua mapuche', '¿Chumleymi am?': '¿Cómo estás? (am refuerza la pregunta)',
  'Kümelkalefun, welu…': 'Estaba bien, pero…', 'Iñche kümelkalen.': 'Yo estoy bien.', 'Kutxankülelan.': 'No estoy con enfermedad.',
  'Iñche newe kümelkalelan.': 'Yo no estoy muy bien.', 'Mañumün.': 'Gracias (agradecido)', 'Chaltu may.': 'Gracias (otra forma)',
  'Pewkayael.': 'Hasta luego (otra forma de pewkayal)', 'Pewayu.': 'Nos vemos (entre dos personas)', 'Feley, pewkayal. Mañum.': 'Está bien, hasta luego. Gracias.',

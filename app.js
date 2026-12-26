@@ -19,7 +19,7 @@ const VERBOS = [
   ['küzawün', 'trabajar', 'küzaw', 'ün', ['trabajé', 'trabajaste', 'trabajó']],
   ['ülkantun', 'cantar', 'ülkantu', 'n', ['canté', 'cantaste', 'cantó']],
   ['putun', 'tomar, beber', 'putu', 'n', ['tomé', 'tomaste', 'tomó']],
-  ['pigen', 'llamarse (me llaman)', 'pige', 'n', ['me llamo', 'te llamas', 'se llama']]
+  ['pigen', 'llamarse (me dicen)', 'pige', 'n', ['me llamo', 'te llamas', 'se llama']]
 ];
 /* Azümchefe: tras vocal -ymi / -y; tras consonante -imi / -i */
 const sufijo = (v, p) => (v[3] === 'ün' ? ['ün', 'imi', 'i'] : ['n', 'ymi', 'y'])[p];

@@ -173,18 +173,20 @@
   function distractores(x, campo) {
     const choca = (a, b) => a === b || clave(a) === clave(b) || (a.a && a.a === b.a) || (a.g && a.g === b.g) || parecidos(a[campo], b[campo]) || parecidos(a.es, b.es);
     const otros = [];
-    for (const y of mezcla(MODOS.escucha.pool())) {
+    /* En una sesión, las alternativas salen primero de lo que ya se vio hasta ahí */
+    const todas = mezcla(MODOS.escucha.pool()), visto = y => G.partes.some(p => p.p === y.p && (p.s.match(/\d+/g) || []).some(n => +n <= rutaSes.n));
+    for (const y of rutaSes ? todas.filter(visto).concat(todas.filter(y => !visto(y))) : todas) {
       if (!choca(x, y) && otros.every(z => !choca(z, y))) otros.push(y);
       if (otros.length === 3) break;
     }
     return mezcla([x].concat(otros));
   }
 
-  /* En una sesión la cuenta es una sola para todo el paso; oír las frases vale por uno */
+  /* En una sesión la cuenta es una sola para todo el paso; oír las frases es preparación y no se cuenta */
   function cabeza() {
-    const largo = (p, k) => p.modo === 'modelo' ? 1 : k === paso ? ronda.length : p.largo || p.items.length;
+    const largo = (p, k) => p.modo === 'modelo' ? 0 : k === paso ? ronda.length : p.largo || p.items.length;
     const van = pasos.slice(0, paso).reduce((t, p, k) => t + largo(p, k), 0) + i, son = pasos.reduce((t, p, k) => t + largo(p, k), 0);
-    return `<div class="pr-cab"><p class="pr-cuenta">${rutaSes ? 'Ejercicio' : esc(MODOS[modo].t) + ' ·'} ${van + 1} de ${son}</p>` +
+    return `<div class="pr-cab"><p class="pr-cuenta">${modo === 'modelo' ? `Antes de los ${son} ejercicios` : `${rutaSes ? 'Ejercicio' : esc(MODOS[modo].t) + ' ·'} ${van + 1} de ${son}`}</p>` +
       (rutaSes ? '' : '<button type="button" class="btn enlace" id="ap-salir">Volver a la unidad</button>') +
       `<div class="pr-barra" role="progressbar" aria-label="Avance de los ejercicios" aria-valuemin="0" aria-valuemax="${son}" aria-valuenow="${van}"><i style="width:${100 * van / son}%"></i></div></div>`;
   }
@@ -244,9 +246,9 @@
   /* Oír el modelo: cada frase se ve escrita recién después de oírla (oír antes de leer) */
   function modelo() {
     juego().innerHTML = cabeza() + '<div class="pr-tarea entra">' +
-      '<h2 class="pr-pide" tabindex="-1">Escucha las frases de esta sesión</h2>' +
-      '<p>Están las de la conversación y otras que puedes necesitar. Cada una aparece escrita después de oírla.</p>' +
-      '<p><button type="button" class="es-oir" id="ap-todo"><span aria-hidden="true"></span>Escuchar todo</button></p>' +
+      '<h2 class="pr-pide" tabindex="-1">Aprende y recuerda estas palabras y frases</h2>' +
+      '<p>Escucha cada una y trata de recordar qué significa. Las vas a necesitar para responder los ejercicios que siguen.</p>' +
+      '<p><button type="button" class="es-oir" id="ap-todo"><span aria-hidden="true"></span><b>Escuchar todo</b></button></p>' +
       '<ol class="ap-modelo">' + ronda.map((x, k) => `<li data-k="${k}"><button type="button" class="oir" data-a="${esc(x.a)}" aria-label="Escuchar la frase ${k + 1}"></button>` +
         `<span><b class="mz oculta" lang="arn">${esc(x.mz)}</b><span class="es">${esc(x.es)}</span></span></li>`).join('') + '</ol>' +
       '<div class="pr-acciones"></div></div>';
@@ -257,7 +259,7 @@
       turno++; clearTimeout(espera); voz.pause();
       voz.onended = voz.onerror = null;
       bs.forEach(b => b.classList.remove('suena'));
-      todo.textContent = 'Escuchar todo';
+      $('b', todo).textContent = 'Escuchar todo'; todo.classList.remove('suena');
     }
     function tocar(k, serie, id) {
       if (!todo.isConnected || id !== turno) return;
@@ -280,9 +282,9 @@
     todo.addEventListener('click', () => {
       const detener = todo.textContent === 'Detener';
       parar();
-      if (!detener) { todo.textContent = 'Detener'; tocar(0, true, turno); }
+      if (!detener) { $('b', todo).textContent = 'Detener'; todo.classList.add('suena'); tocar(0, true, turno); }
     });
-    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">${paso < pasos.length - 1 ? 'Siguiente' : 'Ver resultado'}</button>`;
+    $('.pr-acciones', juego()).innerHTML = `<button type="button" class="btn grande" id="ap-sig">Ir a los ejercicios</button>`;
     $('#ap-sig').addEventListener('click', () => { parar(); finPaso(); });
     $('.pr-pide', juego()).focus({ preventScroll: true });
   }

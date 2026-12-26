@@ -12,6 +12,9 @@ window.Ruta = (function () {
     ['Ejercita', 'Recuerda, elige y arma.'],
     ['Dilo', 'Toma un papel y habla.']
   ];
+  /* La sesión 1 presenta las letras antes de la primera conversación */
+  const PASOS_DE = { 1: [['Sonidos', 'Conoce cuatro sonidos distintos.'], ['Escucha', 'Oye una conversación y responde.'], PASOS[2], PASOS[3]] };
+  const pasosDe = k => PASOS_DE[k] || PASOS;
   const UNIDADES = [
     { n: 1, t: 'Chalin', es: 'Saludar', d: 'Saluda, pregunta cómo está la otra persona y despídete.', s: [
       ['El oído primero', 'Reconoce cuatro sonidos y aprende a pedir ayuda.'],
@@ -101,11 +104,11 @@ window.Ruta = (function () {
       return `<li class="${a ? 'es-ahora' : s.hecha ? 'es-hecha' : ''}">${figura(s.c / 4, a)}<div>` +
         `<p class="cm-n">Sesión ${s.n}${a ? '<b>Aquí estás</b>' : s.hecha ? '<b>Completa</b>' : s.c ? `<b>${s.c} de 4 pasos</b>` : ''}</p>` +
         `<h3${lang(s)}><a href="${href(s.n)}">${esc(s.t)}</a></h3><p>${esc(s.meta)}</p>` +
-        (a ? `<ol class="cm-pasos">${PASOS.map(([t], k) => `<li class="${s.p[k] ? 'si' : k + 1 === sig ? 'va' : ''}">${t}</li>`).join('')}</ol>` +
-          `<a class="btn" href="${href(s.n, sig > 1 ? sig : 0)}">${s.c ? `Seguir en «${PASOS[sig - 1][0]}»` : `Empezar la sesión ${s.n}`}</a>` : '') + '</div></li>';
+        (a ? `<ol class="cm-pasos">${pasosDe(s.n).map(([t], k) => `<li class="${s.p[k] ? 'si' : k + 1 === sig ? 'va' : ''}">${t}</li>`).join('')}</ol>` +
+          `<a class="btn" href="${href(s.n, sig > 1 ? sig : 0)}">${s.c ? `Seguir en «${pasosDe(s.n)[sig - 1][0]}»` : `Empezar la sesión ${s.n}`}</a>` : '') + '</div></li>';
     }).join('');
     return f;
   }
 
-  return { PASOS, UNIDADES, SESIONES, pasos, abre, marca, foto, figura, faja, camino, href };
+  return { PASOS, pasosDe, UNIDADES, SESIONES, pasos, abre, marca, foto, figura, faja, camino, href };
 })();

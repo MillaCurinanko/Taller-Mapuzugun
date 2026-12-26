@@ -18,8 +18,8 @@
       ['kümelka|le:e|y:2', 'está bien'], ['kümelka|le:e|ymi:1', 'estás bien'] ] },
     { nombre: 'Iñche, eymi, fey', guia: 'Unidad 2', palabras: [
       ['zugu|n:0', 'hablé'], ['zugu|ymi:1', 'hablaste'], ['zugu|y:2', 'habló'], ['azüm|ün:0', 'entendí'], ['azüm|imi:1', 'entendiste'],
-      ['küzaw|i:2', 'trabajó'], ['küpa|n:0', 'vine'], ['amu|y:2', 'fue'], ['müle|ymi:1', 'estás'], ['pige|n:0', 'me llamo'],
-      ['pige|y:2', 'se llama'], ['nie|ymi:1', 'tienes'] ] },
+      ['küzaw|i:2', 'trabajó'], ['küpa|n:0', 'vine'], ['amu|y:2', 'fue'], ['müle|ymi:1', 'estás'], ['pige|n:0', 'me llamo (me dicen)'],
+      ['pige|y:2', 'se llama (le dicen)'], ['nie|ymi:1', 'tienes'] ] },
     { nombre: 'Negación -la-', guia: 'Unidades 1 y 4', palabras: [
       ['kümelka|le:e|la:n|n:0', 'no estoy bien'], ['nie|la:n|n:0', 'no tengo'], ['nie|la:n|y:2', 'no tiene'], ['pige|la:n|n:0', 'no me llamo'],
       ['küzaw|la:n|n:0', 'no trabajé'], ['txemo|le:e|la:n|n:0', 'no estoy bien de salud'], ['ürkü|le:e|la:n|n:0', 'no tengo cansancio'],

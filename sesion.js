@@ -1,8 +1,9 @@
 /* Wiñokintun mapuzugun mew · Una sesión, una sola entrada, cuatro pasos:
+   La sesión 1 empieza por los sonidos y sigue con la conversación y sus preguntas (Ruta.pasosDe).
    1 Escucha  la conversación; el texto aparece después de oír cada turno
    2 Fíjate   una idea por pantalla y después las preguntas, de a una
    3 Ejercita el motor de apoyo.js (escucha, arma y responde)
-   4 Dilo     eliges un papel y conversas en voz alta; puedes grabarte, nadie califica
+   4 Dilo     eliges un papel y conversas en voz alta; nadie califica
    Dirección: sesion.html#<sesión>-<paso>. El avance lo guarda avance.js. */
 (() => {
   'use strict';
@@ -11,9 +12,9 @@
   const mezcla = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const FOTO = { Sayen: 'sayen', Txewa: 'txewa', Kuche: 'kuche', 'Fücha': 'fucha' };
   const cara = (q, t = 56) => `<img src="img/guia/${FOTO[q]}.jpg" alt="" width="${t}" height="${t}">`;
-  const { PASOS, UNIDADES, SESIONES } = Ruta;
+  const { UNIDADES, SESIONES } = Ruta;
   const caja = $('#paso'), juego = $('#ap-juego');
-  let D, ACT, s, info, paso = 0, vuelta = 0;
+  let D, ACT, s, info, PASOS, paso = 0, vuelta = 0;
 
   /* ---------- Voz: un solo audio a la vez; `vuelta` invalida lo que quedó pendiente ---------- */
   const voz = new Audio();
@@ -61,9 +62,9 @@
   /* ---------- 1 · Escucha ---------- */
   function escucha() {
     const roles = [...new Set(s.escena.map(t => t.quien))], muda = !s.escena.some(t => t.a);
-    const quienes = s.n === 2 ? 'Sayen saluda a Kuche, una mujer mayor. Kuche le responde a Sayen.'
+    const quienes = s.contexto || (s.n === 2 ? 'Sayen saluda a Kuche, una mujer mayor. Kuche le responde a Sayen.'
       : muda ? 'Escucha la pregunta y lee cómo se presentan Sayen y Txewa.'
-        : `${s.escena[0].quien} inicia la conversación con ${roles.slice(1).join(' y ')}.`;
+        : `${s.escena[0].quien} inicia la conversación con ${roles.slice(1).join(' y ')}.`);
     caja.innerHTML = `<h2>${muda ? 'Una conversación para leer' : 'Escucha la conversación'}</h2><p class="ss-guia">${quienes}${muda ? '' : ' Primero oye. El texto aparece después de cada voz.'}</p>` +
       (muda ? lista(s.ejemplos.slice(0, 1)) : '') +
       `<div class="ss-mando"><button type="button" class="es-oir" id="todo"><span aria-hidden="true"></span><b>${muda ? 'Leer por turnos' : 'Escuchar'}</b></button>` +
@@ -71,10 +72,10 @@
       '<ol class="ss-escena" id="escena">' + s.escena.map((t, i) => globo(t, i,
         `<b class="mz" lang="arn">${esc(t.mz)}</b><span class="es">${esc(t.es)}</span>` + (t.a ? oir(t) : '<em>Lee esta frase en voz alta.</em>'), muda ? '' : ' tapada')).join('') + '</ol>' +
       (muda ? '' : '<p class="ss-destapa"><button type="button" class="btn enlace" id="destapa">Mostrar todo el texto</button></p>') +
-      '<div class="ss-pie"><button type="button" class="btn grande" id="continua" hidden>Continuar</button><button type="button" class="btn sec grande" id="sig">Seguir: Fíjate</button></div>';
+      '<div class="ss-pie"><button type="button" class="btn grande" id="continua" hidden>Continuar</button><button type="button" class="btn sec grande" id="sig">' + (s.oido ? 'Siguiente' : 'Seguir: Fíjate') + '</button></div>';
     const li = i => $(`#escena [data-i="${i}"]`), todo = $('#todo'), continua = $('#continua');
     const destapa = i => { li(i).classList.remove('tapada'); if (!$('.tapada', caja)) { const d = $('#destapa'); if (d) d.parentNode.remove(); } };
-    const listo = () => { hecho(); $('#sig').classList.remove('sec'); };
+    const listo = () => { if (!s.oido) hecho(); $('#sig').classList.remove('sec'); };
     const rotulo = t => { $('b', todo).textContent = t; };
     function para() { calla(); $$('.ahora', caja).forEach(x => x.classList.remove('ahora')); continua.hidden = true; todo.classList.remove('suena'); rotulo(muda ? 'Leer por turnos' : 'Escuchar otra vez'); }
     function turno(i) {
@@ -102,13 +103,14 @@
     conOir($('.ss-ejemplos', caja) || document.createElement('i'));
     $('#ver-es').onchange = e => $('#escena').classList.toggle('con-es', e.target.checked);
     if ($('#destapa')) $('#destapa').onclick = () => s.escena.forEach((_, i) => destapa(i));
-    $('#sig').onclick = sigue;
+    $('#sig').onclick = s.oido ? sobreLaConversacion : sigue;
   }
 
   /* ---------- 2 · Fíjate ---------- */
   function lista(xs) {
     return '<ul class="ss-ejemplos">' + xs.map(x => `<li>${oir(x)}<div><b class="mz" lang="arn">${esc(x.mz)}</b><span class="es">${esc(x.es)}</span></div></li>`).join('') + '</ul>';
   }
+  const muestraModelo = m => `<div class="ss-turno">${cara(m.quien)}<div class="ss-globo"><small>${m.quien}</small><b class="mz" lang="arn">${esc(m.mz)}</b>${m.a ? oir(m) : ''}</div></div>` + parr(m.es);
   const parr = t => `<p>${esc(t)}</p>`;
   const PERSONA = [['p-inche', '●'], ['p-eymi', '■'], ['p-fey', '▲']];
   function laminas() {
@@ -122,32 +124,67 @@
     const muda = !s.escena.some(t => t.a);
     L.push(`<h2>${esc(s.concepto)}</h2>` + parr(s.pista) + lista(muda ? s.ejemplos.slice(1) : s.ejemplos));
     const m = s.modelo;
-    L.push('<h2>Observa</h2>' + parr(s.observa) + (m ? `<div class="ss-turno">${cara(m.quien)}<div class="ss-globo"><small>${m.quien}</small><b class="mz" lang="arn">${esc(m.mz)}</b>${m.a ? oir(m) : ''}</div></div>` + parr(m.es) : ''));
+    L.push('<h2>Observa</h2>' + parr(s.observa) + (m ? muestraModelo(m) : ''));
     if (s.serie) L.push('<h2>Los números del 1 al 10</h2><ol class="ss-numeros" lang="arn">' + s.serie.map(x => `<li>${esc(x)}</li>`).join('') + '</ol>');
     return L.map(h => ({ h })).concat(ACT[s.n - 1].map(([p, ...o], k) => ({ p, o, c: s.comentarios && s.comentarios[k] })));
   }
-  function fijate() {
-    const L = laminas(); let k = 0;
+  const fijate = () => recorre(laminas(), 'Seguir: Ejercita');
+
+  /* ---------- Sesión 1: primero los sonidos, después la conversación con sus preguntas ---------- */
+  function sonidos() {
+    const L = [`<h2>${esc(s.concepto)}</h2>` + parr(s.pista) + `<ul class="ss-letras" lang="arn">${s.ejemplos.map(x => `<li>${esc(x.letra)}</li>`).join('')}</ul>`];
+    const [cab, ...filas] = s.grafemarios;
+    L.push('<h2>Cómo los escribimos</h2>' + parr(s.observa) + '<div class="ss-tabla ss-graf"><table><caption>Los mismos cuatro sonidos en tres grafemarios</caption><thead><tr>' +
+      cab.map(t => `<th scope="col">${esc(t)}</th>`).join('') + '</tr></thead><tbody>' + filas.map(f => `<tr>${f.map(t => `<td lang="arn">${esc(t)}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>');
+    s.ejemplos.forEach(x => L.push(`<h2 class="ss-letra"><span lang="arn">${esc(x.letra)}</span></h2>` + lista([x]) + parr(x.explica)));
+    recorre(L.map(h => ({ h })).concat(s.oido.map(([mz, a, b, c, com]) =>
+      ({ p: 'Escucha la palabra. ¿Cuál de estos sonidos tiene?', o: [a, b, c], letras: true, c: com, voz: [s.ejemplos.find(x => x.mz === mz)] }))), 'Seguir: Escucha');
+  }
+  function sobreLaConversacion() {
+    const m = s.modelo;
+    const L = [{ h: '<h2>Una pregunta para seguir aprendiendo</h2>' + muestraModelo(m) },
+      { h: '<h2>Vuelve a escuchar la conversación</h2>' + parr('A continuación aparecerán unas preguntas sobre lo que dicen Sayen y Txewa.'), voz: s.escena }];
+    recorre(L.concat(ACT[s.n - 1].map(([p, ...o], k) => ({ p, o, c: s.comentarios[k], voz: s.escena }))), 'Seguir: Ejercita', escucha);
+  }
+
+  /* Una lámina o una pregunta por pantalla. `voz` son los audios que se pueden volver a oír ahí mismo. */
+  function recorre(L, fin, antes) {
+    let k = 0;
     function pinta() {
       calla();
       const x = L[k], ultima = k === L.length - 1;
-      caja.innerHTML = `<div class="ss-cuenta"><span>${x.p ? 'Pregunta' : 'Explicación'} · ${k + 1} de ${L.length}</span><div class="pr-barra" role="progressbar" aria-label="Avance del paso" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${k + 1}"><i style="width:${100 * (k + 1) / L.length}%"></i></div></div>` +
-        '<div class="ss-lamina">' + (x.p ? `<h2 class="ss-preg">${esc(x.p)}</h2><div class="pr-opciones">` + mezcla(x.o.map((o, j) => [o, j])).map(([o, j]) =>
-          `<button type="button" class="pr-op${Apoyo.esMz(o, D) ? ' mz" lang="arn' : ''}" data-j="${j}">${esc(o)}</button>`).join('') + '</div><div class="pr-fb" role="status" aria-live="polite"></div>' : x.h) + '</div>' +
-        `<div class="ss-pie">${k ? '<button type="button" class="btn sec grande" id="ant">Atrás</button>' : ''}<button type="button" class="btn grande" id="sig"${x.p ? ' hidden' : ''}>${ultima ? 'Seguir: Ejercita' : L[k + 1].p && !x.p ? 'Ir a las preguntas' : 'Siguiente'}</button></div>`;
+      caja.innerHTML = `<div class="ss-cuenta"><span>${k + 1} de ${L.length}</span><div class="pr-barra" role="progressbar" aria-label="Avance del paso" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${k + 1}"><i style="width:${100 * (k + 1) / L.length}%"></i></div></div>` +
+        '<div class="ss-lamina">' + (x.p ? `<h2 class="ss-preg">${esc(x.p)}</h2>${otraVez(x)}<div class="pr-opciones">` + mezcla(x.o.map((o, j) => [o, j])).map(([o, j]) =>
+          `<button type="button" class="pr-op${x.letras || Apoyo.esMz(o, D) ? ' mz" lang="arn' : ''}" data-j="${j}">${esc(o)}</button>`).join('') + '</div><div class="pr-fb" role="status" aria-live="polite"></div>' : x.h + otraVez(x)) + '</div>' +
+        `<div class="ss-pie">${k || antes ? '<button type="button" class="btn sec grande" id="ant">Atrás</button>' : ''}<button type="button" class="btn grande" id="sig"${x.p ? ' hidden' : ''}>${ultima ? fin : L[k + 1].p && !x.p ? 'Ir a las preguntas' : 'Siguiente'}</button></div>`;
       conOir(caja);
+      if (x.voz) { $('#otra-vez').onclick = () => oirSerie(x.voz); if (x.p && x.voz.length === 1) oirSerie(x.voz); }
       $$('.pr-op', caja).forEach(b => b.addEventListener('click', () => {
+        if (x.voz) calla();
         const bien = b.dataset.j === '0', fb = $('.pr-fb', caja);
         b.classList.add(bien ? 'ok' : 'mal'); b.disabled = true;
         fb.innerHTML = bien ? `<p class="pr-res ok"><b lang="arn">¡Kümey!</b> ${esc(x.c || 'Prueba decirlo en voz alta.')}</p>` : '<p class="pr-res casi"><b lang="arn">Welulay.</b> No es esa. Prueba con otra.</p>';
         if (window.Personaje) Personaje.di(bien ? 'bien' : 'mal');
         if (bien) { $$('.pr-op', caja).forEach(o => { o.disabled = true; }); $('#sig').hidden = false; $('#sig').focus({ preventScroll: true }); $('.ss-pie', caja).scrollIntoView({ block: 'nearest' }); }
       }));
-      if (k) $('#ant').onclick = () => { k--; pinta(); };
+      if (k || antes) $('#ant').onclick = () => { if (!k) { calla(); antes(); foco(caja); return; } k--; pinta(); };
       $('#sig').onclick = () => { if (ultima) return sigue(); k++; pinta(); };
       foco(caja); scrollTo({ top: 0, behavior: 'instant' });
     }
     pinta();
+  }
+  const otraVez = x => x.voz ? `<p><button type="button" class="es-oir" id="otra-vez"><span aria-hidden="true"></span><b>${x.voz.length > 1 ? 'Escuchar la conversación' : 'Escuchar'}</b></button></p>` : '';
+  function oirSerie(xs) {
+    const b = $('#otra-vez'), sonaba = b.classList.contains('suena'), rotulo = $('b', b);
+    const reposo = xs.length > 1 ? 'Escuchar la conversación' : 'Escuchar';
+    calla(); rotulo.textContent = reposo;
+    if (sonaba) return;
+    const v = vuelta;
+    b.classList.add('suena'); rotulo.textContent = 'Detener';
+    (function toca(i) {
+      if (i >= xs.length) { b.classList.remove('suena'); rotulo.textContent = reposo; return; }
+      suena(xs[i].a, () => { espera = setTimeout(() => v === vuelta && toca(i + 1), i + 1 < xs.length ? 550 : 0); });
+    })(0);
   }
 
   /* ---------- 3 · Ejercita ---------- */
@@ -184,11 +221,9 @@
       }
       mio.innerHTML = `<div class="ss-toca"><p class="ss-cuenta-t">Te toca hablar. Di en mapuzugun:</p><p class="ss-di">${esc(t.es)}</p>` +
         `<div class="ss-ayuda" id="ayuda"><button type="button" class="btn sec">Ver cómo se dice</button></div>` +
-        '<div class="ap-mivoz" id="ap-mivoz"><button type="button" class="btn sec" id="ap-grabar">● Grabarme</button></div>' +
-        '<p class="ss-nota">Nadie califica cómo suenas. La grabación no sale de este aparato.</p>' +
+        '<p class="ss-nota">Dilo en voz alta, a tu ritmo. Nadie califica cómo suenas.</p>' +
         '<button type="button" class="btn sol grande" id="dije">Ya lo dije</button></div>';
       $('#ayuda button').onclick = () => { $('#ayuda').innerHTML = `${t.a ? oir(t) : ''}<b class="mz" lang="arn">${esc(t.mz)}</b>`; conOir($('#ayuda')); };
-      Apoyo.grabadora();
       $('#dije').onclick = () => { pone(t, i); turno(i + 1); };
       mio.scrollIntoView({ block: 'nearest' }); 
     }
@@ -223,14 +258,14 @@
   function abre() {
     calla();
     const [, n, k] = location.hash.match(/^#(\d+)(?:-(\d))?$/) || [];
-    const otra = info; info = SESIONES[(+n || 1) - 1] || SESIONES[0];
+    const otra = info; info = SESIONES[(+n || 1) - 1] || SESIONES[0]; PASOS = Ruta.pasosDe(info.n);
     s = D.guias.flatMap(g => g.taller).find(x => x.n === info.n);
     const p = Ruta.abre(info.n);
     paso = k >= 1 && k <= 4 ? k - 1 : Math.max(0, p.indexOf(0));
     document.title = `Sesión ${info.n} · ${info.t} · ${PASOS[paso][0]}`;
     juego.hidden = true; juego.innerHTML = ''; caja.hidden = false;
     lado();
-    [escucha, fijate, ejercita, dilo][paso]();
+    (s.oido ? [sonidos, escucha, ejercita, dilo] : [escucha, fijate, ejercita, dilo])[paso]();
     if (otra) { scrollTo({ top: 0, behavior: 'instant' }); foco(paso === 2 ? juego : caja); }
   }
   Promise.all(['datos/basico1.json', 'datos/actividades.json'].map(u => fetch(u).then(r => r.json()))).then(([d, a]) => {

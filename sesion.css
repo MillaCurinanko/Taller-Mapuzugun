@@ -106,7 +106,7 @@
 .ss-ayuda .mz{color:#fff;font-size:1.5rem;font-weight:800;line-height:1.2} .ss-ayuda .oir{background:#fff}
 .ss-toca .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)} .ss-toca .btn.sec:hover{background:rgba(255,255,255,.14)}
 .ss-toca .pr-grabando,.ss-toca .pr-rotulo,.ss-toca .pr-nota{color:#fff}
-.ss-nota{font-size:.98rem;color:#C9D4F5;margin-bottom:1.1rem!important}
+.ss-nota{font-size:.98rem;margin-top:.7rem!important;color:#C9D4F5;margin-bottom:1.1rem!important}
 .ss-toca .btn.grande{width:100%;max-width:none}
 
 /* Cierre */
@@ -115,3 +115,10 @@
 .ss-logro{font-size:1.25rem;font-weight:600;margin:0 0 .4rem} .ss-fin .ss-pie{justify-content:center}
 .ss-mas{border-top:1px solid var(--linea);margin-top:2.2rem;padding-top:1.4rem;text-align:left}
 .ss-mas h3{color:var(--kallfu);margin:0 0 .4rem}
+
+/* Sesión 1: las letras */
+.ss-letras{list-style:none;margin:1.6rem 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;max-width:32rem}
+.ss-letras li{display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:var(--kallfu-claro);color:var(--kallfu);font:800 clamp(2rem,9vw,3rem)/1 var(--mz,'Andada Pro'),serif;padding-bottom:.35rem}
+.ss-cuerpo .ss-letra{font-size:clamp(4rem,16vw,6rem);line-height:1;margin-bottom:.4rem} .ss-letra span{font-weight:800}
+.ss-graf table{max-width:32rem} .ss-graf table :is(th,td){padding-left:.7rem} .ss-graf td{color:var(--kallfu)} .ss-graf :is(th,td):first-child{background:var(--kallfu-claro)!important}
+.ss-lamina .es-oir{min-height:56px;margin-top:.5rem}
