@@ -1,0 +1,83 @@
+/* Portada e Iney am ta iñche */
+.inicio main{max-width:none;padding:0;animation:none}
+.inicio main>*:not(.portada){max-width:var(--ancho);margin-inline:auto;padding-inline:1.1rem}
+@media (min-width:900px){.inicio main>*:not(.portada){padding-inline:2rem}}
+.portada{position:relative;isolation:isolate;overflow:hidden;background:var(--kallfu);color:#fff;padding:2.2rem 1.1rem 1.8rem}
+/* Araucarias de la acuarela de Cristian, en azul sobre azul */
+.portada::before{content:"";position:absolute;z-index:-1;right:0;top:0;width:min(900px,170%);aspect-ratio:1100/577;transform:scaleX(-1);background:#3A50A6;
+  -webkit-mask:url("img/fondos/araucarias-silueta.webp") left bottom/100% auto no-repeat,linear-gradient(#000 55%,transparent);-webkit-mask-composite:source-in;mask:url("img/fondos/araucarias-silueta.webp") left bottom/100% auto no-repeat,linear-gradient(#000 55%,transparent);mask-composite:intersect;opacity:.75}
+.pt-in,.pt-ruta{max-width:calc(var(--ancho) - 4rem);margin:auto}
+.pt-in{display:grid;gap:2rem}
+.portada h1{font-size:clamp(2rem,8.4vw,3.6rem);line-height:1.02;letter-spacing:-.025em;margin:0 0 1rem;font-weight:700}
+.portada h1 span{display:block;font-size:1.52em;font-weight:840;letter-spacing:-.035em;margin-left:-.03em}
+.bajada{font-size:1.22rem;line-height:1.45;max-width:32ch;margin:0}
+.puertas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.puertas .btn{width:auto;flex:0 1 auto}
+.pt-charla{display:grid;gap:.9rem;align-content:center}
+.globo{display:flex;align-items:flex-end;gap:.7rem}
+.globo img{width:74px;height:74px;border-radius:50%;background:#fff;flex:none;object-fit:cover}
+.globo p{position:relative;margin:0;background:#fff;color:var(--tinta);border-radius:18px 18px 18px 4px;padding:.85rem 3.9rem .9rem 1.1rem;display:grid;gap:.15rem;line-height:1.3}
+.globo b{font-size:1.25rem;color:var(--kallfu);font-weight:800}
+.globo span{color:var(--gris);font-size:1.02rem}
+.globo .oir{position:absolute;right:.7rem;top:50%;translate:0 -50%;width:2.7rem;height:2.7rem;margin:0;background:var(--choz);border-color:var(--choz);color:var(--noche)}
+.globo.der{flex-direction:row-reverse}
+.globo.der p{border-radius:18px 18px 4px 18px}
+.pt-ruta{margin-top:2.4rem}
+.pt-cuenta{font-size:1.12rem;font-weight:700;margin:0 0 .7rem;max-width:none}
+.pt-luego{color:#C9D4F5;margin:1.1rem 0 0;max-width:70ch;font-size:1rem}
+@media (min-width:900px){
+  .portada{padding:4.6rem 2rem 3rem}
+  .portada::before{width:980px;top:-20px}
+  .pt-in{grid-template-columns:1.15fr 1fr;gap:3.5rem;align-items:center}
+  .globo img{width:92px;height:92px} .globo b{font-size:1.38rem}
+  .globo.der{margin-left:2.5rem;justify-content:flex-start}
+  .pt-ruta{margin-top:4.2rem}
+}
+.muestra{display:grid;gap:1.4rem;padding-block:3.2rem;scroll-margin-top:4rem}
+.muestra h2 span{display:block;font-size:1.3em;font-weight:840;line-height:1.1}
+.chico{color:var(--gris);font-size:1rem}
+.video-elige video{border-radius:var(--r);box-shadow:none}
+@media (min-width:900px){.muestra{grid-template-columns:4fr 7fr;gap:3.5rem;align-items:center;padding-block:5.5rem}}
+.sentido{padding-block:1rem 3rem}
+.sentido h2{font-size:clamp(1.8rem,4vw,2.6rem);max-width:16ch}
+.sentido p{max-width:64ch}
+@media (min-width:900px){.sentido{columns:2;column-gap:3.5rem;padding-block:1rem 4.5rem}.sentido p{break-inside:avoid;margin:0 0 1rem}.sentido h2{margin-bottom:1.2rem}}
+/* La sección de la ciudad ocupa todo el ancho en celeste */
+.ciudad{position:relative;isolation:isolate;display:grid;gap:1.5rem;padding-block:2.6rem}
+.ciudad::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--kallfu-claro)}
+.ciudad img{width:min(100%,360px);height:auto;margin:auto}
+.ciudad h2{font-size:clamp(1.8rem,4vw,2.6rem)} .ciudad h3{margin-top:1.6rem;color:var(--kallfu);font-size:1.35rem}
+.ciudad details{margin:1rem 0} .ciudad summary{font-weight:700;color:var(--kallfu);cursor:pointer}
+@media (min-width:900px){.ciudad{grid-template-columns:5fr 6fr;gap:4rem;align-items:center;padding-block:4.5rem}.ciudad img{width:100%}}
+.inicio .cierre{font:italic 700 clamp(1.5rem,3.6vw,2.3rem)/1.3 var(--mz);font-style:normal;color:var(--kallfu);text-align:center;text-wrap:balance;padding-block:3.5rem 1rem}
+.mapa{padding-block:2.5rem 4rem}
+.mapa>div{display:grid;border-top:1px solid var(--linea)}
+.mapa a{display:block;padding:1.1rem 0;border-bottom:1px solid var(--linea);text-decoration:none;color:var(--tinta)}
+.mapa a b{display:block;font-size:1.4rem;color:var(--kallfu);margin-bottom:.15rem} .mapa a:hover b{text-decoration:underline;text-underline-offset:.2em}
+@media (min-width:800px){.mapa>div{grid-template-columns:repeat(3,1fr);gap:0 2.5rem}.mapa a{border:0;padding:1.4rem 0}}
+.mapa .origen{color:var(--gris);font:inherit;font-size:1rem;text-align:left;margin:1.4rem 0;max-width:70ch;opacity:1}
+
+/* ---------- Iney am ta iñche ---------- */
+.perfil main{animation:none}
+.yo{display:grid;gap:1.6rem;padding-bottom:3rem}
+.yo h1{font-size:clamp(2.3rem,7vw,3.7rem);line-height:1.02;color:var(--kallfu);font-weight:840;letter-spacing:-.03em;margin:0 0 .4rem}
+.yo h1 small{display:block;font:500 1.15rem/1.3 var(--sans);letter-spacing:0;color:var(--gris);margin-top:.4rem}
+.yo img{width:100%;height:auto;aspect-ratio:4/4.6;object-fit:cover;object-position:40% 15%;border-radius:var(--r)}
+.frases{list-style:none;margin:1.2rem 0;padding:0}
+.frases .dicho{padding:.95rem 0;border-top:1px solid var(--linea)}
+.frases .dicho p{margin:0;max-width:none}
+.frases .dicho>p:first-child{font:700 clamp(1.25rem,2.4vw,1.5rem)/1.35 var(--mz);color:var(--kallfu)}
+.frases .tr-es{color:var(--gris);margin-top:.25rem!important}
+.sin-es .tr-es{display:none}
+.yo details{margin-top:1rem} .yo summary{font-weight:700;color:var(--kallfu);cursor:pointer}
+@media (min-width:900px){.yo{grid-template-columns:4fr 7fr;gap:4rem}.yo-foto{position:sticky;top:7rem;align-self:start}}
+.hecho{position:relative;isolation:isolate;display:grid;gap:2rem;padding:3rem 0}
+.hecho::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--cielo)}
+.hecho aside img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:var(--r);margin-bottom:1.5rem}
+.cronologia{list-style:none;margin:1rem 0 0;padding:0}
+.cronologia li{display:grid;gap:.1rem;padding:.9rem 0;border-top:1px solid var(--linea);max-width:none}
+.cronologia b{color:var(--kallfu);font-size:1.1rem}
+@media (min-width:900px){.hecho{grid-template-columns:7fr 4fr;gap:4rem;padding:4.5rem 0}.cronologia li{grid-template-columns:9.5rem 1fr;gap:1.2rem}}
+.contacto{padding:3rem 0 1rem;text-align:left}
+.contacto p{font-size:1.2rem;max-width:44ch}
+.contacto .btn{font-size:clamp(1rem,4.4vw,1.25rem);overflow-wrap:anywhere}

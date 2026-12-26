@@ -4,53 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiñokintun mapuzugun mew · Taller de mapuzugun nivel básico</title>
-<meta name="description" content="Talleres de mapuzugun desde la reclamación lingüística. Conoce el proyecto, escucha tu primera conversación y estudia con las unidades de Básico 1.">
+<meta name="description" content="Mapuzugun Básico 1: 15 sesiones gratuitas con audio para saludar, presentarte y recibir una visita. Talleres desde la reclamación lingüística.">
 <meta name="theme-color" content="#213272">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
-<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/atkinson-next-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/andada-pro-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
-<link rel="stylesheet" href="encuentro.css">
+<link rel="stylesheet" href="ruta.css">
+<link rel="stylesheet" href="inicio.css">
 </head>
-<body class="acogida">
+<body class="inicio">
 <script src="marco.js"></script>
 <main>
-  <section class="entrada" aria-labelledby="saludo">
-    <div>
-      <p class="sobrelinea" lang="arn">Mari mari kom pu che</p>
-      <h1 id="saludo">Talleres de <span lang="arn">mapuzugun</span></h1>
-      <p class="bajada"><strong>Wiñokintun mapuzugun mew</strong> es un espacio gratuito para aprender y enseñar la lengua mapuche en comunidad.</p>
-      <p>Empezamos con <strong>Básico 1</strong>. Aquí puedes aprender a saludar, presentarte y recibir una visita. Los materiales se renuevan con cada taller y sumaremos otros niveles junto a las comunidades.</p>
-      <div class="puertas"><a class="btn" id="primera" href="#video-mari-mari">Ver la primera conversación</a><a href="#t-guias">Explorar el sitio</a></div>
+  <section class="portada" aria-labelledby="saludo">
+    <div class="pt-in">
+      <div class="pt-texto">
+        <h1 id="saludo"><span lang="arn">Mapuzugun</span> Básico 1</h1>
+        <p class="bajada">Aprende a saludar, presentarte y recibir una visita. Son 15 sesiones gratuitas, con audio y a tu ritmo.</p>
+        <div class="puertas"><a class="btn sol grande" id="primera" href="sesion.html#1">Empezar la sesión 1</a><a class="btn claro grande" href="#video-mari-mari">Ver el primer video</a></div>
+      </div>
+      <div class="pt-charla" aria-label="Un saludo entre Txewa y Sayen">
+        <div class="globo"><img src="img/guia/txewa.jpg" alt="" width="144" height="144">
+          <p><button type="button" class="oir" data-a="mari-mari-lamgen-chumleymi.mp3" aria-label="Escuchar a Txewa"></button><b lang="arn">Mari mari lamgen. ¿Chumleymi?</b><span>Hola, lamgen. ¿Cómo estás?</span></p></div>
+        <div class="globo der"><img src="img/guia/sayen.jpg" alt="" width="144" height="144">
+          <p><button type="button" class="oir" data-a="kumelkalen-eymi-kay.mp3" aria-label="Escuchar a Sayen"></button><b lang="arn">Kümelkalen. ¿Eymi kay?</b><span>Estoy bien. ¿Y tú?</span></p></div>
+      </div>
     </div>
-    <div class="saludo-breve">
-      <div class="parlamento">
-        <img src="img/guia/txewa.jpg" alt="" width="144" height="144">
-        <p><strong>Txewa</strong><b lang="arn">Mari mari lamgen. ¿Chumleymi?</b><span>Hola, lamgen. ¿Cómo estás?</span></p>
-      </div>
-      <div class="parlamento">
-        <img src="img/guia/sayen.jpg" alt="" width="144" height="144">
-        <p><strong>Sayen</strong><b lang="arn">Kümelkalen. ¿Eymi kay?</b><span>Estoy bien. ¿Y tú?</span></p>
-      </div>
-      <a href="cuaderno.html#sesion-3">Escuchar y ensayar este saludo</a>
+    <div class="pt-ruta" id="t-pasos">
+      <h2 class="solo-lector">La ruta de Básico 1</h2>
+      <p class="pt-cuenta" id="pt-cuenta">Cuatro unidades. Cada sesión que completas teje una figura.</p>
+      <ol class="faja-ruta" id="faja"></ol>
+      <p class="pt-luego">Después viene Básico 2, en preparación. Los materiales se renuevan con cada taller y sumaremos otros niveles junto a las comunidades.</p>
     </div>
   </section>
-  <aside id="avance" hidden aria-label="Tu avance en este navegador">
-    <a id="sigue" href="b1-guia-1.html#t-ruta"><b id="sigue-titulo">Básico 1</b><span id="sigue-seccion"></span><span class="sigue-barra" id="sigue-barra"><i style="width:0%"></i></span><span id="sigue-ir"></span></a>
-    <a href="practica.html#telar"><span class="telar-mini" id="telar-mini"></span><span id="telar-texto">Ver mi telar de práctica</span></a>
-  </aside>
+
+  <section id="video-mari-mari" class="muestra" aria-labelledby="t-mm">
+    <div><h2 id="t-mm"><span lang="arn">¡Mari mari!</span> Tu primera conversación</h2>
+      <p>Elige dónde se encuentran Pichi y Nico. Escucha cómo se saludan. Luego vuelve a oír el saludo y responde en voz alta.</p>
+      <p class="chico">Dura 2 minutos y 40 segundos. Necesita conexión a internet.</p>
+    </div>
+    <div class="video-elige" data-base="videos/mari-mari" data-titulo="¡Mari mari! Mi primera conversación">
+    <div class="selector" role="group" aria-label="Elige dónde ocurre la conversación">
+      <button type="button" data-v="urbano" data-lugar="waria mew (en la ciudad)" aria-pressed="true"><span lang="arn">waria mew</span><small>En la ciudad</small></button>
+      <button type="button" data-v="rural" data-lugar="lelfun mew (en el campo)" aria-pressed="false"><span lang="arn">lelfun mew</span><small>En el campo / zona rural</small></button>
+    </div>
+    <video controls playsinline preload="none" poster="videos/mari-mari-urbano.webp" src="videos/mari-mari-urbano.mp4" aria-label="¡Mari mari! Mi primera conversación, versión waria mew (en la ciudad)"></video>
+  </div>
+  </section>
+
   <section class="sentido" aria-labelledby="t-espacio">
-    <div>
       <h2 id="t-espacio">Un espacio protegido para aprender</h2>
+      <p><strong lang="arn">Wiñokintun mapuzugun mew</strong> es un espacio gratuito para aprender y enseñar la lengua mapuche en comunidad.</p>
       <p>La <strong>reclamación lingüística</strong> parte de lo que cada comunidad quiere hacer con su lengua. En este taller, aprender mapuzugun nos ayuda a descolonizar la enseñanza al reconocer el saber mapuche y las formas de usar la lengua en comunidad.</p>
       <p>El despojo y el racismo siguen desplazando nuestra lengua. La violencia estructural silenció a muchas personas. En nuestras familias, dejar de transmitir el mapuzugun también fue una forma de proteger a las generaciones que venían.</p>
       <p>Nos sumamos a muchos otros espacios. Agradecemos a quienes han luchado, a quienes hoy luchan y a quienes seguirán luchando por mantener vivo nuestro idioma.</p>
       <p><strong>Aquí puedes preguntar, equivocarte y volver a intentar.</strong> Tú decides qué compartir de tu historia.</p>
-    </div>
-    <div class="ciudad">
+  </section>
+
+  <section class="ciudad" aria-label="El mapuzugun en la ciudad">
+    <img src="img/fondos/ruka-ciudad.webp" alt="Una ruka en una esquina de la ciudad, con muros pintados, un árbol y edificios al fondo" width="560" height="670" loading="lazy" decoding="async">
+    <div>
       <h2>El mapuzugun también está en la ciudad</h2>
       <p>En la ciudad levantamos <i lang="arn">ruka</i>, celebramos <i lang="arn">gillatun</i> y compartimos un <i lang="arn">mizawün</i>. En esos encuentros necesitamos nuestra lengua para recibirnos, conversar y agradecer.</p>
       <details><summary>Según el Censo 2024, cerca de 3 de cada 4 personas mapuche vivían en zonas urbanas</summary><p>En el Censo 2024, 1.210.484 de las 1.623.073 personas que se identificaron como mapuche vivían en áreas urbanas (74,6 %). Esta cifra indica lugar de residencia. No mide cuántas personas hablan mapuzugun.</p>
@@ -59,35 +75,22 @@
       <p>Como nos invita a pensar Elicura Chihuailaf en <cite>Recado confidencial a los chilenos</cite>, cada persona expresa la diversidad del pueblo mapuche. Así como cambia la tierra, también cambia nuestra forma de hablar.</p>
       <p>En este taller se escucha sobre todo el habla huenteche, junto con palabras de otros territorios. Por eso aquí escribimos <i lang="arn">mapuzugun</i> con z. También encontrarás <i lang="arn">mapudugun</i> con d.</p>
     </div>
-    <p class="cierre" lang="arn">¡Fill püle mülerkey ta mapuche, ka wenuntualu che ñi mapuzugun tati!</p>
   </section>
-  <nav aria-labelledby="t-guias" class="mapa" id="t-pasos">
-    <h2 id="t-guias">¿Qué encontrarás aquí?</h2>
+  <p class="cierre" lang="arn">¡Fill püle mülerkey ta mapuche, ka wenuntualu che ñi mapuzugun tati!</p>
+
+  <nav aria-labelledby="t-guias" class="mapa">
+    <h2 id="t-guias">Qué puedes hacer aquí</h2>
     <div>
-      <a href="estudio.html"><b>Estudio</b>Cuatro unidades para escuchar, conversar y practicar con el cuaderno interactivo.</a>
-      <a href="practica.html"><b>Práctica</b>Ejercicios breves para escuchar, recordar y responder a tu ritmo.</a>
-      <a href="iney.html"><b lang="arn">Iney am ta iñche</b>Lee la presentación de Cristián Milla Curiñanco y conoce sus talleres.</a>
+      <a href="estudio.html"><b>Estudio</b>Las 15 sesiones de Básico 1, el cuaderno en PDF y el diccionario.</a>
+      <a href="practica.html"><b>Práctica</b>Rondas de 5 a 7 minutos para que no se te olvide lo aprendido.</a>
+      <a href="iney.html"><b lang="arn">Iney am ta iñche</b>Quién soy: la presentación de Cristián Milla Curiñanco y sus talleres.</a>
     </div>
+    <p class="origen">Este espacio nació del taller <i lang="arn">Iney am ta iñche mapuzugun mew</i>, realizado en 2026 junto a la SESOPO de la FECH.</p>
+    <button class="btn sec" type="button" data-instalar hidden>Instalar en mi dispositivo</button>
+    <p data-instalar-ios hidden>En Safari, toca Compartir y elige Agregar a pantalla de inicio.</p>
   </nav>
-  <section id="video-mari-mari" class="muestra" aria-labelledby="t-mm">
-    <div><p class="sobrelinea">Básico 1 · 2 min 40 s</p>
-      <h2 id="t-mm"><span lang="arn">¡Mari mari!</span><br> Tu primera conversación</h2>
-      <p>Elige dónde se encuentran Pichi y Nico. Escucha cómo se saludan. Luego vuelve a oír el saludo y responde en voz alta.</p>
-      <a class="btn" href="b1-guia-1.html">Empezar la unidad 1 · Chalin</a>
-    </div>
-    <div><div class="video-elige" data-base="videos/mari-mari" data-titulo="¡Mari mari! Mi primera conversación">
-    <div class="selector" role="group" aria-label="Elige dónde ocurre la conversación">
-      <button type="button" data-v="urbano" data-lugar="waria mew (en la ciudad)" aria-pressed="true"><span lang="arn">waria mew</span><small>En la ciudad</small></button>
-      <button type="button" data-v="rural" data-lugar="lelfun mew (en el campo)" aria-pressed="false"><span lang="arn">lelfun mew</span><small>En el campo / zona rural</small></button>
-    </div>
-    <video controls playsinline preload="none" poster="videos/mari-mari-urbano.webp" src="videos/mari-mari-urbano.mp4" aria-label="¡Mari mari! Mi primera conversación, versión waria mew (en la ciudad)"></video>
-  </div><small>El video necesita conexión a internet.</small></div>
-  </section>
-  <p class="origen">Este espacio nació del taller <i lang="arn">Iney am ta iñche mapuzugun mew</i>, realizado en 2026 junto a la SESOPO de la FECH.</p>
-  <button class="btn sec" type="button" data-instalar hidden>Instalar en mi dispositivo</button>
-  <p data-instalar-ios hidden>En Safari, toca Compartir y elige Agregar a pantalla de inicio.</p>
 </main>
-<script src="telar.js"></script>
+<script src="avance.js"></script>
 <script src="inicio.js"></script>
 </body>
 </html>

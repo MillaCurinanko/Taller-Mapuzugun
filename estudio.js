@@ -1,4 +1,21 @@
-/* Kimeltun mapuzugun · Estudio: buscador global sobre datos/*.json
+/* Wiñokintun mapuzugun mew · Estudio: la ruta de las 15 sesiones (avance.js) */
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const f = Ruta.faja($('#faja'));
+  if (f.empezo) $('#es-cuenta').textContent = f.hechas === 15 ? 'Completaste las 15 sesiones. Puedes repasar cualquiera cuando quieras.' : `Llevas ${f.hechas} de 15 sesiones. Cada sesión tiene cuatro pasos: ${Ruta.PASOS.map(p => p[0]).join(', ')}.`;
+  $('#unidades').innerHTML = Ruta.UNIDADES.map(u => {
+    const ss = f.lista.filter(s => s.g === u.n), h = ss.filter(s => s.hecha).length;
+    return `<section class="unidad" id="unidad-${u.n}" aria-labelledby="u-${u.n}"><div class="un-cab"><p class="un-n">Unidad ${u.n} · ${h ? `${h} de ${ss.length} sesiones completas` : `${ss.length} sesiones`}</p>` +
+      `<h2 id="u-${u.n}"><span lang="arn">${u.t}</span><small>${u.es}</small></h2><p>${u.d}</p><a href="b1-guia-${u.n}.html">Ejercicios y palabras de la unidad</a></div><ol class="camino" data-u="${u.n}"></ol></section>`;
+  }).join('');
+  document.querySelectorAll('.camino').forEach(c => Ruta.camino(c, +c.dataset.u));
+  /* La ruta se dibuja después de cargar: recién ahora existe el destino de #unidad-N */
+  const meta = /^#unidad-\d$/.test(location.hash) && $(location.hash);
+  if (meta) meta.scrollIntoView({ behavior: 'instant' });
+})();
+
+/* Buscador global sobre datos/*.json
    Busca en vocabulario, verbos, sufijos, expresiones y reglas validadas (Diccionario maestro v6).
    No inventa nada: solo muestra lo que está en el banco de datos, con su validación a la vista. */
 (function () {

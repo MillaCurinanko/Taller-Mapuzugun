@@ -37,7 +37,7 @@ for (const g of guias) {
     }
   }
 }
-assert(!leer('cuaderno.js').includes('Autoevaluación'));
+assert(!leer('sesion.js').includes('Autoevaluación'));
 assert(!leer('estudio.html').includes('tandas.html'));
 assert(!leer('iney.html').includes('Fotos de mi camino'));
 assert(!leer('herramientas.html').includes('Imagen pendiente'));
@@ -52,7 +52,7 @@ for (const f of fs.readdirSync(raiz).filter(f=>/\.(?:html|js|css)$/.test(f))) {
 }
 const base = leer('sw.js').split('const BASE = [')[1].split('];')[0];
 for (const [,f] of base.matchAll(/'([^']+)'/g)) existe(f);
-console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'tomas pendientes en el cuaderno. Enlaces y caché verificados.');
+console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'turnos sin audio. Enlaces y caché verificados.');
 assert.deepEqual(guias.map(g=>g.taller.length),[4,4,4,3]);
 assert.equal(actividades.flat().length,43);
 for (const s of sesiones) {
@@ -73,7 +73,7 @@ assert.doesNotMatch(leer('iney.html'),/Mi camino|t-camino|Soy mapuche, trabajado
 assert.equal(leer('iney.html').match(/class="tr-es"/g).length,5);
 const archivos=new Set(JSON.parse(leer('audios/frases.json')).frases.map(f=>f.archivo));
 assert.deepEqual(archivos,new Set(JSON.parse(leer('audios/lista.json'))));
-for(const f of ['estudio.html','practica.html','index.html','iney.html','cuaderno.html',...guias.map(g=>'b1-guia-'+g.n+'.html')]){
+for(const f of ['estudio.html','practica.html','index.html','iney.html','sesion.html',...guias.map(g=>'b1-guia-'+g.n+'.html')]){
   assert.doesNotMatch(leer(f),/href="(?:guion|tandas|basico|guia-\d)\.html|Imagen pendiente|cuaderno de conversación/i);
 }
 const turnosDispo=sesiones.flatMap(s=>s.escena.filter(t=>t.a));
@@ -82,4 +82,7 @@ for(const g of guias) {
   const partes=g.partes.flatMap(p=>p.s.match(/\d+/g).map(Number));
   assert.deepEqual([...new Set(partes)].sort((a,b)=>a-b),g.taller.map(s=>s.n));
 }
+// Iney am ta iñche: solo las dos fotos elegidas por Cristian, y llowün se escribe con ll-.
+assert.deepEqual(fs.readdirSync(path.join(raiz,'img/iney')).sort(),['cristian-conversatorio.webp','cristian-mesa.webp']);
+assert.doesNotMatch(leer('iney.html'),/yow/i);
 console.log(actividades.flat().length,'preguntas,',turnosDispo.length,'turnos con audio y',archivos.size,'grabaciones disponibles.');

@@ -9,8 +9,8 @@
 <link rel="icon" href="img/marca/simbolo.svg" type="image/svg+xml">
 <link rel="icon" href="iconos/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
-<link rel="preload" href="fuentes/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fuentes/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/atkinson-next-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/andada-pro-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 <link rel="stylesheet" href="ruta.css">
 </head>
@@ -18,14 +18,12 @@
 <script src="marco.js"></script>
 
 <main class="ruta" data-b1="1">
-<a class="vuelta" href="estudio.html">‹ Volver a Estudio</a>
 <section id="ap-inicio">
- <div class="cab-unidad"><div><span class="nivel">Unidad 1 · 4 sesiones</span><h1 id="ap-titulo" lang="arn">Chalin</h1></div></div>
- <p>Saluda, pregunta cómo está la otra persona y despídete.</p>
- <div class="personas"><div><img alt="" src="img/guia/sayen.jpg" width="59" height="59"><div><strong>Sayen</strong><span lang="arn">Ülcha zomo</span><small>Mujer joven</small></div></div><div><img alt="" src="img/guia/txewa.jpg" width="59" height="59"><div><strong>Txewa</strong><span lang="arn">Weche wentxu</span><small>Hombre joven</small></div></div><div><img alt="" src="img/guia/kuche.jpg" width="59" height="59"><div><strong>Kuche</strong><span lang="arn">Kuche</span><small>Mujer mayor</small></div></div><div><img alt="" src="img/guia/fucha.jpg" width="59" height="59"><div><strong>Fücha</strong><span lang="arn">Fücha</span><small>Hombre mayor</small></div></div></div>
- <h2 id="t-ruta">Elige una sesión</h2>
- <p>En el <b>Cuaderno interactivo</b> puedes escuchar la conversación, ver cómo se forman las frases y ensayar tu parte.</p>
- <div id="ap-ruta"></div>
+ <header class="cabezal"><a class="vuelta" href="estudio.html#unidad-1">‹ Toda la ruta</a>
+ <h1 id="ap-titulo"><span lang="arn">Chalin</span><small>Unidad 1 · Saludar</small></h1>
+ <p>Saluda, pregunta cómo está la otra persona y despídete.</p><ul class="personas" aria-label="Personajes"><li><img alt="" src="img/guia/sayen.jpg" width="60" height="60"><div><b>Sayen</b><small>Mujer joven</small></div></li><li><img alt="" src="img/guia/txewa.jpg" width="60" height="60"><div><b>Txewa</b><small>Hombre joven</small></div></li><li><img alt="" src="img/guia/kuche.jpg" width="60" height="60"><div><b>Kuche</b><small>Mujer mayor</small></div></li><li><img alt="" src="img/guia/fucha.jpg" width="60" height="60"><div><b>Fücha</b><small>Hombre mayor</small></div></li></ul></header>
+ <h2 id="t-ruta">Las sesiones</h2>
+ <ol class="camino" id="ap-ruta"></ol>
  <h2>Para repasar</h2>
  <details class="extra"><summary>Ejercicios por tipo</summary><div class="es-temas" id="ap-modos"></div></details>
  <details class="extra"><summary>Palabras y expresiones de la unidad</summary><div id="ap-dic"></div><p class="nota aviso" id="ap-dic-nota"></p></details>
@@ -33,6 +31,7 @@
 </section>
 <section class="pr-sesion es-juego" id="ap-juego" aria-label="Ronda de ejercicios" hidden></section>
 </main>
+<script src="avance.js"></script>
 <script src="telar.js"></script>
 <script src="apoyo.js"></script>
 </body>
