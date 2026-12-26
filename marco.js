@@ -43,7 +43,7 @@
     '<footer class="pie">' +
       '<img class="pie-logo" src="img/marca/logo-horizontal-blanco.svg" alt="Wiñokintun mapuzugun mew. Kimelfe: Milla Kurvñanko" width="1634" height="616" loading="lazy" decoding="async">' +
       '<p class="pie-nombre">Kimelfe y creador de los personajes · <b>Cristián Milla Curiñanco</b></p>' +
-      '<p>Mapuzugun Básico 1 · Grafemario Azümchefe</p>' +
+      '<p>Escribimos en grafemario Azümchefe</p>' +
       '<p class="pie-creditos">Tipografías Andada Pro y Atkinson Hyperlegible Next · Materiales gratuitos</p>' +
       '<p class="pie-contacto">Contacto · <a class="correo-taller" href="mailto:cristian.milla89@gmail.com">cristian.milla89@gmail.com</a></p>' +
       '<p class="pie-voz" id="pie-voz"><button type="button" class="btn sec" aria-pressed="true">Voz de los resultados: encendida</button></p>' +

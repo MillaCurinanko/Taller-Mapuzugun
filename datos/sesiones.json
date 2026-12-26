@@ -259,7 +259,6 @@
    }
   ],
   "comentarios": [
-   "La terminación -n corresponde a iñche, la persona que habla.",
    "¿Eymi kay? significa «¿Y tú?».",
    "Ambos están bien. Aquí ka expresa «también».",
    "Sayen está enferma. Txewa está bien, así que responde sin ka."
@@ -362,8 +361,7 @@
    }
   ],
   "comentarios": [
-   "Kümelkale-la-n conserva la -n de primera persona.",
-   "La terminación -ymi se mantiene. Añade -la- justo antes de ella.",
+   "Kümelkalelan significa «no estoy bien».",
    "Pewayu se usa para decir «nos vemos» entre dos personas."
   ],
   "modelo": {
@@ -443,9 +441,9 @@
    "mari"
   ],
   "comentarios": [
-   "Al preguntar a otra persona usas la terminación -ymi.",
-   "Kuche habla de sí misma. Usa la terminación -n.",
-   "Al hablar de Kuche usas la tercera persona, -y.",
+   "¿Iney pigeymi? es «¿cómo te llamas?».",
+   "Kuche habla de sí misma: «me llamo Kuche».",
+   "Hablas de otra persona: «ella se llama Kuche».",
    "En la serie, reqle va entre kayu (6) y pura (8)."
   ],
   "modelo": {
