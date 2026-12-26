@@ -92,12 +92,8 @@ G1_TEST = [
  {'p': '¿Qué es «mari»?', 'o': ['Diez', 'Hola', 'Bien'], 'x': 'Mari es diez: al decir mari mari nos damos las dos manos, diez y diez.'},
  {'p': 'Te dicen «Kutxankülen. ¿Eymi kay?» y tú estás bien. ¿Qué respondes?', 'o': ['Iñche kümelkalen.', 'Iñche ka kümelkalen.', 'Kutxankülen.'], 'x': 'Sin ka: iñche ka va solo cuando estás igual que la persona que habló antes (regla validada por hablantes).'},
  {'p': 'Te dicen «Kümelkalen» y tú también estás bien. ¿Qué respondes?', 'o': ['Iñche ka kümelkalen.', 'Iñche kümelkalen.', 'Kümelkalelan.'], 'x': 'Estás igual que la otra persona, así que va ka: «yo también».'},
- {'p': '¿Qué dice la -n final de kümelkalen?', 'o': ['Que quien está así es iñche', 'Que quien está así es eymi', 'Que es una pregunta'], 'x': 'La persona va al final: -n es iñche ●, -ymi es eymi ■, -y es fey ▲.'},
- {'p': '¿Qué agrega -la- en kümelkalelan?', 'o': ['Dice que no', 'Dice que es eymi', 'Dice que es una pregunta'], 'x': 'En el modo indicativo podemos negar con -la-. Kümelkalelan significa «no estoy bien». Más adelante veremos otras formas de negar.'},
- {'p': '¿Dónde va -la- en kümelkalelan?', 'o': ['Justo antes de la persona: kümelka·le·la·n', 'Al principio de la palabra', 'Después de la persona'], 'x': 'Aquí se añade -la- entre kümelkale- y la terminación personal -n.'},
- {'p': '¿Por qué kutxankülen lleva -küle- y no -le-?', 'o': ['Porque la raíz termina en consonante', 'Porque dice que no', 'Porque es eymi'], 'x': 'Si la raíz termina en vocal lleva -le- (txemo·le·n); si termina en consonante, -küle- (kutxan·küle·n).'},
  {'p': '¿Qué significa «Pewayu»?', 'o': ['Nos vemos (entre dos personas)', 'Gracias', '¿Y tú?'], 'x': 'Pewayu es «nos vemos» entre dos personas. Pewkayal es «hasta luego».'},
- {'p': '¿Cuál de estas se usa para agradecer?', 'o': ['Mañum', 'Feley', 'Pewkayal'], 'x': 'Mañum es «gracias». Feley es «de acuerdo» y pewkayal, «hasta luego».'},
+ {'p': '¿Qué dices para dar las gracias?', 'o': ['Mañum', 'Feley', 'Pewkayal'], 'x': 'Mañum es «gracias». Feley es «de acuerdo» y pewkayal, «hasta luego».'},
 ]
 
 # ---------------- Guía 2 · Iney am ta iñche ----------------
@@ -154,19 +150,16 @@ G2_TEST = [
  {'p': '¿Cómo se dice 12?', 'o': ['mari epu', 'epu mari', 'epu meli'], 'x': 'Mari epu = 10 + 2. Epu mari = 2 × 10 = 20.'},
  {'p': '¿Qué es el tuwün?', 'o': ['El origen territorial que orienta nuestra identidad', 'El lugar donde vives hoy', 'Tu edad'], 'x': 'El tuwün da forma a nuestra identidad mapuche, a nuestra manera de ser y de hablar. Puede ser distinto de donde vivimos hoy.'},
  {'p': 'Alguien no sabe su tuwün. ¿Qué puede decir?', 'o': ['Kimlan.', 'Kümelkalen.', 'Feley.'], 'x': 'Kimlan es «no sé», y es una respuesta válida. También se puede usar el tuwün de un personaje.'},
- {'p': '¿Dónde va el lugar con mew en la frase?', 'o': ['Al final', 'Al principio', 'Antes del verbo'], 'x': 'El tiempo abre la frase y el lugar con mew va al final: fachantü · mülen · Santiago waria mew.'},
- {'p': 'Txewa le pregunta a Kuche: «¿Chew müley ___ ruka?»', 'o': ['tami', 'tañi', 'fey'], 'x': 'Tami es «tu»: la casa de la persona a quien le hablas.'},
- {'p': 'Txewa habla de su madre: «___ ñuke Ayelen pigey.»', 'o': ['Tañi', 'Tami', 'Iney'], 'x': 'Tañi es «mi»: lo propio de quien habla.'},
- {'p': '¿Qué terminación lleva eymi en pige-?', 'o': ['-ymi: pigeymi', '-n: pigen', '-y: pigey'], 'x': 'Una sola terminación por persona: -n iñche ●, -ymi eymi ■, -y fey ▲.'},
+ {'p': 'Txewa quiere saber dónde está la casa de Kuche. ¿Qué le pregunta?', 'o': ['¿Chew müley tami ruka?', '¿Chew tuwimi?', '¿Iney pigeymi?'], 'x': '¿Chew müley tami ruka? es «¿dónde está tu casa?».'},
+ {'p': 'Txewa cuenta cómo se llama su madre. ¿Qué dice?', 'o': ['Tañi ñuke Ayelen pigey.', 'Iñche Txewa pigen.', '¿Iney pigey tami ñuke?'], 'x': 'Tañi ñuke Ayelen pigey es «mi madre se llama Ayelen».'},
  {'p': '¿Cómo se nombra el küpan?', 'o': ['Presentando a los mayores con su nombre y su tuwün', 'Diciendo «tañi küpan» y el apellido', 'Diciendo la edad'], 'x': 'No se dice «tañi küpan» y un apellido: el küpan se muestra presentando a los mayores.'},
- {'p': '¿Cuándo va welu en la presentación?', 'o': ['Cuando hoy vives en un lugar distinto de tu tuwün', 'Siempre, al final', 'Cuando dices tu nombre'], 'x': 'Welu es «pero»: une dos ideas distintas, como el tuwün y el lugar donde vives hoy.'},
 ]
 
 # Parte de la guía de cada ficha y de cada pregunta del test, en el mismo orden (para la ruta por sesión)
 for lista, partes in ((G1_ARMAR, ['III', 'V', 'III', 'III', 'III', 'III', 'VII', 'VII', 'II', 'IV', 'VI', 'I']),
-                      (G1_TEST, ['II', 'II', 'II', 'II', 'IV', 'IV', 'VII', 'V', 'V', 'VII', 'VI', 'VI']),
+                      (G1_TEST, ['II', 'II', 'II', 'II', 'IV', 'IV', 'VI', 'VI']),
                       (G2_ARMAR, ['I', 'I', 'I', 'III', 'III', 'III', 'V', 'V', 'IV', 'V', 'III', 'V', 'III']),
-                      (G2_TEST, ['I', 'I', 'III', 'III', 'IV', 'IV', 'V', 'VII', 'VI', 'VII', 'VI', 'V'])):
+                      (G2_TEST, ['I', 'I', 'III', 'III', 'IV', 'IV', 'VII', 'VI', 'VI'])):
     assert len(lista) == len(partes), (len(lista), len(partes))
     for x, p in zip(lista, partes): x['pt'] = p
 
@@ -240,6 +233,8 @@ out = {
  'vocabulario': vocab,
 }
 # Material adaptado de las guías «Tañi pu che» y «Witxan» del taller.
+# Las alternativas preguntan por el uso (qué dices, qué entiendes), no por la gramática: así lo pidió
+# Cristian (25 dic. 2026). La gramática va en la explicación.
 # Cada fila del test incluye una explicación y comienza por la alternativa correcta.
 def bloque(n, titulo, sub, mod, rango, lista, web):
     items=[]; armar=[]; test=[]; partes=[]
@@ -256,15 +251,15 @@ familia = [
   ('reñma','familia'),('fotüm','hijo de un hombre'),('ñawe','hija de un hombre'),
   ('tañi ñuke','mi madre'),('tami ñuke','tu madre'),('tañi chaw','mi padre'),('tami chaw','tu padre')],
   [('Tañi ñuke','Mi madre'),('Tami chaw','Tu padre')],
-  [('¿Con qué expresión hablas de la madre de tu interlocutor?',['Tami ñuke','Tañi ñuke','Tami chaw'],'Tami señala la relación con la persona que escucha.'),
+  [('Hablas de la madre de la persona que tienes al frente. ¿Qué dices?',['Tami ñuke','Tañi ñuke','Tami chaw'],'Tami señala la relación con la persona que escucha.'),
    ('En la ficha del taller, ¿quién es la madre de tu madre?',['Chuchu','Lhaku','Chaw'],'En este ejemplo, chuchu nombra a la abuela materna.'),
-   ('¿Qué expresión corresponde a «mi padre»?',['Tañi chaw','Tami chaw','Tañi ñuke'],'El vínculo con quien habla se indica aquí con tañi.')]),
+   ('¿Cómo dices «mi padre»?',['Tañi chaw','Tami chaw','Tañi ñuke'],'El vínculo con quien habla se indica aquí con tañi.')]),
  ('II',10,'Preguntar por otra persona',[
   ('¿Chumleymi?','¿Cómo estás?'),('¿Chumley tami ñuke?','¿Cómo está tu madre?'),
   ('Kümelkaley tañi ñuke.','Mi madre está bien.'),('¿Chumley tami chaw?','¿Cómo está tu padre?'),
   ('¿Iney pigey tami ñuke?','¿Cómo se llama tu madre?'),('Kümelkalen.','Estoy bien.')],
   [('¿Chumley tami ñuke?','¿Cómo está tu madre?'),('Kümelkaley tañi ñuke.','Mi madre está bien.'),('¿Chumley tami chaw?','¿Cómo está tu padre?')],
-  [('¿Cuál pregunta es sobre una tercera persona?',['¿Chumley tami ñuke?','¿Chumleymi?','¿Eymi kay?'],'En chumley, la terminación -y se refiere a la madre.'),
+  [('Quieres saber cómo está la madre de la otra persona. ¿Qué preguntas?',['¿Chumley tami ñuke?','¿Chumleymi?','¿Eymi kay?'],'¿Chumley tami ñuke? es «¿cómo está tu madre?».'),
    ('¿Cómo respondes que tu madre está bien?',['Kümelkaley tañi ñuke.','Kümelkalen.','¿Chumley tami ñuke?'],'Tañi ñuke nombra a tu madre. El verbo habla de ella.'),
    ('¿A quién se refiere la pregunta «¿Chumley tami chaw?»?',['Al padre de quien escucha','A la persona que habla','A la madre de quien escucha'],'Aquí chaw es padre y tami se refiere a la persona que escucha.')]),
  ('III',11,'Amistades y vínculos',[
@@ -272,9 +267,9 @@ familia = [
   ('tañi pu lamgen','mis lamgen'),('tañi lamgen','mi lamgen'),('tami lamgen','tu lamgen'),
   ('tañi poyen','mi pareja, con cariño'),('tañi konpay','mi pareja, con quien convivo')],
   [('Tañi wenhüy','Mi amiga o amigo'),('Tami pu wenhüy','Tus amistades'),('Tañi pu lamgen','Mis lamgen')],
-  [('¿Qué señala pu en «tami pu wenhüy»?',['Varias personas','La edad','Una pregunta'],'Pu señala un grupo de personas en esta expresión.'),
+  [('Te hablan de «tami pu wenhüy». ¿De quién hablan?',['De tus amistades','De tu madre','De la persona que habla'],'Tami pu wenhüy son «tus amistades».'),
    ('¿Cómo dices «mi amiga o amigo»?',['Tañi wenhüy','Tami pu wenhüy','Tami ñuke'],'Tañi expresa el vínculo con quien habla y wenhüy nombra a la amistad.'),
-   ('¿Qué fórmula se usó para nombrar a la pareja con quien se convive?',['Tañi konpay','Tañi wenhüy','Tañi ñuke'],'En este ejemplo, tañi konpay expresa ese vínculo de convivencia.')]),
+   ('Hablas de la pareja con quien convives. ¿Qué dices?',['Tañi konpay','Tañi wenhüy','Tañi ñuke'],'En este ejemplo, tañi konpay expresa ese vínculo de convivencia.')]),
  ('IV',12,'Presentar a alguien',[],[],[])]
 visita = [
  ('I',13,'Recibir y agradecer',[

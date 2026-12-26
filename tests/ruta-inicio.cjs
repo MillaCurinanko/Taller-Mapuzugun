@@ -3,7 +3,9 @@ const vm = require('node:vm'), fs = require('node:fs'), assert = require('node:a
 const read = p => fs.readFileSync(require('node:path').join(__dirname, '..', p), 'utf8');
 const html = read('index.html');
 assert(html.indexOf('id="primera"') < html.indexOf('reclamación lingüística<'));
-assert(html.indexOf('reclamación lingüística<') < html.indexOf('id="t-guias"'));
+// La portada presenta el espacio (Wiñokintun) y Básico 1 es uno de sus materiales
+assert.match(html, /<h1[^>]*>Wiñokintun/);
+assert(html.indexOf('id="t-guias"') < html.indexOf('Básico 1</h3>'));
 assert(!html.includes('grafemario'));
 const nueva = (mem = {}) => {
   const datos = { 'km-b1': JSON.stringify(mem) }, window = {};

@@ -1,4 +1,4 @@
-/* Wiñokintun mapuzugun mew · portada: la ruta con tu avance y el saludo con audio */
+/* Wiñokintun mapuzugun mew · portada: los materiales, tu avance en Básico 1 y el saludo con audio */
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
@@ -11,6 +11,8 @@
   } else if (empezo) {
     const paso = ahora.p.indexOf(0) + 1;
     boton.href = Ruta.href(ahora.n, paso > 1 ? paso : 0);
+    const seguir = $('#seguir');
+    seguir.href = boton.href; seguir.textContent = `Seguir en la sesión ${ahora.n}`; seguir.hidden = false;
     boton.textContent = (ahora.c ? 'Seguir la sesión ' : 'Empezar la sesión ') + ahora.n;
     $('#pt-cuenta').textContent = `Llevas ${hechas} de 15 sesiones. Te toca la ${ahora.n}: ${ahora.t}`.replace(/([^?!.])$/, '$1.');
   }

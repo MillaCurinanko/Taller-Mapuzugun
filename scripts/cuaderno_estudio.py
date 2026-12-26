@@ -18,7 +18,7 @@ from reportlab.pdfgen.canvas import Canvas
 root = Path(__file__).resolve().parents[1]
 sesiones = json.loads((root/'datos/sesiones.json').read_text(encoding='utf8'))
 for fn, face in [('R','alegreya-latin-400'), ('M','alegreya-sans-latin-700'), ('B','alegreya-sans-latin-800')]:
-    font = TTFont(root/'fuentes'/(face+'-normal.woff2'))
+    font = TTFont(root/'scripts/fuentes'/(face+'-normal.woff2'))
     out = BytesIO()
     font.flavor = None
     font.save(out)

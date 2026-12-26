@@ -539,46 +539,6 @@
      "pt": "IV"
     },
     {
-     "p": "¿Qué dice la -n final de kümelkalen?",
-     "o": [
-      "Que quien está así es iñche",
-      "Que quien está así es eymi",
-      "Que es una pregunta"
-     ],
-     "x": "La persona va al final: -n es iñche ●, -ymi es eymi ■, -y es fey ▲.",
-     "pt": "VII"
-    },
-    {
-     "p": "¿Qué agrega -la- en kümelkalelan?",
-     "o": [
-      "Dice que no",
-      "Dice que es eymi",
-      "Dice que es una pregunta"
-     ],
-     "x": "En el modo indicativo podemos negar con -la-. Kümelkalelan significa «no estoy bien». Más adelante veremos otras formas de negar.",
-     "pt": "V"
-    },
-    {
-     "p": "¿Dónde va -la- en kümelkalelan?",
-     "o": [
-      "Justo antes de la persona: kümelka·le·la·n",
-      "Al principio de la palabra",
-      "Después de la persona"
-     ],
-     "x": "Aquí se añade -la- entre kümelkale- y la terminación personal -n.",
-     "pt": "V"
-    },
-    {
-     "p": "¿Por qué kutxankülen lleva -küle- y no -le-?",
-     "o": [
-      "Porque la raíz termina en consonante",
-      "Porque dice que no",
-      "Porque es eymi"
-     ],
-     "x": "Si la raíz termina en vocal lleva -le- (txemo·le·n); si termina en consonante, -küle- (kutxan·küle·n).",
-     "pt": "VII"
-    },
-    {
      "p": "¿Qué significa «Pewayu»?",
      "o": [
       "Nos vemos (entre dos personas)",
@@ -589,7 +549,7 @@
      "pt": "VI"
     },
     {
-     "p": "¿Cuál de estas se usa para agradecer?",
+     "p": "¿Qué dices para dar las gracias?",
      "o": [
       "Mañum",
       "Feley",
@@ -929,7 +889,6 @@
       }
      ],
      "comentarios": [
-      "La terminación -n corresponde a iñche, la persona que habla.",
       "¿Eymi kay? significa «¿Y tú?».",
       "Ambos están bien. Aquí ka expresa «también».",
       "Sayen está enferma. Txewa está bien, así que responde sin ka."
@@ -1043,8 +1002,7 @@
       }
      ],
      "comentarios": [
-      "Kümelkale-la-n conserva la -n de primera persona.",
-      "La terminación -ymi se mantiene. Añade -la- justo antes de ella.",
+      "Kümelkalelan significa «no estoy bien».",
       "Pewayu se usa para decir «nos vemos» entre dos personas."
      ],
      "modelo": {
@@ -1663,44 +1621,24 @@
      "pt": "IV"
     },
     {
-     "p": "¿Dónde va el lugar con mew en la frase?",
+     "p": "Txewa quiere saber dónde está la casa de Kuche. ¿Qué le pregunta?",
      "o": [
-      "Al final",
-      "Al principio",
-      "Antes del verbo"
+      "¿Chew müley tami ruka?",
+      "¿Chew tuwimi?",
+      "¿Iney pigeymi?"
      ],
-     "x": "El tiempo abre la frase y el lugar con mew va al final: fachantü · mülen · Santiago waria mew.",
-     "pt": "V"
-    },
-    {
-     "p": "Txewa le pregunta a Kuche: «¿Chew müley ___ ruka?»",
-     "o": [
-      "tami",
-      "tañi",
-      "fey"
-     ],
-     "x": "Tami es «tu»: la casa de la persona a quien le hablas.",
+     "x": "¿Chew müley tami ruka? es «¿dónde está tu casa?».",
      "pt": "VII"
     },
     {
-     "p": "Txewa habla de su madre: «___ ñuke Ayelen pigey.»",
+     "p": "Txewa cuenta cómo se llama su madre. ¿Qué dice?",
      "o": [
-      "Tañi",
-      "Tami",
-      "Iney"
+      "Tañi ñuke Ayelen pigey.",
+      "Iñche Txewa pigen.",
+      "¿Iney pigey tami ñuke?"
      ],
-     "x": "Tañi es «mi»: lo propio de quien habla.",
+     "x": "Tañi ñuke Ayelen pigey es «mi madre se llama Ayelen».",
      "pt": "VI"
-    },
-    {
-     "p": "¿Qué terminación lleva eymi en pige-?",
-     "o": [
-      "-ymi: pigeymi",
-      "-n: pigen",
-      "-y: pigey"
-     ],
-     "x": "Una sola terminación por persona: -n iñche ●, -ymi eymi ■, -y fey ▲.",
-     "pt": "VII"
     },
     {
      "p": "¿Cómo se nombra el küpan?",
@@ -1711,16 +1649,6 @@
      ],
      "x": "No se dice «tañi küpan» y un apellido: el küpan se muestra presentando a los mayores.",
      "pt": "VI"
-    },
-    {
-     "p": "¿Cuándo va welu en la presentación?",
-     "o": [
-      "Cuando hoy vives en un lugar distinto de tu tuwün",
-      "Siempre, al final",
-      "Cuando dices tu nombre"
-     ],
-     "x": "Welu es «pero»: une dos ideas distintas, como el tuwün y el lugar donde vives hoy.",
-     "pt": "V"
     }
    ],
    "web": [],
@@ -1851,9 +1779,9 @@
       "mari"
      ],
      "comentarios": [
-      "Al preguntar a otra persona usas la terminación -ymi.",
-      "Kuche habla de sí misma. Usa la terminación -n.",
-      "Al hablar de Kuche usas la tercera persona, -y.",
+      "¿Iney pigeymi? es «¿cómo te llamas?».",
+      "Kuche habla de sí misma: «me llamo Kuche».",
+      "Hablas de otra persona: «ella se llama Kuche».",
       "En la serie, reqle va entre kayu (6) y pura (8)."
      ],
      "modelo": {
@@ -2350,7 +2278,7 @@
    ],
    "test": [
     {
-     "p": "¿Con qué expresión hablas de la madre de tu interlocutor?",
+     "p": "Hablas de la madre de la persona que tienes al frente. ¿Qué dices?",
      "o": [
       "Tami ñuke",
       "Tañi ñuke",
@@ -2370,7 +2298,7 @@
      "pt": "I"
     },
     {
-     "p": "¿Qué expresión corresponde a «mi padre»?",
+     "p": "¿Cómo dices «mi padre»?",
      "o": [
       "Tañi chaw",
       "Tami chaw",
@@ -2380,13 +2308,13 @@
      "pt": "I"
     },
     {
-     "p": "¿Cuál pregunta es sobre una tercera persona?",
+     "p": "Quieres saber cómo está la madre de la otra persona. ¿Qué preguntas?",
      "o": [
       "¿Chumley tami ñuke?",
       "¿Chumleymi?",
       "¿Eymi kay?"
      ],
-     "x": "En chumley, la terminación -y se refiere a la madre.",
+     "x": "¿Chumley tami ñuke? es «¿cómo está tu madre?».",
      "pt": "II"
     },
     {
@@ -2410,13 +2338,13 @@
      "pt": "II"
     },
     {
-     "p": "¿Qué señala pu en «tami pu wenhüy»?",
+     "p": "Te hablan de «tami pu wenhüy». ¿De quién hablan?",
      "o": [
-      "Varias personas",
-      "La edad",
-      "Una pregunta"
+      "De tus amistades",
+      "De tu madre",
+      "De la persona que habla"
      ],
-     "x": "Pu señala un grupo de personas en esta expresión.",
+     "x": "Tami pu wenhüy son «tus amistades».",
      "pt": "III"
     },
     {
@@ -2430,7 +2358,7 @@
      "pt": "III"
     },
     {
-     "p": "¿Qué fórmula se usó para nombrar a la pareja con quien se convive?",
+     "p": "Hablas de la pareja con quien convives. ¿Qué dices?",
      "o": [
       "Tañi konpay",
       "Tañi wenhüy",

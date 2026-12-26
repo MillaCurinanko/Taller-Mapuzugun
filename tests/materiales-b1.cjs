@@ -54,7 +54,9 @@ const base = leer('sw.js').split('const BASE = [')[1].split('];')[0];
 for (const [,f] of base.matchAll(/'([^']+)'/g)) existe(f);
 console.log(guias.length,'guías,',sesiones.length,'sesiones,',turnos,'turnos,',faltan.length,'turnos sin audio. Enlaces y caché verificados.');
 assert.deepEqual(guias.map(g=>g.taller.length),[4,4,4,3]);
-assert.equal(actividades.flat().length,43);
+assert.equal(actividades.flat().length,39);
+// La gramática se explica, pero no se pregunta en las alternativas (Cristian, 25 dic. 2026).
+for (const p of [...actividades.flat().map(q=>q[0]),...guias.flatMap(g=>g.test.map(q=>q.p))]) assert.doesNotMatch(p,/indicativo|terminaci|sufijo|ra[ií]z|negaci|niegas|tercera persona|-\w+-|par de letras/i);
 for (const s of sesiones) {
   assert(s.concepto && s.observa && s.ejemplos.length>=3 && s.practica.length>=2);
   for (const e of [...s.ejemplos,...s.verbos||[]]) {
@@ -66,9 +68,9 @@ for (const s of sesiones) {
 assert.equal(sesiones[2].pronombres.length,3);
 assert.equal(sesiones[2].verbos.length,3);
 assert(sesiones[3].pista.includes('indicativo'));
-assert.equal(actividades[2][2][1],'Iñche ka kümelkalen.');
-assert.equal(actividades[2][3][1],'Iñche kümelkalen.');
-assert.deepEqual(actividades[4].slice(0,3).map(p=>p[1]),['pigeymi','pigen','pigey']);
+assert.equal(actividades[2][1][1],'Iñche ka kümelkalen.');
+assert.equal(actividades[2][2][1],'Iñche kümelkalen.');
+assert.deepEqual(actividades[4].slice(0,3).map(p=>p[1]),['¿Iney pigeymi?','Iñche ta Kuche pigen.','Fey Kuche pigey.']);
 assert.doesNotMatch(leer('iney.html'),/Mi camino|t-camino|Soy mapuche, trabajador/);
 assert.equal(leer('iney.html').match(/class="tr-es"/g).length,5);
 const archivos=new Set(JSON.parse(leer('audios/frases.json')).frases.map(f=>f.archivo));

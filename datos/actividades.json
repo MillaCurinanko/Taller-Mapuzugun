@@ -13,12 +13,6 @@
    "Feley"
   ],
   [
-   "¿Qué par de letras representa un solo sonido al comienzo de txipantu?",
-   "tx",
-   "nt",
-   "tu"
-  ],
-  [
    "¿Dónde oyes la vocal ü al comienzo?",
    "ülkantun",
    "lamgen",
@@ -47,13 +41,7 @@
  ],
  [
   [
-   "Hablo de mí. ¿Qué forma corresponde a «yo hablé»?",
-   "Iñche zugun.",
-   "Eymi zuguymi.",
-   "Fey zuguy."
-  ],
-  [
-   "¿Qué pregunta devuelve el turno a quien te saludó?",
+   "Quieres preguntarle a la otra persona «¿Y tú?». ¿Qué dices?",
    "¿Eymi kay?",
    "¿Iney pigeymi?",
    "¿Chew tuwimi?"
@@ -65,7 +53,7 @@
    "Kutxankülen."
   ],
   [
-   "Ahora Sayen dice «Kutxankülen. ¿Eymi kay?». Txewa sigue bien. ¿Qué responde si su estado es distinto?",
+   "Ahora Sayen dice «Kutxankülen. ¿Eymi kay?». Txewa sigue bien. ¿Qué responde?",
    "Iñche kümelkalen.",
    "Iñche ka kümelkalen.",
    "Kutxankülen."
@@ -79,12 +67,6 @@
    "Kümelkaley."
   ],
   [
-   "En el indicativo, ¿cómo niegas zuguymi sin cambiar de persona?",
-   "Zugulaymi.",
-   "Zugulan.",
-   "Zugulay."
-  ],
-  [
    "¿Con qué palabras se despiden en la escena?",
    "Pewayu, peñi.",
    "Mari mari peñi.",
@@ -93,22 +75,22 @@
  ],
  [
   [
-   "Preguntas a Kuche cómo se llama. ¿Iney ____?",
-   "pigeymi",
-   "pigen",
-   "pigey"
+   "Quieres saber cómo se llama Kuche. ¿Qué le preguntas?",
+   "¿Iney pigeymi?",
+   "¿Chew tuwimi?",
+   "¿Chumleymi?"
   ],
   [
-   "Kuche responde. Iñche ta Kuche ____.",
-   "pigen",
-   "pigeymi",
-   "pigey"
+   "Kuche te dice su nombre. ¿Cómo lo dice?",
+   "Iñche ta Kuche pigen.",
+   "Fey Kuche pigey.",
+   "¿Iney pigeymi?"
   ],
   [
-   "Ahora la presentas. Fey Kuche ____.",
-   "pigey",
-   "pigeymi",
-   "pigen"
+   "Ahora tú presentas a Kuche. ¿Qué dices?",
+   "Fey Kuche pigey.",
+   "Iñche ta Kuche pigen.",
+   "¿Iney pigeymi?"
   ],
   [
    "¿Cuánto es reqle?",
@@ -155,12 +137,6 @@
    "Lelfun mew.",
    "Waria mew.",
    "Mapuzugun mew."
-  ],
-  [
-   "¿Qué quiere decir mew en waria mew?",
-   "En",
-   "Mi",
-   "También"
   ]
  ],
  [
@@ -213,10 +189,10 @@
  ],
  [
   [
-   "¿Qué palabra señala que hablamos de varias personas?",
-   "pu",
-   "tañi",
-   "tami"
+   "Hablas de tus amistades, de varias personas. ¿Qué dices?",
+   "Tañi pu wenhüy.",
+   "Tañi wenhüy.",
+   "Tañi ñuke."
   ],
   [
    "¿Cómo dices «tus amistades»?",
@@ -233,10 +209,10 @@
    "¿Iney pigeymi?"
   ],
   [
-   "¿Con qué palabra completas «Tañi ñuke Ayelen …»?",
-   "pigey.",
-   "pigen.",
-   "pigeymi."
+   "Le cuentas a Kuche cómo se llama tu madre. ¿Qué dices?",
+   "Tañi ñuke Ayelen pigey.",
+   "Kümelkaley tañi ñuke.",
+   "¿Iney pigey tami ñuke?"
   ]
  ],
  [
@@ -261,10 +237,10 @@
    "¿Chew tuwimi?"
   ],
   [
-   "Si quieres preguntar por lo que dice el corazón, ¿qué palabra ocupa el lugar de rakizuam?",
-   "piwke",
-   "ñuke",
-   "chaw"
+   "Quieres preguntar qué dice el corazón. ¿Qué preguntas?",
+   "¿Chem piley tami piwke?",
+   "¿Chem piley tami rakizuam?",
+   "¿Chumley tami ñuke?"
   ]
  ],
  [
