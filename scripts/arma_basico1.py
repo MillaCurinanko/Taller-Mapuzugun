@@ -44,7 +44,7 @@ G1_PARTES = [('I', 'Cómo suena el mapuzugun', 'Sesión 1'), ('II', 'Mari mari: 
              ('VIII', 'Awkantun en dupla y chaliwün', 'Sesión 4')]
 G1 = [
  # Sesión 1: solo lo que se enseña ahí (Cristian, 25 dic. 2026)
- it('ülkantun', 'cantar', 'I'), it('lamgen', 'hermana, hermano (según quien habla)', 'I'), it('txipantu', 'año', 'I'), it('zugun', 'hablar', 'I'),
+ it('ülkantun', 'cantar', 'I'), it('ruka', 'casa', 'I'), it('lamgen', 'hermana, hermano (según quien habla)', 'I'), it('txipantu', 'año', 'I'), it('zugun', 'hablar', 'I'),
  it('¿Chumgechi pigey tüfa mapuzugun mew?', '¿Cómo se dice esto en mapuzugun?', 'I'), it('¿Kelluafen?', '¿Me ayudas?', 'I'),
  it('Mari mari kom pu che.', 'Hola a todas las personas del grupo', 'II'), it('Mari mari peñi.', 'Hola, entre hombres', 'II'),
  it('Mari mari lamgen.', 'Hola, entre mujeres o entre mujer y hombre', 'II'), it('Mari mari ñaña.', 'Hola, a una mujer, con cariño', 'II'),

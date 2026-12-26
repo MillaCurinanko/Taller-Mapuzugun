@@ -108,7 +108,7 @@ def aside(y,t,heading='Para recordar',fill=cream):
 def examples(y,items):
     for j,e in enumerate(items):
         es = f"{e['es'][0].upper()+e['es'][1:]}. {e['explica']}" if e.get('letra') else e['es']
-        fs,lead = (12.6,15) if e.get('letra') else (13.5,16.7)
+        fs,lead = (13.4,16) if e.get('letra') else (13.5,16.7)
         rows = simpleSplit(es,'R',fs,D-40)
         h = 32+len(rows)*lead
         box(L,y,D,h,blue if j%2==0 else '#f6f7f9',6)
@@ -159,7 +159,7 @@ def cover():
 
 def index():
     page('¿Qué quieres aprender?','Cómo usar el cuaderno','indice')
-    y = wrap('Cada sesión tiene dos páginas. En la primera encontrarás explicaciones y ejemplos. En la segunda puedes leer el diálogo y practicar. Escribe en las líneas o marca las opciones en papel. En la web, elige la misma sesión para escuchar y conversar.',141,size=13.6,leading=17)+11
+    y = wrap('Cada sesión empieza con explicaciones y ejemplos. En la página que sigue puedes leer el diálogo y practicar. Escribe en las líneas o marca las opciones en papel. En la web, elige la misma sesión para escuchar y conversar.',141,size=13.6,leading=17)+11
     def row(t,k,num,y,bold=False):
         if bold:
             box(L,y-14,D,19,blue,4)
@@ -175,13 +175,13 @@ def index():
             label(L,y,'UNIDAD '+str(g)+'    /    '+units[g].upper(),13,'B',rust)
             y += 23
         if n==3:
-            row('Antes de la sesión 3    ·    Pronombres, infinitivo e indicativo','pronombres',7,y,True)
+            row('Antes de la sesión 3    ·    Pronombres, infinitivo e indicativo','pronombres',8,y,True)
             y += 22
-        row(str(n).zfill(2)+'    '+s['t'],'s'+str(n),n*2+1+(2 if n>2 else 0),y)
+        row(str(n).zfill(2)+'    '+s['t'],'s'+str(n),n*2+1+(n>1)+(2 if n>2 else 0),y)
         y += 20
     y += 14
-    row('Respuestas comentadas    ·    Sesiones 1 a 8','sol1',35,y,True)
-    row('Respuestas comentadas    ·    Sesiones 9 a 15','sol2',36,y+23,True)
+    row('Respuestas comentadas    ·    Sesiones 1 a 8','sol1',36,y,True)
+    row('Respuestas comentadas    ·    Sesiones 9 a 15','sol2',37,y+23,True)
     finish(y+32)
 
 def verbo():
@@ -213,23 +213,50 @@ def verbo():
     y = wrap('Prueba en voz alta. Si tú hablaste, ¿dirías zugun o zuguy? Para hablar de ti eliges zugun. Si hablas de otra persona, eliges zuguy.',y+33,size=13.6)
     finish(y)
 
+def letras(s):
+    # La sesión 1 ocupa dos páginas de estudio: las letras y, después, la escritura y la pregunta de Sayen.
+    arriba = f"Unidad {s['g']}   /   {units[s['g']]}     ·     Sesión {s['n']}"
+    page(s['t'],arriba,f"s{s['n']}",('Cómo escribimos los sonidos','escritura'))
+    label(L,140,s['meta'],14.5,'M',soft)
+    label(L,174,s['concepto'],19,'B',N)
+    finish(examples(wrap(s['pista'],199)-2,s['ejemplos']))
+    page('Cómo escribimos los sonidos',arriba,'escritura',('Ir a los ejercicios',f"p{s['n']}"))
+    y = wrap(s['observa'],148)+8
+    w = D/3
+    for j,fila in enumerate(s['grafemarios']):
+        for i,t in enumerate(fila):
+            box(L+i*w,y,w-3,34,N if j==0 else cream if i==0 else blue,4)
+            label(L+(i+.5)*w,y+23,t,15 if j==0 else 18,'B',white if j==0 else N,'center')
+        y += 37
+    label(L,y+42,'Pregunta por una palabra',19,'B',N)
+    y = wrap(s['contexto'],y+68)+2
+    foto,alto = s['escena'][2]['imagen'][0],190
+    c.drawImage(str(root/foto),L,H-y-alto,width=alto*1.2,height=alto)
+    m,x = s['modelo'],L+alto*1.2+20
+    avatar(m['quien'],x,y,52)
+    label(x+64,y+31,m['quien'],15,'B',rust)
+    z = wrap(m['mz'],y+78,x,R-x,16,20,'B',N)
+    finish(max(y+alto,wrap(m['es'],z+4,x,R-x,13.6,17)))
+
 def estudio(s):
+    if s.get('grafemarios'):
+        return letras(s)
     n = s['n']
     g = s['g']
     page(s['t'],f"Unidad {g}   /   {units[g]}     ·     Sesión {n}",f's{n}',('Ir a los ejercicios',f'p{n}'))
     label(L,140,s['meta'],14.5,'M',soft)
     y = 169
     label(L,y+11,s['concepto'],19,'B',N)
-    y = wrap(s['pista'],y+39)+(0 if s.get('grafemarios') else 7)
-    y = examples(y,s['ejemplos'])+(4 if s.get('grafemarios') else 11)
-    y = aside(y,s['observa'],'Cómo los escribimos' if s.get('grafemarios') else 'En qué fijarte')
+    y = wrap(s['pista'],y+39)+7
+    y = examples(y,s['ejemplos'])+11
+    y = aside(y,s['observa'],'En qué fijarte')
     if s.get('serie'):
         label(L,y+32,'Los números del 1 al 10',17,'B',N)
         for j,t in enumerate(s['serie']):
             label(L+(j%5)*D/5,y+58+j//5*24,str(j+1)+'  '+t,14.5,'M',ink)
         y += 96
     m = s['modelo']
-    y += 13 if s.get('grafemarios') else 23
+    y += 23
     line(y)
     avatar(m['quien'],L,y+13,66)
     label(L+82,y+22,m['quien'],13,'B',rust)
@@ -295,7 +322,7 @@ respuestas(sesiones[:8],1)
 respuestas(sesiones[8:],2)
 c.save()
 doc = fitz.open(stream=buffer.getvalue(),filetype='pdf')
-assert len(doc)==36
+assert len(doc)==37
 for i,(p,x,y,xx,yy) in enumerate(forms,1):
     widget = fitz.Widget()
     widget.field_name = f'Respuesta_{i}'

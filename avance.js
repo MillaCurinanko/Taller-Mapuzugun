@@ -13,11 +13,11 @@ window.Ruta = (function () {
     ['Dilo', 'Toma un papel y habla.']
   ];
   /* La sesión 1 presenta las letras antes de la primera conversación */
-  const PASOS_DE = { 1: [['Sonidos', 'Conoce cuatro sonidos distintos.'], ['Escucha', 'Oye una conversación y responde.'], PASOS[2], PASOS[3]] };
+  const PASOS_DE = { 1: [['Sonidos', 'Conoce seis letras, una por una.'], ['Escucha', 'Oye una conversación y responde.'], PASOS[2], PASOS[3]] };
   const pasosDe = k => PASOS_DE[k] || PASOS;
   const UNIDADES = [
     { n: 1, t: 'Chalin', es: 'Saludar', d: 'Saluda, pregunta cómo está la otra persona y despídete.', s: [
-      ['El oído primero', 'Reconoce cuatro sonidos y aprende a pedir ayuda.'],
+      ['El oído primero', 'Conoce seis letras y aprende a pedir ayuda.'],
       ['A quién saludo', 'Elige el saludo según a quién te diriges.'],
       ['¿Chumleymi?', 'Pregunta cómo está alguien y responde según lo que escuchaste.', 1],
       ['Un chalin completo', 'Reconoce la negación en el indicativo y cierra el saludo.']] },

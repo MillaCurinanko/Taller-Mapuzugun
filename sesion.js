@@ -57,7 +57,9 @@
 
   /* ---------- La conversación en globos (pasos 1 y 4) ---------- */
   const lugar = q => s.escena[0].quien === q ? '' : ' der';
-  const globo = (t, i, dentro, cls = '') => `<li class="ss-turno${lugar(t.quien)}${cls}" data-i="${i}">${cara(t.quien)}<div class="ss-globo"><small>${t.quien}</small>${dentro}</div></li>`;
+  /* `imagen` = [archivo, texto alternativo, leyenda]: lo que la persona señala al hablar. */
+  const dibujo = im => im ? `<figure class="ss-senala"><img src="${im[0]}" alt="${esc(im[1])}" width="576" height="480"><figcaption>${esc(im[2])}</figcaption></figure>` : '';
+  const globo = (t, i, dentro, cls = '') => `<li class="ss-turno${lugar(t.quien)}${cls}" data-i="${i}">${cara(t.quien)}<div class="ss-globo"><small>${t.quien}</small>${dibujo(t.imagen)}${dentro}</div></li>`;
 
   /* ---------- 1 · Escucha ---------- */
   function escucha() {
@@ -134,7 +136,7 @@
   function sonidos() {
     const L = [`<h2>${esc(s.concepto)}</h2>` + parr(s.pista) + `<ul class="ss-letras" lang="arn">${s.ejemplos.map(x => `<li>${esc(x.letra)}</li>`).join('')}</ul>`];
     const [cab, ...filas] = s.grafemarios;
-    L.push('<h2>Cómo los escribimos</h2>' + parr(s.observa) + '<div class="ss-tabla ss-graf"><table><caption>Los mismos cuatro sonidos en tres grafemarios</caption><thead><tr>' +
+    L.push('<h2>Cómo escribimos los sonidos</h2>' + parr(s.observa) + '<div class="ss-tabla ss-graf"><table><caption>Estos cuatro sonidos se escriben distinto en cada grafemario</caption><thead><tr>' +
       cab.map(t => `<th scope="col">${esc(t)}</th>`).join('') + '</tr></thead><tbody>' + filas.map(f => `<tr>${f.map(t => `<td lang="arn">${esc(t)}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>');
     s.ejemplos.forEach(x => L.push(`<h2 class="ss-letra"><span lang="arn">${esc(x.letra)}</span></h2>` + lista([x]) + parr(x.explica)));
     recorre(L.map(h => ({ h })).concat(s.oido.map(([mz, a, b, c, com]) =>
@@ -144,7 +146,7 @@
     const m = s.modelo;
     const L = [{ h: '<h2>Una pregunta para seguir aprendiendo</h2>' + muestraModelo(m) },
       { h: '<h2>Vuelve a escuchar la conversación</h2>' + parr('A continuación aparecerán unas preguntas sobre lo que dicen Sayen y Txewa.'), voz: s.escena }];
-    recorre(L.concat(ACT[s.n - 1].map(([p, ...o], k) => ({ p, o, c: s.comentarios[k], voz: s.escena }))), 'Seguir: Ejercita', escucha);
+    recorre(L.concat(ACT[s.n - 1].map(([p, ...o], k) => ({ p, o, c: s.comentarios[k], voz: s.escena, imagen: p.includes('«casa»') ? [...s.escena.find(t => t.imagen).imagen.slice(0, 2), ''] : null }))), 'Seguir: Ejercita', escucha);
   }
 
   /* Una lámina o una pregunta por pantalla. `voz` son los audios que se pueden volver a oír ahí mismo. */
@@ -154,7 +156,7 @@
       calla();
       const x = L[k], ultima = k === L.length - 1;
       caja.innerHTML = `<div class="ss-cuenta"><span>${k + 1} de ${L.length}</span><div class="pr-barra" role="progressbar" aria-label="Avance del paso" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${k + 1}"><i style="width:${100 * (k + 1) / L.length}%"></i></div></div>` +
-        '<div class="ss-lamina">' + (x.p ? `<h2 class="ss-preg">${esc(x.p)}</h2>${otraVez(x)}<div class="pr-opciones">` + mezcla(x.o.map((o, j) => [o, j])).map(([o, j]) =>
+        '<div class="ss-lamina">' + (x.p ? `<h2 class="ss-preg">${esc(x.p)}</h2>${dibujo(x.imagen)}${otraVez(x)}<div class="pr-opciones">` + mezcla(x.o.map((o, j) => [o, j])).map(([o, j]) =>
           `<button type="button" class="pr-op${x.letras || Apoyo.esMz(o, D) ? ' mz" lang="arn' : ''}" data-j="${j}">${esc(o)}</button>`).join('') + '</div><div class="pr-fb" role="status" aria-live="polite"></div>' : x.h + otraVez(x)) + '</div>' +
         `<div class="ss-pie">${k || antes ? '<button type="button" class="btn sec grande" id="ant">Atrás</button>' : ''}<button type="button" class="btn grande" id="sig"${x.p ? ' hidden' : ''}>${ultima ? fin : L[k + 1].p && !x.p ? 'Ir a las preguntas' : 'Siguiente'}</button></div>`;
       conOir(caja);

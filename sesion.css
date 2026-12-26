@@ -117,8 +117,11 @@
 .ss-mas h3{color:var(--kallfu);margin:0 0 .4rem}
 
 /* Sesión 1: las letras */
-.ss-letras{list-style:none;margin:1.6rem 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;max-width:32rem}
+.ss-letras{list-style:none;margin:1.6rem 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;max-width:24rem}
 .ss-letras li{display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:var(--kallfu-claro);color:var(--kallfu);font:800 clamp(2rem,9vw,3rem)/1 var(--mz,'Andada Pro'),serif;padding-bottom:.35rem}
 .ss-cuerpo .ss-letra{font-size:clamp(4rem,16vw,6rem);line-height:1;margin-bottom:.4rem} .ss-letra span{font-weight:800}
 .ss-graf table{max-width:32rem} .ss-graf table :is(th,td){padding-left:.7rem} .ss-graf td{color:var(--kallfu)} .ss-graf :is(th,td):first-child{background:var(--kallfu-claro)!important}
 .ss-lamina .es-oir{min-height:56px;margin-top:.5rem}
+
+/* Lo que alguien señala al hablar */
+.ss-senala{margin:.35rem 0 .5rem} .ss-senala img{display:block;width:100%;max-width:15rem;height:auto;border-radius:12px} .ss-senala figcaption{font-size:1rem;color:var(--gris);margin-top:.3rem} .ss-senala figcaption:empty{display:none}
