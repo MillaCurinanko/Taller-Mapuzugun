@@ -1,7 +1,7 @@
 /* Wiñokintun mapuzugun mew · service worker
    Guarda páginas, estilos, programas, fuentes, datos, imágenes y audios para usar el sitio sin conexión.
    Al publicar cambios, sube el número de VERSION para que los celulares reciban lo nuevo. */
-const VERSION = 'km-2026-12-c34';
+const VERSION = 'km-2026-12-c35';
 const CACHE = 'kimeltun-' + VERSION;
 /* Los audios van en una caja aparte que no se borra con cada VERSION: así el celular solo baja los nuevos.
    Si se reemplaza una grabación que ya estaba (mismo nombre de archivo), cambia también AUDIOS. */
@@ -84,6 +84,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;            // YouTube, registro de resultados: directo a la red
+  if (/\/palin\//.test(url.pathname)) return;           // el juego de palin tiene su propia copia (palin/sw.js)
   if (/\/videos\/[^/]+\.mp4$/.test(url.pathname)) return; // videos: pesan varios MB, se ven solo con conexión
 
   e.respondWith((async () => {

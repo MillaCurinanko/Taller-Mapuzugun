@@ -714,16 +714,31 @@ function initPanel() {
       const clave = cl.value.trim();
       if (!clave) { $('#panel-estado').textContent = 'Escribe tu clave para ver los resultados.'; $('#panel-datos').innerHTML = ''; return; }
       try { localStorage.setItem('panel-clave', clave); } catch (e) {}
+      cuentaPalin(url, clave);
       const f = { sesion: inp.value.trim(), actividad: act?.value || '', nivel: niv?.value || '' };
       const params = new URLSearchParams(Object.entries({ ...f, clave }).filter(([, v]) => v));
       let datos = await (await fetch(url + '?' + params)).json();
       if (!Array.isArray(datos)) { $('#panel-estado').textContent = 'Clave incorrecta, o falta actualizar el Apps Script.'; $('#panel-datos').innerHTML = ''; return; }
       /* Por si el Apps Script aún no filtra por actividad y nivel */
+      datos = datos.filter(d => d.sesion !== 'juego-palin'); /* el juego tiene su propio recuadro */
       datos = datos.filter(d => (!f.actividad || (d.actividad || '') === f.actividad) && (!f.nivel || (d.nivel || '') === f.nivel));
       datos.forEach(d => { if (typeof d.respuestas === 'string') try { d.respuestas = JSON.parse(d.respuestas); } catch (e) { d.respuestas = []; } });
       pinta(datos);
       $('#panel-estado').textContent = `Actualizado: ${new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
     } catch (e) { $('#panel-estado').textContent = 'No se pudieron leer los resultados.'; }
+  };
+  /* Súper Pichi Palin manda una fila por aparato, la primera vez que se juega */
+  const cuentaPalin = async (url, clave) => {
+    const est = $('#palin-estado'), caja = $('#palin-datos'); if (!est) return;
+    try {
+      const d = await (await fetch(url + '?' + new URLSearchParams({ sesion: 'juego-palin', clave }))).json();
+      if (!Array.isArray(d)) { est.textContent = 'Clave incorrecta.'; caja.innerHTML = ''; return; }
+      const f = d.filter(x => x.sesion === 'juego-palin').map(x => new Date(x.fecha)), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      const semana = new Date(hoy); semana.setDate(semana.getDate() - 6);
+      const dato = (t, n, c) => `<div class="dato"${c ? ` style="--c:var(--${c})"` : ''}><small>${t}</small><b>${n}</b></div>`;
+      caja.innerHTML = dato('En total', f.length) + dato('Últimos 7 días', f.filter(x => x >= semana).length, 'choz') + dato('Hoy', f.filter(x => x >= hoy).length, 'fey');
+      est.textContent = f.length ? 'Cada celular o computador cuenta una sola vez.' : 'Todavía no hay registros.';
+    } catch (e) { est.textContent = 'No se pudo leer el registro del juego.'; }
   };
   const pinta = datos => {
     const pts = datos.map(d => +d.puntaje);
