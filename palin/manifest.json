@@ -1,0 +1,19 @@
+{
+  "name": "Súper Pichi Palin",
+  "short_name": "Pichi Palin",
+  "description": "Juego de palin en mapuzugun: escucha, elige y pasa la pali.",
+  "lang": "es",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120e35",
+  "theme_color": "#120e35",
+  "categories": ["games", "education"],
+  "icons": [
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icono-lleno-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

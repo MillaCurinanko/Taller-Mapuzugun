@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Súper Pichi Palin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120e35">
+<meta name="description" content="Juego gratuito de palin en mapuzugun. Escucha, elige y pasa la pali con Pichi antes de que se acabe el tiempo.">
+<link rel="canonical" href="https://millacurinanko.github.io/Taller-Mapuzugun/palin/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Wiñokintun mapuzugun mew">
+<meta property="og:title" content="Súper Pichi Palin">
+<meta property="og:description" content="Juego gratuito de palin en mapuzugun. Escucha, elige y pasa la pali con Pichi antes de que se acabe el tiempo.">
+<meta property="og:url" content="https://millacurinanko.github.io/Taller-Mapuzugun/palin/">
+<meta property="og:image" content="https://millacurinanko.github.io/Taller-Mapuzugun/palin/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pichi y Nico en la cancha de palin, junto al título Súper Pichi Palin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Pichi Palin">
+<link rel="stylesheet" href="juego.css">
+</head>
+<body>
+<main id="juego" data-vista="carga">
+  <h1 class="oculta">Súper Pichi Palin, un juego en mapuzugun</h1>
+  <section id="pantalla" aria-label="Cancha">
+    <canvas id="lienzo" role="img" aria-label="Pichi juega palin en una cancha con araucarias, un volcán y gente mirando"></canvas>
+    <div id="logo" aria-hidden="true"><span class="super">Súper</span><span class="pichi">Pichi</span><span class="palin">Palin</span></div>
+    <div id="hud" role="img" aria-label="Pichi 0, rivales 0">
+      <div class="lado"><span class="nombre">Pichi</span><span class="palos" id="m-pichi"></span></div>
+      <div id="fila"></div>
+      <div class="lado der"><span class="nombre">Rivales</span><span class="palos" id="m-rival"></span></div>
+      <div id="premios" role="img" aria-label="Premios"></div>
+      <div id="equipo" role="img" aria-label="Equipo de Pichi" hidden></div>
+    </div>
+    <button id="b-pausa" aria-label="Pausa"><i></i><i></i></button>
+    <div id="cartel" class="cartel" role="status"></div>
+    <div id="telon"></div>
+    <div id="carga"><p>Barriendo la cancha…</p><div><i></i></div></div>
+  </section>
+  <section id="tablero" aria-label="Preguntas y opciones"></section>
+  <div id="pausa" role="dialog" aria-modal="true" aria-label="Pausa" hidden>
+    <div class="caja"><h2>Pausa</h2><div class="ajustes-aqui"></div><div class="pie"><button class="boton chico" id="salir">Salir</button><button class="boton" id="reanudar">Seguir</button></div></div>
+  </div>
+</main>
+<script src="sitio.js"></script>
+<script src="figuras.js"></script>
+<script src="preguntas.js"></script>
+<script src="reglas.js"></script>
+<script src="voces.js"></script>
+<script src="sonido.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
